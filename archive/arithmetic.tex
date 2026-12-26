@@ -1,0 +1,59 @@
+\section{From an operand to a decimal digit}
+\label{sec:path}
+\subsection{Opposed donors}
+Let $f,g$ be the different hundreds digits of $nb,nd$. Find a donor $m\times d$ with first digit $f$ and another $z\times b$ with first digit $g$. To change $30\times4$ toward $30\times7$, take $22\times7$ and $51\times4$. Reading the multiplier predicts first tokens $(2,1)$, copying the donor's first digit $(1,2)$ and preserving the recipient $(1,1)$. Swap at $E$ and require four correct unedited answers.
+
+Of 606 contrasts, 558 qualify. H7, H8 and the pair give the multiplier pattern 424, 34 and 550 times respectively, never the digit pattern. Exchanging the write of M20 gives the digit pattern 395 times and the multiplier pattern zero times (Appendix~\ref{app:roles}).
+
+\subsection{Can H7, H8 and M20 explain the edit?}
+Run a second copy of the recipient on the edited model's tokens. Swap MLP inputs, keeping the residual skip. Here 2,164 contrasts qualify.
+
+Changing both reads gives 2,013 products. Restoring M20's input leaves 108. Inserting just its changed input into the original gives 633. Adding only the block 16 attention change to M20's ordinary input gives zero. Removing only this change from its edited input leaves 1,919. Intervening computation matters.
+
+In float32, restrict M20's change at $E$ to eight directions fitted to leading digits. We get 1,708 of 2,146 products, the complement 711. Eight principal directions of the operand interaction give 1,721 without digit labels (Appendix~\ref{app:digitspace}).
+
+\paragraph{A restricted computation.}
+Let $r_j$ be the original input to normalized MLP $F_j$ and $W_h$ the output projection for head $h$. With mean multiplier code $\bar v_d$ the changes are
+\begin{align}
+ \delta_h &= \alpha_{hER}W_h(\bar v_d-v_R), \nonumber\\
+ \delta_j &= F_j\!\left(r_j+\sum_{i\to j}\delta_i\right)-F_j(r_j).
+ \label{eq:graph}
+\end{align}
+We add selected changes to the final residual before ordinary normalization and readout. Later attention outputs stay fixed. The computation uses the recipient and a table indexed by $d$ with no forward pass on $n\times d$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/circuits.pdf}
+\caption{Qwen2.5-0.5B. (a) Each cell gives the loss of correct leading digits when deleting one selected connection in Eq.~\ref{eq:graph}, starting from 1,678. Rows send changes to columns. (b) One activation when predicting the tens digit on 398 ordinary equations. The line connects medians of correct answers. The 15 triangles are cases in which the model already overshot the first digit. Horizontal jitter separates points.}
+\label{fig:circuits}
+\end{figure*}
+
+We searched all 256 subsets of M16 through M23 on development cases, favoring the fewest modules that retain 90\% of the successful leading-digit changes under the unrestricted mean edit. Greedy connection deletion left M16 through M21 and 26 connections (Figure~\ref{fig:circuits}a). On 1,861 eligible contrasts with different leading digits the graph gives 1,678 correct changes, retaining 1,615 of 1,780 successes. Removing H7, H8 or M20 leaves 90, 1,055 or 180 correct changes. Keeping the two heads and only M20 gives three. The graph recovers 1,736 of 1,947 changes under a new three-example prefix.
+
+\subsection{How the model chooses the tens digit}
+Let H7,H8 read the mean multiplier code and allow every subsequent MLP to respond. Freezing later attention to the synchronized reference gives 1,317 complete transfers. On development cases three heads in block 22, H0,H4,H6, stand out. Allowing just these heads to read the changed key and value of $E$, only when predicting the tens digit, raises the count to 1,780 (Figure~\ref{fig:relay}). The unrestricted edit gives 2,016. Removing H7, H8 or M20 from the restricted computation leaves 3, 1,246 or 87. Keeping only those three components yields zero (Appendix~\ref{app:bounded}).
+
+\paragraph{Four possible messages.}
+Consider changes preserving the hundreds digit but changing both later digits. Estimate the key and value of $E$ in block 22 with Eq.~\ref{eq:graph}. For each leading digit fit a line predicting those vectors from the product on development equations. At test time the generated digit selects a line. Project the graph estimate onto it and round to one of four positions. Give this message to the three heads at the tens query. No target product enters the edit.
+
+On 268 eligible contrasts, later multiplier reads alone give 73 whole products. Adding the conditional mean gives 174, four possible messages 220 and reversing their signs 108. With new demonstrations we get 77, 178, 220 and 105 of 270 (Appendix~\ref{app:onebit}).
+
+\paragraph{Tracing the response.}
+Rank MLP channels by how much shifting this message changes the slope of the digit logits through each channel on development inputs. M22 channel 3533 ranks first. Its readout weights correlate $-0.990$ with digit index. On correct equations it orders 88.8\% of pairs with equal hundreds and different tens digits (Figure~\ref{fig:circuits}b). Holding M22 fixed gives 119 transfers. Letting only 3533 respond gives 198, all others together 170 (Appendix~\ref{app:short}).
+
+Now trace the actual M20 change at $E$ after editing H7,H8. Fix the first token generated by the edit. Giving later queries the old M20 contribution in the cache yields 1,734 of 2,146 products. Letting just the three heads see the change at the tens query gives 1,954. Passing on only 3533's response gives 1,849 (Appendices~\ref{app:afterm}, \ref{app:scalarm}).
+
+\paragraph{Why the first digit matters.}
+For $64\times3$ the model writes 208. Supplying 1 instead of 2 yields 192. Leaving 2 in place but copying the resulting scalar gives 292. This repairs the suffix on 13 of 15 first-digit errors (Appendix~\ref{app:query}).
+
+Exchange M20 writes between equations with the same hundreds, different tens and opposing operand changes. Via the three heads, 3533 alone raises the donor tens logit relative to the old one both ways on 5,915 of 8,570 pairs. None swap tens both ways. Even choosing among 608 observed values per direction gives only 151 swaps. In 94 of these, fixing the final attention and MLP outputs rules out a swap at \emph{any} amplitude. Letting just M23 respond recovers all 94 (Appendices~\ref{app:order}, \ref{app:envelope}).
+
+\subsection{Can the weights compute without a recipient?}
+Give the model separate inputs. The left prefix ends with the tens and units digits $T,U$ and the asterisk. At $R$ use mean keys and values for $b$ over 29 other left numbers. Generate freely from $E$ through all 24 blocks in float32. Disable a head's read of an input position by supplying a fixed mean.
+
+All 1,344 reads give 519 of 539 products. Block 16 alone gives 483, its complement 11. Minimizing local head error selects four reads at 16. H11 reads $T,U$, H10 reads $U$ and H7 reads $R$. They give 442 products. Replacing the fixed mean with each of 261 real questions reduces this to 184 on average. Block 16 still gives 400 against 3 for its complement (Appendices~\ref{app:cutset}, \ref{app:neutral}).
+
+Single-digit tables and fixed attention weights predict $ub\bmod10$ on 87 of 90 pairs without earlier answer tokens (Figure~\ref{fig:units}). M20 alone gives 13. Using parity and modulo-five means retains 73, beating all 134 matched relabelings (Appendix~\ref{app:mod}).
+
+\input{carry}
+

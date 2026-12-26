@@ -1,0 +1,199 @@
+\clearpage
+\subsection{Holding answer length and the size of the write constant}
+\label{app:samewidth}
+Does the preferred pair of heads
+depend on how many digits the answer
+has? Could a change in output matrix
+simply make an intervention too small?
+We designed the following tests after
+observing the different roles of the
+two pairs in both Granite models.
+
+\paragraph{Digit counts.}
+Keep the format, demonstrations and
+exclusions of Appendix~\ref{app:graniteroles}.
+Require two digits in all six arithmetic
+answers, including the two products.
+There are 86 unordered pairs on 21
+left operands. Test each change in both
+directions. Now add 100 to each left
+operand. All six answers have three
+digits. Both versions have the same
+number of tokens, positions of the
+operands, two low digits of the left
+operand and choices of the right digit.
+The magnitude of the answers changes
+along with the magnitude of the input.
+This tests for a reversal of the two
+pairs of heads \emph{within} each width.
+
+Use the intervention of
+Eq.~\ref{eq:edge} at the equals sign
+in block 34 with the recipient's own
+attention probabilities. We require
+the exact new integer and newline.
+M denotes H1 and H12, P denotes H13
+and H20. In this section M and P name
+sets of heads, independent of the two
+arithmetic rules tested earlier.
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll*{9}{r}@{}}
+\toprule
+Model & Width & Op. & Test & $N$ & Left & All & M & P & noM & noP & Four & Other\\
+\midrule
+\inputrows tables/whole_same_width_counts.tex
+\bottomrule
+\end{tabular}
+\caption{Comparing heads on the same arithmetic tests. Six requires all six clean answers to be correct. Twelve applies this requirement at both widths. Hard also excludes a right digit of one at either endpoint. Mixed repeats the comparison in which only products have three digits. The last seven columns count exact transfers through all heads, M, P, their complements, their union and all other heads.}
+\label{tab:widthcounts}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll*{9}{r}@{}}
+\toprule
+Model & Width & Op. & Test & $N$ & Left & All & M & P & noM & noP & Four & Other\\
+\midrule
+\inputrows tables/whole_same_width_other.tex
+\bottomrule
+\end{tabular}
+\caption{Unfiltered common-width comparisons, on all directions and on the subset excluding one (Raw). All other definitions follow Table~\ref{tab:widthcounts}.}
+\end{table*}
+
+\paragraph{Sending the same change through another head.}
+H12 and H13 share the right value.
+In M let the change at H12 before
+output projection be $v=\alpha_{12ER}
+(v'_R-v_R)$. Let $p$ be the projected
+change at H1. Keep every other
+contribution as in the unedited run.
+Replace $W_{12}v+p$ by one of
+\begin{align*}
+ &W_{13}v+p,\\
+ &\frac{\|W_{12}v\|}{\|W_{13}v\|}W_{13}v+p,\\
+ &\frac{\|W_{12}v+p\|}{\|W_{13}v+p\|}
+   (W_{13}v+p).
+\end{align*}
+The second line matches the Euclidean
+length of the H12 write. The third
+matches the length of the entire
+two-head change. All comparisons use
+the same original attention probability,
+and the block's common residual multiplier
+is unchanged. For P interchange 12 and
+13 and take $p$ from H20. This tests
+the effect of sending a change in a
+different direction, conditional on
+the other computation in that prompt.
+
+\paragraph{Within each length.}
+All 172 directions pass all twelve
+ordinary checks in each checkpoint.
+In 4.1 Base M gives 88 products
+at two digits and 53 at three. In
+4.2 the counts are 81 and 59. P
+gives zero throughout. On addition
+and subtraction M always gives
+zero. P gives 155 to 171 sums and
+all 172 differences. Removing the
+88 directions involving a right
+operand of one preserves the ordering.
+Removing M from the all-head edit
+gives zero products at either width.
+Removing P gives at most one sum and
+zero differences.
+
+The difference between the pairs
+on multiplication falls by 20.3
+percentage points in 4.1 Base and
+12.8 points in 4.2 as width increases.
+The respective paired intervals are
+$[-24.5,-15.8]$ and $[-18.4,-6.4]$.
+The size of the advantage depends
+on the equations even though its
+sign is stable.
+
+\paragraph{Changing the output direction.}
+Rerouting H12 through $W_{13}$ and
+matching the full length reduces M's
+counts in 4.1 Base to 13 and 21.
+In 4.2 they fall to 19 and 15. By
+contrast the corresponding rerouting
+of H13 changes the number of sums by
+at most four in either model. The
+identity of the output projection
+matters more in one direction. The
+unmodified H20 contribution and
+other paths may compensate in the
+reverse test. Our comparison cannot
+identify an intrinsic arithmetic
+meaning for either matrix alone.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{M}&\multicolumn{4}{c}{P}\\
+\cmidrule(lr){5-8}\cmidrule(l){9-12}
+Model & Width & Op. & $N$ & Own & Other & Head & Sum & Own & Other & Head & Sum\\
+\midrule
+\inputrows tables/whole_same_width_routes.tex
+\bottomrule
+\end{tabular}
+\caption{Exact transfers with the original output matrix and the three replacements in order. Mixed requires six correct clean answers. Two and Three require twelve.}
+\label{tab:widthroutes}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Model & Width & Op. & Head M & Sum M & Head P & Sum P\\
+\midrule
+\inputrows tables/whole_same_width_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Median ratio of the changed length to the original length, before rescaling, for one head and both together. Cases as in Table~\ref{tab:widthroutes}.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+Model & Width & Rebuild & Direct & Head & Sum & Base & Swap & Clean & Edits\\
+\midrule
+\inputrows tables/whole_same_width_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Maximum absolute errors in reconstructed and directly edited head outputs, and relative errors after matching lengths, in millionths. Base compares two controls with ordinary generation and Swap compares three edits with native value changes. Clean and Edits compare both tokens to the previous six ordinary answers and 16 repeated interventions on each operation.}
+\label{tab:widthchecks}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\begin{tabular}{@{}llll*{5}{r}@{}}
+\toprule
+Model & Width & Op. & Contrast & Gains & Losses & Points & Low & High\\
+\midrule
+\inputrows tables/whole_same_width_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired differences in percentage points. Head and sum compare the original pair to the indicated adjustment of the alternative output projection. We report these differences for M in multiplication and P in addition and subtraction. Central 95\% intervals resample left operands 10,000 times, keeping both directions and all operations together.}
+\label{tab:widthpaired}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}llll*{5}{r}@{}}
+\toprule
+Model & Width & Op. & Contrast & Positive & Negative & Points & Low & High\\
+\midrule
+\inputrows tables/whole_same_width_width.tex
+\bottomrule
+\end{tabular}
+\caption{Three digits minus two on the Twelve panel. M-width is the change in M minus P success. noP-width is the change in noP minus noM. Positive and Negative count directions of either sign. Intervals as in Table~\ref{tab:widthpaired}, keeping both widths together.}
+\end{table*}

@@ -1,0 +1,243 @@
+\clearpage
+\subsection{Generating with every subset of the eight reads}
+\label{app:eight}
+We examine all 256 subsets and
+ask whether other blocks can
+match their accuracy.
+
+\paragraph{What can vary?}
+Use the two separate sources and
+weights of Appendix~\ref{app:cutset}.
+Restrict only the connections from
+$T,U,O,R$ to answer queries.
+With access only at block 16,
+earlier blocks at each query can
+depend on the requested inputs only
+through generated digits.
+
+Encode a subset by adding the
+following integers for reads at
+block 16. A missing read uses both
+the key and the value of the fixed
+mean. All other blocks use the mean
+at all four positions.
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Bit & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+Head & 0 & 7 & 8 & 8 & 8 & 10 & 11 & 11\\
+Input & $U$&$R$&$T$&$U$&$R$&$U$&$T$&$U$\\
+Value & 1 & 2 & 4 & 8 & 16 & 32 & 64 & 128\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus 226 is the
+four-read solution and 255 permits
+all eight.
+
+For each size, take the subset
+yielding the largest number of
+exact products on development and
+separately the one minimizing local
+projected squared error within
+the eight. In ties choose the smaller
+binary index. Keep each selection
+for both layouts. Development uses
+the same left numbers as the bank
+of multiplier means. Test never does.
+The test maxima are descriptive.
+
+\paragraph{Two right reads.}
+For any subset $S$ of the six left
+reads, let $v_{ij}(S)$ count exact
+answers when H7 and H8 respectively
+read $R$ if $i,j=1$. Define the
+interaction on this success scale as
+\[
+ v_{11}-v_{10}-v_{01}+v_{00}.
+\]
+A negative value means that on net
+adding H8's right read contributes
+less with H7 present. This statistic
+is sensitive to the ceiling on the
+number of correct answers. It does
+not measure an interaction between
+the corresponding vectors.
+Report the range across 64 contexts,
+the four outcomes with the three
+or six left reads, and averages
+over every order of adding the
+eight reads. For the average, give
+each of the eight possible positions
+weight $1/8$ and each subset of the
+corresponding size equal weight.
+
+\paragraph{Other blocks.}
+Use the same development costs,
+minimizing over all assignments
+of four or eight positions within
+one allowed block. Repeat with
+all but block 16 available and
+forbidding one or both of its two
+multiplier reads. Recompute all
+minima using a second recurrence.
+The arithmetic comparison is thus
+between choices made by the same
+local criterion. It cannot establish
+that no other subset would work.
+
+\paragraph{Reimplementation.}
+Use the same NumPy prefixes. Run the
+full answer calculation in PyTorch
+from the checked weights without a
+model library, using float32 and
+disabling reduced precision matrix
+multiplication. Compare all four
+tokens and the sequences through the
+first newline to the CPU calculation
+on overlapping plans. In the subset
+search, check that predictions are
+identical across right inputs if no
+right read is enabled, and across
+left inputs if no left read is enabled.
+
+\paragraph{Where the criterion works.}
+Among all 70 four-read subsets of the
+eight, the solution selected by local
+error also leads on exact arithmetic in
+development and both test layouts.
+The margin over the next subset is
+145 and 131 test equations. When the
+same criterion selects the four or
+eight reads within any single block
+other than 16, the resulting count is
+at most two and one respectively in
+the original and new layouts. With
+four or eight reads anywhere outside
+16 it is one on each. The GPU
+and independent CPU implementations
+agree on all 8,885 four-token
+sequences in their common runs.
+
+\paragraph{Where it fails.}
+With three reads, the local criterion
+selects H7 at $R$ and H10 and H11
+at $U$ (162). This gives just 96 and
+102 test products. Selection on
+development answers instead gives
+H7 at $R$ and H11 at both $T,U$
+(194), with 291 and 284. A small
+projected error does not guarantee
+a good approximation to the
+arithmetic computation.
+
+\paragraph{What H8 supplies.}
+With all six left reads, using no
+right reads gives 30 and 27 products.
+Adding H7 alone gives 454 and 451,
+H8 alone 176 and 199, both 464 and
+464. Thus H8 adds 146 and 172
+correct answers on net without H7,
+but only ten and 13 with H7. In
+52 and 59 of 64 left contexts its
+net contribution falls when H7 is
+available. In the original
+2,204 contrasts H8 alone gave only
+three transfers while H7 still read
+the original multiplier. Here an
+omitted H7 receives a fixed mean.
+We isolate this distinction in
+Appendix~\ref{app:neutral}.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+& Best & Exact & Next & Exact & Gains & Losses & Net\\
+\midrule
+\inputrows tables/eight_margin.tex
+\bottomrule
+\end{tabular}
+\caption{Top two among 70 four-read subsets by exact answer count. Compare the two highest-scoring subsets on each panel after observing its answers. D, O, N and B are as in Table~\ref{tab:eightsizes}.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& Size & Sets & Min & Median & Max & Dev & Exact & Local & Exact\\
+\midrule
+\inputrows tables/eight_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Exact product counts among all subsets at each size. D uses 261 development equations. O and N use 539 test questions with original and new demonstrations and B requires correctness in both. Dev and Local are the selected subset indices. Each Exact column scores its preceding selection. The three distribution columns are calculated separately for each panel.}
+\label{tab:eightsizes}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lrl*{6}{r}@{}}
+\toprule
+& Bit & Read & None & Alone & Omit & All & Last & Mean\\
+\midrule
+\inputrows tables/eight_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Contributions of the eight reads. Last is the gain from adding this read last. Mean averages the gain over all orders and the column sums to All minus None up to rounding. A read such as 8U supplies H8 with the units position, which also has access to the tens digit in its prefix.}
+\label{tab:eightheads}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{10}{r}@{}}
+\toprule
+& Left & Neither & H7 & H8 & Pair & Diff. & Min & Max & Neg. & Zero & Pos.\\
+\midrule
+\inputrows tables/eight_pair.tex
+\bottomrule
+\end{tabular}
+\caption{Cross the two right reads with a fixed left set, 224 (three reads) or 237 (six). Diff.\ gives their interaction. The last five columns summarize the same 64 possible left contexts for both rows of each panel.}
+\label{tab:eightpair}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lrl*{4}{r}@{}}
+\toprule
+& Left & Change & Net & Points & Low & High\\
+\midrule
+\inputrows tables/eight_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Changes on adding one right read with the other absent or present and with both added together. Net counts exact answers. Interaction is the difference of marginal effects. The remaining columns are the difference in percentage points and a central 95\% interval from 10,000 draws of 60 left numbers with replacement.}
+\label{tab:eightpaired}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Four reads}&\multicolumn{5}{c}{Eight reads}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Block & Local & D & O & N & B & Local & D & O & N & B\\
+\midrule
+\inputrows tables/eight_layers.tex
+\bottomrule
+\end{tabular}
+\caption{Local error reduction in percent and exact counts as in Table~\ref{tab:eightsizes}. Outside excludes block 16. No7, no8 and neither exclude the indicated multiplier reads at 16 but allow all other blocks.}
+\label{tab:eightlayers}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{5}{r}@{}}
+\toprule
+& Plan & Equations & Four tokens & To newline & CPU & GPU\\
+\midrule
+\inputrows tables/eight_check.tex
+\bottomrule
+\end{tabular}
+\caption{Number of sequences disagreeing between implementations and exact product counts for the same input sources. Plan descriptions follow Table~\ref{tab:cutablate}.}
+\label{tab:eightcheck}
+\end{table*}

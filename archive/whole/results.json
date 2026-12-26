@@ -1,0 +1,2594 @@
+{
+  "sm2": {
+    "L": 24,
+    "site": 17,
+    "split": 17,
+    "dev": 49,
+    "dev_all": {
+      "reference": 0,
+      "target": 49,
+      "clean": 0,
+      "identity": 0,
+      "sham": 0,
+      "R0": 49,
+      "temp0": 0,
+      "v0": 0,
+      "R1": 48,
+      "temp1": 0,
+      "v1": 0,
+      "R2": 48,
+      "temp2": 0,
+      "v2": 0,
+      "R3": 49,
+      "temp3": 0,
+      "v3": 0,
+      "R4": 49,
+      "temp4": 0,
+      "v4": 0,
+      "R5": 48,
+      "temp5": 0,
+      "v5": 0,
+      "R6": 49,
+      "temp6": 0,
+      "v6": 0,
+      "R7": 49,
+      "temp7": 0,
+      "v7": 0,
+      "R8": 49,
+      "temp8": 0,
+      "v8": 0,
+      "R9": 48,
+      "temp9": 0,
+      "v9": 0,
+      "R10": 48,
+      "temp10": 0,
+      "v10": 0,
+      "R11": 47,
+      "temp11": 0,
+      "v11": 0,
+      "R12": 49,
+      "temp12": 0,
+      "v12": 0,
+      "R13": 48,
+      "temp13": 0,
+      "v13": 0,
+      "R14": 49,
+      "temp14": 0,
+      "v14": 0,
+      "R15": 49,
+      "temp15": 0,
+      "v15": 0,
+      "R16": 49,
+      "temp16": 0,
+      "v16": 0,
+      "R17": 47,
+      "temp17": 46,
+      "v17": 46,
+      "R18": 0,
+      "temp18": 0,
+      "v18": 0,
+      "R19": 0,
+      "temp19": 0,
+      "v19": 0,
+      "R20": 0,
+      "temp20": 0,
+      "v20": 0,
+      "R21": 0,
+      "temp21": 0,
+      "v21": 0,
+      "R22": 0,
+      "temp22": 0,
+      "v22": 0,
+      "R23": 0,
+      "temp23": 0,
+      "v23": 0,
+      "all": 49
+    },
+    "choice": {
+      "order": [
+        26,
+        14,
+        15,
+        10,
+        16,
+        13,
+        11,
+        8,
+        4,
+        12,
+        18,
+        21,
+        28,
+        27,
+        5,
+        6,
+        19,
+        22,
+        0,
+        17,
+        7,
+        30,
+        3,
+        20,
+        23,
+        25,
+        29,
+        9,
+        1,
+        24,
+        2,
+        31
+      ],
+      "receiver": 20
+    },
+    "free": {
+      "n": 187,
+      "all": 200,
+      "left": 50,
+      "arms": {
+        "clean": {
+          "clean": 187,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 187,
+          "raw": 195,
+          "correct": 187,
+          "number": 187,
+          "first": 187
+        },
+        "before": {
+          "clean": 0,
+          "target": 175,
+          "raw": 182,
+          "correct": 175,
+          "number": 178,
+          "first": 182
+        },
+        "after": {
+          "clean": 185,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "temporary": {
+          "clean": 0,
+          "target": 171,
+          "raw": 178,
+          "correct": 171,
+          "number": 174,
+          "first": 182
+        },
+        "suffix_pre": {
+          "clean": 0,
+          "target": 183,
+          "raw": 192,
+          "correct": 183,
+          "number": 184,
+          "first": 187
+        },
+        "suffix_post": {
+          "clean": 0,
+          "target": 50,
+          "raw": 52,
+          "correct": 50,
+          "number": 51,
+          "first": 187
+        },
+        "rescue": {
+          "clean": 0,
+          "target": 182,
+          "raw": 191,
+          "correct": 182,
+          "number": 185,
+          "first": 187
+        },
+        "best": {
+          "clean": 118,
+          "target": 3,
+          "raw": 3,
+          "correct": 3,
+          "number": 3,
+          "first": 51
+        },
+        "second": {
+          "clean": 72,
+          "target": 29,
+          "raw": 31,
+          "correct": 29,
+          "number": 32,
+          "first": 39
+        },
+        "pair": {
+          "clean": 0,
+          "target": 158,
+          "raw": 164,
+          "correct": 158,
+          "number": 161,
+          "first": 182
+        },
+        "rest": {
+          "clean": 187,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "v": {
+          "clean": 0,
+          "target": 172,
+          "raw": 178,
+          "correct": 172,
+          "number": 175,
+          "first": 182
+        },
+        "vE": {
+          "clean": 0,
+          "target": 38,
+          "raw": 39,
+          "correct": 38,
+          "number": 39,
+          "first": 182
+        },
+        "vL": {
+          "clean": 76,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "vM": {
+          "clean": 62,
+          "target": 38,
+          "raw": 39,
+          "correct": 38,
+          "number": 40,
+          "first": 66
+        }
+      },
+      "pair-best": {
+        "gains": 155,
+        "losses": 0
+      },
+      "rescue-suffix_post": {
+        "gains": 132,
+        "losses": 0
+      },
+      "before-after": {
+        "gains": 175,
+        "losses": 0
+      },
+      "v-vM": {
+        "gains": 135,
+        "losses": 1
+      }
+    },
+    "combine": {
+      "n": 165,
+      "all": 200,
+      "left": 40,
+      "arms": {
+        "base": {
+          "base": 165,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "X": {
+          "base": 0,
+          "X": 165,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "Y": {
+          "base": 0,
+          "X": 0,
+          "Y": 165,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "goal": {
+          "base": 0,
+          "X": 0,
+          "Y": 0,
+          "goal": 165,
+          "raw": 184,
+          "correct": 165,
+          "number": 165,
+          "first": 165
+        },
+        "sham": {
+          "base": 165,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "left": {
+          "base": 0,
+          "X": 104,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 8
+        },
+        "right": {
+          "base": 0,
+          "X": 0,
+          "Y": 147,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "joint": {
+          "base": 0,
+          "X": 0,
+          "Y": 0,
+          "goal": 82,
+          "raw": 96,
+          "correct": 82,
+          "number": 89,
+          "first": 150
+        },
+        "pair": {
+          "base": 0,
+          "X": 0,
+          "Y": 0,
+          "goal": 68,
+          "raw": 83,
+          "correct": 68,
+          "number": 73,
+          "first": 140
+        },
+        "block": {
+          "base": 6,
+          "X": 0,
+          "Y": 1,
+          "goal": 7,
+          "raw": 7,
+          "correct": 7,
+          "number": 7,
+          "first": 32
+        },
+        "insert": {
+          "base": 15,
+          "X": 1,
+          "Y": 2,
+          "goal": 6,
+          "raw": 7,
+          "correct": 6,
+          "number": 7,
+          "first": 47
+        },
+        "add": {
+          "base": 0,
+          "X": 3,
+          "Y": 6,
+          "goal": 17,
+          "raw": 18,
+          "correct": 17,
+          "number": 17,
+          "first": 66
+        },
+        "norm": {
+          "base": 0,
+          "X": 3,
+          "Y": 4,
+          "goal": 19,
+          "raw": 22,
+          "correct": 19,
+          "number": 19,
+          "first": 70
+        }
+      },
+      "triple": 48
+    },
+    "equal": {
+      "n": 449,
+      "all": 459,
+      "left": 46,
+      "arms": {
+        "clean": {
+          "clean": 449,
+          "target": 0,
+          "source": 449,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 69
+        },
+        "target": {
+          "clean": 0,
+          "target": 449,
+          "source": 0,
+          "raw": 456,
+          "correct": 449,
+          "number": 449,
+          "first": 449
+        },
+        "source": {
+          "clean": 449,
+          "target": 0,
+          "source": 449,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 69
+        },
+        "control": {
+          "clean": 0,
+          "target": 0,
+          "source": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 22
+        },
+        "sham": {
+          "clean": 449,
+          "target": 0,
+          "source": 449,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 69
+        },
+        "direct": {
+          "clean": 0,
+          "target": 431,
+          "source": 0,
+          "raw": 438,
+          "correct": 431,
+          "number": 431,
+          "first": 442
+        },
+        "same_product": {
+          "clean": 0,
+          "target": 430,
+          "source": 0,
+          "raw": 436,
+          "correct": 430,
+          "number": 430,
+          "first": 442
+        },
+        "pair": {
+          "clean": 5,
+          "target": 416,
+          "source": 5,
+          "raw": 422,
+          "correct": 416,
+          "number": 416,
+          "first": 438
+        },
+        "same_right": {
+          "clean": 447,
+          "target": 0,
+          "source": 447,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 69
+        }
+      }
+    }
+  },
+  "sm3": {
+    "L": 36,
+    "site": 20,
+    "split": 20,
+    "dev": 54,
+    "dev_all": {
+      "reference": 0,
+      "target": 54,
+      "clean": 0,
+      "identity": 0,
+      "sham": 0,
+      "R0": 54,
+      "temp0": 0,
+      "v0": 0,
+      "R1": 54,
+      "temp1": 0,
+      "v1": 0,
+      "R2": 54,
+      "temp2": 0,
+      "v2": 0,
+      "R3": 54,
+      "temp3": 0,
+      "v3": 0,
+      "R4": 54,
+      "temp4": 0,
+      "v4": 0,
+      "R5": 54,
+      "temp5": 0,
+      "v5": 0,
+      "R6": 54,
+      "temp6": 0,
+      "v6": 0,
+      "R7": 54,
+      "temp7": 0,
+      "v7": 0,
+      "R8": 54,
+      "temp8": 0,
+      "v8": 0,
+      "R9": 54,
+      "temp9": 0,
+      "v9": 0,
+      "R10": 54,
+      "temp10": 0,
+      "v10": 0,
+      "R11": 54,
+      "temp11": 0,
+      "v11": 0,
+      "R12": 54,
+      "temp12": 0,
+      "v12": 0,
+      "R13": 54,
+      "temp13": 0,
+      "v13": 0,
+      "R14": 54,
+      "temp14": 0,
+      "v14": 0,
+      "R15": 54,
+      "temp15": 0,
+      "v15": 0,
+      "R16": 54,
+      "temp16": 0,
+      "v16": 0,
+      "R17": 54,
+      "temp17": 0,
+      "v17": 0,
+      "R18": 54,
+      "temp18": 0,
+      "v18": 0,
+      "R19": 54,
+      "temp19": 0,
+      "v19": 0,
+      "R20": 54,
+      "temp20": 45,
+      "v20": 47,
+      "R21": 4,
+      "temp21": 0,
+      "v21": 0,
+      "R22": 4,
+      "temp22": 0,
+      "v22": 0,
+      "R23": 2,
+      "temp23": 0,
+      "v23": 0,
+      "R24": 2,
+      "temp24": 0,
+      "v24": 0,
+      "R25": 2,
+      "temp25": 0,
+      "v25": 0,
+      "R26": 0,
+      "temp26": 0,
+      "v26": 0,
+      "R27": 0,
+      "temp27": 0,
+      "v27": 0,
+      "R28": 0,
+      "temp28": 0,
+      "v28": 0,
+      "R29": 0,
+      "temp29": 0,
+      "v29": 0,
+      "R30": 0,
+      "temp30": 0,
+      "v30": 0,
+      "R31": 0,
+      "temp31": 0,
+      "v31": 0,
+      "R32": 0,
+      "temp32": 0,
+      "v32": 0,
+      "R33": 0,
+      "temp33": 0,
+      "v33": 0,
+      "R34": 0,
+      "temp34": 0,
+      "v34": 0,
+      "R35": 0,
+      "temp35": 0,
+      "v35": 0,
+      "all": 54
+    },
+    "choice": {
+      "order": [
+        12,
+        4,
+        6,
+        7,
+        13,
+        3,
+        8,
+        9,
+        2,
+        11,
+        15,
+        0,
+        1,
+        10,
+        5,
+        14
+      ],
+      "receiver": 28
+    },
+    "free": {
+      "n": 200,
+      "all": 200,
+      "left": 50,
+      "arms": {
+        "clean": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "before": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "after": {
+          "clean": 193,
+          "target": 3,
+          "raw": 3,
+          "correct": 3,
+          "number": 3,
+          "first": 3
+        },
+        "temporary": {
+          "clean": 30,
+          "target": 158,
+          "raw": 158,
+          "correct": 158,
+          "number": 158,
+          "first": 158
+        },
+        "suffix_pre": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "suffix_post": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "rescue": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "best": {
+          "clean": 46,
+          "target": 136,
+          "raw": 136,
+          "correct": 136,
+          "number": 138,
+          "first": 138
+        },
+        "second": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "pair": {
+          "clean": 26,
+          "target": 161,
+          "raw": 161,
+          "correct": 161,
+          "number": 161,
+          "first": 161
+        },
+        "rest": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "v": {
+          "clean": 24,
+          "target": 162,
+          "raw": 162,
+          "correct": 162,
+          "number": 162,
+          "first": 162
+        },
+        "vE": {
+          "clean": 24,
+          "target": 162,
+          "raw": 162,
+          "correct": 162,
+          "number": 162,
+          "first": 162
+        },
+        "vL": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "vM": {
+          "clean": 161,
+          "target": 23,
+          "raw": 23,
+          "correct": 23,
+          "number": 23,
+          "first": 23
+        }
+      },
+      "pair-best": {
+        "gains": 25,
+        "losses": 0
+      },
+      "rescue-suffix_post": {
+        "gains": 0,
+        "losses": 0
+      },
+      "before-after": {
+        "gains": 197,
+        "losses": 0
+      },
+      "v-vM": {
+        "gains": 139,
+        "losses": 0
+      }
+    },
+    "combine": {
+      "n": 200,
+      "all": 200,
+      "left": 43,
+      "arms": {
+        "base": {
+          "base": 200,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "X": {
+          "base": 0,
+          "X": 200,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "Y": {
+          "base": 0,
+          "X": 0,
+          "Y": 200,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "goal": {
+          "base": 0,
+          "X": 0,
+          "Y": 0,
+          "goal": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "sham": {
+          "base": 200,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "left": {
+          "base": 198,
+          "X": 1,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "right": {
+          "base": 16,
+          "X": 0,
+          "Y": 165,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "joint": {
+          "base": 38,
+          "X": 1,
+          "Y": 109,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "pair": {
+          "base": 38,
+          "X": 1,
+          "Y": 111,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "block": {
+          "base": 147,
+          "X": 0,
+          "Y": 18,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "insert": {
+          "base": 179,
+          "X": 0,
+          "Y": 2,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "add": {
+          "base": 19,
+          "X": 0,
+          "Y": 123,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "norm": {
+          "base": 31,
+          "X": 0,
+          "Y": 119,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        }
+      },
+      "triple": 0
+    },
+    "equal": {
+      "n": 459,
+      "all": 459,
+      "left": 46,
+      "arms": {
+        "clean": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 459,
+          "source": 0,
+          "raw": 459,
+          "correct": 459,
+          "number": 459,
+          "first": 459
+        },
+        "source": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "control": {
+          "clean": 0,
+          "target": 0,
+          "source": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "sham": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "direct": {
+          "clean": 97,
+          "target": 359,
+          "source": 97,
+          "raw": 359,
+          "correct": 359,
+          "number": 359,
+          "first": 359
+        },
+        "same_product": {
+          "clean": 107,
+          "target": 347,
+          "source": 107,
+          "raw": 347,
+          "correct": 347,
+          "number": 347,
+          "first": 347
+        },
+        "pair": {
+          "clean": 109,
+          "target": 344,
+          "source": 109,
+          "raw": 344,
+          "correct": 344,
+          "number": 344,
+          "first": 344
+        },
+        "same_right": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        }
+      }
+    }
+  },
+  "olmo": {
+    "L": 16,
+    "site": 11,
+    "split": 11,
+    "dev": 45,
+    "dev_all": {
+      "reference": 0,
+      "target": 45,
+      "clean": 0,
+      "identity": 0,
+      "sham": 0,
+      "R0": 45,
+      "temp0": 0,
+      "v0": 0,
+      "R1": 45,
+      "temp1": 0,
+      "v1": 0,
+      "R2": 45,
+      "temp2": 0,
+      "v2": 0,
+      "R3": 45,
+      "temp3": 0,
+      "v3": 0,
+      "R4": 45,
+      "temp4": 0,
+      "v4": 0,
+      "R5": 45,
+      "temp5": 0,
+      "v5": 0,
+      "R6": 45,
+      "temp6": 0,
+      "v6": 0,
+      "R7": 45,
+      "temp7": 0,
+      "v7": 0,
+      "R8": 45,
+      "temp8": 0,
+      "v8": 0,
+      "R9": 45,
+      "temp9": 0,
+      "v9": 0,
+      "R10": 44,
+      "temp10": 0,
+      "v10": 0,
+      "R11": 44,
+      "temp11": 30,
+      "v11": 32,
+      "R12": 4,
+      "temp12": 0,
+      "v12": 0,
+      "R13": 2,
+      "temp13": 2,
+      "v13": 1,
+      "R14": 0,
+      "temp14": 0,
+      "v14": 0,
+      "R15": 0,
+      "temp15": 0,
+      "v15": 0,
+      "all": 45
+    },
+    "choice": {
+      "order": [
+        1,
+        11,
+        2,
+        4,
+        13,
+        10,
+        7,
+        15,
+        0,
+        9,
+        12,
+        5,
+        8,
+        6,
+        3,
+        14
+      ],
+      "receiver": 12
+    },
+    "free": {
+      "n": 183,
+      "all": 200,
+      "left": 48,
+      "arms": {
+        "clean": {
+          "clean": 183,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 183,
+          "raw": 193,
+          "correct": 183,
+          "number": 183,
+          "first": 183
+        },
+        "before": {
+          "clean": 0,
+          "target": 181,
+          "raw": 190,
+          "correct": 181,
+          "number": 181,
+          "first": 181
+        },
+        "after": {
+          "clean": 133,
+          "target": 11,
+          "raw": 11,
+          "correct": 11,
+          "number": 11,
+          "first": 11
+        },
+        "temporary": {
+          "clean": 26,
+          "target": 124,
+          "raw": 132,
+          "correct": 124,
+          "number": 124,
+          "first": 124
+        },
+        "suffix_pre": {
+          "clean": 0,
+          "target": 183,
+          "raw": 193,
+          "correct": 183,
+          "number": 183,
+          "first": 183
+        },
+        "suffix_post": {
+          "clean": 0,
+          "target": 183,
+          "raw": 193,
+          "correct": 183,
+          "number": 183,
+          "first": 183
+        },
+        "rescue": {
+          "clean": 0,
+          "target": 183,
+          "raw": 193,
+          "correct": 183,
+          "number": 183,
+          "first": 183
+        },
+        "best": {
+          "clean": 27,
+          "target": 115,
+          "raw": 123,
+          "correct": 115,
+          "number": 115,
+          "first": 115
+        },
+        "second": {
+          "clean": 183,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "pair": {
+          "clean": 27,
+          "target": 116,
+          "raw": 124,
+          "correct": 116,
+          "number": 116,
+          "first": 116
+        },
+        "rest": {
+          "clean": 183,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "v": {
+          "clean": 26,
+          "target": 117,
+          "raw": 125,
+          "correct": 117,
+          "number": 117,
+          "first": 117
+        },
+        "vE": {
+          "clean": 26,
+          "target": 116,
+          "raw": 124,
+          "correct": 116,
+          "number": 117,
+          "first": 117
+        },
+        "vL": {
+          "clean": 183,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "vM": {
+          "clean": 151,
+          "target": 2,
+          "raw": 2,
+          "correct": 2,
+          "number": 2,
+          "first": 2
+        }
+      },
+      "pair-best": {
+        "gains": 1,
+        "losses": 0
+      },
+      "rescue-suffix_post": {
+        "gains": 0,
+        "losses": 0
+      },
+      "before-after": {
+        "gains": 170,
+        "losses": 0
+      },
+      "v-vM": {
+        "gains": 115,
+        "losses": 0
+      }
+    },
+    "combine": {
+      "n": 157,
+      "all": 200,
+      "left": 39,
+      "arms": {
+        "base": {
+          "base": 157,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "X": {
+          "base": 0,
+          "X": 157,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "Y": {
+          "base": 0,
+          "X": 0,
+          "Y": 157,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "goal": {
+          "base": 0,
+          "X": 0,
+          "Y": 0,
+          "goal": 157,
+          "raw": 192,
+          "correct": 157,
+          "number": 157,
+          "first": 157
+        },
+        "sham": {
+          "base": 157,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "left": {
+          "base": 154,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "right": {
+          "base": 5,
+          "X": 0,
+          "Y": 89,
+          "goal": 1,
+          "raw": 1,
+          "correct": 1,
+          "number": 1,
+          "first": 1
+        },
+        "joint": {
+          "base": 9,
+          "X": 0,
+          "Y": 92,
+          "goal": 1,
+          "raw": 1,
+          "correct": 1,
+          "number": 1,
+          "first": 1
+        },
+        "pair": {
+          "base": 9,
+          "X": 0,
+          "Y": 91,
+          "goal": 1,
+          "raw": 1,
+          "correct": 1,
+          "number": 1,
+          "first": 1
+        },
+        "block": {
+          "base": 103,
+          "X": 0,
+          "Y": 4,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "insert": {
+          "base": 53,
+          "X": 0,
+          "Y": 21,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "add": {
+          "base": 7,
+          "X": 0,
+          "Y": 88,
+          "goal": 1,
+          "raw": 1,
+          "correct": 1,
+          "number": 1,
+          "first": 1
+        },
+        "norm": {
+          "base": 8,
+          "X": 0,
+          "Y": 88,
+          "goal": 1,
+          "raw": 1,
+          "correct": 1,
+          "number": 1,
+          "first": 1
+        }
+      },
+      "triple": 0
+    },
+    "equal": {
+      "n": 441,
+      "all": 459,
+      "left": 44,
+      "arms": {
+        "clean": {
+          "clean": 441,
+          "target": 0,
+          "source": 441,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 441,
+          "source": 0,
+          "raw": 446,
+          "correct": 441,
+          "number": 441,
+          "first": 441
+        },
+        "source": {
+          "clean": 441,
+          "target": 0,
+          "source": 441,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "control": {
+          "clean": 0,
+          "target": 0,
+          "source": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "sham": {
+          "clean": 441,
+          "target": 0,
+          "source": 441,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "direct": {
+          "clean": 91,
+          "target": 313,
+          "source": 91,
+          "raw": 315,
+          "correct": 313,
+          "number": 313,
+          "first": 313
+        },
+        "same_product": {
+          "clean": 96,
+          "target": 311,
+          "source": 96,
+          "raw": 314,
+          "correct": 311,
+          "number": 311,
+          "first": 311
+        },
+        "pair": {
+          "clean": 94,
+          "target": 313,
+          "source": 94,
+          "raw": 316,
+          "correct": 313,
+          "number": 313,
+          "first": 313
+        },
+        "same_right": {
+          "clean": 440,
+          "target": 0,
+          "source": 440,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        }
+      }
+    }
+  },
+  "g41": {
+    "L": 40,
+    "site": 34,
+    "split": 34,
+    "dev": 54,
+    "dev_all": {
+      "reference": 0,
+      "target": 54,
+      "clean": 0,
+      "identity": 0,
+      "sham": 0,
+      "R0": 54,
+      "temp0": 0,
+      "v0": 0,
+      "R1": 54,
+      "temp1": 0,
+      "v1": 0,
+      "R2": 54,
+      "temp2": 0,
+      "v2": 0,
+      "R3": 54,
+      "temp3": 0,
+      "v3": 0,
+      "R4": 54,
+      "temp4": 0,
+      "v4": 0,
+      "R5": 54,
+      "temp5": 0,
+      "v5": 0,
+      "R6": 54,
+      "temp6": 0,
+      "v6": 0,
+      "R7": 54,
+      "temp7": 0,
+      "v7": 0,
+      "R8": 54,
+      "temp8": 0,
+      "v8": 0,
+      "R9": 54,
+      "temp9": 0,
+      "v9": 0,
+      "R10": 54,
+      "temp10": 0,
+      "v10": 0,
+      "R11": 54,
+      "temp11": 0,
+      "v11": 0,
+      "R12": 54,
+      "temp12": 0,
+      "v12": 0,
+      "R13": 54,
+      "temp13": 0,
+      "v13": 0,
+      "R14": 54,
+      "temp14": 0,
+      "v14": 0,
+      "R15": 54,
+      "temp15": 0,
+      "v15": 0,
+      "R16": 54,
+      "temp16": 0,
+      "v16": 0,
+      "R17": 54,
+      "temp17": 0,
+      "v17": 0,
+      "R18": 54,
+      "temp18": 0,
+      "v18": 0,
+      "R19": 54,
+      "temp19": 0,
+      "v19": 0,
+      "R20": 54,
+      "temp20": 0,
+      "v20": 0,
+      "R21": 54,
+      "temp21": 0,
+      "v21": 0,
+      "R22": 54,
+      "temp22": 0,
+      "v22": 0,
+      "R23": 54,
+      "temp23": 0,
+      "v23": 0,
+      "R24": 54,
+      "temp24": 0,
+      "v24": 0,
+      "R25": 54,
+      "temp25": 0,
+      "v25": 0,
+      "R26": 54,
+      "temp26": 0,
+      "v26": 0,
+      "R27": 54,
+      "temp27": 0,
+      "v27": 0,
+      "R28": 54,
+      "temp28": 4,
+      "v28": 4,
+      "R29": 48,
+      "temp29": 0,
+      "v29": 0,
+      "R30": 48,
+      "temp30": 0,
+      "v30": 0,
+      "R31": 48,
+      "temp31": 0,
+      "v31": 0,
+      "R32": 48,
+      "temp32": 0,
+      "v32": 0,
+      "R33": 48,
+      "temp33": 0,
+      "v33": 0,
+      "R34": 48,
+      "temp34": 48,
+      "v34": 48,
+      "R35": 0,
+      "temp35": 0,
+      "v35": 0,
+      "R36": 0,
+      "temp36": 0,
+      "v36": 0,
+      "R37": 0,
+      "temp37": 0,
+      "v37": 0,
+      "R38": 0,
+      "temp38": 0,
+      "v38": 0,
+      "R39": 0,
+      "temp39": 0,
+      "v39": 0,
+      "all": 54
+    },
+    "choice": {
+      "order": [
+        12,
+        1,
+        30,
+        13,
+        31,
+        22,
+        14,
+        20,
+        32,
+        4,
+        27,
+        36,
+        7,
+        34,
+        28,
+        8,
+        15,
+        29,
+        38,
+        21,
+        0,
+        16,
+        37,
+        6,
+        18,
+        11,
+        5,
+        25,
+        17,
+        33,
+        19,
+        23,
+        26,
+        35,
+        24,
+        9,
+        39,
+        2,
+        10,
+        3
+      ],
+      "receiver": 34
+    },
+    "free": {
+      "n": 200,
+      "all": 200,
+      "left": 50,
+      "arms": {
+        "clean": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "before": {
+          "clean": 23,
+          "target": 168,
+          "raw": 168,
+          "correct": 168,
+          "number": 168,
+          "first": 168
+        },
+        "after": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "temporary": {
+          "clean": 26,
+          "target": 165,
+          "raw": 165,
+          "correct": 165,
+          "number": 165,
+          "first": 165
+        },
+        "suffix_pre": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "suffix_post": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "rescue": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "best": {
+          "clean": 161,
+          "target": 30,
+          "raw": 30,
+          "correct": 30,
+          "number": 30,
+          "first": 30
+        },
+        "second": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "pair": {
+          "clean": 49,
+          "target": 144,
+          "raw": 144,
+          "correct": 144,
+          "number": 144,
+          "first": 144
+        },
+        "rest": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "v": {
+          "clean": 28,
+          "target": 164,
+          "raw": 164,
+          "correct": 164,
+          "number": 164,
+          "first": 164
+        },
+        "vE": {
+          "clean": 28,
+          "target": 164,
+          "raw": 164,
+          "correct": 164,
+          "number": 164,
+          "first": 164
+        },
+        "vL": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "vM": {
+          "clean": 198,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        }
+      },
+      "pair-best": {
+        "gains": 114,
+        "losses": 0
+      },
+      "rescue-suffix_post": {
+        "gains": 0,
+        "losses": 0
+      },
+      "before-after": {
+        "gains": 168,
+        "losses": 0
+      },
+      "v-vM": {
+        "gains": 164,
+        "losses": 0
+      }
+    },
+    "combine": {
+      "n": 200,
+      "all": 200,
+      "left": 43,
+      "arms": {
+        "base": {
+          "base": 200,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "X": {
+          "base": 0,
+          "X": 200,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "Y": {
+          "base": 0,
+          "X": 0,
+          "Y": 200,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "goal": {
+          "base": 0,
+          "X": 0,
+          "Y": 0,
+          "goal": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "sham": {
+          "base": 200,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "left": {
+          "base": 0,
+          "X": 200,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "right": {
+          "base": 11,
+          "X": 0,
+          "Y": 183,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "joint": {
+          "base": 0,
+          "X": 12,
+          "Y": 0,
+          "goal": 175,
+          "raw": 175,
+          "correct": 175,
+          "number": 175,
+          "first": 175
+        },
+        "pair": {
+          "base": 0,
+          "X": 27,
+          "Y": 0,
+          "goal": 158,
+          "raw": 158,
+          "correct": 158,
+          "number": 158,
+          "first": 158
+        },
+        "block": {
+          "base": 11,
+          "X": 106,
+          "Y": 1,
+          "goal": 6,
+          "raw": 6,
+          "correct": 6,
+          "number": 6,
+          "first": 6
+        },
+        "insert": {
+          "base": 108,
+          "X": 0,
+          "Y": 37,
+          "goal": 1,
+          "raw": 1,
+          "correct": 1,
+          "number": 1,
+          "first": 1
+        },
+        "add": {
+          "base": 0,
+          "X": 15,
+          "Y": 1,
+          "goal": 169,
+          "raw": 169,
+          "correct": 169,
+          "number": 169,
+          "first": 169
+        },
+        "norm": {
+          "base": 0,
+          "X": 16,
+          "Y": 1,
+          "goal": 165,
+          "raw": 165,
+          "correct": 165,
+          "number": 165,
+          "first": 165
+        }
+      },
+      "triple": 170
+    },
+    "equal": {
+      "n": 459,
+      "all": 459,
+      "left": 46,
+      "arms": {
+        "clean": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 459,
+          "source": 0,
+          "raw": 459,
+          "correct": 459,
+          "number": 459,
+          "first": 459
+        },
+        "source": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "control": {
+          "clean": 0,
+          "target": 0,
+          "source": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "sham": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "direct": {
+          "clean": 111,
+          "target": 345,
+          "source": 111,
+          "raw": 345,
+          "correct": 345,
+          "number": 345,
+          "first": 345
+        },
+        "same_product": {
+          "clean": 118,
+          "target": 338,
+          "source": 118,
+          "raw": 338,
+          "correct": 338,
+          "number": 338,
+          "first": 338
+        },
+        "pair": {
+          "clean": 167,
+          "target": 292,
+          "source": 167,
+          "raw": 292,
+          "correct": 292,
+          "number": 292,
+          "first": 292
+        },
+        "same_right": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        }
+      }
+    }
+  },
+  "g42": {
+    "L": 40,
+    "site": 34,
+    "split": 34,
+    "dev": 54,
+    "dev_all": {
+      "reference": 0,
+      "target": 54,
+      "clean": 0,
+      "identity": 0,
+      "sham": 0,
+      "R0": 54,
+      "temp0": 0,
+      "v0": 0,
+      "R1": 54,
+      "temp1": 0,
+      "v1": 0,
+      "R2": 54,
+      "temp2": 0,
+      "v2": 0,
+      "R3": 54,
+      "temp3": 0,
+      "v3": 0,
+      "R4": 54,
+      "temp4": 0,
+      "v4": 0,
+      "R5": 54,
+      "temp5": 0,
+      "v5": 0,
+      "R6": 54,
+      "temp6": 0,
+      "v6": 0,
+      "R7": 54,
+      "temp7": 0,
+      "v7": 0,
+      "R8": 54,
+      "temp8": 0,
+      "v8": 0,
+      "R9": 54,
+      "temp9": 0,
+      "v9": 0,
+      "R10": 54,
+      "temp10": 0,
+      "v10": 0,
+      "R11": 54,
+      "temp11": 0,
+      "v11": 0,
+      "R12": 54,
+      "temp12": 0,
+      "v12": 0,
+      "R13": 54,
+      "temp13": 0,
+      "v13": 0,
+      "R14": 54,
+      "temp14": 0,
+      "v14": 0,
+      "R15": 54,
+      "temp15": 0,
+      "v15": 0,
+      "R16": 54,
+      "temp16": 0,
+      "v16": 0,
+      "R17": 54,
+      "temp17": 0,
+      "v17": 0,
+      "R18": 54,
+      "temp18": 0,
+      "v18": 0,
+      "R19": 54,
+      "temp19": 0,
+      "v19": 0,
+      "R20": 54,
+      "temp20": 0,
+      "v20": 0,
+      "R21": 54,
+      "temp21": 0,
+      "v21": 0,
+      "R22": 54,
+      "temp22": 0,
+      "v22": 0,
+      "R23": 54,
+      "temp23": 0,
+      "v23": 0,
+      "R24": 54,
+      "temp24": 0,
+      "v24": 0,
+      "R25": 54,
+      "temp25": 0,
+      "v25": 0,
+      "R26": 54,
+      "temp26": 0,
+      "v26": 0,
+      "R27": 54,
+      "temp27": 0,
+      "v27": 0,
+      "R28": 54,
+      "temp28": 0,
+      "v28": 0,
+      "R29": 49,
+      "temp29": 0,
+      "v29": 0,
+      "R30": 49,
+      "temp30": 0,
+      "v30": 0,
+      "R31": 49,
+      "temp31": 0,
+      "v31": 0,
+      "R32": 49,
+      "temp32": 0,
+      "v32": 0,
+      "R33": 48,
+      "temp33": 0,
+      "v33": 0,
+      "R34": 48,
+      "temp34": 47,
+      "v34": 47,
+      "R35": 0,
+      "temp35": 0,
+      "v35": 0,
+      "R36": 0,
+      "temp36": 0,
+      "v36": 0,
+      "R37": 0,
+      "temp37": 0,
+      "v37": 0,
+      "R38": 0,
+      "temp38": 0,
+      "v38": 0,
+      "R39": 0,
+      "temp39": 0,
+      "v39": 0,
+      "all": 54
+    },
+    "choice": {
+      "order": [
+        12,
+        1,
+        30,
+        20,
+        31,
+        13,
+        14,
+        23,
+        22,
+        32,
+        4,
+        39,
+        7,
+        29,
+        34,
+        8,
+        27,
+        9,
+        25,
+        16,
+        26,
+        5,
+        10,
+        0,
+        6,
+        18,
+        38,
+        35,
+        24,
+        33,
+        11,
+        17,
+        21,
+        36,
+        2,
+        28,
+        15,
+        37,
+        19,
+        3
+      ],
+      "receiver": 34
+    },
+    "free": {
+      "n": 200,
+      "all": 200,
+      "left": 50,
+      "arms": {
+        "clean": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "before": {
+          "clean": 14,
+          "target": 184,
+          "raw": 184,
+          "correct": 184,
+          "number": 184,
+          "first": 184
+        },
+        "after": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "temporary": {
+          "clean": 16,
+          "target": 183,
+          "raw": 183,
+          "correct": 183,
+          "number": 183,
+          "first": 183
+        },
+        "suffix_pre": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "suffix_post": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "rescue": {
+          "clean": 0,
+          "target": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "best": {
+          "clean": 168,
+          "target": 21,
+          "raw": 21,
+          "correct": 21,
+          "number": 21,
+          "first": 21
+        },
+        "second": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "pair": {
+          "clean": 33,
+          "target": 163,
+          "raw": 163,
+          "correct": 163,
+          "number": 163,
+          "first": 163
+        },
+        "rest": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "v": {
+          "clean": 14,
+          "target": 185,
+          "raw": 185,
+          "correct": 185,
+          "number": 185,
+          "first": 185
+        },
+        "vE": {
+          "clean": 14,
+          "target": 185,
+          "raw": 185,
+          "correct": 185,
+          "number": 185,
+          "first": 185
+        },
+        "vL": {
+          "clean": 200,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "vM": {
+          "clean": 194,
+          "target": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        }
+      },
+      "pair-best": {
+        "gains": 142,
+        "losses": 0
+      },
+      "rescue-suffix_post": {
+        "gains": 0,
+        "losses": 0
+      },
+      "before-after": {
+        "gains": 184,
+        "losses": 0
+      },
+      "v-vM": {
+        "gains": 185,
+        "losses": 0
+      }
+    },
+    "combine": {
+      "n": 200,
+      "all": 200,
+      "left": 43,
+      "arms": {
+        "base": {
+          "base": 200,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "X": {
+          "base": 0,
+          "X": 200,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "Y": {
+          "base": 0,
+          "X": 0,
+          "Y": 200,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "goal": {
+          "base": 0,
+          "X": 0,
+          "Y": 0,
+          "goal": 200,
+          "raw": 200,
+          "correct": 200,
+          "number": 200,
+          "first": 200
+        },
+        "sham": {
+          "base": 200,
+          "X": 0,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "left": {
+          "base": 0,
+          "X": 200,
+          "Y": 0,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "right": {
+          "base": 8,
+          "X": 0,
+          "Y": 191,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "joint": {
+          "base": 0,
+          "X": 8,
+          "Y": 0,
+          "goal": 188,
+          "raw": 188,
+          "correct": 188,
+          "number": 188,
+          "first": 188
+        },
+        "pair": {
+          "base": 0,
+          "X": 21,
+          "Y": 0,
+          "goal": 161,
+          "raw": 161,
+          "correct": 161,
+          "number": 161,
+          "first": 161
+        },
+        "block": {
+          "base": 6,
+          "X": 85,
+          "Y": 2,
+          "goal": 4,
+          "raw": 4,
+          "correct": 4,
+          "number": 4,
+          "first": 4
+        },
+        "insert": {
+          "base": 101,
+          "X": 1,
+          "Y": 43,
+          "goal": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "add": {
+          "base": 0,
+          "X": 7,
+          "Y": 0,
+          "goal": 188,
+          "raw": 188,
+          "correct": 188,
+          "number": 188,
+          "first": 188
+        },
+        "norm": {
+          "base": 0,
+          "X": 9,
+          "Y": 0,
+          "goal": 185,
+          "raw": 185,
+          "correct": 185,
+          "number": 185,
+          "first": 185
+        }
+      },
+      "triple": 186
+    },
+    "equal": {
+      "n": 459,
+      "all": 459,
+      "left": 46,
+      "arms": {
+        "clean": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "target": {
+          "clean": 0,
+          "target": 459,
+          "source": 0,
+          "raw": 459,
+          "correct": 459,
+          "number": 459,
+          "first": 459
+        },
+        "source": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "control": {
+          "clean": 0,
+          "target": 0,
+          "source": 0,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "sham": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        },
+        "direct": {
+          "clean": 69,
+          "target": 390,
+          "source": 69,
+          "raw": 390,
+          "correct": 390,
+          "number": 390,
+          "first": 390
+        },
+        "same_product": {
+          "clean": 70,
+          "target": 389,
+          "source": 70,
+          "raw": 389,
+          "correct": 389,
+          "number": 389,
+          "first": 389
+        },
+        "pair": {
+          "clean": 120,
+          "target": 337,
+          "source": 120,
+          "raw": 337,
+          "correct": 337,
+          "number": 337,
+          "first": 337
+        },
+        "same_right": {
+          "clean": 459,
+          "target": 0,
+          "source": 459,
+          "raw": 0,
+          "correct": 0,
+          "number": 0,
+          "first": 0
+        }
+      }
+    }
+  }
+}

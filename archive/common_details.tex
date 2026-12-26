@@ -1,0 +1,329 @@
+\clearpage
+\subsection{When can H7 and H8 send the same message?}
+\label{app:common}
+Why can a larger change in H7
+nearly replace adding H8 when their
+writes have a negative mean cosine?
+We use the output matrices to
+separate directions on which the
+two heads agree exactly from the
+rest. The construction takes no
+activations or task labels. We
+designed this comparison after
+seeing the gain and direction
+experiments.
+
+\paragraph{An identity for any value.}
+Let $A,B\in\mathbb R^{896\times64}$
+be the columns of the attention output
+matrix at block 16 for H7 and H8.
+Let $P_D$ be the orthogonal projector
+onto the column space of $D=A-B$.
+Write
+\[
+ C=(I-P_D)A=(I-P_D)B.
+\]
+The second equality holds since
+$(I-P_D)D=0$. For a linear receiver
+with coefficient $u$, the identity
+$u^\top Av=u^\top Bv$ for all $v$
+holds precisely when $D^\top u=0$.
+All responses of such receivers to
+these two heads can therefore be
+obtained from $C$.
+
+For this pair $[A\;B]$ has rank
+128 and both $C$ and $D$ have rank
+64. The latter spaces are orthogonal
+and together span the former.
+Let $P_C$ project onto the columns
+of $C$. For any value change $v$,
+let $x$ be the corresponding change
+to the attention write. For both
+heads together
+\begin{align*}
+ x&=\alpha_7 Av+\alpha_8 Bv,\\
+ P_C x&=(\alpha_7+\alpha_8)Cv,\\
+ P_D x&=x-P_C x.
+\end{align*}
+Here $\alpha_h$ is the attention
+probability on the multiplier in
+that head at the current query.
+For just one head set the other
+coefficient to zero in the change.
+The recipient still has its ordinary
+contribution from that other head.
+
+These spaces are unchanged under
+an invertible change of basis for
+the \emph{shared} value, since both
+$A$ and $B$ acquire the same right
+factor. They depend on using the
+Euclidean metric on residuals. The
+common part exists for generic pairs
+of matrices. Its existence is no
+evidence of functional agreement.
+
+\paragraph{Controls on the pairing.}
+Repeat the construction using $sB$
+for $s=1/2,2,-1$. Now $P_CA=sP_CB$.
+Independently, use $BQ$ for each of
+five random orthogonal matrices $Q$,
+from QR decomposition of a Gaussian
+matrix with the triangular factor's
+diagonal made positive. These controls
+change the pairing of directions,
+leaving the space of all possible B
+writes fixed. Each projector acts on
+the same original $x$, computed with
+$A$ and $B$ throughout. The particular
+random controls depend on coordinates.
+
+\paragraph{Interventions.}
+Take $v$ from $n\times d$ minus
+$n\times b$ at the multiplier.
+Apply either $P_Cx$ or the remainder
+at every query starting with $E$,
+without changing attention probabilities
+at the intervention. Test each part
+at its own magnitude and rescaled to
+$\|x\|$ at that query. Use ordinary
+prefixes and the complete weights in
+float32. Allow all subsequent
+responses to change, computing the
+coefficients on the resulting histories.
+Generate four tokens freely. Require
+the correct integer followed by a
+newline. Compare with pooling the
+two attention coefficients on one
+head, with increasing H7 by a factor
+of 1.55 and with each individual
+head at its ordinary strength.
+
+Use all 2,510 contrasts from
+Section~\ref{sec:read} and both sets
+of demonstrations. Determine eligibility
+separately for each layout, requiring
+both ordinary products to be correct.
+Resample left numbers together
+10,000 times for paired differences.
+For the 539 test inputs we also take
+$v$ to be a fixed mean over 261
+development equations minus the
+recipient value and count how many
+ordinary answers survive. In that
+test, every input counts and no
+part is rescaled.
+
+\paragraph{The downstream computation.}
+Use the four path tests in
+Appendix~\ref{app:interactions}.
+Apply the full change, common part
+or remainder. Compare holding M20's
+input fixed, changing just that input,
+and removing or keeping just the
+direct connection to that input.
+Both trajectories use the tokens of
+the run making the predictions.
+
+Separately, change one head at
+$E$ at a time, comparing H7 with each
+of the other six heads sharing the
+value. Give the changed value the
+same coefficient of 1 and then .1
+in each. Also compare H7 with H8
+at their own attention weights.
+Keep the original contribution
+from the rest of the head. Measure
+the cosine of the resulting two
+changes relative to the ordinary
+equation at successive sublayers,
+before any token is generated.
+Distinguish each sublayer's own
+write from its cumulative residual.
+At readout take scores of the ten
+digits and subtract their mean.
+The restriction to ten scores applies
+only to this comparison.
+
+\paragraph{Checks.}
+Recompute $P_C x$ at $E$ by first
+obtaining the remainder using a
+pseudoinverse of $D$. For a second
+implementation, solve for changes
+to the two head outputs using the
+pseudoinverse of $[A\;B]$. Apply them
+\emph{before} the output projection
+in the independent NumPy calculation.
+Compare all four predictions on
+every 113th test contrast starting
+with the first. Also compare to
+the earlier NumPy runs at all shared
+settings, including M20 interventions.
+
+\paragraph{What survives the split?}
+Keeping the common part gives 1,907
+transfers, including 1,897 of the 2,003
+obtained with both heads. The remainder
+gives none. At equal norm the counts
+are 1,943 versus two. The paired
+difference is 90.4 percentage points
+(central resampling range 87.7 to
+93.2). Repeating with new demonstrations
+gives 1,987 versus six. Left operands,
+questions and model weights recur across
+the two layouts.
+
+The same distinction matters in ordinary
+generation. Neutralizing the common part
+alone reduces accuracy from 508 to 136
+of 539. Neutralizing its complement
+leaves 505. Under the new prefix the
+counts are 517, 146 and 510.
+
+The result is sensitive to orientation.
+At matched norm the opposite pairing
+transfers 107 products and the five
+random pairings transfer 1,493 to
+1,663. But $s=2$ transfers 1,983,
+more than $s=1$. The split identifies
+a useful family of directions. It
+does not determine one ratio or show
+that a model component implements
+the Euclidean projector.
+
+\paragraph{How the responses converge.}
+With coefficient one on each head
+separately, their effects have a
+mean cosine of $-.256$ in the
+attention write, $.392$ in M16's
+write, $.765$ in M20's and $.863$
+in the digit scores. With coefficient
+$.1$, the corresponding values
+are $-.256,.003,.527,.529$.
+After changing just the common part,
+restoring M20's input leaves 90 hits.
+Removing only the direct change
+there leaves 1,801. Sending just
+the direct change to M20 gives zero.
+The agreement in the output maps
+does not remove the need for
+intervening computations.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{7}{r}@{}}
+\toprule
+& Change & $N$ & Length & All & Clean & Base & Gain & Loss\\
+\midrule
+\inputrows tables/common_baseline.tex
+\bottomrule
+\end{tabular}
+\caption{Changing the multiplier. O and N denote original and new examples. $N$ counts eligible contrasts. Length is the mean norm of the change at $E$ across all 2,510. All and Clean count exact transfers on all and eligible contrasts. Base counts returns to the starting product. Gain and Loss compare with changing both heads. The last three counts use eligible contrasts.}
+\label{tab:commonbase}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\renewcommand{\arraystretch}{.93}
+\begin{tabular}{@{}llllr*{10}{r}@{}}
+\toprule
+&&&&&\multicolumn{5}{c}{As projected}&\multicolumn{5}{c}{Rescaled to full length}\\
+\cmidrule(lr){6-10}\cmidrule(l){11-15}
+& Head & Pairing & Part & Length & All & Clean & Base & Gain & Loss & All & Clean & Base & Gain & Loss\\
+\midrule
+\inputrows tables/common_split.tex
+\bottomrule
+\end{tabular}
+\caption{As in Table~\ref{tab:commonbase}. Length is measured before rescaling. 78 changes both heads. Same uses $A-B$, Half and Twice scale $B$ in that difference, Opposite uses $A+B$ and Random uses $A-BQ$. Common denotes the projection onto $C$ for the indicated pairing, rest its complement within the joint span.}
+\label{tab:commonsplit}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{5}{r}@{}}
+\toprule
+& First & Second & Gains & Losses & Diff & Low & High\\
+\midrule
+\inputrows tables/common_paired.tex
+\bottomrule
+\end{tabular}
+\caption{First minus Second in percentage points. Central 95 percent over paired resamples of complete left numbers on eligible changes. One denotes Same and size indicates rescaling.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& Neutralized & Exact & Lost & Gained & Length\\
+\midrule
+\inputrows tables/common_ordinary.tex
+\bottomrule
+\end{tabular}
+\caption{Ordinary products among 539. Use the indicated part of the change to a fixed mean. Base leaves the calculation intact. Lost and Gained are relative to Base.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+& Filter & Change & $N$ & Live & Restore & Only & Subtract & Direct\\
+\midrule
+\inputrows tables/common_route.tex
+\bottomrule
+\end{tabular}
+\caption{Complete answers with each change and under the four interventions on the route to M20. Restore and Only refer to M20's input. Subtract removes the direct change from that input. Direct gives only that change to M20.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Attention probability}&\multicolumn{4}{c}{Coefficient 1}&\multicolumn{4}{c}{Coefficient .1}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+& Site & Write & State & H7 & H8 & Write & State & H7 & H8 & Write & State & H7 & H8\\
+\midrule
+\inputrows tables/common_trajectory.tex
+\bottomrule
+\end{tabular}
+\caption{At $E$, mean cosine between the effects of changing H7 and H8 on each write and on the state just after it. H7 and H8 give the mean lengths of the changes to the write. Digits repeats the comparison of centered digit logits. Entries average over 2,510 contrasts.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+& Scale & Other & A16 & M16 & M17 & M18 & M19 & M20 & M21 & M22 & M23 & Digits\\
+\midrule
+\inputrows tables/common_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Each of the six other heads in the same group compared with H7. Mean cosine between changes to individual writes and to digit scores. Unit and small give coefficients 1 and .1.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+& Test & Rows & Plans & Ties & Formula & Sum & Length\\
+\midrule
+\inputrows tables/common_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Ties count token decisions with a zero recorded gap. Maximum absolute error of the shared formula, the sum of its two parts in residual coordinates, and the recomputation of write lengths at $E$ in double precision.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+& Comparison & Cases & Sequence & Number\\
+\midrule
+\inputrows tables/common_cpu.tex
+\bottomrule
+\end{tabular}
+\caption{Number of discrepancies with NumPy in four-token sequences and in decoded numbers through the newline. Inside uses the independent intervention before output projection. Full and Ordinary compare to the earlier NumPy experiments.}
+\end{table*}

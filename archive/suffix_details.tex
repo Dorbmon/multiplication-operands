@@ -1,0 +1,226 @@
+\clearpage
+\section{What do the later layers add?}
+\label{app:suffix}
+An improvement when upper layers can
+respond has at least two explanations. They
+could use an interaction already present in
+the incoming residual. They could also create
+a new interaction from two separate inputs.
+Here we remove the earlier interaction,
+the later interaction or both. As before,
+the background is fixed and all scores
+concern the leading token.
+
+\paragraph{Four runs, three comparisons.}
+Write $\delta$ for the displacement predicted
+by the reduced circuit at the output of
+M20 in Qwen2.5 or M17 in Qwen3.5.
+Define $\delta_L,\delta_R$ by varying only
+one operand, holding the other at its mean.
+Write $T_j(x)$ for the change in residual
+after passing the displacement $x$ through
+the actual upper layers up to position $j$
+in the computation. $T_0(x)=x$ and
+$T_j(0)=0$. At each of the following
+attention or recurrent and MLP sublayers,
+compare the three changes
+\begin{align*}
+ \mathrm{Full}_j &= T_j(\delta),\\
+ \mathrm{Add}_j &= T_j(\delta_L+\delta_R),\\
+ \mathrm{Late}_j &= T_j(\delta_L)+T_j(\delta_R).
+\end{align*}
+Add permits new interactions in the upper
+layers. Late combines the two responses
+only after the last allowed sublayer.
+For each of these changes add it to the
+final reference residual and apply the usual
+normalization and vocabulary projection.
+The stepwise scores hold the remaining
+writes at reference. For the last sublayer
+this gives ordinary inference from the
+supplied starting state. We independently
+check the Full endpoints against the
+corresponding model executions in
+Appendix~\ref{app:coordinates236}, including
+the digit logits on all 810 inputs.
+
+\paragraph{Controls.}
+Use the same 398 and 141 held-out
+equations per background. Mixed supplies
+$\delta-\delta_L-\delta_R$. Size rescales
+$\delta_L+\delta_R$ to the length of
+$\delta$ for each example. For comparisons
+of different starting displacements we let
+all upper layers respond. No product uses
+Flags 110, Fixed norm uses 011. Two retains
+the first and last selected MLPs before
+the upper layers. The remaining variants
+are as in Appendix~\ref{app:coordinates236}.
+
+\paragraph{Which updates matter?}
+For Full and Add, hold the attention or
+MLP write at $E$ fixed in one block at a
+time. Holding attention includes holding
+recurrent updates. We also allow only the
+attention or only the MLPs across all
+remaining blocks, and finally allow one
+MLP alone. Other positions are identical
+across runs. The interventions always
+preserve the residual skip.
+
+\paragraph{Qwen2.5.}
+With the original examples and the smaller
+background, Full starts at 199 correct first
+digits out of 398 and ends at 225. Add
+starts at 92 and ends at 49. Rescaling the
+sum gives 52. In the other three settings
+Full ends at 231 to 250 and Add at 70 to
+97. Direct performance is already high
+relative to the additive controls. The
+upper layers can reduce the number of
+correct digits, as in the decrease from
+245 to 231 with the larger original
+background.
+
+\paragraph{Qwen3.5.}
+With the original examples and the smaller
+background, the count increases from 163 to
+377. The largest step is across M19, from
+163 to 282. M20 and M21 bring the count
+to 331 and 382. Holding M19 fixed while
+allowing all other upper sublayers to
+respond gives 271. Allowing only M19 gives
+260. These two tests ask different questions,
+since later updates can depend on earlier
+ones.
+
+Across all four backgrounds, Full gives 377
+to 393 correct first digits. Releasing only
+the later MLPs gives 377 to 389. With those
+same MLPs and the additive input the range
+is 150 to 183. Mixed with all upper layers
+gives 302 to 329. The interaction in the
+input matters even when the upper MLPs
+can recombine the operands, and part of its
+effect depends on those later MLPs. These
+experiments use a fixed prompt with both
+operand inputs supplied at $E$. They
+provide no evidence that recurrent updates
+are dispensable before the read or in a
+different task.
+
+% Tables
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{O, 24}&\multicolumn{4}{c}{O, 86}&
+\multicolumn{4}{c}{F, 24}&\multicolumn{4}{c}{F, 86}\\
+Input & H & R & J & S & H & R & J & S & H & R & J & S & H & R & J & S\\
+\midrule
+\inputrows tables/suffix_q25_inputs.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B with upper layers free. O and F are the two demonstration
+sets. H counts correct leading digits on the 398 longer products, R
+agreements with Full after all upper layers and J agreements with the joint
+read without restricting the lower layers. S counts correct first digits
+on 141 shorter products.}
+\label{tab:sufq25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{O, 24}&\multicolumn{3}{c}{O, 86}&
+\multicolumn{3}{c}{F, 24}&\multicolumn{3}{c}{F, 86}\\
+Through & Full & Add & Late & Full & Add & Late & Full & Add & Late & Full & Add & Late\\
+\midrule
+\inputrows tables/suffix_q25_curve.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B. Correct first digits on 398 equations with all writes
+after each indicated stage fixed to their references. A denotes an
+attention or recurrent update and M an MLP. The first row uses only
+the displacement produced by the reduced program.}
+\label{tab:sufcurveq25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{O, 24}&\multicolumn{4}{c}{O, 86}&
+\multicolumn{4}{c}{F, 24}&\multicolumn{4}{c}{F, 86}\\
+Input & H & R & J & S & H & R & J & S & H & R & J & S & H & R & J & S\\
+\midrule
+\inputrows tables/suffix_q35s_inputs.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B with upper layers free. O and F are the two demonstration
+sets. H counts correct leading digits on the 398 longer products, R
+agreements with Full after all upper layers and J agreements with the joint
+read without restricting the lower layers. S counts correct first digits
+on 141 shorter products.}
+\label{tab:sufq35s}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{O, 24}&\multicolumn{3}{c}{O, 86}&
+\multicolumn{3}{c}{F, 24}&\multicolumn{3}{c}{F, 86}\\
+Through & Full & Add & Late & Full & Add & Late & Full & Add & Late & Full & Add & Late\\
+\midrule
+\inputrows tables/suffix_q35s_curve.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B. Correct first digits on 398 equations with all writes
+after each indicated stage fixed to their references. A denotes an
+attention or recurrent update and M an MLP. The first row uses only
+the displacement produced by the reduced program.}
+\label{tab:sufcurveq35s}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{O, 24}&\multicolumn{2}{c}{O, 86}&
+\multicolumn{2}{c}{F, 24}&\multicolumn{2}{c}{F, 86}\\
+Model & Condition & Full & Add & Full & Add & Full & Add & Full & Add\\
+\midrule
+\inputrows tables/suffix_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Which writes can respond in the upper layers? Live releases
+all upper layers, MLPs or Attention permits just one type of response.
+Hold fixes one response in Live, Only releases one MLP. Counts are
+correct leading digits out of 398.}
+\label{tab:sufeffects}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Full vs.\ Add}&
+\multicolumn{4}{c}{Full vs.\ Size}&
+\multicolumn{4}{c}{Full vs.\ Late}\\
+Model & Set & Base & Win & Loss & Low & High & Win & Loss & Low & High & Win & Loss & Low & High\\
+\midrule
+\inputrows tables/suffix_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Effect of replacing the sum by the reduced prediction. Win and
+Loss count correct digits exclusive to Full and its comparator at the
+end of the upper layers. Limits in percentage points resample left
+operands on the 398 longer products as in Table~\ref{tab:incontrasts}.}
+\label{tab:sufchanges}
+\end{table*}

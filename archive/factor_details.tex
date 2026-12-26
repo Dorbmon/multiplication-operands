@@ -1,0 +1,172 @@
+\clearpage
+\subsection{Five routes for the original multiplier}
+\label{app:five}
+A key exchange in Qwen2.5 moves only part
+of the gap between sources. How do the
+remaining effects pass through block 16?
+Following the block selection and discovery
+key test, we divided the original information
+into five parts. Use the same panels and
+same fixed $v_d$ for prediction queries.
+
+\begin{enumerate}
+\item $K$ is the key at $R$ at block 16.
+\item $Q$ supplies every head's query at
+$E$ and all subsequent positions in that
+block.
+\item $C$ supplies keys and values of those
+same positions. All positions strictly
+before $R$ are identical in the two
+questions.
+\item $S$ is the residual at and after
+$E$ bypassing attention in block 16.
+It is added to the attention write before
+M16.
+\item $L$ supplies the state at $R$ entering
+block 17, making it available to later
+layers.
+\end{enumerate}
+
+Assign each part separately to its source
+on $n\times a$ or $n\times h$.
+Thus $Q,C,S$ comprise the effects of
+earlier blocks' use of $R$ on positions
+after $R$. Keep two unmodified copies on
+the same history for each assignment. To
+change $S$, assign the input to block 16
+before attention, then explicitly supply
+the projections from the intended copies.
+For $L$ use the requested prompt and
+preserve attention at $R$ from that prompt.
+Verify equality of the output state at
+$R$ and the unmodified source. Cases
+with all five parts from one prompt,
+or with just the key different, must
+reproduce every token and digit and
+newline logit of independent direct swaps.
+
+\paragraph{How to apportion a change.}
+For each subset $T$ of the five parts
+let $f(T)$ indicate whether setting
+just those parts to $h$ gives the
+whole answer $nd$ and newline. Compute
+all 32 indicators for every request
+using free generation. The first
+two groups of effects in
+Table~\ref{tab:sharefive} include
+different amounts of interaction.
+Writing $U$ for the full set, compare
+the effect of switching $i$ first,
+$f(\{i\})-f(\varnothing)$, with switching
+it last, $f(U)-f(U\setminus\{i\})$.
+For an average that adds up to the
+observed difference, change the parts
+one at a time in each of the 120 orders
+and take the mean change due to $i$
+\citep{shapley1953value}. In particular,
+with $P_i(\pi)$ denoting the parts
+preceding $i$ in order $\pi$, we use
+\begin{align*}
+ \Delta_i f(T) &= f(T\cup\{i\})-f(T),\\
+ \phi_i &= \frac{1}{120}\sum_\pi
+ \Delta_i f(P_i(\pi)).
+\end{align*}
+We also evaluate $\Delta_i\Delta_j f$
+averaged equally over the eight choices
+of the other three parts. These are
+descriptions of the particular
+interventions and baselines. The terms
+can oppose each other, and each choice
+of ordering can give a different
+allocation of the total effect. A
+large term need not identify an
+indispensable path.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rl*{12}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Development, 208}&\multicolumn{4}{c}{1 and 2, 1,064}&\multicolumn{4}{c}{2 and 3, 912}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+ID & $T$ & $nd$ & $na$ & $nh$ & Other & $nd$ & $na$ & $nh$ & Other & $nd$ & $na$ & $nh$ & Other\\
+\midrule
+\inputrows tables/factor_table.tex
+\bottomrule
+\end{tabular}
+\caption{Every assignment in the five-part study at block 16 of Qwen2.5. The listed parts come from the second question, $n\times h$, with $v_d$ fixed throughout. The first and last rows use a single source except for this value. The ID encodes $K,Q,C,S,L$ in increasing order of bit significance. Each answer must include the correct terminator.}
+\label{tab:five}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrl*{9}{r}@{}}
+\toprule
+&&&&\multicolumn{3}{c}{First}&\multicolumn{3}{c}{Last}&\multicolumn{3}{c}{Mean}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+$a,h$ & Panel & $N$ & Part & Eff. & Low & High & Eff. & Low & High & Eff. & Low & High\\
+\midrule
+\inputrows tables/factor_share.tex
+\bottomrule
+\end{tabular}
+\caption{Change in the rate of exact transfers to $nd$, in percentage points. Each part is switched from $a$ to $h$ first, last or at its position in each possible ordering. Same restricts the test panel to the 912 requests shared with the control. Clean requires correct unmodified answers for all three multipliers. Limits give the 2.5th and 97.5th percentiles of 10,000 bootstrap draws of $n$ with all requests retained.}
+\label{tab:sharefive}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{Development}&\multicolumn{3}{c}{1 and 2}&\multicolumn{3}{c}{2 and 3}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Pair & Eff. & Low & High & Eff. & Low & High & Eff. & Low & High\\
+\midrule
+\inputrows tables/factor_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Mean difference of differences over eight backgrounds for each pair of parts, with the same units and resampling as in Table~\ref{tab:sharefive}. Positive values indicate that changing the second part to $h$ increases the effect of changing the first to $h$ on the scale of exact answers.}
+\label{tab:interactfive}
+\end{table*}
+
+\paragraph{The background matters.}
+All four control combinations agreed
+exactly with independent direct edits
+inside this experiment. Between this
+layout and the key experiment, the four
+conditions for 1 and 2 differ on 61, 66,
+75 and 40 of 1,064 coded answers in
+order of increasing mask. The corresponding
+counts in this experiment are 135, 326,
+281 and 635 transfers. The comparison
+of all five parts therefore spans 500
+transfers or 47.0 percentage points.
+
+Across all 120 orders, the key accounts
+for 24.8 points, the skip for 11.1 and
+the query for 9.7. The other entries
+and later access to $R$ average 0.7 and
+0.6. The effect of the query on the
+development panel is $-4.8$ points if
+changed first and $+14.9$ if changed
+last. The sign reversal does not repeat
+on the 1,064 requests. The corresponding
+effects are $+3.5$ and $+17.5$. The
+key and query together give 452 transfers,
+compared with 326 for the key alone and
+172 for the query alone. Averaging over
+all eight backgrounds gives a second
+difference of 10.7 points (8.5 to 12.8).
+
+For the same 912 targets, changing all
+sources from 1 to 2 helps by 46.4 points
+and from 2 to 3 by 22.1. The average
+key contribution is 20.1 points larger
+in the first comparison (17.9 to 22.2).
+The average query contribution differs
+by only $-0.2$ ($-2.7$ to 2.2). But the
+key--query interaction changes from
+$+11.0$ to $-3.7$ points. These changes
+concern success at a discrete task.
+They do not directly measure the
+interaction of two attention projections.

@@ -1,0 +1,187 @@
+\clearpage
+\subsection{Can MLP channels use different multipliers?}
+\label{app:channelroutes}
+Intervening on a value or even on one head
+gives all later MLP channels the same read.
+Here we let different channels in the
+\emph{same} MLP use different versions of
+that read at the same position. We return
+to the 672 test contrasts with six distinct
+tens predictions (Appendix~\ref{app:split}).
+
+For instance, given $37\times5=185$,
+changing the multiplier to 7 throughout
+predicts 259. Using 7 for the 30 alone,
+or the 7 alone, predicts 245 or 199. The
+alternative decomposition into 20 and 17
+predicts 225 or 219. In reporting a pair we
+require both interventions to give the
+answers specified by the same rule.
+
+\paragraph{Which channels should receive the change?}
+Use Qwen2.5-0.5B and Qwen3.5-0.8B.
+Take all 27 development left numbers
+with tens 2, 5 or 8 and units other than
+3. This excludes 23 while retaining a
+full grid. Cross them with multipliers 1
+through 9. Append each of \texttt{14},
+\texttt{37}, \texttt{56} and \texttt{71}
+after $E$ for each equation. These give
+common histories regardless of the answer.
+We verify the first prediction does not
+depend on the appended string.
+
+At a particular query let $z(a,u,b,r)$
+be the ordinary output of one gated channel
+before the down projection. Here $r$ is
+the supplied history. With bars denoting
+averaging over the subscript, form
+\[
+\begin{aligned}
+ D&=z-\overline z_b,\\
+ V_a&=\mathbb{E}_{b,r}\operatorname{Var}_a
+       (\overline D_u),\\
+ V_u&=\mathbb{E}_{b,r}\operatorname{Var}_u
+       (\overline D_a).
+\end{aligned}
+\]
+Use sample variance. Assign the channel
+to the high term if $V_a>V_u$ and to the
+low term otherwise. This measures sensitivity
+to a combination of digits. It does not
+test whether the channel responds to a
+numeric product. Freeze the assignments
+and the nine right value means from this grid
+across both demonstration sets.
+
+\paragraph{One generated history.}
+In block 16 in Qwen2.5 make two copies
+of the attention output. One is ordinary.
+In the other add the difference between
+the mean values for $d$ and $b$ to the
+value of $R$ read by H7 and H8. Keep
+the keys and queries fixed at the read.
+In Qwen3.5 do this in all heads at 15.
+In each model retain two residuals from
+this point onward. Let $x_0,x_1$ be their
+current values. For an MLP with normalized
+channel function $z$ and down matrix $W$,
+add to \emph{both} residuals
+\[
+ W\big[(1-m)\odot z(x_0)+m\odot z(x_1)\big].
+\]
+For the high intervention $m$ is the
+binary high assignment, for the low one
+its complement. Use the same write for
+all other later sublayers too, computing
+their inputs and the final readout with
+$(x_0+x_1)/2$. Thus $x_1-x_0$ stays
+equal to the direct contribution of the
+read up to rounding. Earlier responses
+influence every later computation.
+
+Apply the intervention at the first three
+queries, then return the value to its
+ordinary setting. Generate freely through
+four full-vocabulary choices in float32.
+The two streams within each intervention
+use exactly the same generated tokens. An
+initial reference implementation let the
+unchanged heads see a different history.
+We detected this in the controls, corrected
+the reference and restarted. The checked
+runs are in Table~\ref{tab:channelcontrol}.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}ll*{16}{r}@{}}
+\toprule
+Model & Prefix & $N$ & Lefts & Two & Base & Full & Real & $0$ & $1$ & Err. & B & S & T & F & R & D & O\\
+\midrule
+\inputrows tables/channel_routes_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Controls on 672 directed cases. Model 2.5 has 0.5B parameters and 3.5 has 0.8B. $N$ requires correct ordinary answers at both endpoints. Two additionally requires the full value edit in both directions. Base and Full use only the original or only the new read throughout. Real uses the actual alternative prefix value. Columns 0 and 1 keep the common inputs at the midpoint while all channels use a single version. Err.\ is the maximum drift in the residual difference in millionths. The final seven columns count sequence discrepancies against ordinary generation (B), either copy with unchanged value (S,T), native value interventions (F,R) and repeated settings with all or no changes (D,O).}
+\label{tab:channelcontrol}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{7}{r}@{}}
+\toprule
+Model & MLP & Width & At $E$ & At H & At T & Stable & High & Low\\
+\midrule
+\inputrows tables/channel_routes_layers.tex
+\bottomrule
+\end{tabular}
+\caption{Number of channels assigned to the high term at the equals, hundreds and tens queries. Stable counts agreement across all three queries. High and Low divide these stable channels by assignment. The calibration strings vary independently of the inputs.}
+\label{tab:channelallocation}
+\end{table*}
+
+\paragraph{Controls for timing.}
+Compare keeping the first assignment at
+all three queries (Fixed), replacing $D$
+by $\overline z_b$ (Main) and shuffling
+within each MLP with one permutation across
+queries (Random). Replace each channel's
+assignment by the layer and query mean,
+its majority decision or a single majority
+decision for the whole layer. Use $x_0$
+or $x_1$ for all shared inputs (Skip $b$
+or $d$). Replace the prototype difference
+by the actual difference at the two
+ordinary endpoints (Actual).
+
+In the timing controls a bit specifies
+which read supplies \emph{every} channel
+and every shared input at that query.
+The low edit reverses all bits. For
+instance 100 gives the new multiplier
+at $E$ and the original for the two other
+digits. Reverse scoring covers the four
+complementary assignments.
+
+\newcommand{\channelchoices}[3]{%
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+Model & Prefix & Method & High & Low & Pair & Rev. & Alt. & Tens & Alt.\ T & Raw & Two & Gain & Loss\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Using different multipliers inside the MLPs in #1. High, Low and Pair score exact answers to the two requests, separately and together. Rev.\ exchanges the two targets. Alt.\ requires the two predictions for the alternative decomposition. The two tens scores check both tens digits even after earlier errors. Raw uses all 672 cases. Two uses the stricter subset of Table~\ref{tab:channelcontrol}. Gains and losses are relative to Mixed on eligible cases.}
+\label{tab:channelassign#3}
+\end{table*}}
+\channelchoices{Qwen2.5-0.5B}{tables/channel_routes_scores_q25.tex}{a}
+\channelchoices{Qwen3.5-0.8B}{tables/channel_routes_scores_q35s.tex}{b}
+
+\paragraph{Results without fitting to answers.}
+In Qwen2.5 at M20, 4,781 of 4,864
+channels receive the high assignment
+at $E$, 26 at the hundreds token and 30
+at the tens token. The resulting assignment
+across all eight layers produces both
+requested products in 10 of 550 eligible
+cases. These include 245 and 199 in the
+example above. With new examples we obtain
+two of 556, both also successes under
+the original examples. The 100 control
+gives 21 and 14. The activation statistic
+does not show a clear advantage over
+splitting the computation by query.
+
+In Qwen3.5-0.8B all 672 cases pass
+both ordinary checks under both sets of
+examples. The full change with the nine
+means gives 652 and 654 products. The
+activation assignment gives both hybrids
+on 13 and 15 cases, with 12 shared across
+prefixes. The 100 control gives 29 and 28.
+Both tens predictions are correct on 35
+and 36 cases with the activation assignment,
+so even success at that digit can overstate
+the evidence from complete answers.

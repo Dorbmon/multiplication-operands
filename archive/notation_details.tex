@@ -1,0 +1,213 @@
+\clearpage
+\subsection{What if a different token stands for the same number?}
+\label{app:symbol}
+Changing numeral scripts can affect arithmetic
+accuracy \citep{reddy2026scripts}.
+A multiplier swap could work through a
+signal specific to one printed digit. We ask
+whether a value from a \emph{different token}
+can stand in for that digit. We use a stronger
+test than changing the multiplication sign.
+We hold the recipient question fixed and
+take the value from a number word, a
+different numeral or a letter.
+
+\paragraph{Design.}
+Use Qwen2.5-0.5B at block 16 (H7,H8)
+and Qwen3.5-0.8B at block 15 (H0,H3).
+Take the 60 test multiplicands in order.
+Cycle the original $b$ through 3 to 9, then
+1 and 2. For each $n$ request all $d$ from
+1 to 9 except the demonstration $67\times5$.
+The primary count uses all 479 requests
+with $b\ne d$. We require the exact decimal
+digits of $nd$ and a newline, generating from
+the full vocabulary. Each intervention has its
+own continuation. The original prompt uses
+the two worked facts and the asterisk as
+in Appendix~\ref{app:recent}.
+
+For $d$ we take one of six sets of single
+tokens, chosen by inspecting tokenization.
+These are ordinary and full-width digits,
+ordinary and financial Chinese numerals,
+lowercase English words and uppercase
+A through I, respectively. The letters have
+ordinal positions but are rarely written
+as decimal numerals. Use the final token
+after \texttt{Item} and a newline, or after
+the usual two demonstrations followed by
+$24\times$, using the multiplication sign
+throughout. Both sources stop before any
+equals sign in the final expression. We
+verify token boundaries including the
+operator and the prospective equals sign.
+For comparison we also ask the model to
+multiply $n$ by the given symbol directly
+with that sign. This comparison still
+requires ordinary digits in the answer.
+
+\paragraph{Intervention.}
+Replace only the value at $R$ for the
+specified heads at $E$ and each subsequent
+query. Keep the original keys, queries,
+other values and output gate if present.
+To isolate the effects of query heads
+sharing a value, use unmodified copies
+on the same generated history. We also test
+the first head alone. A control that
+assigns the current value to itself must
+match the original's tokens and the scores
+of the ten digits and newline at every step.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& Clean & \multicolumn{4}{c}{All 479 changes} & Clean & All 539\\
+\cmidrule(lr){3-6}
+Qwen & $N$ & Base & True & One & Both & Both & Both\\
+\midrule
+\inputrows tables/symbol_native.tex
+\bottomrule
+\end{tabular}
+\caption{Native digits. Base uses $b$ in the question, True uses $d$. One and Both use the mean value for $d$ from development contexts in one or both query heads. Clean changes require correct original and target runs. All 539 includes 60 identity requests.}
+\label{tab:symnative}
+\end{table*}
+
+\paragraph{Changing the background and coordinates.}
+Let the rows of $B$ be the nine native
+digit values, each averaged over 29
+development left inputs excluding 23,
+from ordinary prefixes ending at $R$.
+Take just the key--value group serving
+these two heads. Let $W$ be the nine
+new values in one context and notation.
+Center each matrix by its own row mean,
+yielding $B_c,W_c$. Let $P$ project onto
+the eight-dimensional row span of $B_c$.
+Compare the raw rows of $W$ with
+$\bar B+W_c$, which restores the native
+mean. Then also match the total centered
+energy using the same scale for all nine
+symbols in each bank. For $Z=W_cP$ or
+$W_c(I-P)$ we use
+\[
+ \bar B+\lVert B_c\rVert_F\,Z/\lVert Z\rVert_F.
+\]
+No transformation needs the correspondence
+between the symbols and native digits.
+Projection supplies information about
+the native digit space. Success after
+projection need not reflect how an
+unmodified model uses the symbols.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{After $24\times$}&\multicolumn{5}{c}{After Item and a newline}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+Qwen & Symbol & Ask & One & Raw & Shift & Span & Rest & One & Raw & Shift & Span & Rest\\
+\midrule
+\inputrows tables/symbol_transfer.tex
+\bottomrule
+\end{tabular}
+\caption{Complete products $nd$ on the 479 changes. Ask gives $d$ in the specified notation directly in the question. One uses the raw values in H7 or H0 alone. Raw uses both heads. Shift changes only the mean. Span and Rest retain complementary components, matching the native mean and centered norm.}
+\label{tab:symbol}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{After $24\times$}&\multicolumn{3}{c}{After Item and a newline}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Qwen & Symbol & Raw & Span & Rest & Raw & Span & Rest\\
+\midrule
+\inputrows tables/symbol_clean.tex
+\bottomrule
+\end{tabular}
+\caption{Repeating the comparison on the clean changes in Table~\ref{tab:symnative}. Eligibility uses only the original questions with ordinary digits and asterisks.}
+\label{tab:symclean}
+\end{table*}
+
+\paragraph{How much depends on the actual symbol labels?}
+For each value bank form a $9\times9$ table
+$C$. An entry $C_{ij}$ counts left inputs
+where the intervention with symbol $i$
+yields exactly the product of $n$ with $j$.
+Use the 59 complete groups, including the
+unchanged requests. Otherwise the missing
+identity cases would favor some relabelings.
+Compare $\sum_i C_{ii}$ with $\sum_i C_{i,\pi(i)}$
+for all $9!$ permutations $\pi$, including
+the original labels, applying one assignment
+to every left input. This preserves the
+dependence of interventions using the
+same symbols. We use the resulting ranks
+descriptively. The formats and left digits
+are reused and the comparisons overlap.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{6}{c}{After $24\times$}&\multicolumn{6}{c}{After Item and a newline}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+Qwen & Symbol & $K$ & \% & Raw & Rank & Span & Rank & $K$ & \% & Raw & Rank & Span & Rank\\
+\midrule
+\inputrows tables/symbol_labels.tex
+\bottomrule
+\end{tabular}
+\caption{Symbol alignment. $K$ counts symbols with the intended digit nearest by cosine after centering, out of nine. The percentage gives the fraction of centered squared norm remaining in the native span before scaling. Raw and Span count correct products on 531 requests. Rank counts the relabelings with at least this many hits out of 362,880. A value of one indicates a unique maximum.}
+\label{tab:symlabel}
+\end{table*}
+
+\paragraph{A value from outside arithmetic.}
+With just \texttt{Item} and a newline as
+context, English words give 325 transfers
+in Qwen2.5 and 283 in Qwen3.5. Ordinary
+Chinese numerals give 353 and 290. Letters
+give 24 and 15. The mean native digit
+codes give 397 and 401. The English
+numbers from the non-arithmetic context
+perform better than those from the end
+of $24\times$ in both models, by 24 and
+50 transfers respectively. This comparison
+also changes position and preceding tokens.
+
+For the English values from the short
+context, restoring the native mean alone
+gives 322 and 292. Restricting the centered
+variation to the native span with matched
+length gives 394 and 389. Its matched
+complement gives 27 and 28. For financial
+Chinese numerals in Qwen3.5 only 33.8\%
+of the centered squared norm remains in
+the span before scaling. Projection raises
+195 transfers to 353. Directly asking the
+same questions in these different formats
+gives quite different results. For example,
+Qwen3.5 answers 433 of the English questions
+correctly in the direct test. A value that
+works in one context may need a change of
+scale or offset in another.
+
+For all five numerical symbol sets, both
+sources and both models, assigning the
+usual digit labels is the unique optimum
+over all permutations of the nine labels.
+This holds for the original values as well
+as the projected ones. In the letter
+control at least 41,138 assignments tie
+or exceed alphabetical order in every
+condition. These results favor a shared
+numerical component of the tested reads.
+A successful value replacement bypasses
+other possible routes from the original
+symbol. It does not establish that the
+two tested heads are always responsible
+when reading a word in an ordinary question.

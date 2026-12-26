@@ -1,0 +1,189 @@
+\clearpage
+\subsection{When a correct tens edit interferes with the units}
+\label{app:reset}
+In Qwen4 a useful write from M32 at $E$
+often produces the desired first two digits
+of $S(u,v)$ followed by the donor units.
+We can ask a more specific question.
+Given two identical generated tokens,
+does leaving this write available for the
+next prediction change which units digit
+the model produces?
+
+\paragraph{An example.}
+Use $19\times7=133$ and change 7 to 8
+to get 152. Take the two donors
+$64\times2=128$ and $84\times2=168$.
+Choose the tens digit with the M32 output
+at the equals sign supplied by the donor.
+The two requested rows start with 12
+and 16. The requested endings are 3 and
+2, both distinct from 8. With the original
+examples, keeping the M32 intervention in
+the history gives
+\[
+\begin{pmatrix}128&128\\168&168\end{pmatrix}.
+\]
+Resetting that intervention immediately
+after predicting the tens digit gives
+\[
+\begin{pmatrix}123&122\\163&162\end{pmatrix}.
+\]
+Each string ends in newline. None of the
+second four numbers is the product of
+19, 64 or 84 with any one-digit number.
+
+\paragraph{The reset.}
+Use the 147 groups and both sets of
+demonstrations from Appendix~\ref{app:columns}.
+All prefixes are generated. Keep the
+same multiplier change for the $d$ column
+in both runs. Starting at the prediction
+of the tens digit, give the model an M32
+output (M) or the input to its expert 135
+(X) at the equals sign (E) or hundreds
+position (H). For H take the donor's own
+generated first digit. For X retain the
+recipient's routing decisions.
+
+Recompute the entire preceding sequence
+at each query. Keep repeats the intervention
+on every later query. Reset omits it on
+those queries, so that the model's own two
+digits are still present, but the internal
+calculation producing them can differ.
+We check that Keep and Reset have identical
+first two tokens and logits at both
+predictions. The previous E interventions
+began one query earlier. We include those
+as Full and measure sensitivity to batching
+in Table~\ref{tab:resetchecks}.
+
+\paragraph{A copy and a timing control.}
+Copy replaces the final state used to
+choose the tens digit with that of the
+donor at H. This gives the donor's
+second-token logits and does not insert
+its earlier activations into the next
+prediction. With Copy or ME Reset, allow
+the changed right read in the $d$ column
+only when predicting the units (T),
+at every query except T (Omit), or at T
+using only the selected heads at 27
+or only the read at 31. All these variants
+leave the $b$ column unchanged.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+Set & $nb$ & $nd$ & $me$ & $re$ & Edit & Clean & Read & X at E & X at H & XE & ME\\
+\midrule
+\inputrows tables/reset_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Control answers in Qwen4 out of 147 groups with the original (O) and fresh (F) demonstrations. Clean requires all four ordinary answers, Read additionally requires the multiplier substitution. X at E and H count uses of expert 135 on the 588 requests at the common second query. The last two columns count changes of four-token sequence in Full compared with the earlier layout.}
+\label{tab:resetchecks}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+Set & Intervention & First & First two & $b$ & $d$ & Total & Four & First two 4 & Reads & Donors & Donor & Read\\
+\midrule
+\inputrows tables/reset_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen4 free answers. First and First two score prefixes of $S(u,v)$ on all 588 runs. $b,d$ split exact answers by the right digit requested. Four requires four exact answers in the same group, First two 4 requires just the four prefixes. Reads and Donors count successful pairs across columns or rows respectively. Donor and Read count generation of the actual donor product and the recipient's product with the requested digit.}
+\label{tab:resetscores}
+\end{table*}
+
+\paragraph{Matched prefixes.}
+In the original demonstrations ME Keep
+and Reset give 502 correct two-token
+prefixes. Reset repairs 289 answers and
+loses 18, raising complete success from
+112 to 383. Among these 502 requests
+the difference is 54.0 percentage points.
+Resampling the 43 left operands gives
+a central 95\% interval of 47.8 to 60.0
+points. The number of times the model
+gives the complete donor product falls
+from 305 to 13. Copy gives the right
+prefix on every request, but only 447
+complete answers.
+
+With new examples the two interventions
+give 506 correct prefixes. Reset repairs
+287 answers and loses 20, raising exact
+success from 131 to 398 of 588.
+The difference on matched prefixes
+is 52.8 points, with a paired interval
+of 45.2 to 59.6 points. Restricting
+to the 146 groups passing all five
+controls gives 129 and 397 hits.
+With Keep just one group in each
+layout yields all four combinations,
+and these groups differ. With Reset
+36 and 38 groups do so. Only 15 of
+the 147 succeed in both layouts.
+The large average gain coexists
+with sensitivity to the examples.
+
+The timing control reveals another
+difference from Qwen2.5. With Copy in
+Qwen4, changing the right read only at T
+gives eight of 294 complete answers in
+the $d$ column. Changing it everywhere
+except T gives 212. This control holds the
+answer prefix fixed. With new examples
+the counts are 13 and 207. Earlier reads still
+matter for the next prediction even when
+the text alone cannot distinguish them.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+Set & Filter & Edit & Matched & Lefts & Reset & Keep & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/reset_matched.tex
+\bottomrule
+\end{tabular}
+\caption{Complete success on correct two-token prefixes. Raw considers all groups before conditioning and Read applies the five controls. No row is shown if neither intervention produces a correct prefix. Differences and paired bootstrap intervals use percentage points, resampling left operands 10,000 times.}
+\label{tab:resetmatch}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llll*{10}{r}@{}}
+\toprule
+&&&&\multicolumn{5}{c}{Individual requests}&\multicolumn{5}{c}{All four in a group}\\
+\cmidrule(lr){5-9}\cmidrule(l){10-14}
+Set & Filter & A & B & Gain & Loss & Diff. & Low & High & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/reset_contrasts.tex
+\bottomrule
+\end{tabular}
+\caption{Paired comparison of A with B without requiring a correct prefix. Timing controls only change the $d$ column, with the $b$ column included in both scores. Differences in percentage points with 95\% intervals as in Table~\ref{tab:resetmatch}.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Raw}&\multicolumn{5}{c}{Read}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Intervention & O & F & Four O & Four F & Both & O & F & Four O & Four F & Both\\
+\midrule
+\inputrows tables/reset_stable.tex
+\bottomrule
+\end{tabular}
+\caption{Count individual successes on the original and fresh demonstrations, then groups with all four answers. Both requires the same group to work in both layouts with the specified controls.}
+\label{tab:resetboth}
+\end{table*}

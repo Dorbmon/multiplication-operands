@@ -1,0 +1,284 @@
+\clearpage
+\subsection{A longer equation with the same answer}
+\label{app:across}
+Consider $150\times4$ and $75\times8$.
+Both answers are 600. Transferring the
+multiplier from the shorter prompt to the
+longer one predicts 1200. This requires
+changing the answer length even though
+the donor uses one fewer token on the left.
+We ask whether the reads identified on
+two-digit left operands can make this
+change on previously unused three-digit inputs.
+
+\paragraph{All possible requests.}
+Keep the same two demonstrations and
+asterisks. Take all $n$ between 100 and 999
+except the 74 left operands in the 80
+longer problems of Appendix~\ref{sec:extension}.
+Find every $m$ between 10 and 99 except
+23 and 67, and distinct nonzero digits
+$b,d$ with $nb=md$. This gives 1,207
+requests on 328 distinct $n$. Necessarily
+$d>b$. All original products have three
+digits. The product $nd$ has four digits
+in 757 cases and three in 450.
+
+Use every request on Qwen2.5-0.5B,
+Qwen3.5-0.8B and Qwen4-35B-A3B.
+We initially planned a smaller panel
+for Qwen4, one request sampled uniformly
+per $n$ (seed 432603). Before running
+Qwen4, after seeing the two smaller
+models, we expanded its panel to enable
+the same matched comparisons. We retain
+the planned subset for all three models.
+Of these 328 requests, 275 increase the
+answer length. The left
+numbers are new to these tests. The
+individual donors, multiplier tokens and
+answers can occur in earlier experiments.
+
+\paragraph{One read across positions.}
+Physically end the donor at $d$ in
+$m\times d$. Insert only its value at
+the recipient's $R$, as in
+Appendix~\ref{app:symbol}. Try all heads
+at the identified site, the specified
+group and its complement. Use H7,H8 at
+block 16 in Qwen2.5, H0,H3 at block
+15 in Qwen3.5 and H9,H10,H12,H13 at
+block 27 in Qwen4. Compare to values
+from $m\times b$ (same right operand,
+same change of position) and to the
+ordinary value of $d$ in $n\times d$.
+In the latter condition the value comes
+from a simultaneous target run. The
+multiplier position precedes its answer.
+
+We also change just the first query or just
+later ones, and hold the MLP write at the
+value on the same history without the edit,
+keeping its skip free (M20, M19 and M32,
+respectively). In Qwen4 we additionally
+change all heads at block 31 on its own
+or with all heads at block 27. We require
+all five greedy tokens and digit and
+newline logits under an identity swap
+to match the ordinary run. No target
+length or digit prefix enters generation.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}ll*{13}{r}@{}}
+\toprule
+Qwen & Panel & $N$ & $n$ & Clean & Base & True & Long & Short & Group & Rest & Keep & First & Later & Hold\\
+\midrule
+\inputrows tables/across_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Free multiplication on longer left inputs. $N$ counts requests, $n$ distinct left inputs and Clean correct endpoints. Base counts the correct $nb$. All other outcomes require $nd$. True supplies $d$ in the question. Long and Short use all heads with the value of $d$ from the long target or the short donor. Group and Rest split the short edit. Keep gives the group $b$ from $m\times b$. First, Later and Hold restrict Group to certain queries or hold the MLP response. Longer requires the answer to grow, Same preserves the length, Shared uses one request per left operand. Shared long restricts this sample to requests that increase the answer length.}
+\label{tab:acrossscores}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{New product $nd$}&\multicolumn{3}{c}{Original $nb$}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-10}
+Qwen & Panel & $N$ & Base & A & B & Group & Group & Rest & Keep\\
+\midrule
+\inputrows tables/across_control.tex
+\bottomrule
+\end{tabular}
+\caption{For Qwen2.5 and Qwen3.5, A and B are the first and second heads of the group acting alone. In Qwen4 A changes all heads at block 31, B all heads at blocks 27 and 31. Base gives the number of unmodified runs that already produce $nd$.}
+\label{tab:acrossctrl}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{7}{r}@{}}
+\toprule
+Qwen & Length & Read & $N$ & Lead & Length & Exact & Match & Errors & Valid\\
+\midrule
+\inputrows tables/across_lengths.tex
+\bottomrule
+\end{tabular}
+\caption{Lead, Length and Exact score agreement with the desired $nd$ on its first digit, length with newline and exact answer. Match requires the same generation as True, through the first newline or five steps. Errors counts such matches on an incorrect target generation. Valid requires a canonical three- or four-digit output with newline. One and Second are the two heads tested individually. In Qwen4 A31 uses just block 31 and Two uses all heads at 27 and 31.}
+\label{tab:acrosslength}
+\end{table*}
+
+\paragraph{Paired comparisons.}
+The predictions fixed before evaluation
+were that Group would outperform Rest
+and Keep on all requests and on length
+increases, that the smaller models would
+benefit from using the group after the
+first query, that Qwen4 would benefit
+from using block 31 as well as 27 and
+that holding the MLP write would
+decrease success in each model. Report
+differences in percentage points with
+percentile intervals over 10,000 draws.
+Each draw resamples left inputs with
+replacement, using every associated
+request each time the left input occurs.
+We also omit each requested digit in turn.
+Dependence across left operands sharing
+a donor or digit can remain.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll*{7}{r}@{}}
+\toprule
+&&&&&&\multicolumn{3}{c}{Difference}&\multicolumn{2}{c}{Omit one $d$}\\
+\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Qwen & Panel & Edit & Ref. & Gain & Loss & Mean & Low & High & Min & Max\\
+\midrule
+\inputrows tables/across_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Matched counts and percentage point comparisons on all requests. Gain counts additional successes for Edit over Ref., Loss the reverse. The final columns are extrema of the difference when omitting all requests sharing a target digit.}
+\label{tab:acrossall}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll*{7}{r}@{}}
+\toprule
+&&&&&&\multicolumn{3}{c}{Difference}&\multicolumn{2}{c}{Omit one $d$}\\
+\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Qwen & Panel & Edit & Ref. & Gain & Loss & Mean & Low & High & Min & Max\\
+\midrule
+\inputrows tables/across_more.tex
+\bottomrule
+\end{tabular}
+\caption{Same comparisons for all 757 length increases in each model.}
+\label{tab:acrossmore}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll*{7}{r}@{}}
+\toprule
+&&&&&&\multicolumn{3}{c}{Difference}&\multicolumn{2}{c}{Omit one $d$}\\
+\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Qwen & Panel & Edit & Ref. & Gain & Loss & Mean & Low & High & Min & Max\\
+\midrule
+\inputrows tables/across_shared.tex
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons on the original subset of 328 left operands with one request each, and on its 275 length increases. Columns follow Table~\ref{tab:acrossall}.}
+\label{tab:acrossshared}
+\end{table*}
+
+\paragraph{The two small checkpoints.}
+The group transfers 554 of 1,207 products
+in Qwen2.5 and 472 in Qwen3.5. Neither
+the complement nor the same-multiplier
+control gets any of these targets. Among
+the 757 requests that require an extra
+digit, the corresponding counts are 251
+and 245 (Table~\ref{tab:acrossscores}).
+All of these advantages remain positive
+when we omit any one requested digit
+(Tables~\ref{tab:acrossall} and~\ref{tab:acrossmore}).
+
+Restricting the change to the equals sign
+preserves every first prediction but gives
+only 45 and 60 of the longer products.
+The opposite restriction gives none.
+Holding the MLP response leaves four and
+one. Thus the longer answers also require
+responses beyond the first query for much of
+the transfer. The pair alone is less effective
+than changing all heads. In Qwen3.5 the
+difference is 120 requests with no reversals.
+Surprisingly, for all heads in that model,
+supplying $d$ from the \emph{shorter} prefix
+gains 37 and loses eight over using the
+ordinary long target, for a net increase
+of 2.4 percentage points. Matching the
+source context can leave other parts of
+the computation inconsistent.
+
+\paragraph{Two reads in Qwen4.}
+Here all 1,207 pairs of ordinary
+equations are solved. The four heads
+at block 27 transfer 157 answers,
+including 67 of 757 requiring a longer
+answer. Giving them the change only
+at the first query already gives 151
+and 62 respectively. Neither the
+complement, the unchanged multiplier
+nor the intervention holding M32
+produces any requested answer.
+
+For the short donor, changing all heads
+at block 27 yields 243 transfers.
+Changing all heads at 31 yields zero.
+Changing both gives 491, retaining every
+success at 27. On the longer answers
+the count rises from 108 to 258, again
+with no losses. On the originally
+planned 328 requests the corresponding
+counts for the three interventions
+are 32, zero and 79. A test of the
+second read in isolation would miss
+its contribution to these outcomes.
+
+\paragraph{A role for the original multiplier.}
+After inspecting the Qwen2.5 counts we
+paired requests with identical $n,d$ but
+different starting points. Require both
+1 and some $h>1$ as starting points,
+taking the smallest such $h$ when there
+is more than one. This gives 208 pairs
+on 135 left inputs. The shorter donor can
+differ between the two requests. Long
+uses the very same $n\times d$ in both.
+All 208 paired runs of the unmodified
+target give identical token sequences.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{Give $nd$}&\multicolumn{2}{c}{Keep $nb$}&\multicolumn{5}{c}{Compare $h$ to 1 on giving $nd$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-11}
+Qwen & Read & 1 & $h$ & 1 & $h$ & Gain & Loss & Diff & Low & High\\
+\midrule
+\inputrows tables/across_matched.tex
+\bottomrule
+\end{tabular}
+\caption{Performance on 208 paired requests, controlling for left input and target. Intervals follow Table~\ref{tab:acrossall}. Two changes the read at both blocks in Qwen4.}
+\label{tab:acrossmatched}
+\end{table*}
+
+In Qwen3.5, both original products are
+correct on all 208 pairs and the desired
+product is correct on 207. Nevertheless
+the pair transfers only five products from
+1 and 93 from $h$. This is a gain of 89
+against one loss. With the value from the
+very same long target in every head,
+there are 112 gains and no losses.
+In Qwen4 both ordinary inputs and the
+target are correct in all 208 pairs.
+Changing both reads transfers 150
+answers from $h$. Starting from 1,
+the same two sites give the original
+answer $n$ every time. All 491 transfers
+on the full panel come from the 629
+requests with $b>1$. In all three
+models a substantial dependence
+on the original multiplier survives even
+control of the value at the main read.
+The result does not distinguish a special
+operation for 1 from more general dependence
+on the size or identity of the old factor.

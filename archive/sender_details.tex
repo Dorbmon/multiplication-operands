@@ -1,0 +1,249 @@
+\clearpage
+\subsection{Which heads supply the factors in M20?}
+\label{app:senders}
+We can change the two inputs of a particular
+term in the M20 write. In the preceding test,
+deleting the local cross term in M20 gave
+nearly the same loss as deleting its whole
+local interaction. That comparison leaves
+open which reads contribute to the term.
+We designed this follow-up after observing
+that result.
+
+\paragraph{Single-operand runs.}
+Use the same seven reads, examples and
+float32 computation as in Appendix~\ref{app:sources}.
+Supply the left donor to a subset $S$ of
+H8,H10,H11 at their specified positions.
+In a separate run supply the right donor to
+a subset $T'$ of H7,H8 at $R$. The members
+of $S$ and $T'$ can overlap at H8. Neither
+run contains both changes.
+
+At $E$ in M20 record the changes from
+the base run in the activated gate and
+up projections, giving two vectors per
+operand. Combine them into the write
+\begin{align*}
+ C(S,T')=W\big[{}&
+   \Delta_Sg\odot\Delta_{T'}v\\
+  &+\Delta_{T'}g\odot\Delta_Sv\big].
+\end{align*}
+This is Eq.~\ref{eq:cross} applied to
+the effects of the indicated heads. All
+layers between the reads and M20 can
+respond in each single-operand run. Write
+$C_*$ for the result with every read.
+
+\paragraph{Five questions.}
+For each of the $7\times3$ nonempty choices
+of both subsets we run five tests.
+\begin{enumerate}
+\item \emph{Read.} Use only the indicated
+heads for the two changes, starting at $E$
+and continuing at every generation step.
+If H8 has two changes, compute them with
+one shared attention denominator. We also
+test the eleven cases in which one or both
+subsets are empty.
+\item \emph{Replace.} Keep all seven reads
+throughout and substitute $C(S,T')$ for
+$C_*$ in the M20 write at $E$. That is,
+add $C(S,T')-C_*$ to the actual joint
+write. Leave the residual skip untouched.
+\item \emph{Matched.} Repeat after scaling
+$C(S,T')$ to the norm of $C_*$ for this
+case. This is a diagnostic with access
+to the size of the unrestricted change.
+\item \emph{Start.} At $E$ turn off every
+local source up to M20, including the
+H8 interaction. Fix M20's write to
+$f_++C(S,T')$. This is the first place
+where the two changes interact. Later
+layers can respond freely.
+\item \emph{Stack.} At $E$ use $C(S,T')$
+computed at each of the eight upper MLPs
+as its only source. Turn off all attention
+sources. Leave the responses $D_f$ to
+incoming interactions live.
+\end{enumerate}
+Except in Read, the two single-operand
+changes behind $f_+$ still use all seven
+reads. All seven are also available at every
+subsequent query. Each arm generates the
+full answer freely. A good replacement
+therefore need not predict a good Read.
+
+\paragraph{Controls.}
+Compare the full set with $S=\{8\}$ and
+$T'=\{7\}$. Transfer the block 16 attention
+differences directly to the base inputs of
+M20 before normalization. Use the resulting
+gate and up changes to compute a second
+candidate (Direct), also scaled to the norm
+of $C_*$ (Size). Compare the two summands of
+$C(S,T')$ in isolation, change its sign, or
+substitute the following rectangle's term,
+cycling within the batch and scaling to
+$\|C_*\|$. The comparison without $C$ uses
+zero for the candidate.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+Set & Size & Eligible & Lefts & Error & B & L & R & J & Replace & Matched & Zero & Stack\\
+\midrule
+\inputrows tables/sender_check.tex
+\bottomrule
+\end{tabular}
+\caption{Checks for the supplier interventions. Error is the largest coordinate discrepancy when recomputing the full cross at each layer or adding the two M20 summands. Remaining columns count disagreeing four-token outputs on all cases. B,L,R,J compare to the original four branches. Full Replace and Matched compare to J. Zero in Replace and full Stack compare to the corresponding interventions in Appendix~\ref{app:sources}.}
+\label{tab:sendercheck}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+Set & Left & Right & Read & Replace & Matched & Start & Stack & Cosine & Norm & Error\\
+\midrule
+\inputrows tables/sender_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Which reads can supply the changes multiplied in M20? The five counts give exact joint products on the same eligible cases. Compare $C(S,T')$ with $C_*$ using the mean cosine, relative norm and relative Euclidean error at M20. Both ratios use $\|C_*\|$ as denominator.}
+\label{tab:senderpaired}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}llll*{8}{r}@{}}
+\toprule
+Set & Mode & Left & Right & Zero & Both & Direct & Size & Left gate & Right gate & Reverse & Other\\
+\midrule
+\inputrows tables/sender_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Eligible joint products with alternative M20 writes. Both includes the two summands of the cross term. Left and Right gate name the source of the gate change in one summand. Reverse negates the candidate. Other uses another case's term.}
+\label{tab:sendercontrols}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Set & Left & Right & Condition & Cosine & Norm & Error\\
+\midrule
+\inputrows tables/sender_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Geometry of the controls at M20. Direct size, left gate, right gate, reverse and other correspond to Size through Other in Table~\ref{tab:sendercontrols}.}
+\label{tab:sendergeometry}
+\end{table*}
+
+\paragraph{Can H8 and H7 do this alone?}
+Giving the left input to H8 and the right
+input to H7, without the other new reads,
+produces the joint product zero times on
+the original set and once on the extra
+set. With all seven reads we obtain 114
+and 495. When we restrict only the factors
+of the M20 cross term to this pair, the
+counts are 40 and 122. Removing that term
+altogether gives 34 and 111. Starting the
+interaction at M20 with just the term
+from these two heads gives four and six,
+the same counts as starting with zero.
+
+\paragraph{Signal size and direction.}
+On the extra set the term from H8 on the
+left and H7 on the right has mean cosine
+.646 with $C_*$ but only .107 of its norm.
+Scaling to the full norm gives 311 joint
+answers. With all left reads and only H7 on
+the right the cosine is .945, the relative
+norm .639 and the count rises from 339
+to 488 with scaling. The read restriction
+itself gives 249. Thus the H7 response
+captures much of the direction of one
+local term, even when removing the other
+right read throughout the network has a
+substantial cost.
+
+H11 on the left and H7 on the right give
+44 products in Read, 239 in Replace and
+432 in Matched. The two left digits also
+matter to the restricted computation in
+Appendix~\ref{app:chain}. Using all the
+direct attention changes without intervening
+responses gives 110 in Replace, or 171
+after norm matching. The separate gate
+summands give 291 and 256. The full
+495 therefore requires more than a direct
+product of the two attention writes under
+this test.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+Left & Right & First & $nb$ & $mb$ & $nd$ & $md$ & Raw & Keep & Same\\
+\midrule
+\inputrows tables/sender_original_direct.tex
+\bottomrule
+\end{tabular}
+\caption{All 32 Read conditions on the original rectangles. First counts eligible correct leading digits of $md$. The next four columns count exact eligible products. Raw counts exact $md$ in all cases. Keep and Same count eligible shared successes and identical four-token outputs with the seven-read condition.}
+\label{tab:senderoriginal}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+Left & Right & First & $nb$ & $mb$ & $nd$ & $md$ & Raw & Keep & Same\\
+\midrule
+\inputrows tables/sender_extra_direct.tex
+\bottomrule
+\end{tabular}
+\caption{As in Table~\ref{tab:senderoriginal}, on the remaining 918 rectangles with different demonstrations.}
+\label{tab:senderextra}
+\end{table*}
+
+\paragraph{Reading the paired comparisons.}
+For compactness encode the left subset by
+summing 1 for H8, 2 for H10 and 4 for H11.
+The right subset sums 1 for H7 and 2 for H8.
+For example, read71 means every left read
+and only H7 on the right. Zero alone means
+a zero cross term. Tables~\ref{tab:senderpairs}
+and \ref{tab:sendernewpairs} give differences
+in eligible exact answers with the same
+resampling procedure as Table~\ref{tab:sourceeffects}.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{5}{r}@{}}
+\toprule
+First & Second & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/sender_original_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Original rectangles. Win, Loss and percentage point differences favor the first, second and first conditions respectively. The ranges are central 95\% intervals across resamples of the original left numbers.}
+\label{tab:senderpairs}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{5}{r}@{}}
+\toprule
+First & Second & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/sender_extra_effects.tex
+\bottomrule
+\end{tabular}
+\caption{As in Table~\ref{tab:senderpairs} with alternative examples and the remaining 918 rectangles. The archive gives the full per-condition predictions, unfiltered counts and digit breakdowns for all 142 conditions.}
+\label{tab:sendernewpairs}
+\end{table*}

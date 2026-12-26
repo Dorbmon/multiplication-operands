@@ -1,0 +1,1026 @@
+{
+  "original": {
+    "eligible": 2146,
+    "normal": {
+      "base": 108,
+      "pair": 508,
+      "7_pool": 511,
+      "7_equal": 508,
+      "7_negative": 16,
+      "8_pool": 403,
+      "8_equal": 421,
+      "8_negative": 43,
+      "9_pool": 509,
+      "9_equal": 491,
+      "9_negative": 16,
+      "10_pool": 65,
+      "10_equal": 83,
+      "10_negative": 129,
+      "11_pool": 507,
+      "11_equal": 513,
+      "11_negative": 13,
+      "12_pool": 484,
+      "12_equal": 475,
+      "12_negative": 17,
+      "13_pool": 1,
+      "13_equal": 19,
+      "13_negative": 472,
+      "axis_pool": 506,
+      "axis_equal": 499,
+      "axis_negative": 16
+    },
+    "transfers": {
+      "base": {
+        "total": 0,
+        "eligible": 0
+      },
+      "pair": {
+        "total": 2213,
+        "eligible": 2003
+      },
+      "7_native": {
+        "total": 1635,
+        "eligible": 1497
+      },
+      "8_native": {
+        "total": 2,
+        "eligible": 2
+      },
+      "9_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "11_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "12_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "13_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "7_pool": {
+        "total": 2207,
+        "eligible": 1984
+      },
+      "7_equal": {
+        "total": 1755,
+        "eligible": 1592
+      },
+      "7_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "8_pool": {
+        "total": 758,
+        "eligible": 689
+      },
+      "8_equal": {
+        "total": 470,
+        "eligible": 426
+      },
+      "8_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "9_pool": {
+        "total": 2172,
+        "eligible": 1950
+      },
+      "9_equal": {
+        "total": 1177,
+        "eligible": 1075
+      },
+      "9_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10_pool": {
+        "total": 3,
+        "eligible": 3
+      },
+      "10_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "11_pool": {
+        "total": 2205,
+        "eligible": 1979
+      },
+      "11_equal": {
+        "total": 2054,
+        "eligible": 1849
+      },
+      "11_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "12_pool": {
+        "total": 1431,
+        "eligible": 1312
+      },
+      "12_equal": {
+        "total": 783,
+        "eligible": 725
+      },
+      "12_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "13_pool": {
+        "total": 1,
+        "eligible": 1
+      },
+      "13_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "13_negative": {
+        "total": 821,
+        "eligible": 766
+      },
+      "axis_pool": {
+        "total": 2162,
+        "eligible": 1949
+      },
+      "axis_equal": {
+        "total": 1536,
+        "eligible": 1408
+      },
+      "axis_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "7-8_pool": {
+        "total": 2109,
+        "eligible": 1907
+      },
+      "7-8_equal": {
+        "total": 2147,
+        "eligible": 1943
+      },
+      "7-9_pool": {
+        "total": 1975,
+        "eligible": 1782
+      },
+      "7-9_equal": {
+        "total": 1490,
+        "eligible": 1359
+      },
+      "7-10_pool": {
+        "total": 992,
+        "eligible": 919
+      },
+      "7-10_equal": {
+        "total": 740,
+        "eligible": 682
+      },
+      "7-11_pool": {
+        "total": 1235,
+        "eligible": 1117
+      },
+      "7-11_equal": {
+        "total": 617,
+        "eligible": 565
+      },
+      "7-12_pool": {
+        "total": 1320,
+        "eligible": 1201
+      },
+      "7-12_equal": {
+        "total": 827,
+        "eligible": 761
+      },
+      "7-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "7-13_equal": {
+        "total": 51,
+        "eligible": 43
+      },
+      "8-9_pool": {
+        "total": 2099,
+        "eligible": 1906
+      },
+      "8-9_equal": {
+        "total": 2072,
+        "eligible": 1884
+      },
+      "8-10_pool": {
+        "total": 331,
+        "eligible": 297
+      },
+      "8-10_equal": {
+        "total": 37,
+        "eligible": 36
+      },
+      "8-11_pool": {
+        "total": 2130,
+        "eligible": 1922
+      },
+      "8-11_equal": {
+        "total": 2099,
+        "eligible": 1907
+      },
+      "8-12_pool": {
+        "total": 1730,
+        "eligible": 1582
+      },
+      "8-12_equal": {
+        "total": 1911,
+        "eligible": 1746
+      },
+      "8-13_pool": {
+        "total": 34,
+        "eligible": 30
+      },
+      "8-13_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "9-10_pool": {
+        "total": 687,
+        "eligible": 638
+      },
+      "9-10_equal": {
+        "total": 218,
+        "eligible": 206
+      },
+      "9-11_pool": {
+        "total": 2207,
+        "eligible": 1987
+      },
+      "9-11_equal": {
+        "total": 1733,
+        "eligible": 1568
+      },
+      "9-12_pool": {
+        "total": 265,
+        "eligible": 249
+      },
+      "9-12_equal": {
+        "total": 152,
+        "eligible": 142
+      },
+      "9-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "9-13_equal": {
+        "total": 4,
+        "eligible": 2
+      },
+      "10-11_pool": {
+        "total": 1705,
+        "eligible": 1539
+      },
+      "10-11_equal": {
+        "total": 1202,
+        "eligible": 1099
+      },
+      "10-12_pool": {
+        "total": 203,
+        "eligible": 194
+      },
+      "10-12_equal": {
+        "total": 258,
+        "eligible": 246
+      },
+      "10-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10-13_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "11-12_pool": {
+        "total": 154,
+        "eligible": 145
+      },
+      "11-12_equal": {
+        "total": 79,
+        "eligible": 75
+      },
+      "11-13_pool": {
+        "total": 3,
+        "eligible": 2
+      },
+      "11-13_equal": {
+        "total": 126,
+        "eligible": 115
+      },
+      "12-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "12-13_equal": {
+        "total": 0,
+        "eligible": 0
+      }
+    },
+    "coefficients": [
+      0.9045964479446411,
+      0.3166343569755554,
+      0.00042558510904200375,
+      0.055926185101270676,
+      0.0026016910560429096,
+      0.11726110428571701,
+      0.002618558704853058
+    ],
+    "lengths": {
+      "base": 0.0,
+      "pair": 7.012652485631595,
+      "7_native": 6.824453660597,
+      "8_native": 4.042309106076118,
+      "9_native": 0.004004189388329478,
+      "10_native": 0.6772511163904125,
+      "11_native": 0.024221778140576324,
+      "12_native": 0.8115142431283249,
+      "13_native": 0.041447945255909384,
+      "7_pool": 9.21223071575553,
+      "7_equal": 7.012652485631595,
+      "7_negative": 7.012652485631595,
+      "8_pool": 15.603287510897406,
+      "8_equal": 7.012652485631595,
+      "8_negative": 7.012652485631595,
+      "9_pool": 11.431980824938455,
+      "9_equal": 7.012652485631595,
+      "9_negative": 7.012652485631595,
+      "10_pool": 14.704479906691798,
+      "10_equal": 7.012652485631595,
+      "10_negative": 7.012652485631595,
+      "11_pool": 11.329174202093578,
+      "11_equal": 7.012652485631595,
+      "11_negative": 7.012652485631595,
+      "12_pool": 8.462783933917514,
+      "12_equal": 7.012652485631595,
+      "12_negative": 7.012652485631595,
+      "13_pool": 19.25409734862734,
+      "13_equal": 7.012652485631595,
+      "13_negative": 7.012652485631595,
+      "axis_pool": 11.75772536136923,
+      "axis_equal": 7.012652485631595,
+      "axis_negative": 7.012652485631595,
+      "7-8_pool": 6.628473998937861,
+      "7-8_equal": 7.012652485631595,
+      "7-9_pool": 8.29602045514657,
+      "7-9_equal": 7.012652485631595,
+      "7-10_pool": 7.497264919203759,
+      "7-10_equal": 7.012652485631595,
+      "7-11_pool": 8.390590823061087,
+      "7-11_equal": 7.012652485631595,
+      "7-12_pool": 7.997078057664561,
+      "7-12_equal": 7.012652485631595,
+      "7-13_pool": 2.8530868545143555,
+      "7-13_equal": 7.012652485631595,
+      "8-9_pool": 7.532758809098861,
+      "8-9_equal": 7.012652485631595,
+      "8-10_pool": 10.434937876161692,
+      "8-10_equal": 7.012652485631595,
+      "8-11_pool": 7.983288391695451,
+      "8-11_equal": 7.012652485631595,
+      "8-12_pool": 6.150833521531641,
+      "8-12_equal": 7.012652485631595,
+      "8-13_pool": 13.105707169764036,
+      "8-13_equal": 7.012652485631595,
+      "9-10_pool": 8.75808252898839,
+      "9-10_equal": 7.012652485631595,
+      "9-11_pool": 10.478385759812813,
+      "9-11_equal": 7.012652485631595,
+      "9-12_pool": 7.693781114517515,
+      "9-12_equal": 7.012652485631595,
+      "9-13_pool": 3.5037884694307433,
+      "9-13_equal": 7.012652485631595,
+      "10-11_pool": 7.988795340469624,
+      "10-11_equal": 7.012652485631595,
+      "10-12_pool": 6.904896713173702,
+      "10-12_equal": 7.012652485631595,
+      "10-13_pool": 10.551779422297466,
+      "10-13_equal": 7.012652485631595,
+      "11-12_pool": 7.779681162899615,
+      "11-12_equal": 7.012652485631595,
+      "11-13_pool": 3.9773516798705733,
+      "11-13_equal": 7.012652485631595,
+      "12-13_pool": 2.864353649548737,
+      "12-13_equal": 7.012652485631595
+    },
+    "comparisons": {
+      "9_equal vs 10_equal": [
+        1075,
+        0,
+        "50.1",
+        "47.3",
+        "52.9"
+      ],
+      "11_equal vs 10_equal": [
+        1849,
+        0,
+        "86.2",
+        "83.8",
+        "88.5"
+      ],
+      "12_equal vs 10_equal": [
+        725,
+        0,
+        "33.8",
+        "30.5",
+        "37.0"
+      ],
+      "13_negative vs 13_equal": [
+        766,
+        0,
+        "35.7",
+        "31.9",
+        "39.4"
+      ],
+      "axis_equal vs axis_negative": [
+        1408,
+        0,
+        "65.6",
+        "62.7",
+        "68.5"
+      ],
+      "axis_equal vs pair": [
+        24,
+        619,
+        "-27.7",
+        "-30.4",
+        "-25.1"
+      ],
+      "7_equal vs 7_native": [
+        122,
+        27,
+        "4.4",
+        "3.0",
+        "5.9"
+      ],
+      "8_equal vs 8_native": [
+        424,
+        0,
+        "19.8",
+        "16.7",
+        "23.0"
+      ],
+      "9_equal vs 9_native": [
+        1075,
+        0,
+        "50.1",
+        "47.3",
+        "52.9"
+      ],
+      "10_equal vs 10_native": [
+        0,
+        0,
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "11_equal vs 11_native": [
+        1849,
+        0,
+        "86.2",
+        "83.8",
+        "88.5"
+      ],
+      "12_equal vs 12_native": [
+        725,
+        0,
+        "33.8",
+        "30.5",
+        "37.0"
+      ],
+      "13_equal vs 13_native": [
+        0,
+        0,
+        "0.0",
+        "0.0",
+        "0.0"
+      ]
+    }
+  },
+  "new": {
+    "eligible": 2248,
+    "normal": {
+      "base": 122,
+      "pair": 517,
+      "7_pool": 524,
+      "7_equal": 516,
+      "7_negative": 18,
+      "8_pool": 400,
+      "8_equal": 431,
+      "8_negative": 53,
+      "9_pool": 520,
+      "9_equal": 499,
+      "9_negative": 22,
+      "10_pool": 86,
+      "10_equal": 102,
+      "10_negative": 136,
+      "11_pool": 523,
+      "11_equal": 520,
+      "11_negative": 17,
+      "12_pool": 495,
+      "12_equal": 485,
+      "12_negative": 24,
+      "13_pool": 10,
+      "13_equal": 30,
+      "13_negative": 485,
+      "axis_pool": 517,
+      "axis_equal": 508,
+      "axis_negative": 22
+    },
+    "transfers": {
+      "base": {
+        "total": 0,
+        "eligible": 0
+      },
+      "pair": {
+        "total": 2196,
+        "eligible": 2055
+      },
+      "7_native": {
+        "total": 1584,
+        "eligible": 1484
+      },
+      "8_native": {
+        "total": 8,
+        "eligible": 7
+      },
+      "9_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "11_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "12_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "13_native": {
+        "total": 0,
+        "eligible": 0
+      },
+      "7_pool": {
+        "total": 2211,
+        "eligible": 2054
+      },
+      "7_equal": {
+        "total": 1764,
+        "eligible": 1643
+      },
+      "7_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "8_pool": {
+        "total": 698,
+        "eligible": 660
+      },
+      "8_equal": {
+        "total": 463,
+        "eligible": 441
+      },
+      "8_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "9_pool": {
+        "total": 2196,
+        "eligible": 2039
+      },
+      "9_equal": {
+        "total": 1236,
+        "eligible": 1145
+      },
+      "9_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10_pool": {
+        "total": 5,
+        "eligible": 5
+      },
+      "10_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "11_pool": {
+        "total": 2202,
+        "eligible": 2040
+      },
+      "11_equal": {
+        "total": 2067,
+        "eligible": 1919
+      },
+      "11_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "12_pool": {
+        "total": 1489,
+        "eligible": 1396
+      },
+      "12_equal": {
+        "total": 820,
+        "eligible": 767
+      },
+      "12_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "13_pool": {
+        "total": 2,
+        "eligible": 2
+      },
+      "13_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "13_negative": {
+        "total": 827,
+        "eligible": 782
+      },
+      "axis_pool": {
+        "total": 2161,
+        "eligible": 2007
+      },
+      "axis_equal": {
+        "total": 1605,
+        "eligible": 1498
+      },
+      "axis_negative": {
+        "total": 0,
+        "eligible": 0
+      },
+      "7-8_pool": {
+        "total": 2086,
+        "eligible": 1952
+      },
+      "7-8_equal": {
+        "total": 2124,
+        "eligible": 1987
+      },
+      "7-9_pool": {
+        "total": 1961,
+        "eligible": 1817
+      },
+      "7-9_equal": {
+        "total": 1503,
+        "eligible": 1406
+      },
+      "7-10_pool": {
+        "total": 1083,
+        "eligible": 1008
+      },
+      "7-10_equal": {
+        "total": 832,
+        "eligible": 779
+      },
+      "7-11_pool": {
+        "total": 1334,
+        "eligible": 1239
+      },
+      "7-11_equal": {
+        "total": 711,
+        "eligible": 664
+      },
+      "7-12_pool": {
+        "total": 1358,
+        "eligible": 1266
+      },
+      "7-12_equal": {
+        "total": 873,
+        "eligible": 817
+      },
+      "7-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "7-13_equal": {
+        "total": 54,
+        "eligible": 51
+      },
+      "8-9_pool": {
+        "total": 2065,
+        "eligible": 1936
+      },
+      "8-9_equal": {
+        "total": 2052,
+        "eligible": 1925
+      },
+      "8-10_pool": {
+        "total": 323,
+        "eligible": 308
+      },
+      "8-10_equal": {
+        "total": 34,
+        "eligible": 32
+      },
+      "8-11_pool": {
+        "total": 2106,
+        "eligible": 1970
+      },
+      "8-11_equal": {
+        "total": 2084,
+        "eligible": 1954
+      },
+      "8-12_pool": {
+        "total": 1773,
+        "eligible": 1650
+      },
+      "8-12_equal": {
+        "total": 1910,
+        "eligible": 1791
+      },
+      "8-13_pool": {
+        "total": 31,
+        "eligible": 28
+      },
+      "8-13_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "9-10_pool": {
+        "total": 800,
+        "eligible": 746
+      },
+      "9-10_equal": {
+        "total": 259,
+        "eligible": 247
+      },
+      "9-11_pool": {
+        "total": 2215,
+        "eligible": 2050
+      },
+      "9-11_equal": {
+        "total": 1766,
+        "eligible": 1641
+      },
+      "9-12_pool": {
+        "total": 254,
+        "eligible": 244
+      },
+      "9-12_equal": {
+        "total": 131,
+        "eligible": 126
+      },
+      "9-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "9-13_equal": {
+        "total": 4,
+        "eligible": 4
+      },
+      "10-11_pool": {
+        "total": 1773,
+        "eligible": 1630
+      },
+      "10-11_equal": {
+        "total": 1271,
+        "eligible": 1179
+      },
+      "10-12_pool": {
+        "total": 219,
+        "eligible": 209
+      },
+      "10-12_equal": {
+        "total": 271,
+        "eligible": 260
+      },
+      "10-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "10-13_equal": {
+        "total": 0,
+        "eligible": 0
+      },
+      "11-12_pool": {
+        "total": 163,
+        "eligible": 158
+      },
+      "11-12_equal": {
+        "total": 73,
+        "eligible": 69
+      },
+      "11-13_pool": {
+        "total": 2,
+        "eligible": 1
+      },
+      "11-13_equal": {
+        "total": 126,
+        "eligible": 120
+      },
+      "12-13_pool": {
+        "total": 0,
+        "eligible": 0
+      },
+      "12-13_equal": {
+        "total": 0,
+        "eligible": 0
+      }
+    },
+    "coefficients": [
+      0.8959264755249023,
+      0.3465668559074402,
+      0.0001859266048995778,
+      0.05147486925125122,
+      0.0032051140442490578,
+      0.12804897129535675,
+      0.0031507883686572313
+    ],
+    "lengths": {
+      "base": 0.0,
+      "pair": 7.419358786155047,
+      "7_native": 7.039350128898241,
+      "8_native": 4.614569766055315,
+      "9_native": 0.0018175736730128217,
+      "10_native": 0.6481848450986807,
+      "11_native": 0.030941498565915954,
+      "12_native": 0.9237178224770535,
+      "13_native": 0.05193390911519824,
+      "7_pool": 9.76362379775031,
+      "7_equal": 7.419358786155047,
+      "7_negative": 7.419358786155047,
+      "8_pool": 16.546460739069865,
+      "8_equal": 7.419358786155047,
+      "8_negative": 7.419358786155047,
+      "9_pool": 12.11320301087891,
+      "9_equal": 7.419358786155047,
+      "9_negative": 7.419358786155047,
+      "10_pool": 15.59949023831023,
+      "10_equal": 7.419358786155047,
+      "10_negative": 7.419358786155047,
+      "11_pool": 11.992103351625936,
+      "11_equal": 7.419358786155047,
+      "11_negative": 7.419358786155047,
+      "12_pool": 8.965292658235898,
+      "12_equal": 7.419358786155047,
+      "12_negative": 7.419358786155047,
+      "13_pool": 20.410423944850205,
+      "13_equal": 7.419358786155047,
+      "13_negative": 7.419358786155047,
+      "axis_pool": 12.454369353579581,
+      "axis_equal": 7.419358786155047,
+      "axis_negative": 7.419358786155047,
+      "7-8_pool": 7.022161137631813,
+      "7-8_equal": 7.419358786155047,
+      "7-9_pool": 8.794347161109947,
+      "7-9_equal": 7.419358786155045,
+      "7-10_pool": 7.958670991187688,
+      "7-10_equal": 7.419358786155047,
+      "7-11_pool": 8.900386100612977,
+      "7-11_equal": 7.419358786155047,
+      "7-12_pool": 8.466783827056757,
+      "7-12_equal": 7.419358786155047,
+      "7-13_pool": 3.0222687344648977,
+      "7-13_equal": 7.419358786155047,
+      "8-9_pool": 7.973887545671219,
+      "8-9_equal": 7.419358786155047,
+      "8-10_pool": 11.043064362241259,
+      "8-10_equal": 7.419358786155047,
+      "8-11_pool": 8.479705222731974,
+      "8-11_equal": 7.419358786155047,
+      "8-12_pool": 6.536264128605738,
+      "8-12_equal": 7.419358786155045,
+      "8-13_pool": 13.875289344810707,
+      "8-13_equal": 7.419358786155047,
+      "9-10_pool": 9.289179701950685,
+      "9-10_equal": 7.419358786155047,
+      "9-11_pool": 11.08846946482497,
+      "9-11_equal": 7.419358786155045,
+      "9-12_pool": 8.151930661397731,
+      "9-12_equal": 7.419358786155047,
+      "9-13_pool": 3.7209025593828273,
+      "9-13_equal": 7.419358786155047,
+      "10-11_pool": 8.478181648888892,
+      "10-11_equal": 7.419358786155047,
+      "10-12_pool": 7.323975315351845,
+      "10-12_equal": 7.419358786155047,
+      "10-13_pool": 11.167893342518441,
+      "10-13_equal": 7.419358786155047,
+      "11-12_pool": 8.238730344121818,
+      "11-12_equal": 7.419358786155047,
+      "11-13_pool": 4.215068551329504,
+      "11-13_equal": 7.419358786155047,
+      "12-13_pool": 3.031476960794527,
+      "12-13_equal": 7.419358786155047
+    },
+    "comparisons": {
+      "9_equal vs 10_equal": [
+        1145,
+        0,
+        "50.9",
+        "47.4",
+        "54.5"
+      ],
+      "11_equal vs 10_equal": [
+        1919,
+        0,
+        "85.4",
+        "82.5",
+        "88.3"
+      ],
+      "12_equal vs 10_equal": [
+        767,
+        0,
+        "34.1",
+        "30.7",
+        "37.7"
+      ],
+      "13_negative vs 13_equal": [
+        782,
+        0,
+        "34.8",
+        "31.3",
+        "38.3"
+      ],
+      "axis_equal vs axis_negative": [
+        1498,
+        0,
+        "66.6",
+        "62.9",
+        "70.4"
+      ],
+      "axis_equal vs pair": [
+        30,
+        587,
+        "-24.8",
+        "-27.3",
+        "-22.3"
+      ],
+      "7_equal vs 7_native": [
+        184,
+        25,
+        "7.1",
+        "5.5",
+        "8.6"
+      ],
+      "8_equal vs 8_native": [
+        434,
+        0,
+        "19.3",
+        "16.2",
+        "22.7"
+      ],
+      "9_equal vs 9_native": [
+        1145,
+        0,
+        "50.9",
+        "47.4",
+        "54.5"
+      ],
+      "10_equal vs 10_native": [
+        0,
+        0,
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "11_equal vs 11_native": [
+        1919,
+        0,
+        "85.4",
+        "82.5",
+        "88.3"
+      ],
+      "12_equal vs 12_native": [
+        767,
+        0,
+        "34.1",
+        "30.7",
+        "37.7"
+      ],
+      "13_equal vs 13_native": [
+        0,
+        0,
+        "0.0",
+        "0.0",
+        "0.0"
+      ]
+    }
+  }
+}

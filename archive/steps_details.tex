@@ -1,0 +1,243 @@
+\clearpage
+\subsection{Do differences of multiplier values predict a missing entry?}
+\label{app:steps}
+
+At block 16, can we use the values of 1, 8
+and 6 to make the model multiply by 3?
+Let $v$ be the value table shared by H7 and
+H8. An affine code $v(i)=a+bi$ predicts
+\[
+  v(1)+v(8)-v(6)=v(3).
+\]
+This example has a second property.
+Suppose $v(i)$ also contains the sum of an
+arbitrary table indexed by parity and another
+indexed by $i\bmod 5$. The equality still
+holds. The even entries cancel and so do the
+two entries with remainder one. No assumption
+about orthogonality is required.
+This prediction concerns the value read
+from one position. A successful output
+need only preserve features that affect
+the corresponding calculation.
+
+\paragraph{All choices of three other digits.}
+Take distinct $x<y$ and $z$ from 1 through
+9 excluding 5. Require $d=x+y-z$ to be
+in the same set and different from $x,y,z$.
+For each of the 72 triples send
+$\hat v=v(x)+v(y)-v(z)$ to both heads.
+The read never uses $v(d)$. The arithmetic
+equality determines $d$ in the design.
+The digit may occur elsewhere, including
+in the demonstrations.
+
+Classify a triple by comparing the multisets
+of remainders of $(x,y)$ and $(z,d)$.
+Parity denotes equal multisets just for
+modulus two, Five just for modulus five,
+Both for both moduli and Neither for
+neither. For a given modulus, equality is
+necessary and sufficient for cancellation
+for \emph{every} table on that modulus.
+Digit 5 has no partner modulo five so we
+use it as the original multiplier.
+
+Each of the eight requested digits admits
+one Both, one Neither, two Five and
+four to six Parity triples. For $d=3$ the Both triple gives
+$1+8-6$. Examples of Neither, Five and
+Parity are $4+6-7$, $2+8-7$ and $1+4-2$,
+respectively. Average within each class for
+each $(n,d)$ first. The eight Both triples
+come from just two sets of four digits.
+A preference for Both could arise from the
+geometry of those digits alone. We report
+the results for individual $d$ and resample
+entire left inputs with all their contrasts.
+These ranges describe variation across the
+sampled inputs for these digits.
+
+\paragraph{Answer and controls.}
+Use the same two models, pairs of heads and
+value sources as in Appendix~\ref{app:symbol}.
+Equation takes the mean at the right digit
+over 29 equations per digit
+on the development tens. Item takes a single
+value after \texttt{Item} and a newline.
+Both sources end at the digit. Start each
+recipient at $n\times5$ with the usual two
+examples and the asterisk. Use all 59 test
+left inputs other than 67, giving 4,248
+combinations and 472 distinct requests per
+model. Generate freely from the full
+vocabulary. Count the exact decimal expansion
+of $nd$ followed by a newline within four
+tokens. Require correct ordinary generations
+at both endpoints only for the Clean column.
+
+The intervention changes the two heads'
+value reads from the multiplier at $E$ and
+each generated query. Each run has a copy
+that follows the same generated prefix. Use
+the copy to restore the other heads and
+all positions before $E$. For the timing
+tests use a second copy with the true entry
+$v(d)$ on the same history. At the first
+step check all logits of the timing tests
+against the corresponding all-query runs.
+Reassigning the original value to itself
+must preserve all logits at all four steps.
+
+For each source also rescale $\hat v-v(5)$
+to the root mean square of the three lengths
+$\|v(i)-v(5)\|$ with $i\in\{x,y,z\}$ and
+add $v(5)$ back. This adjustment is blind
+to $v(d)$. For either prediction $w$ report
+the mean relative squared error
+\[
+  \|w-v(d)\|^2/\|v(5)-v(d)\|^2
+\]
+before rounding for insertion. As additional
+controls send the true entry alone or the
+mean of $v(x),v(y)$ without $v(z)$.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Requests} & \multicolumn{3}{c}{All} & \multicolumn{3}{c}{Clean}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Qwen & Read & All & Clean & Unit & First & Last & Exact & First & Last & Exact\\
+\midrule
+\inputrows tables/steps_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Counts for Both, with one triple per request. Ordinary uses the original $n\times5$. Entry supplies $v(d)$. Sum uses $\hat v$. The two single-head runs use $\hat v$ in the indicated head only, in order H7,H8 or H0,H3. Sum first uses $\hat v$ only at $E$ and $v(d)$ at all later queries. Sum later reverses the assignment. Unit counts inputs with $n$ coprime to ten. Last requires a canonical answer of the target length and the correct final digit.}
+\label{tab:stepscontrols}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+ & & & & \multicolumn{5}{c}{All} & Diff. & Clean & \multicolumn{4}{c}{Unit}\\
+\cmidrule(lr){5-9}\cmidrule(lr){12-15}
+Qwen & Source & Class & Error & First & Exact & $5n$ & $nx,ny$ & $nz$ & First & Exact & Len. & mod 2 & mod 5 & Last\\
+\midrule
+\inputrows tables/steps_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Combined values. Percentages except for relative squared error. Diff.\ uses the 427 requests whose leading digit changes. The ingredient columns count exact returns of the products using either positive or the subtracted digit. In Unit the left input preserves all ten last-digit classes. Len.\ requires a canonical decimal of the target length followed by newline. All three last-digit tests also require this format, with the entire Unit group as denominator.}
+\label{tab:stepsscores}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+Qwen & Source & Class & $1$ & $2$ & $3$ & $4$ & $6$ & $7$ & $8$ & $9$\\
+\midrule
+\inputrows tables/steps_digits.tex
+\bottomrule
+\end{tabular}
+\caption{Exact transfers by requested digit. Each column averages percentages over the same 59 left inputs. The triples differ across columns.}
+\label{tab:stepsdigits}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+ & & & \multicolumn{3}{c}{All} & \multicolumn{3}{c}{Clean}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Qwen & Source & Subtract & Gap & Low & High & Gap & Low & High\\
+\midrule
+\inputrows tables/steps_gaps.tex
+\bottomrule
+\end{tabular}
+\caption{Exact transfer under Both minus each of the other classes, in percentage points. Limits give the 2.5 and 97.5 percentiles of 10,000 paired resamples over $n$. Each resample repeats the eligibility filter for Clean. These comparisons share digits and prompts.}
+\label{tab:stepsgaps}
+\end{table*}
+
+\paragraph{Whole answers in Qwen2.5.}
+The native entry gives 416 complete
+transfers out of 472. For Both, the
+corresponding sum gives two. They are
+$10\times2=20$ and $66\times2=132$,
+using $4+7-9=2$. In 120 cases the model
+returns exactly $nx$ or $ny$, and in none
+does it return $nz$. Rescaling gives
+one exact transfer. The native sum's
+relative squared error for Both is 2.25,
+larger even than the unit error of
+using $v(5)$ (Tables~\ref{tab:stepscontrols}
+and~\ref{tab:stepsscores}). Giving the
+correct entry at $E$ and the sum afterward
+gives 118 exact answers. Giving the sum at
+$E$ and the correct entry afterward gives
+18. Neither run omits the target entry at
+every query.
+
+\paragraph{The same requests in Qwen3.5-0.8B.}
+The true entry gives 378 exact answers.
+The sum and its rescaled version each
+give zero. The unscaled sum yields one
+of the products $nx,ny$ on 160 requests
+and $nz$ on none. Giving the correct
+entry initially and the sum later yields
+235 exact answers. Reversing the timing
+gives none.
+
+\paragraph{Can a last digit still combine two inputs?}
+On seeing these results we added a check
+for the Both triples. The correct final
+digit need not imply that the model has
+constructed the entire multiplier. For
+instance, in $1+8-6=3$ the correct parity
+is that of 1 and the correct residue
+modulo five is that of 8. Simply using
+one positive digit can appear to preserve
+one feature. Use $n$ coprime to ten so
+the four digits $d,x,y,z$ always predict
+distinct units. Keep $x,y$ fixed and
+exchange the roles of $d,z$. This gives
+two readings of the same positive terms,
+such as $1+8-6$ and $1+8-3$. Each run
+supplies the subtracted digit. Success in
+both directions needs the other units
+digit each time. The mean of the two
+positive values is identical across
+the two requests and cannot pass.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+ & & \multicolumn{6}{c}{One direction} & \multicolumn{5}{c}{Both directions}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-13}
+Qwen & Source & $N$ & Len. & $d$ & $x,y$ & $z$ & Other & Pairs & Len. & Same & $d$ & $z$\\
+\midrule
+\inputrows tables/steps_reverse.tex
+\bottomrule
+\end{tabular}
+\caption{Last digits on Both for 23 multiplicands coprime to ten. Len.\ requires a canonical numeral of the correct length and newline. The next four columns divide those outputs according to whose product has the observed units digit. Each pair reverses which digit is subtracted. Same counts identical units across both replies of the right length. The last two columns count success in both directions for the requested or subtracted digit, respectively.}
+\label{tab:stepsreverse}
+\end{table*}
+
+The Qwen2.5 sum gives 14 of the 184 requested
+units digits and 88 consistent with a positive
+digit. It passes both directions on one
+of 92 pairs, compared with 81 using the
+true entry (Table~\ref{tab:stepsreverse}).
+Qwen3.5 gives four of the 184 requested
+units digits with the sum. It passes
+zero pairs, compared with 54 using
+the actual entry.
+The multiplier values support the original
+interchange without supporting this simple
+arithmetic on whole vectors. The test does
+not exclude a linear code in a projection,
+or a different way of combining residues.

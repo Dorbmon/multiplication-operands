@@ -1,0 +1,230 @@
+\subsection{Why reversal splits the transition in Qwen3.5}
+\label{app:reversal}
+In Qwen3.5-0.8B the new multiplication prompt gives a sharp
+drop at the usual block 15. With the digit on the left
+the largest drop is at 14 (43 cases), narrowly above block 5
+(42). Changing the digit's value at block 15 still wins the
+value scan, but gives only 18 of 98 answers
+(Table~\ref{tab:shift}). This is a useful test of the limit
+of the timing argument. A digit might already have affected
+what other positions can pass on. We follow up using the
+same 200 contrasts as in Appendix~\ref{app:mirror} and
+report the 99 used to identify the split separately.
+
+Write the input as $S,O,T,U,E$ for the single digit, operator,
+tens and units of $n$, and equals sign. For example in
+\texttt{6*34=} the operator immediately follows 6. We can
+give $S$ the changed digit at some blocks and the original
+at others. At a softmax block this determines its key and
+value. A recurrent block has two ways to propagate a change.
+First, it updates a matrix state at $S$. Second, a length-four
+depthwise convolution lets the projections at $S$ contribute
+to the computation of queries, keys and values at $O,T,U$.
+No prompt position before $S$ can depend on the change.
+This makes it possible to isolate the following five paths
+(see Appendix~\ref{app:formula} for the recurrent update).
+
+\begin{enumerate}
+\item At each softmax block choose which state enters at $S$.
+\item At each recurrent block choose the state at $S$ for
+its own update.
+\item Choose the projections from $S$ that enter queries
+and keys at the next three positions through convolution.
+\item Choose the value projection from $S$ entering the
+value convolution at $O$.
+\item Make this last choice for the later lags to $T,U$.
+\end{enumerate}
+
+For each path choose the unaltered input or the changed one
+throughout the network. For paths 3--5, rerun the convolution
+using the other input only at $S$, then select the indicated
+outputs. Keep the receiving token and other lags unchanged at
+this operation. Decode freely. With every change off or on,
+all four predictions agree exactly with their respective
+untouched references, including ineligible cases.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{.90}
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+\multicolumn{5}{c}{Paths}&\multicolumn{4}{c}{200 contrasts}&\multicolumn{4}{c}{99 exploratory}\\
+\cmidrule(lr){1-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+1&2&3&4&5&First&Exact&Base&Raw&First&Exact&Base&Raw\\
+\midrule
+\inputrows tables/shift_reverse_masks.tex
+\bottomrule
+\end{tabular}
+\caption{Transmitting the left digit of $b\times n$ in Qwen3.5-0.8B. Ones select the indicated paths for the changed digit. First and Exact score $nd$, Base scores $nb$ and Raw scores $nd$ without filtering.}
+\label{tab:revmasks}
+\end{table*}
+
+In the 198 eligible test contrasts, changing only the
+contribution to the next token's value (path 4) gives 140
+exact products. Changing just the softmax path gives three.
+The two together give all 198. Conversely, changing every
+path \emph{except} path 4 gives two. Adding path 4 improves
+the count by 126 to 198 across the 16 choices of the other
+paths. Averaging marginal changes over all 120 possible
+orders of adding paths assigns gains of 33.4, $-0.7$,
+$-2.0$, 166.4 and 0.9 answers, respectively. This summarizes
+interactions using an explicit averaging convention
+(Table~\ref{tab:revmasks}).
+
+\paragraph{Two boundaries.}
+Change all five paths from a selected block onwards.
+Starting at 5 gives 198 hits, at 6 gives 115, at 14 gives
+105 and at 15 gives eight. Yet changing only blocks 5 and
+14 gives 68. A large drop across a block does not imply
+that a change confined to the block suffices. Nor must an
+early intervention depend uniquely on that block. Omitting
+14 from the full intervention leaves 192.
+
+\begin{table*}[tp]
+\centering\small
+\renewcommand{\arraystretch}{.93}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{200 contrasts}&\multicolumn{4}{c}{99 exploratory}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Edit&First&Exact&Base&Raw&First&Exact&Base&Raw\\
+\midrule
+\inputrows tables/shift_reverse_sites.tex
+\bottomrule
+\end{tabular}
+\caption{Which positions make the changed digit available? From, Only and Omit control $S$ by block. Hold and Give replace the input to the named positions at every block. The final rows give blocks followed by the value sources used only for answer queries. Scoring follows Table~\ref{tab:revmasks}.}
+\label{tab:revsites}
+\end{table*}
+
+\paragraph{Does the operator carry digit information?}
+During the all-path change, setting the input at $O$ to its
+original state at every layer leaves 121 hits. Changing
+only $O$ to its alternative state gives 28. These controls
+still allow a change arriving within a block to affect its
+recurrent state at $O$ and later tokens in that same block.
+
+We therefore test individual value sources within softmax
+attention. Change only the values read from $E$ and later
+queries, restoring every head output before $E$. At block 15
+the value at $S$ gives 38 hits, the one at $O$ gives seven
+and both give 174 (Table~\ref{tab:revsites}). Adding $O$
+gains 136 without a loss, a 68.7 percentage point increase
+(62.2--75.1 from 10,000 resamples of the 50 numbers $n$).
+Adding $T,U$ also gives another twelve. At block 19 changing
+all four gives zero. An important source of information about
+a factor can be the following token even when that token is
+the operation symbol.
+
+On the original exploratory panel, 98 of 99 contrasts are
+eligible. Path 4 alone gives 83 exact answers, every path
+except 4 gives zero, and paths 1 and 4 together give 98.
+At block 15 the value from $S$ alone gives 18, the value
+from $O$ alone gives three and both give 78. These are
+descriptive checks on the contrasts that motivated the
+path analysis.
+
+\subsection{Testing the operator signal on fresh digit changes}
+\label{app:adjacent}
+To test this account we return to block 15 with new
+demonstrations and new pairs. Use \texttt{5*39=195},
+\texttt{65+9=74} and \texttt{86-7=79} on separate lines.
+Exclude all earlier 54, 200 and 99 contrasts from the
+three site panels in both directions, as well as the
+multiplication demonstrations as endpoints. For every
+two-digit $n$ with eligible pairs, sample two unordered
+pairs of nonzero digits giving three-digit products with
+different leading digits. Choose their directions at
+random (seed 859425). This gives 154 contrasts covering
+77 values of $n$. All have two correct clean answers.
+Individual facts and the two-digit $n$ can occur in the
+previous analyses.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{S}&\multicolumn{2}{c}{O}&\multicolumn{2}{c}{Both}&\multicolumn{2}{c}{Omit}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Head & First & Exact & First & Exact & First & Exact & First & Exact\\
+\midrule
+\inputrows tables/shift_adjacent_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Left-digit reads in Qwen3.5-0.8B. Change the indicated sources for one head in block 15, or both for its complement. All 154 contrasts are eligible. First and Exact score $nd$.}
+\label{tab:adjheads}
+\end{table*}
+
+Supplying the changed value at $S$ gives 32 complete answers.
+Supplying the value at $O$ gives six. Giving both values
+yields 133, retaining all 32 with $S$ alone. The increase is
+positive for 66 inputs $n$ with eleven ties (57.8--73.4
+percentage points across 10,000 resamples of $n$).
+The first answer digit and later ones make different demands.
+With both sources excluding H1, eight first digits are right
+and three complete answers. Excluding H0 leaves all 146 first
+digits but only 63 complete answers. H0,H3, the original pair
+for a digit on the right, give two (Table~\ref{tab:adjheads}).
+
+\paragraph{Synthesizing the operator value.}
+Take the two values from a prefix ending at $O$, before the
+model sees $n$. The same-digit control preserves every answer.
+The alternative prefix again gives 133. All 133 are retained.
+Even using the prefix ending in a plus sign gives 135. Despite
+this agreement, the actual vector at $O$ is far from identical
+(Table~\ref{tab:adjacent}). We do not infer that the complete
+operator value is independent of the operation.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Change & First & Exact & Original & Raw & Retained & Error\\
+\midrule
+\inputrows tables/shift_adjacent.tex
+\bottomrule
+\end{tabular}
+\caption{Transferring a change from the left digit to the operator. Retained counts common exact hits with changing both values in the full equation. Error is the summed squared distance of the synthetic operator value from that for $d*$, divided by the summed squared change from $b*$ to $d*$, over all 72 ordered digit pairs. Raw coincides with Exact.}
+\label{tab:adjacent}
+\end{table*}
+
+Now begin the prefix with $b$ and change only one part of
+the convolution at $O$. For each recurrent layer before
+block 15, use the value projection from $d$ in place
+of the lag-one input from $b$. Continue the calculation
+at $O$. Supply this synthetic operator value to the recipient
+at block 15 together with the ordinary changed value at $S$.
+This yields 135 correct answers. Limiting the change to
+blocks 0 and 1 gives 34. Omitting them gives 133.
+The strength of the early layers therefore depends on
+the token following the digit.
+
+In Appendix~\ref{app:gradient} we rank the convolution
+channels by their effects on values of \emph{number} tokens.
+Use the ranking obtained with only zero as the units digit.
+Keeping the 512 highest-ranked channels for this test at
+the operator gives 108 hits, their complement gives 70
+and a layer-matched random set gives 32. The large
+contribution from the complement limits the precision of
+this localization across contexts.
+
+\paragraph{A prediction from a different token type.}
+Use the constants in Appendix~\ref{app:formula}, estimated
+from adjacent digits under the original demonstrations.
+At each recurrent layer before block 15 apply the same
+precomputed shift from $b$ to $d$ at the position of the
+asterisk. The shifted $O$ paired with the ordinary new $S$
+gives 105 hits. For a stronger test, use the value of $d$
+as a tens digit in the \emph{original} demonstrations at
+$S$ as well. Neither input to the edit now requires the
+modified prefix $d*$ in the current context. The pair gives
+103 hits, retaining all 28 with this $S$ alone. Reversing
+the direction of the shift leaves eleven. Applying the
+mean change between two-digit values directly at block 15,
+averaged over the ten units, gives 59.
+
+These results connect the reversal to a signal measured
+without an arithmetic operator. They also give a reason
+for caution about interpreting the location of a successful
+swap. A value taken from a symbol may already include
+information about a neighboring number.

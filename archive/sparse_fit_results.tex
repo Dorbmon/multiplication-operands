@@ -1,0 +1,68 @@
+\paragraph{Generalization of the binary masks.}
+The dense channel response yields 1,780 successes
+on the 2,164 eligible three-digit tests. To retain
+90\% of these, a mask must retain 1,602, regardless
+of the number of other cases it solves. At 16,384
+channels the starting ranking retains 1,582 and
+the two score updates retain 1,281 and 1,156
+(Table~\ref{tab:fitdetail}). The two sets overlap
+in 12,987 channels. Only 1,023 cases are solved
+by both. None of the six budgets improves on
+the original ranking in either seed on these tests.
+
+Swaps give 1,620 and 1,598 exact answers, of
+which 1,564 and 1,542 are retained successes
+(Table~\ref{tab:swapdetail}). Neither meets the
+development criterion on test. Compared with
+the initial ranking at this budget, A gains 80
+and loses 97 answers. B gains 58 and loses 97.
+Resampling recipient left operands 10,000 times
+gives central 95\% ranges of $[-2.2,0.4]$ and
+$[-2.9,-0.7]$ percentage points in exact success.
+On the alternate prefix the two masks retain
+1,618 and 1,620 of 1,833 dense successes.
+
+\paragraph{Do the two masks use similar paths?}
+We test the intersection, union, differences and
+complements of the two masks, and use A before
+a chosen layer and B from that layer on, or vice
+versa. Swaps leave 15,874 common channels.
+Their intersection gives 1,575 hits, their union
+1,650, and changing between masks at any one
+layer gives 1,591 to 1,624. Omitting the M20
+channels gives 64 and 67. Omitting only channel
+3912 of M20 leaves 1,374 and 1,357. Omitting
+only 3533 of M22 leaves 1,548 and 1,516. These
+omissions affect the response at every query.
+Tables~\ref{tab:fitpatch} and~\ref{tab:swappatch}
+include tests at all eight MLPs and on the
+unfiltered panel. The norm and attribution
+rankings, and the two searches, leave open
+whether a different method could isolate a much
+smaller set. A local response through one channel
+can coexist with poor compression of the whole
+sequence.
+
+\newcommand{\maskresult}[3]{%
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{.96}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original}&\multicolumn{6}{c}{Alternate}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+&\multicolumn{3}{c}{Three digits}&\multicolumn{3}{c}{All lengths}&\multicolumn{3}{c}{Three digits}&\multicolumn{3}{c}{All lengths}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Mask & Hit & Kept & Raw & Hit & Kept & Raw & Hit & Kept & Raw & Hit & Kept & Raw\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{#2}
+\label{tab:#3}
+\end{table*}}
+\maskresult{tables/sparse_details_fit.tex}{Free completions after updating scores. Hit counts exact answers with both endpoints clean-correct. The four denominators in order are 2,164, 3,868, 2,245 and 3,963. Kept restricts these hits to cases solved by Dense. Raw counts hits on all 2,510 three-digit or 4,304 total tests. Initial ranks by integrated attribution, A and B use the two random seeds. Set operations use 16,384 channels. Only A retains channels in A and absent from B.}{fitdetail}
+\maskresult{tables/sparse_details_swap.tex}{Free completions after checking discrete swaps on a development subsample. Denominators and controls as in Table~\ref{tab:fitdetail}.}{swapdetail}
+\maskresult{tables/sparse_patch_fit.tex}{Changing the mask within a run after score updates. A to B at $j$ takes B from M$j$ onwards. Each omission holds those channels at their synchronized reference values. The individual units are in M22, M21 and M20 respectively. Outside B is the complement of B. Denominators as in Table~\ref{tab:fitdetail}.}{fitpatch}
+\maskresult{tables/sparse_patch_swap.tex}{Changing the mask within a run after checking discrete swaps. Interventions and denominators as in Tables~\ref{tab:fitpatch} and~\ref{tab:fitdetail}.}{swappatch}

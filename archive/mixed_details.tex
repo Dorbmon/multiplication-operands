@@ -1,0 +1,191 @@
+\clearpage
+\subsection{Where do the two assignments interact?}
+\label{app:mixed}
+The large discrepancy between the additive
+and observed margins in the original prompt
+motivated two follow-ups in the final blocks
+of Qwen4. Both use the same assignments and
+prompts as Appendix~\ref{app:joint}.
+
+\paragraph{Canceling the mixed response.}
+Label the four runs $0,X,V,J$ as before.
+For any intermediate state $u$, at $E$, let
+\begin{align*}
+ u_+ &=u_X+u_V-u_0,\\
+ I(u)&=u_J-u_+ .
+\end{align*}
+Before block 38, $u_J=u_X$ and
+$u_V=u_0$, so $I(u)=0$. The change to
+the previous position's value enters only
+at the convolution at $E$. The ensuing
+mixed response may come from inside
+the recurrent layer, later writes to the
+residual, or the final mixer.
+
+In the joint run replace $u_J$ once by $u_+$
+and recompute all subsequent operations.
+Use the 4,096 convolved values after the SiLU,
+the recurrent readout before normalization
+(Core) and its gated and normalized output
+(Gated). The gated vector enters the attention
+output projection. We also make this
+intervention on the entire state after
+each of A38, M38, A39 and M39, denoted
+$r_1,\ldots,r_4$. These states include all
+four residual streams. State $r_0$ is the
+input to block 38. A39 is the final softmax
+attention. We keep all positions before $E$
+intact. A check in every run requires their
+block outputs to be identical to the original
+computation. For every baseline, X, V and
+joint intervention we verify all digit logits
+and full-vocabulary winners against the
+previous experiment.
+
+Let $D_j=I(r_j)-I(r_{j-1})$. This is the
+mixed change written at sublayer $j$, including
+any rounding at the residual addition. In a
+second test remove only this change from
+the joint state, replacing $r_{j,J}$ by
+$r_{j,J}-D_j$ and allowing later layers to
+respond. This differs from cumulative
+cancellation after the first sublayer.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\newcommand{\assignpanels}{%
+&\multicolumn{6}{c}{All 2,786}&\multicolumn{6}{c}{Neither, 818}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{Fresh}&
+\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{Fresh}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+\assignpanels
+Cut & Hit & Old & Gap & Hit & Old & Gap & Hit & Old & Gap & Hit & Old & Gap\\
+\midrule
+\inputrows tables/mixed_main.tex
+\bottomrule
+\end{tabular}
+\caption{Canceling the mixed response between the two digit assignments in Qwen4. Hit and Old count predictions of the requested and original digits. Gap is the mean logit of the requested digit minus that of the original. Add logits predicts a winner among the ten digits. Other predictions use the entire vocabulary. Both is the untouched joint assignment. The next seven rows remove all interaction up to the cut. Omit removes only the indicated $D_j$. Neither excludes any valid multiplier yielding the requested leading digit.}
+\label{tab:mixedmain}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+&&&&&\multicolumn{3}{c}{Logit units}&\multicolumn{3}{c}{Percentage points}\\
+\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+& Cut & Hit & Gain & Loss & Diff & Low & High & Diff & Low & High\\
+\midrule
+\inputrows tables/mixed_interval.tex
+\bottomrule
+\end{tabular}
+\caption{Changes from Both for the same 2,786 requests, comparing predictions of the requested first digit. Intervals resample the 58 left operands 10,000 times. O and F denote original and fresh demonstrations.}
+\label{tab:mixedinterval}
+\end{table*}
+
+\paragraph{Where is the mixed change written?}
+The four $D_j$ telescope to the mixed
+response in the last residual.
+\[
+ r_{4,J}=r_{4,+}+\sum_{j=1}^4 D_j .
+\]
+We compute this sum in float32, convert it
+back to bfloat16 and require exact recovery
+of all digit logits. For each subset $S$ of
+the four writes add just its terms to $r_{4,+}$.
+Apply the actual final gated mixer and
+unembedding. Let $h(S)$ be either the
+margin or the indicator of a hit for this
+calculation. Let $h_+$ use additive logits.
+Then
+\begin{gather*}
+ h(\{1,2,3,4\})-h_+ =
+    h(\varnothing)-h_+ + \sum_j \phi_j,\\
+ \phi_j = \mathbb{E}_{\pi}
+   [h(S_{\pi,j}\cup\{j\})-h(S_{\pi,j})],
+\end{gather*}
+where $S_{\pi,j}$ contains the writes
+preceding $j$ in order $\pi$. We average over
+all 24 orders. This is the Shapley allocation
+for the specified set function \citep{shapley1953value}. The first
+term $h(\varnothing)-h_+$ measures the gap
+between an additive final state passed through
+the original mixer and separately adding
+the logits. This term includes rounding,
+normalization, mixing, unembedding and, for
+the indicator, the vocabulary choice.
+We verify the sum for every request.
+The allocation measures downstream readout
+of recorded writes. An earlier write may
+alter subsequent writes in the live model.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lll*{7}{r}@{}}
+\toprule
+&&&&\multicolumn{3}{c}{Logit units}&\multicolumn{3}{c}{Percentage points}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& Panel & Write & RMS & Mean & Low & High & Mean & Low & High\\
+\midrule
+\inputrows tables/mixed_share.tex
+\bottomrule
+\end{tabular}
+\caption{Contributions to the excess over adding the two individual changes in logits. RMS gives the root mean square length of each $D_j$. Final gives $h(\varnothing)-h_+$. Limits resample the left operands in each panel.}
+\label{tab:mixedshare}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}*{16}{r}@{}}
+\toprule
+\multicolumn{4}{c}{Include $D_j$}&\multicolumn{6}{c}{All 2,786}&\multicolumn{6}{c}{Neither, 818}\\
+\cmidrule(lr){1-4}\cmidrule(lr){5-10}\cmidrule(lr){11-16}
+&&&&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{Fresh}&
+\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{Fresh}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+A38 & M38 & A39 & M39 & Hit & Old & Gap & Hit & Old & Gap & Hit & Old & Gap & Hit & Old & Gap\\
+\midrule
+\inputrows tables/mixed_subsets.tex
+\bottomrule
+\end{tabular}
+\caption{Every subset of the four measured changes at the final residual, with one for including a change. Unlike Table~\ref{tab:mixedmain}, all writes are already computed at the time of this intervention.}
+\label{tab:mixedsubsets}
+\end{table*}
+
+\paragraph{Results.}
+The convolved value responds to the lag
+intervention. Its own mixed response is
+dispensable here. Canceling it gains 25
+requested digits and loses four. One step
+later, canceling the mixed response in the
+recurrent readout gains 13 and loses 325.
+After gating, the losses reach 510. The
+fresh prompt yields the same ordering
+(Tables~\ref{tab:mixedmain}
+and~\ref{tab:mixedinterval}).
+These comparisons measure the consequences
+of replacing an activation. They need not
+increase monotonically with depth.
+
+Of the 2.97 logit units above the additive
+prediction, 0.91 come from A38, 1.03 from
+M39 and 1.10 from using the final readout
+on an additive state. For the fresh prompt
+the respective contributions are 0.82,
+0.82 and 1.54 out of 3.05. The same three
+terms are positive on the 818 requests with
+no possible multiplier (Tables~\ref{tab:mixedshare}
+and~\ref{tab:mixedsubsets}).
+
+The distinction between reading and
+recomputing matters most for M38. The
+allocation to its write is $-0.09$ and
+$-0.12$ logit units. Yet removing just this
+write's mixed change \emph{before} block 39
+reduces the margin by 0.55 and 0.57,
+costing 222 and 243 hits on net.

@@ -1,0 +1,121 @@
+\subsection{Tracing one changed read through 17 scalar activations}
+\label{app:short}
+Can we predict a change in the tens digit from the
+three heads in block 22, one channel of M22 and a few
+channels in M23? The single-layer tests allowed all
+other layers to respond. Here we restrict the entire
+response to the new message from $E$.
+
+\paragraph{A forward calculation.}
+Use the same comparisons as in Appendix~\ref{app:mix}.
+Take as reference the run with H7,H8 reading the new
+multiplier only after the prompt. At the tens query,
+measure the change $X$ in the block 22 attention write
+when H0,H4,H6 receive the four-valued message at $E$.
+Let $r_j$ be the residual before the MLP normalization
+in the reference at this query. For a subset $J$ of
+channels in MLP $j$, define
+\begin{align*}
+ F_{j,J}(r)&=\sum_{i\in J} w^\downarrow_i
+      g_i(r)\,u_i(r),\\
+ D_{j,J}(x)&=F_{j,J}(r_j+x)-F_{j,J}(r_j).
+\end{align*}
+Here $g$ includes the normalization and SiLU gate and
+$u$ includes normalization and the up projection.
+Use $J=\{3533\}$ in M22. For M23 take the top 16 of
+the Shape ranking, in order 1995, 2929, 1554, 1775,
+3473, 742, 552, 2378, 4083, 3441, 291, 3226, 1515,
+2930, 4185 and 3568. Suppressing $J$, compute
+\begin{align*}
+ Y&=D_{22}(X),\qquad Z(x)=D_{23}(x),\\
+ \Delta&=X+Y+Z(X+Y).
+\end{align*}
+This computation uses float32 arithmetic on recorded
+bfloat16 states and weights. Add $\Delta$ to the last
+residual of the reference, cast back to bfloat16 and
+apply the native normalization and readout. Only the
+decision for the tens token changes directly. All
+cache entries come from the reference. Subsequent
+queries use the actually generated tokens.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{.95}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original ($N=268$)}&\multicolumn{5}{c}{New ($N=270$)}&\multicolumn{5}{c}{Fresh ($N=280$)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+Change & Hit & Raw & Kept & Gain & Lost & Hit & Raw & Kept & Gain & Lost & Hit & Raw & Kept & Gain & Lost\\
+\midrule
+\inputrows tables/coord_short.tex
+\bottomrule
+\end{tabular}
+\caption{Computing the response to a read from $E$. Hit counts complete target integers with newline. Raw includes all 300 cases. Kept counts successes shared with All responses, where the model can react freely to the same four messages. Gain and Lost compare with Right alone. An unqualified $Z$ means $Z(X+Y)$. The last seven rows directly replace one activation in M22 and allow subsequent computations to respond.}
+\label{tab:short}
+\end{table*}
+
+\paragraph{Which paths matter?}
+The calculation raises the count from 73 to 193,
+gaining 121 cases and losing one. Resampling left
+operands as in Appendix~\ref{app:mix} gives a gain
+of 38.8 to 50.4 percentage points. The count reaches
+220 if the model can respond freely to $X$. Thus
+the calculation preserves 191 of these 220 successes
+and adds two. The direct path $X+Z(X)$ gives 127.
+The path through the single scalar $Y+Z(Y)$ gives
+155. In these two comparisons the input to M23
+changes. Merely deleting a term at the last
+residual, e.g., $X+Z(X+Y)$, answers a different
+question (Table~\ref{tab:short}).
+
+\paragraph{A locally linear step.}
+Holding a gate or up projection at its original
+value isolates the change from the other side of
+the product. In M22, additionally hold the RMS
+divisor fixed. With $\gamma$ the learned scale
+and $\rho$ the inverse RMS at $r_{22}$, the changed
+scalar reduces to
+\[
+ \widehat{\Delta a} =
+ g_{3533}(r_{22})\,\rho\, w^\uparrow_{3533}
+                  (\gamma\odot X).
+\]
+Its correlation with the observed change in the
+scalar is 0.990 on eligible cases, with relative
+Euclidean error 0.149. Recomputing the full scalar
+in float32 gives error 0.004. The sign of
+$\widehat{\Delta a}$ predicts the direction of the
+tens change on 256 of 268 cases, using the negative
+readout slope $-0.103$ per digit before the final RMS
+divisor. Linear 22 substitutes this approximation
+for the scalar change. Residual 22 removes it.
+Linear then gate also holds the up projections in
+M23 fixed. The latter yields 194 answers, including
+185 successes of the free response to $X$. Its
+similar total to 193 obscures changes to individual
+responses.
+
+\paragraph{Dependence on the earlier computation.}
+Removing H7, H8 or M20 only from the graph used
+to compute the message leaves 126, 168 or 144
+successes. The two heads and M20 alone at $E$ leave
+99. The later multiplier reads stay active in all
+four cases. Using the continuous estimate before
+rounding gives 193. Replacing the displacement
+with the true change in product $n(d-b)$ from the
+original point on the line gives 209. Only this
+last control supplies that number explicitly.
+
+\paragraph{Replacing an activation directly.}
+Taking channel 3533 at the tens query from an
+ordinary run of the target equation yields only two
+complete transfers on its own. Combined with the
+later right reads it gives 196. Replacing the scalar
+by its reflection about the reference activation
+reduces the count to 26. Using the scalar induced
+by the four-valued change instead of a target
+donation gives 155. In each case all later layers
+are free to react. These tests distinguish the role
+of the ordering signal from control over the whole
+answer.

@@ -1,0 +1,7702 @@
+{
+  "q35s": {
+    "original": {
+      "indices": {
+        "R": 13,
+        "E": 14,
+        "U": 16,
+        "role": 18,
+        "N": 19,
+        "P": 23
+      },
+      "base": 181,
+      "target": 179,
+      "comparison": {
+        "old": 163,
+        "new": 161,
+        "eligibility": 2,
+        "clean": {
+          "sequence": 4,
+          "correct": 1
+        },
+        "target": {
+          "sequence": 3,
+          "correct": 1
+        },
+        "all": {
+          "old": 166,
+          "new": 168,
+          "changed": 2
+        },
+        "skip_N": {
+          "old": 157,
+          "new": 158,
+          "changed": 3
+        },
+        "skip_U": {
+          "old": 166,
+          "new": 168,
+          "changed": 2
+        },
+        "just_N": {
+          "old": 0,
+          "new": 0,
+          "changed": 0
+        },
+        "just_U": {
+          "old": 0,
+          "new": 0,
+          "changed": 0
+        }
+      },
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 168
+          },
+          "clean": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 168
+          },
+          "target": {
+            "first": 199,
+            "exact": 179,
+            "reference": "all",
+            "gain": 16,
+            "loss": 5
+          },
+          "all": {
+            "first": 191,
+            "exact": 168,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 168
+          },
+          "skip_U": {
+            "first": 191,
+            "exact": 168,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 180,
+            "exact": 158,
+            "reference": "all",
+            "gain": 0,
+            "loss": 10
+          },
+          "skip_E": {
+            "first": 191,
+            "exact": 168,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 190,
+            "exact": 167,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 4,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 168
+          },
+          "neither": {
+            "first": 180,
+            "exact": 158,
+            "reference": "all",
+            "gain": 0,
+            "loss": 10
+          },
+          "just_U": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 168
+          },
+          "just_N": {
+            "first": 4,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 168
+          }
+        },
+        "omit": {
+          "gain": 10,
+          "loss": 0,
+          "both": 158,
+          "n": 200,
+          "left": 50,
+          "pp": 5.0,
+          "low": 2.5,
+          "high": 8.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 161,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 150
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 150
+          },
+          "target": {
+            "first": 161,
+            "exact": 161,
+            "reference": "all",
+            "gain": 11,
+            "loss": 0
+          },
+          "all": {
+            "first": 158,
+            "exact": 150,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 150
+          },
+          "skip_U": {
+            "first": 158,
+            "exact": 150,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 150,
+            "exact": 143,
+            "reference": "all",
+            "gain": 0,
+            "loss": 7
+          },
+          "skip_E": {
+            "first": 158,
+            "exact": 150,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 157,
+            "exact": 149,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 3,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 150
+          },
+          "neither": {
+            "first": 150,
+            "exact": 143,
+            "reference": "all",
+            "gain": 0,
+            "loss": 7
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 150
+          },
+          "just_N": {
+            "first": 3,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 150
+          }
+        },
+        "omit": {
+          "gain": 7,
+          "loss": 0,
+          "both": 143,
+          "n": 161,
+          "left": 50,
+          "pp": 4.3478260869565215,
+          "low": 1.8072289156626506,
+          "high": 7.361963190184049
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 161,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 96,
+        "left": 42,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 90
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 90
+          },
+          "target": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 6,
+            "loss": 0
+          },
+          "all": {
+            "first": 95,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 90
+          },
+          "skip_U": {
+            "first": 95,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 89,
+            "exact": 85,
+            "reference": "all",
+            "gain": 0,
+            "loss": 5
+          },
+          "skip_E": {
+            "first": 95,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 95,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 90
+          },
+          "neither": {
+            "first": 89,
+            "exact": 85,
+            "reference": "all",
+            "gain": 0,
+            "loss": 5
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 90
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 90
+          }
+        },
+        "omit": {
+          "gain": 5,
+          "loss": 0,
+          "both": 85,
+          "n": 96,
+          "left": 42,
+          "pp": 5.208333333333333,
+          "low": 1.1494252873563218,
+          "high": 9.615384615384615
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 96,
+          "left": 42,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "before": {
+      "indices": {
+        "R": 16,
+        "E": 17,
+        "U": 19,
+        "role": 21,
+        "N": 22,
+        "P": 26
+      },
+      "base": 137,
+      "target": 144,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 5,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 121
+          },
+          "clean": {
+            "first": 5,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 121
+          },
+          "target": {
+            "first": 182,
+            "exact": 144,
+            "reference": "all",
+            "gain": 32,
+            "loss": 9
+          },
+          "all": {
+            "first": 168,
+            "exact": 121,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 5,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 121
+          },
+          "skip_U": {
+            "first": 171,
+            "exact": 123,
+            "reference": "all",
+            "gain": 3,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 128,
+            "exact": 94,
+            "reference": "all",
+            "gain": 1,
+            "loss": 28
+          },
+          "skip_E": {
+            "first": 169,
+            "exact": 122,
+            "reference": "all",
+            "gain": 2,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 170,
+            "exact": 124,
+            "reference": "all",
+            "gain": 3,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 54,
+            "exact": 19,
+            "reference": "all",
+            "gain": 2,
+            "loss": 104
+          },
+          "neither": {
+            "first": 127,
+            "exact": 90,
+            "reference": "all",
+            "gain": 1,
+            "loss": 32
+          },
+          "just_U": {
+            "first": 5,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 121
+          },
+          "just_N": {
+            "first": 39,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 120
+          }
+        },
+        "omit": {
+          "gain": 30,
+          "loss": 1,
+          "both": 93,
+          "n": 200,
+          "left": 50,
+          "pp": 14.5,
+          "low": 10.0,
+          "high": 19.5
+        },
+        "obey": {
+          "gain": 1,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.5,
+          "low": 0.0,
+          "high": 1.5
+        }
+      },
+      "eligible": {
+        "n": 101,
+        "left": 44,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "target": {
+            "first": 101,
+            "exact": 101,
+            "reference": "all",
+            "gain": 22,
+            "loss": 0
+          },
+          "all": {
+            "first": 88,
+            "exact": 79,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "skip_U": {
+            "first": 90,
+            "exact": 81,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 67,
+            "exact": 61,
+            "reference": "all",
+            "gain": 0,
+            "loss": 18
+          },
+          "skip_E": {
+            "first": 89,
+            "exact": 81,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 90,
+            "exact": 81,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 23,
+            "exact": 9,
+            "reference": "all",
+            "gain": 0,
+            "loss": 70
+          },
+          "neither": {
+            "first": 66,
+            "exact": 58,
+            "reference": "all",
+            "gain": 1,
+            "loss": 22
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "just_N": {
+            "first": 16,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          }
+        },
+        "omit": {
+          "gain": 20,
+          "loss": 0,
+          "both": 61,
+          "n": 101,
+          "left": 44,
+          "pp": 19.801980198019802,
+          "low": 12.745098039215685,
+          "high": 26.923076923076923
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 101,
+          "left": 44,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 96,
+        "left": 42,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "target": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 21,
+            "loss": 0
+          },
+          "all": {
+            "first": 84,
+            "exact": 75,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "skip_U": {
+            "first": 86,
+            "exact": 77,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 65,
+            "exact": 59,
+            "reference": "all",
+            "gain": 0,
+            "loss": 16
+          },
+          "skip_E": {
+            "first": 85,
+            "exact": 77,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 86,
+            "exact": 77,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 21,
+            "exact": 8,
+            "reference": "all",
+            "gain": 0,
+            "loss": 67
+          },
+          "neither": {
+            "first": 64,
+            "exact": 56,
+            "reference": "all",
+            "gain": 1,
+            "loss": 20
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "just_N": {
+            "first": 14,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          }
+        },
+        "omit": {
+          "gain": 18,
+          "loss": 0,
+          "both": 59,
+          "n": 96,
+          "left": 42,
+          "pp": 18.75,
+          "low": 11.827956989247312,
+          "high": 25.806451612903224
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 96,
+          "left": 42,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "after": {
+      "indices": {
+        "R": 13,
+        "E": 14,
+        "U": 19,
+        "role": 21,
+        "N": 22,
+        "P": 26
+      },
+      "base": 165,
+      "target": 165,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 144
+          },
+          "clean": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 144
+          },
+          "target": {
+            "first": 195,
+            "exact": 165,
+            "reference": "all",
+            "gain": 29,
+            "loss": 8
+          },
+          "all": {
+            "first": 182,
+            "exact": 144,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 144
+          },
+          "skip_U": {
+            "first": 183,
+            "exact": 145,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 159,
+            "exact": 129,
+            "reference": "all",
+            "gain": 1,
+            "loss": 16
+          },
+          "skip_E": {
+            "first": 184,
+            "exact": 146,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 182,
+            "exact": 144,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 9,
+            "exact": 4,
+            "reference": "all",
+            "gain": 0,
+            "loss": 140
+          },
+          "neither": {
+            "first": 159,
+            "exact": 130,
+            "reference": "all",
+            "gain": 1,
+            "loss": 15
+          },
+          "just_U": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 144
+          },
+          "just_N": {
+            "first": 9,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 144
+          }
+        },
+        "omit": {
+          "gain": 17,
+          "loss": 1,
+          "both": 128,
+          "n": 200,
+          "left": 50,
+          "pp": 8.0,
+          "low": 4.0,
+          "high": 12.5
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 139,
+        "left": 48,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 117
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 117
+          },
+          "target": {
+            "first": 139,
+            "exact": 139,
+            "reference": "all",
+            "gain": 22,
+            "loss": 0
+          },
+          "all": {
+            "first": 133,
+            "exact": 117,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 117
+          },
+          "skip_U": {
+            "first": 134,
+            "exact": 118,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 114,
+            "exact": 103,
+            "reference": "all",
+            "gain": 0,
+            "loss": 14
+          },
+          "skip_E": {
+            "first": 135,
+            "exact": 119,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 133,
+            "exact": 117,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 5,
+            "exact": 3,
+            "reference": "all",
+            "gain": 0,
+            "loss": 114
+          },
+          "neither": {
+            "first": 115,
+            "exact": 104,
+            "reference": "all",
+            "gain": 0,
+            "loss": 13
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 117
+          },
+          "just_N": {
+            "first": 6,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 117
+          }
+        },
+        "omit": {
+          "gain": 15,
+          "loss": 0,
+          "both": 103,
+          "n": 139,
+          "left": 48,
+          "pp": 10.79136690647482,
+          "low": 5.925925925925926,
+          "high": 15.827338129496402
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 139,
+          "left": 48,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 96,
+        "left": 42,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 83
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 83
+          },
+          "target": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 13,
+            "loss": 0
+          },
+          "all": {
+            "first": 91,
+            "exact": 83,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 83
+          },
+          "skip_U": {
+            "first": 92,
+            "exact": 84,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 78,
+            "exact": 73,
+            "reference": "all",
+            "gain": 0,
+            "loss": 10
+          },
+          "skip_E": {
+            "first": 93,
+            "exact": 85,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 91,
+            "exact": 83,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 2,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 82
+          },
+          "neither": {
+            "first": 79,
+            "exact": 74,
+            "reference": "all",
+            "gain": 0,
+            "loss": 9
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 83
+          },
+          "just_N": {
+            "first": 3,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 83
+          }
+        },
+        "omit": {
+          "gain": 11,
+          "loss": 0,
+          "both": 73,
+          "n": 96,
+          "left": 42,
+          "pp": 11.458333333333334,
+          "low": 5.049242424242425,
+          "high": 18.367346938775512
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 96,
+          "left": 42,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    }
+  },
+  "q35m": {
+    "original": {
+      "indices": {
+        "R": 13,
+        "E": 14,
+        "U": 16,
+        "role": 18,
+        "N": 19,
+        "P": 23
+      },
+      "base": 200,
+      "target": 200,
+      "comparison": {
+        "old": 200,
+        "new": 200,
+        "eligibility": 0,
+        "clean": {
+          "sequence": 0,
+          "correct": 0
+        },
+        "target": {
+          "sequence": 0,
+          "correct": 0
+        },
+        "all": {
+          "old": 126,
+          "new": 127,
+          "changed": 1
+        },
+        "skip_N": {
+          "old": 55,
+          "new": 54,
+          "changed": 3
+        },
+        "skip_U": {
+          "old": 126,
+          "new": 126,
+          "changed": 0
+        },
+        "just_N": {
+          "old": 0,
+          "new": 0,
+          "changed": 0
+        },
+        "just_U": {
+          "old": 0,
+          "new": 0,
+          "changed": 0
+        }
+      },
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 73,
+            "loss": 0
+          },
+          "all": {
+            "first": 166,
+            "exact": 127,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "skip_U": {
+            "first": 166,
+            "exact": 126,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 70,
+            "exact": 54,
+            "reference": "all",
+            "gain": 0,
+            "loss": 73
+          },
+          "skip_E": {
+            "first": 166,
+            "exact": 128,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 166,
+            "exact": 127,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "neither": {
+            "first": 68,
+            "exact": 52,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          }
+        },
+        "omit": {
+          "gain": 72,
+          "loss": 0,
+          "both": 54,
+          "n": 200,
+          "left": 50,
+          "pp": 36.0,
+          "low": 29.0,
+          "high": 43.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 73,
+            "loss": 0
+          },
+          "all": {
+            "first": 166,
+            "exact": 127,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "skip_U": {
+            "first": 166,
+            "exact": 126,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 70,
+            "exact": 54,
+            "reference": "all",
+            "gain": 0,
+            "loss": 73
+          },
+          "skip_E": {
+            "first": 166,
+            "exact": 128,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 166,
+            "exact": 127,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "neither": {
+            "first": 68,
+            "exact": 52,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          }
+        },
+        "omit": {
+          "gain": 72,
+          "loss": 0,
+          "both": 54,
+          "n": 200,
+          "left": 50,
+          "pp": 36.0,
+          "low": 29.0,
+          "high": 43.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 199,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "target": {
+            "first": 199,
+            "exact": 199,
+            "reference": "all",
+            "gain": 72,
+            "loss": 0
+          },
+          "all": {
+            "first": 166,
+            "exact": 127,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "skip_U": {
+            "first": 166,
+            "exact": 126,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 70,
+            "exact": 54,
+            "reference": "all",
+            "gain": 0,
+            "loss": 73
+          },
+          "skip_E": {
+            "first": 166,
+            "exact": 128,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 166,
+            "exact": 127,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "neither": {
+            "first": 68,
+            "exact": 52,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 127
+          }
+        },
+        "omit": {
+          "gain": 72,
+          "loss": 0,
+          "both": 54,
+          "n": 199,
+          "left": 50,
+          "pp": 36.18090452261306,
+          "low": 29.14572864321608,
+          "high": 43.21608040201005
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 199,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "before": {
+      "indices": {
+        "R": 16,
+        "E": 17,
+        "U": 19,
+        "role": 21,
+        "N": 22,
+        "P": 26
+      },
+      "base": 200,
+      "target": 199,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 200,
+            "exact": 199,
+            "reference": "all",
+            "gain": 101,
+            "loss": 0
+          },
+          "all": {
+            "first": 144,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 143,
+            "exact": 97,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 19,
+            "exact": 11,
+            "reference": "all",
+            "gain": 0,
+            "loss": 87
+          },
+          "skip_E": {
+            "first": 144,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 143,
+            "exact": 96,
+            "reference": "all",
+            "gain": 0,
+            "loss": 2
+          },
+          "skip_P": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "neither": {
+            "first": 18,
+            "exact": 10,
+            "reference": "all",
+            "gain": 0,
+            "loss": 88
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 86,
+          "loss": 0,
+          "both": 11,
+          "n": 200,
+          "left": 50,
+          "pp": 43.0,
+          "low": 35.0,
+          "high": 51.5
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 199,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 199,
+            "exact": 199,
+            "reference": "all",
+            "gain": 101,
+            "loss": 0
+          },
+          "all": {
+            "first": 144,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 143,
+            "exact": 97,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 19,
+            "exact": 11,
+            "reference": "all",
+            "gain": 0,
+            "loss": 87
+          },
+          "skip_E": {
+            "first": 144,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 143,
+            "exact": 96,
+            "reference": "all",
+            "gain": 0,
+            "loss": 2
+          },
+          "skip_P": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "neither": {
+            "first": 18,
+            "exact": 10,
+            "reference": "all",
+            "gain": 0,
+            "loss": 88
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 86,
+          "loss": 0,
+          "both": 11,
+          "n": 199,
+          "left": 50,
+          "pp": 43.21608040201005,
+          "low": 35.0,
+          "high": 51.515151515151516
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 199,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 199,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 199,
+            "exact": 199,
+            "reference": "all",
+            "gain": 101,
+            "loss": 0
+          },
+          "all": {
+            "first": 144,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 143,
+            "exact": 97,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 19,
+            "exact": 11,
+            "reference": "all",
+            "gain": 0,
+            "loss": 87
+          },
+          "skip_E": {
+            "first": 144,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "skip_role": {
+            "first": 143,
+            "exact": 96,
+            "reference": "all",
+            "gain": 0,
+            "loss": 2
+          },
+          "skip_P": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "neither": {
+            "first": 18,
+            "exact": 10,
+            "reference": "all",
+            "gain": 0,
+            "loss": 88
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 86,
+          "loss": 0,
+          "both": 11,
+          "n": 199,
+          "left": 50,
+          "pp": 43.21608040201005,
+          "low": 35.0,
+          "high": 51.515151515151516
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 199,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "after": {
+      "indices": {
+        "R": 13,
+        "E": 14,
+        "U": 19,
+        "role": 21,
+        "N": 22,
+        "P": 26
+      },
+      "base": 200,
+      "target": 200,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 75,
+            "loss": 0
+          },
+          "all": {
+            "first": 163,
+            "exact": 125,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "skip_U": {
+            "first": 163,
+            "exact": 124,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 62,
+            "exact": 48,
+            "reference": "all",
+            "gain": 1,
+            "loss": 78
+          },
+          "skip_E": {
+            "first": 163,
+            "exact": 124,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 163,
+            "exact": 126,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 124
+          },
+          "neither": {
+            "first": 52,
+            "exact": 37,
+            "reference": "all",
+            "gain": 0,
+            "loss": 88
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "just_N": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          }
+        },
+        "omit": {
+          "gain": 78,
+          "loss": 2,
+          "both": 46,
+          "n": 200,
+          "left": 50,
+          "pp": 38.0,
+          "low": 30.5,
+          "high": 45.5
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 75,
+            "loss": 0
+          },
+          "all": {
+            "first": 163,
+            "exact": 125,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "skip_U": {
+            "first": 163,
+            "exact": 124,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 62,
+            "exact": 48,
+            "reference": "all",
+            "gain": 1,
+            "loss": 78
+          },
+          "skip_E": {
+            "first": 163,
+            "exact": 124,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 163,
+            "exact": 126,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 124
+          },
+          "neither": {
+            "first": 52,
+            "exact": 37,
+            "reference": "all",
+            "gain": 0,
+            "loss": 88
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "just_N": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          }
+        },
+        "omit": {
+          "gain": 78,
+          "loss": 2,
+          "both": 46,
+          "n": 200,
+          "left": 50,
+          "pp": 38.0,
+          "low": 30.5,
+          "high": 45.5
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 199,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "target": {
+            "first": 199,
+            "exact": 199,
+            "reference": "all",
+            "gain": 74,
+            "loss": 0
+          },
+          "all": {
+            "first": 163,
+            "exact": 125,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "skip_U": {
+            "first": 163,
+            "exact": 124,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 62,
+            "exact": 48,
+            "reference": "all",
+            "gain": 1,
+            "loss": 78
+          },
+          "skip_E": {
+            "first": 163,
+            "exact": 124,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 163,
+            "exact": 126,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 124
+          },
+          "neither": {
+            "first": 52,
+            "exact": 37,
+            "reference": "all",
+            "gain": 0,
+            "loss": 88
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          },
+          "just_N": {
+            "first": 1,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 125
+          }
+        },
+        "omit": {
+          "gain": 78,
+          "loss": 2,
+          "both": 46,
+          "n": 199,
+          "left": 50,
+          "pp": 38.19095477386934,
+          "low": 30.65326633165829,
+          "high": 45.95959595959596
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 199,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    }
+  },
+  "g4": {
+    "original": {
+      "indices": {
+        "R": 14,
+        "E": 15,
+        "U": 17,
+        "role": 19,
+        "N": 20,
+        "P": 24
+      },
+      "base": 200,
+      "target": 200,
+      "comparison": {
+        "old": 200,
+        "new": 200,
+        "eligibility": 0,
+        "clean": {
+          "sequence": 0,
+          "correct": 0
+        },
+        "target": {
+          "sequence": 0,
+          "correct": 0
+        },
+        "all": {
+          "old": 97,
+          "new": 98,
+          "changed": 1
+        },
+        "skip_N": {
+          "old": 40,
+          "new": 37,
+          "changed": 3
+        },
+        "skip_U": {
+          "old": 97,
+          "new": 100,
+          "changed": 3
+        },
+        "just_N": {
+          "old": 0,
+          "new": 0,
+          "changed": 0
+        },
+        "just_U": {
+          "old": 0,
+          "new": 0,
+          "changed": 0
+        }
+      },
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 102,
+            "loss": 0
+          },
+          "all": {
+            "first": 100,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 102,
+            "exact": 100,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 37,
+            "exact": 37,
+            "reference": "all",
+            "gain": 0,
+            "loss": 61
+          },
+          "skip_E": {
+            "first": 89,
+            "exact": 88,
+            "reference": "all",
+            "gain": 0,
+            "loss": 10
+          },
+          "skip_role": {
+            "first": 69,
+            "exact": 67,
+            "reference": "all",
+            "gain": 0,
+            "loss": 31
+          },
+          "skip_P": {
+            "first": 84,
+            "exact": 83,
+            "reference": "all",
+            "gain": 0,
+            "loss": 15
+          },
+          "neither": {
+            "first": 32,
+            "exact": 32,
+            "reference": "all",
+            "gain": 0,
+            "loss": 66
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 63,
+          "loss": 0,
+          "both": 37,
+          "n": 200,
+          "left": 50,
+          "pp": 31.5,
+          "low": 24.0,
+          "high": 39.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 102,
+            "loss": 0
+          },
+          "all": {
+            "first": 100,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 102,
+            "exact": 100,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 37,
+            "exact": 37,
+            "reference": "all",
+            "gain": 0,
+            "loss": 61
+          },
+          "skip_E": {
+            "first": 89,
+            "exact": 88,
+            "reference": "all",
+            "gain": 0,
+            "loss": 10
+          },
+          "skip_role": {
+            "first": 69,
+            "exact": 67,
+            "reference": "all",
+            "gain": 0,
+            "loss": 31
+          },
+          "skip_P": {
+            "first": 84,
+            "exact": 83,
+            "reference": "all",
+            "gain": 0,
+            "loss": 15
+          },
+          "neither": {
+            "first": 32,
+            "exact": 32,
+            "reference": "all",
+            "gain": 0,
+            "loss": 66
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 63,
+          "loss": 0,
+          "both": 37,
+          "n": 200,
+          "left": 50,
+          "pp": 31.5,
+          "low": 24.0,
+          "high": 39.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 102,
+            "loss": 0
+          },
+          "all": {
+            "first": 100,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 102,
+            "exact": 100,
+            "reference": "all",
+            "gain": 2,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 37,
+            "exact": 37,
+            "reference": "all",
+            "gain": 0,
+            "loss": 61
+          },
+          "skip_E": {
+            "first": 89,
+            "exact": 88,
+            "reference": "all",
+            "gain": 0,
+            "loss": 10
+          },
+          "skip_role": {
+            "first": 69,
+            "exact": 67,
+            "reference": "all",
+            "gain": 0,
+            "loss": 31
+          },
+          "skip_P": {
+            "first": 84,
+            "exact": 83,
+            "reference": "all",
+            "gain": 0,
+            "loss": 15
+          },
+          "neither": {
+            "first": 32,
+            "exact": 32,
+            "reference": "all",
+            "gain": 0,
+            "loss": 66
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 63,
+          "loss": 0,
+          "both": 37,
+          "n": 200,
+          "left": 50,
+          "pp": 31.5,
+          "low": 24.0,
+          "high": 39.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "before": {
+      "indices": {
+        "R": 17,
+        "E": 18,
+        "U": 20,
+        "role": 22,
+        "N": 23,
+        "P": 27
+      },
+      "base": 200,
+      "target": 200,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 121,
+            "loss": 0
+          },
+          "all": {
+            "first": 82,
+            "exact": 79,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "skip_U": {
+            "first": 81,
+            "exact": 78,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 57
+          },
+          "skip_E": {
+            "first": 73,
+            "exact": 71,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_role": {
+            "first": 81,
+            "exact": 78,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 63,
+            "exact": 62,
+            "reference": "all",
+            "gain": 0,
+            "loss": 17
+          },
+          "neither": {
+            "first": 4,
+            "exact": 4,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          }
+        },
+        "omit": {
+          "gain": 56,
+          "loss": 0,
+          "both": 22,
+          "n": 200,
+          "left": 50,
+          "pp": 28.0,
+          "low": 20.5,
+          "high": 36.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 121,
+            "loss": 0
+          },
+          "all": {
+            "first": 82,
+            "exact": 79,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "skip_U": {
+            "first": 81,
+            "exact": 78,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 57
+          },
+          "skip_E": {
+            "first": 73,
+            "exact": 71,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_role": {
+            "first": 81,
+            "exact": 78,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 63,
+            "exact": 62,
+            "reference": "all",
+            "gain": 0,
+            "loss": 17
+          },
+          "neither": {
+            "first": 4,
+            "exact": 4,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          }
+        },
+        "omit": {
+          "gain": 56,
+          "loss": 0,
+          "both": 22,
+          "n": 200,
+          "left": 50,
+          "pp": 28.0,
+          "low": 20.5,
+          "high": 36.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 121,
+            "loss": 0
+          },
+          "all": {
+            "first": 82,
+            "exact": 79,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "skip_U": {
+            "first": 81,
+            "exact": 78,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_N": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 57
+          },
+          "skip_E": {
+            "first": 73,
+            "exact": 71,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_role": {
+            "first": 81,
+            "exact": 78,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 63,
+            "exact": 62,
+            "reference": "all",
+            "gain": 0,
+            "loss": 17
+          },
+          "neither": {
+            "first": 4,
+            "exact": 4,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 79
+          }
+        },
+        "omit": {
+          "gain": 56,
+          "loss": 0,
+          "both": 22,
+          "n": 200,
+          "left": 50,
+          "pp": 28.0,
+          "low": 20.5,
+          "high": 36.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "after": {
+      "indices": {
+        "R": 14,
+        "E": 15,
+        "U": 20,
+        "role": 22,
+        "N": 23,
+        "P": 27
+      },
+      "base": 200,
+      "target": 200,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 102,
+            "loss": 0
+          },
+          "all": {
+            "first": 100,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 101,
+            "exact": 99,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 42,
+            "exact": 42,
+            "reference": "all",
+            "gain": 0,
+            "loss": 56
+          },
+          "skip_E": {
+            "first": 91,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_role": {
+            "first": 91,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_P": {
+            "first": 88,
+            "exact": 87,
+            "reference": "all",
+            "gain": 0,
+            "loss": 11
+          },
+          "neither": {
+            "first": 42,
+            "exact": 42,
+            "reference": "all",
+            "gain": 0,
+            "loss": 56
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 57,
+          "loss": 0,
+          "both": 42,
+          "n": 200,
+          "left": 50,
+          "pp": 28.5,
+          "low": 21.0,
+          "high": 36.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 102,
+            "loss": 0
+          },
+          "all": {
+            "first": 100,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 101,
+            "exact": 99,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 42,
+            "exact": 42,
+            "reference": "all",
+            "gain": 0,
+            "loss": 56
+          },
+          "skip_E": {
+            "first": 91,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_role": {
+            "first": 91,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_P": {
+            "first": 88,
+            "exact": 87,
+            "reference": "all",
+            "gain": 0,
+            "loss": 11
+          },
+          "neither": {
+            "first": 42,
+            "exact": 42,
+            "reference": "all",
+            "gain": 0,
+            "loss": 56
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 57,
+          "loss": 0,
+          "both": 42,
+          "n": 200,
+          "left": 50,
+          "pp": 28.5,
+          "low": 21.0,
+          "high": 36.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "common": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 102,
+            "loss": 0
+          },
+          "all": {
+            "first": 100,
+            "exact": 98,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "skip_U": {
+            "first": 101,
+            "exact": 99,
+            "reference": "all",
+            "gain": 1,
+            "loss": 0
+          },
+          "skip_N": {
+            "first": 42,
+            "exact": 42,
+            "reference": "all",
+            "gain": 0,
+            "loss": 56
+          },
+          "skip_E": {
+            "first": 91,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_role": {
+            "first": 91,
+            "exact": 90,
+            "reference": "all",
+            "gain": 0,
+            "loss": 8
+          },
+          "skip_P": {
+            "first": 88,
+            "exact": 87,
+            "reference": "all",
+            "gain": 0,
+            "loss": 11
+          },
+          "neither": {
+            "first": 42,
+            "exact": 42,
+            "reference": "all",
+            "gain": 0,
+            "loss": 56
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          },
+          "just_N": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 98
+          }
+        },
+        "omit": {
+          "gain": 57,
+          "loss": 0,
+          "both": 42,
+          "n": 200,
+          "left": 50,
+          "pp": 28.5,
+          "low": 21.0,
+          "high": 36.0
+        },
+        "obey": {
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    }
+  },
+  "q4": {
+    "original": {
+      "indices": {
+        "R": 26,
+        "E": 27,
+        "U": 29,
+        "role": 31,
+        "N": 32,
+        "P": 34
+      },
+      "router": {
+        "plain": {
+          "E": {
+            "63": {
+              "active": 196,
+              "weight": 0.2103662109375
+            },
+            "86": {
+              "active": 138,
+              "weight": 0.06614990234375
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.16510009765625
+            }
+          },
+          "U": {
+            "63": {
+              "active": 42,
+              "weight": 0.0378076171875
+            },
+            "86": {
+              "active": 26,
+              "weight": 0.01677734375
+            },
+            "135": {
+              "active": 44,
+              "weight": 0.032998046875
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.2022119140625
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.14304443359375
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1747412109375
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.17318603515625
+            },
+            "86": {
+              "active": 198,
+              "weight": 0.12860107421875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.171923828125
+            }
+          }
+        },
+        "all": {
+          "E": {
+            "63": {
+              "active": 196,
+              "weight": 0.21117919921875
+            },
+            "86": {
+              "active": 135,
+              "weight": 0.06431884765625
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.169599609375
+            }
+          },
+          "U": {
+            "63": {
+              "active": 42,
+              "weight": 0.037568359375
+            },
+            "86": {
+              "active": 25,
+              "weight": 0.01583740234375
+            },
+            "135": {
+              "active": 42,
+              "weight": 0.03136474609375
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.2063232421875
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.14132080078125
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.176123046875
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.17661376953125
+            },
+            "86": {
+              "active": 198,
+              "weight": 0.1246240234375
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.17662109375
+            }
+          }
+        },
+        "two": {
+          "E": {
+            "63": {
+              "active": 196,
+              "weight": 0.211650390625
+            },
+            "86": {
+              "active": 150,
+              "weight": 0.06964111328125
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.17421875
+            }
+          },
+          "U": {
+            "63": {
+              "active": 42,
+              "weight": 0.03727294921875
+            },
+            "86": {
+              "active": 24,
+              "weight": 0.01591064453125
+            },
+            "135": {
+              "active": 43,
+              "weight": 0.03145263671875
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.206533203125
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.14377197265625
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1744580078125
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.1779833984375
+            },
+            "86": {
+              "active": 198,
+              "weight": 0.12537109375
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1778076171875
+            }
+          }
+        },
+        "two_skip": {
+          "E": {
+            "63": {
+              "active": 196,
+              "weight": 0.211650390625
+            },
+            "86": {
+              "active": 150,
+              "weight": 0.06964111328125
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.17421875
+            }
+          },
+          "U": {
+            "63": {
+              "active": 42,
+              "weight": 0.03727294921875
+            },
+            "86": {
+              "active": 24,
+              "weight": 0.01591064453125
+            },
+            "135": {
+              "active": 43,
+              "weight": 0.03145263671875
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.2028662109375
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.14080810546875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1787939453125
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.17754638671875
+            },
+            "86": {
+              "active": 198,
+              "weight": 0.12498046875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.179716796875
+            }
+          }
+        }
+      },
+      "base": 200,
+      "target": 200,
+      "comparison": {
+        "old": 200,
+        "new": 200,
+        "eligibility": 0,
+        "clean": {
+          "sequence": 0,
+          "correct": 0
+        },
+        "target": {
+          "sequence": 0,
+          "correct": 0
+        },
+        "all": {
+          "old": 111,
+          "new": 103,
+          "changed": 24
+        },
+        "skip_N": {
+          "old": 2,
+          "new": 1,
+          "changed": 1
+        },
+        "skip_U": {
+          "old": 98,
+          "new": 89,
+          "changed": 23
+        },
+        "just_N": {
+          "old": 49,
+          "new": 28,
+          "changed": 35
+        },
+        "just_U": {
+          "old": 0,
+          "new": 0,
+          "changed": 0
+        },
+        "two_all": {
+          "old": 163,
+          "new": 163,
+          "changed": 6
+        },
+        "four": {
+          "old": 109,
+          "new": 99,
+          "changed": 22
+        }
+      },
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 97,
+            "loss": 0
+          },
+          "all": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "skip_U": {
+            "first": 89,
+            "exact": 89,
+            "reference": "all",
+            "gain": 1,
+            "loss": 15
+          },
+          "skip_N": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 102
+          },
+          "skip_E": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 100,
+            "exact": 100,
+            "reference": "all",
+            "gain": 0,
+            "loss": 3
+          },
+          "neither": {
+            "first": 2,
+            "exact": 2,
+            "reference": "all",
+            "gain": 0,
+            "loss": 101
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "just_N": {
+            "first": 34,
+            "exact": 28,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "four": {
+            "first": 99,
+            "exact": 99,
+            "reference": "all",
+            "gain": 1,
+            "loss": 5
+          },
+          "two": {
+            "first": 161,
+            "exact": 161,
+            "reference": "all",
+            "gain": 58,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 39,
+            "exact": 39,
+            "reference": "two",
+            "gain": 0,
+            "loss": 122
+          },
+          "two_only": {
+            "first": 143,
+            "exact": 137,
+            "reference": "two",
+            "gain": 0,
+            "loss": 24
+          },
+          "two_all": {
+            "first": 163,
+            "exact": 163,
+            "reference": "all",
+            "gain": 60,
+            "loss": 0
+          },
+          "second": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "all_N": {
+            "first": 6,
+            "exact": 6,
+            "reference": "all",
+            "gain": 0,
+            "loss": 97
+          },
+          "all_rest": {
+            "first": 44,
+            "exact": 44,
+            "reference": "all",
+            "gain": 0,
+            "loss": 59
+          },
+          "two_135": {
+            "first": 3,
+            "exact": 3,
+            "reference": "two",
+            "gain": 0,
+            "loss": 158
+          },
+          "two_N": {
+            "first": 82,
+            "exact": 82,
+            "reference": "two",
+            "gain": 0,
+            "loss": 79
+          },
+          "two_rest": {
+            "first": 106,
+            "exact": 106,
+            "reference": "two",
+            "gain": 0,
+            "loss": 55
+          },
+          "at_E": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_U": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 159,
+            "exact": 159,
+            "reference": "two",
+            "gain": 0,
+            "loss": 2
+          },
+          "at_63": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_86": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 161
+          },
+          "mlp_N": {
+            "first": 74,
+            "exact": 74,
+            "reference": "two",
+            "gain": 0,
+            "loss": 87
+          },
+          "mlp_rest": {
+            "first": 103,
+            "exact": 103,
+            "reference": "two",
+            "gain": 0,
+            "loss": 58
+          },
+          "lose": {
+            "first": 95,
+            "exact": 95,
+            "reference": "two",
+            "gain": 0,
+            "loss": 66
+          },
+          "save": {
+            "first": 152,
+            "exact": 151,
+            "reference": "two_skip",
+            "gain": 112,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 87,
+            "exact": 87,
+            "reference": "two",
+            "gain": 0,
+            "loss": 74
+          },
+          "save_mlp": {
+            "first": 153,
+            "exact": 153,
+            "reference": "two_skip",
+            "gain": 114,
+            "loss": 0
+          },
+          "sham": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 28,
+            "exact": 8,
+            "reference": "plain",
+            "gain": 8,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 35,
+            "exact": 21,
+            "reference": "plain",
+            "gain": 21,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 88,
+          "loss": 0,
+          "both": 1,
+          "n": 200,
+          "left": 50,
+          "pp": 44.0,
+          "low": 35.5,
+          "high": 52.5
+        },
+        "obey": {
+          "gain": 28,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 14.0,
+          "low": 8.5,
+          "high": 20.0
+        },
+        "two-two_N": {
+          "gain": 79,
+          "loss": 0,
+          "both": 82,
+          "n": 200,
+          "left": 50,
+          "pp": 39.5,
+          "low": 31.0,
+          "high": 47.5
+        },
+        "two-two_skip": {
+          "gain": 122,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 61.0,
+          "low": 52.5,
+          "high": 69.0
+        },
+        "two-lose": {
+          "gain": 66,
+          "loss": 0,
+          "both": 95,
+          "n": 200,
+          "left": 50,
+          "pp": 33.0,
+          "low": 25.0,
+          "high": 41.0
+        },
+        "save-two_skip": {
+          "gain": 112,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 56.0,
+          "low": 48.5,
+          "high": 63.5
+        },
+        "two-lose_mlp": {
+          "gain": 74,
+          "loss": 0,
+          "both": 87,
+          "n": 200,
+          "left": 50,
+          "pp": 37.0,
+          "low": 28.5,
+          "high": 45.0
+        },
+        "save_mlp-two_skip": {
+          "gain": 114,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 57.0,
+          "low": 49.0,
+          "high": 64.5
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 97,
+            "loss": 0
+          },
+          "all": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "skip_U": {
+            "first": 89,
+            "exact": 89,
+            "reference": "all",
+            "gain": 1,
+            "loss": 15
+          },
+          "skip_N": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 102
+          },
+          "skip_E": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 100,
+            "exact": 100,
+            "reference": "all",
+            "gain": 0,
+            "loss": 3
+          },
+          "neither": {
+            "first": 2,
+            "exact": 2,
+            "reference": "all",
+            "gain": 0,
+            "loss": 101
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "just_N": {
+            "first": 34,
+            "exact": 28,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "four": {
+            "first": 99,
+            "exact": 99,
+            "reference": "all",
+            "gain": 1,
+            "loss": 5
+          },
+          "two": {
+            "first": 161,
+            "exact": 161,
+            "reference": "all",
+            "gain": 58,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 39,
+            "exact": 39,
+            "reference": "two",
+            "gain": 0,
+            "loss": 122
+          },
+          "two_only": {
+            "first": 143,
+            "exact": 137,
+            "reference": "two",
+            "gain": 0,
+            "loss": 24
+          },
+          "two_all": {
+            "first": 163,
+            "exact": 163,
+            "reference": "all",
+            "gain": 60,
+            "loss": 0
+          },
+          "second": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "all_N": {
+            "first": 6,
+            "exact": 6,
+            "reference": "all",
+            "gain": 0,
+            "loss": 97
+          },
+          "all_rest": {
+            "first": 44,
+            "exact": 44,
+            "reference": "all",
+            "gain": 0,
+            "loss": 59
+          },
+          "two_135": {
+            "first": 3,
+            "exact": 3,
+            "reference": "two",
+            "gain": 0,
+            "loss": 158
+          },
+          "two_N": {
+            "first": 82,
+            "exact": 82,
+            "reference": "two",
+            "gain": 0,
+            "loss": 79
+          },
+          "two_rest": {
+            "first": 106,
+            "exact": 106,
+            "reference": "two",
+            "gain": 0,
+            "loss": 55
+          },
+          "at_E": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_U": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 159,
+            "exact": 159,
+            "reference": "two",
+            "gain": 0,
+            "loss": 2
+          },
+          "at_63": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_86": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 161
+          },
+          "mlp_N": {
+            "first": 74,
+            "exact": 74,
+            "reference": "two",
+            "gain": 0,
+            "loss": 87
+          },
+          "mlp_rest": {
+            "first": 103,
+            "exact": 103,
+            "reference": "two",
+            "gain": 0,
+            "loss": 58
+          },
+          "lose": {
+            "first": 95,
+            "exact": 95,
+            "reference": "two",
+            "gain": 0,
+            "loss": 66
+          },
+          "save": {
+            "first": 152,
+            "exact": 151,
+            "reference": "two_skip",
+            "gain": 112,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 87,
+            "exact": 87,
+            "reference": "two",
+            "gain": 0,
+            "loss": 74
+          },
+          "save_mlp": {
+            "first": 153,
+            "exact": 153,
+            "reference": "two_skip",
+            "gain": 114,
+            "loss": 0
+          },
+          "sham": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 28,
+            "exact": 8,
+            "reference": "plain",
+            "gain": 8,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 35,
+            "exact": 21,
+            "reference": "plain",
+            "gain": 21,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 88,
+          "loss": 0,
+          "both": 1,
+          "n": 200,
+          "left": 50,
+          "pp": 44.0,
+          "low": 35.5,
+          "high": 52.5
+        },
+        "obey": {
+          "gain": 28,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 14.0,
+          "low": 8.5,
+          "high": 20.0
+        },
+        "two-two_N": {
+          "gain": 79,
+          "loss": 0,
+          "both": 82,
+          "n": 200,
+          "left": 50,
+          "pp": 39.5,
+          "low": 31.0,
+          "high": 47.5
+        },
+        "two-two_skip": {
+          "gain": 122,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 61.0,
+          "low": 52.5,
+          "high": 69.0
+        },
+        "two-lose": {
+          "gain": 66,
+          "loss": 0,
+          "both": 95,
+          "n": 200,
+          "left": 50,
+          "pp": 33.0,
+          "low": 25.0,
+          "high": 41.0
+        },
+        "save-two_skip": {
+          "gain": 112,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 56.0,
+          "low": 48.5,
+          "high": 63.5
+        },
+        "two-lose_mlp": {
+          "gain": 74,
+          "loss": 0,
+          "both": 87,
+          "n": 200,
+          "left": 50,
+          "pp": 37.0,
+          "low": 28.5,
+          "high": 45.0
+        },
+        "save_mlp-two_skip": {
+          "gain": 114,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 57.0,
+          "low": 49.0,
+          "high": 64.5
+        }
+      },
+      "common": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 97,
+            "loss": 0
+          },
+          "all": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "skip_U": {
+            "first": 89,
+            "exact": 89,
+            "reference": "all",
+            "gain": 1,
+            "loss": 15
+          },
+          "skip_N": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 102
+          },
+          "skip_E": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 103,
+            "exact": 103,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_P": {
+            "first": 100,
+            "exact": 100,
+            "reference": "all",
+            "gain": 0,
+            "loss": 3
+          },
+          "neither": {
+            "first": 2,
+            "exact": 2,
+            "reference": "all",
+            "gain": 0,
+            "loss": 101
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "just_N": {
+            "first": 34,
+            "exact": 28,
+            "reference": "all",
+            "gain": 0,
+            "loss": 75
+          },
+          "four": {
+            "first": 99,
+            "exact": 99,
+            "reference": "all",
+            "gain": 1,
+            "loss": 5
+          },
+          "two": {
+            "first": 161,
+            "exact": 161,
+            "reference": "all",
+            "gain": 58,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 39,
+            "exact": 39,
+            "reference": "two",
+            "gain": 0,
+            "loss": 122
+          },
+          "two_only": {
+            "first": 143,
+            "exact": 137,
+            "reference": "two",
+            "gain": 0,
+            "loss": 24
+          },
+          "two_all": {
+            "first": 163,
+            "exact": 163,
+            "reference": "all",
+            "gain": 60,
+            "loss": 0
+          },
+          "second": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 103
+          },
+          "all_N": {
+            "first": 6,
+            "exact": 6,
+            "reference": "all",
+            "gain": 0,
+            "loss": 97
+          },
+          "all_rest": {
+            "first": 44,
+            "exact": 44,
+            "reference": "all",
+            "gain": 0,
+            "loss": 59
+          },
+          "two_135": {
+            "first": 3,
+            "exact": 3,
+            "reference": "two",
+            "gain": 0,
+            "loss": 158
+          },
+          "two_N": {
+            "first": 82,
+            "exact": 82,
+            "reference": "two",
+            "gain": 0,
+            "loss": 79
+          },
+          "two_rest": {
+            "first": 106,
+            "exact": 106,
+            "reference": "two",
+            "gain": 0,
+            "loss": 55
+          },
+          "at_E": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_U": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 159,
+            "exact": 159,
+            "reference": "two",
+            "gain": 0,
+            "loss": 2
+          },
+          "at_63": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_86": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 161
+          },
+          "mlp_N": {
+            "first": 74,
+            "exact": 74,
+            "reference": "two",
+            "gain": 0,
+            "loss": 87
+          },
+          "mlp_rest": {
+            "first": 103,
+            "exact": 103,
+            "reference": "two",
+            "gain": 0,
+            "loss": 58
+          },
+          "lose": {
+            "first": 95,
+            "exact": 95,
+            "reference": "two",
+            "gain": 0,
+            "loss": 66
+          },
+          "save": {
+            "first": 152,
+            "exact": 151,
+            "reference": "two_skip",
+            "gain": 112,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 87,
+            "exact": 87,
+            "reference": "two",
+            "gain": 0,
+            "loss": 74
+          },
+          "save_mlp": {
+            "first": 153,
+            "exact": 153,
+            "reference": "two_skip",
+            "gain": 114,
+            "loss": 0
+          },
+          "sham": {
+            "first": 161,
+            "exact": 161,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 28,
+            "exact": 8,
+            "reference": "plain",
+            "gain": 8,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 35,
+            "exact": 21,
+            "reference": "plain",
+            "gain": 21,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 88,
+          "loss": 0,
+          "both": 1,
+          "n": 200,
+          "left": 50,
+          "pp": 44.0,
+          "low": 35.5,
+          "high": 52.5
+        },
+        "obey": {
+          "gain": 28,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 14.0,
+          "low": 8.5,
+          "high": 20.0
+        },
+        "two-two_N": {
+          "gain": 79,
+          "loss": 0,
+          "both": 82,
+          "n": 200,
+          "left": 50,
+          "pp": 39.5,
+          "low": 31.0,
+          "high": 47.5
+        },
+        "two-two_skip": {
+          "gain": 122,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 61.0,
+          "low": 52.5,
+          "high": 69.0
+        },
+        "two-lose": {
+          "gain": 66,
+          "loss": 0,
+          "both": 95,
+          "n": 200,
+          "left": 50,
+          "pp": 33.0,
+          "low": 25.0,
+          "high": 41.0
+        },
+        "save-two_skip": {
+          "gain": 112,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 56.0,
+          "low": 48.5,
+          "high": 63.5
+        },
+        "two-lose_mlp": {
+          "gain": 74,
+          "loss": 0,
+          "both": 87,
+          "n": 200,
+          "left": 50,
+          "pp": 37.0,
+          "low": 28.5,
+          "high": 45.0
+        },
+        "save_mlp-two_skip": {
+          "gain": 114,
+          "loss": 0,
+          "both": 39,
+          "n": 200,
+          "left": 50,
+          "pp": 57.0,
+          "low": 49.0,
+          "high": 64.5
+        }
+      }
+    },
+    "before": {
+      "indices": {
+        "R": 29,
+        "E": 30,
+        "U": 32,
+        "role": 34,
+        "N": 35,
+        "P": 37
+      },
+      "router": {
+        "plain": {
+          "E": {
+            "63": {
+              "active": 198,
+              "weight": 0.18899658203125
+            },
+            "86": {
+              "active": 180,
+              "weight": 0.10776611328125
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.164873046875
+            }
+          },
+          "U": {
+            "63": {
+              "active": 24,
+              "weight": 0.02029296875
+            },
+            "86": {
+              "active": 12,
+              "weight": 0.00688232421875
+            },
+            "135": {
+              "active": 28,
+              "weight": 0.02041259765625
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.1988330078125
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.15788818359375
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.17103759765625
+            }
+          },
+          "P": {
+            "63": {
+              "active": 199,
+              "weight": 0.177607421875
+            },
+            "86": {
+              "active": 197,
+              "weight": 0.14077880859375
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1835498046875
+            }
+          }
+        },
+        "all": {
+          "E": {
+            "63": {
+              "active": 198,
+              "weight": 0.1920458984375
+            },
+            "86": {
+              "active": 177,
+              "weight": 0.1040869140625
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.17212158203125
+            }
+          },
+          "U": {
+            "63": {
+              "active": 23,
+              "weight": 0.01792236328125
+            },
+            "86": {
+              "active": 12,
+              "weight": 0.00740234375
+            },
+            "135": {
+              "active": 28,
+              "weight": 0.02017578125
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.2051416015625
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.15578857421875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.170751953125
+            }
+          },
+          "P": {
+            "63": {
+              "active": 199,
+              "weight": 0.1811181640625
+            },
+            "86": {
+              "active": 197,
+              "weight": 0.1368603515625
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.187998046875
+            }
+          }
+        },
+        "two": {
+          "E": {
+            "63": {
+              "active": 198,
+              "weight": 0.1926171875
+            },
+            "86": {
+              "active": 179,
+              "weight": 0.10453857421875
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.1757958984375
+            }
+          },
+          "U": {
+            "63": {
+              "active": 24,
+              "weight": 0.018330078125
+            },
+            "86": {
+              "active": 12,
+              "weight": 0.00739990234375
+            },
+            "135": {
+              "active": 27,
+              "weight": 0.01948974609375
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.20510986328125
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.15702392578125
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.170341796875
+            }
+          },
+          "P": {
+            "63": {
+              "active": 199,
+              "weight": 0.18175537109375
+            },
+            "86": {
+              "active": 196,
+              "weight": 0.13679443359375
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1889404296875
+            }
+          }
+        },
+        "two_skip": {
+          "E": {
+            "63": {
+              "active": 198,
+              "weight": 0.1926171875
+            },
+            "86": {
+              "active": 179,
+              "weight": 0.10453857421875
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.1757958984375
+            }
+          },
+          "U": {
+            "63": {
+              "active": 24,
+              "weight": 0.018330078125
+            },
+            "86": {
+              "active": 12,
+              "weight": 0.00739990234375
+            },
+            "135": {
+              "active": 27,
+              "weight": 0.01948974609375
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.198994140625
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.1556103515625
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.174140625
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.18158203125
+            },
+            "86": {
+              "active": 197,
+              "weight": 0.13651611328125
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.189130859375
+            }
+          }
+        }
+      },
+      "base": 200,
+      "target": 200,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 104,
+            "loss": 0
+          },
+          "all": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "skip_U": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 2,
+            "loss": 2
+          },
+          "skip_N": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 95
+          },
+          "skip_E": {
+            "first": 94,
+            "exact": 94,
+            "reference": "all",
+            "gain": 2,
+            "loss": 4
+          },
+          "skip_role": {
+            "first": 99,
+            "exact": 99,
+            "reference": "all",
+            "gain": 3,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 90,
+            "exact": 90,
+            "reference": "all",
+            "gain": 1,
+            "loss": 7
+          },
+          "neither": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "just_N": {
+            "first": 18,
+            "exact": 16,
+            "reference": "all",
+            "gain": 0,
+            "loss": 80
+          },
+          "four": {
+            "first": 91,
+            "exact": 91,
+            "reference": "all",
+            "gain": 0,
+            "loss": 5
+          },
+          "two": {
+            "first": 134,
+            "exact": 134,
+            "reference": "all",
+            "gain": 38,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 20,
+            "exact": 20,
+            "reference": "two",
+            "gain": 0,
+            "loss": 114
+          },
+          "two_only": {
+            "first": 75,
+            "exact": 72,
+            "reference": "two",
+            "gain": 0,
+            "loss": 62
+          },
+          "two_all": {
+            "first": 135,
+            "exact": 135,
+            "reference": "all",
+            "gain": 39,
+            "loss": 0
+          },
+          "second": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "all_N": {
+            "first": 11,
+            "exact": 11,
+            "reference": "all",
+            "gain": 0,
+            "loss": 85
+          },
+          "all_rest": {
+            "first": 32,
+            "exact": 32,
+            "reference": "all",
+            "gain": 0,
+            "loss": 64
+          },
+          "two_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 134
+          },
+          "two_N": {
+            "first": 61,
+            "exact": 61,
+            "reference": "two",
+            "gain": 0,
+            "loss": 73
+          },
+          "two_rest": {
+            "first": 69,
+            "exact": 69,
+            "reference": "two",
+            "gain": 0,
+            "loss": 65
+          },
+          "at_E": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_U": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 131,
+            "exact": 131,
+            "reference": "two",
+            "gain": 0,
+            "loss": 3
+          },
+          "at_63": {
+            "first": 133,
+            "exact": 133,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_86": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 134
+          },
+          "mlp_N": {
+            "first": 52,
+            "exact": 52,
+            "reference": "two",
+            "gain": 0,
+            "loss": 82
+          },
+          "mlp_rest": {
+            "first": 52,
+            "exact": 52,
+            "reference": "two",
+            "gain": 0,
+            "loss": 82
+          },
+          "lose": {
+            "first": 76,
+            "exact": 76,
+            "reference": "two",
+            "gain": 0,
+            "loss": 58
+          },
+          "save": {
+            "first": 126,
+            "exact": 126,
+            "reference": "two_skip",
+            "gain": 106,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 62,
+            "exact": 62,
+            "reference": "two",
+            "gain": 0,
+            "loss": 72
+          },
+          "save_mlp": {
+            "first": 126,
+            "exact": 126,
+            "reference": "two_skip",
+            "gain": 106,
+            "loss": 0
+          },
+          "sham": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 12,
+            "exact": 5,
+            "reference": "plain",
+            "gain": 5,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 16,
+            "exact": 13,
+            "reference": "plain",
+            "gain": 13,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 95,
+          "loss": 0,
+          "both": 1,
+          "n": 200,
+          "left": 50,
+          "pp": 47.5,
+          "low": 39.0,
+          "high": 56.0
+        },
+        "obey": {
+          "gain": 16,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 8.0,
+          "low": 4.0,
+          "high": 13.0
+        },
+        "two-two_N": {
+          "gain": 73,
+          "loss": 0,
+          "both": 61,
+          "n": 200,
+          "left": 50,
+          "pp": 36.5,
+          "low": 30.0,
+          "high": 42.5
+        },
+        "two-two_skip": {
+          "gain": 114,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 57.0,
+          "low": 50.0,
+          "high": 64.0
+        },
+        "two-lose": {
+          "gain": 58,
+          "loss": 0,
+          "both": 76,
+          "n": 200,
+          "left": 50,
+          "pp": 29.0,
+          "low": 23.0,
+          "high": 35.01249999999982
+        },
+        "save-two_skip": {
+          "gain": 106,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 53.0,
+          "low": 45.0,
+          "high": 60.5
+        },
+        "two-lose_mlp": {
+          "gain": 72,
+          "loss": 0,
+          "both": 62,
+          "n": 200,
+          "left": 50,
+          "pp": 36.0,
+          "low": 29.5,
+          "high": 42.5
+        },
+        "save_mlp-two_skip": {
+          "gain": 106,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 53.0,
+          "low": 45.5,
+          "high": 60.5
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 104,
+            "loss": 0
+          },
+          "all": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "skip_U": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 2,
+            "loss": 2
+          },
+          "skip_N": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 95
+          },
+          "skip_E": {
+            "first": 94,
+            "exact": 94,
+            "reference": "all",
+            "gain": 2,
+            "loss": 4
+          },
+          "skip_role": {
+            "first": 99,
+            "exact": 99,
+            "reference": "all",
+            "gain": 3,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 90,
+            "exact": 90,
+            "reference": "all",
+            "gain": 1,
+            "loss": 7
+          },
+          "neither": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "just_N": {
+            "first": 18,
+            "exact": 16,
+            "reference": "all",
+            "gain": 0,
+            "loss": 80
+          },
+          "four": {
+            "first": 91,
+            "exact": 91,
+            "reference": "all",
+            "gain": 0,
+            "loss": 5
+          },
+          "two": {
+            "first": 134,
+            "exact": 134,
+            "reference": "all",
+            "gain": 38,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 20,
+            "exact": 20,
+            "reference": "two",
+            "gain": 0,
+            "loss": 114
+          },
+          "two_only": {
+            "first": 75,
+            "exact": 72,
+            "reference": "two",
+            "gain": 0,
+            "loss": 62
+          },
+          "two_all": {
+            "first": 135,
+            "exact": 135,
+            "reference": "all",
+            "gain": 39,
+            "loss": 0
+          },
+          "second": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "all_N": {
+            "first": 11,
+            "exact": 11,
+            "reference": "all",
+            "gain": 0,
+            "loss": 85
+          },
+          "all_rest": {
+            "first": 32,
+            "exact": 32,
+            "reference": "all",
+            "gain": 0,
+            "loss": 64
+          },
+          "two_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 134
+          },
+          "two_N": {
+            "first": 61,
+            "exact": 61,
+            "reference": "two",
+            "gain": 0,
+            "loss": 73
+          },
+          "two_rest": {
+            "first": 69,
+            "exact": 69,
+            "reference": "two",
+            "gain": 0,
+            "loss": 65
+          },
+          "at_E": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_U": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 131,
+            "exact": 131,
+            "reference": "two",
+            "gain": 0,
+            "loss": 3
+          },
+          "at_63": {
+            "first": 133,
+            "exact": 133,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_86": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 134
+          },
+          "mlp_N": {
+            "first": 52,
+            "exact": 52,
+            "reference": "two",
+            "gain": 0,
+            "loss": 82
+          },
+          "mlp_rest": {
+            "first": 52,
+            "exact": 52,
+            "reference": "two",
+            "gain": 0,
+            "loss": 82
+          },
+          "lose": {
+            "first": 76,
+            "exact": 76,
+            "reference": "two",
+            "gain": 0,
+            "loss": 58
+          },
+          "save": {
+            "first": 126,
+            "exact": 126,
+            "reference": "two_skip",
+            "gain": 106,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 62,
+            "exact": 62,
+            "reference": "two",
+            "gain": 0,
+            "loss": 72
+          },
+          "save_mlp": {
+            "first": 126,
+            "exact": 126,
+            "reference": "two_skip",
+            "gain": 106,
+            "loss": 0
+          },
+          "sham": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 12,
+            "exact": 5,
+            "reference": "plain",
+            "gain": 5,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 16,
+            "exact": 13,
+            "reference": "plain",
+            "gain": 13,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 95,
+          "loss": 0,
+          "both": 1,
+          "n": 200,
+          "left": 50,
+          "pp": 47.5,
+          "low": 39.0,
+          "high": 56.0
+        },
+        "obey": {
+          "gain": 16,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 8.0,
+          "low": 4.0,
+          "high": 13.0
+        },
+        "two-two_N": {
+          "gain": 73,
+          "loss": 0,
+          "both": 61,
+          "n": 200,
+          "left": 50,
+          "pp": 36.5,
+          "low": 30.0,
+          "high": 42.5
+        },
+        "two-two_skip": {
+          "gain": 114,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 57.0,
+          "low": 50.0,
+          "high": 64.0
+        },
+        "two-lose": {
+          "gain": 58,
+          "loss": 0,
+          "both": 76,
+          "n": 200,
+          "left": 50,
+          "pp": 29.0,
+          "low": 23.0,
+          "high": 35.01249999999982
+        },
+        "save-two_skip": {
+          "gain": 106,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 53.0,
+          "low": 45.0,
+          "high": 60.5
+        },
+        "two-lose_mlp": {
+          "gain": 72,
+          "loss": 0,
+          "both": 62,
+          "n": 200,
+          "left": 50,
+          "pp": 36.0,
+          "low": 29.5,
+          "high": 42.5
+        },
+        "save_mlp-two_skip": {
+          "gain": 106,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 53.0,
+          "low": 45.5,
+          "high": 60.5
+        }
+      },
+      "common": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 104,
+            "loss": 0
+          },
+          "all": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "skip_U": {
+            "first": 96,
+            "exact": 96,
+            "reference": "all",
+            "gain": 2,
+            "loss": 2
+          },
+          "skip_N": {
+            "first": 1,
+            "exact": 1,
+            "reference": "all",
+            "gain": 0,
+            "loss": 95
+          },
+          "skip_E": {
+            "first": 94,
+            "exact": 94,
+            "reference": "all",
+            "gain": 2,
+            "loss": 4
+          },
+          "skip_role": {
+            "first": 99,
+            "exact": 99,
+            "reference": "all",
+            "gain": 3,
+            "loss": 0
+          },
+          "skip_P": {
+            "first": 90,
+            "exact": 90,
+            "reference": "all",
+            "gain": 1,
+            "loss": 7
+          },
+          "neither": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "just_N": {
+            "first": 18,
+            "exact": 16,
+            "reference": "all",
+            "gain": 0,
+            "loss": 80
+          },
+          "four": {
+            "first": 91,
+            "exact": 91,
+            "reference": "all",
+            "gain": 0,
+            "loss": 5
+          },
+          "two": {
+            "first": 134,
+            "exact": 134,
+            "reference": "all",
+            "gain": 38,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 20,
+            "exact": 20,
+            "reference": "two",
+            "gain": 0,
+            "loss": 114
+          },
+          "two_only": {
+            "first": 75,
+            "exact": 72,
+            "reference": "two",
+            "gain": 0,
+            "loss": 62
+          },
+          "two_all": {
+            "first": 135,
+            "exact": 135,
+            "reference": "all",
+            "gain": 39,
+            "loss": 0
+          },
+          "second": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 96
+          },
+          "all_N": {
+            "first": 11,
+            "exact": 11,
+            "reference": "all",
+            "gain": 0,
+            "loss": 85
+          },
+          "all_rest": {
+            "first": 32,
+            "exact": 32,
+            "reference": "all",
+            "gain": 0,
+            "loss": 64
+          },
+          "two_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 134
+          },
+          "two_N": {
+            "first": 61,
+            "exact": 61,
+            "reference": "two",
+            "gain": 0,
+            "loss": 73
+          },
+          "two_rest": {
+            "first": 69,
+            "exact": 69,
+            "reference": "two",
+            "gain": 0,
+            "loss": 65
+          },
+          "at_E": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_U": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 131,
+            "exact": 131,
+            "reference": "two",
+            "gain": 0,
+            "loss": 3
+          },
+          "at_63": {
+            "first": 133,
+            "exact": 133,
+            "reference": "two",
+            "gain": 0,
+            "loss": 1
+          },
+          "at_86": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 134
+          },
+          "mlp_N": {
+            "first": 52,
+            "exact": 52,
+            "reference": "two",
+            "gain": 0,
+            "loss": 82
+          },
+          "mlp_rest": {
+            "first": 52,
+            "exact": 52,
+            "reference": "two",
+            "gain": 0,
+            "loss": 82
+          },
+          "lose": {
+            "first": 76,
+            "exact": 76,
+            "reference": "two",
+            "gain": 0,
+            "loss": 58
+          },
+          "save": {
+            "first": 126,
+            "exact": 126,
+            "reference": "two_skip",
+            "gain": 106,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 62,
+            "exact": 62,
+            "reference": "two",
+            "gain": 0,
+            "loss": 72
+          },
+          "save_mlp": {
+            "first": 126,
+            "exact": 126,
+            "reference": "two_skip",
+            "gain": 106,
+            "loss": 0
+          },
+          "sham": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 12,
+            "exact": 5,
+            "reference": "plain",
+            "gain": 5,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 16,
+            "exact": 13,
+            "reference": "plain",
+            "gain": 13,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 95,
+          "loss": 0,
+          "both": 1,
+          "n": 200,
+          "left": 50,
+          "pp": 47.5,
+          "low": 39.0,
+          "high": 56.0
+        },
+        "obey": {
+          "gain": 16,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 8.0,
+          "low": 4.0,
+          "high": 13.0
+        },
+        "two-two_N": {
+          "gain": 73,
+          "loss": 0,
+          "both": 61,
+          "n": 200,
+          "left": 50,
+          "pp": 36.5,
+          "low": 30.0,
+          "high": 42.5
+        },
+        "two-two_skip": {
+          "gain": 114,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 57.0,
+          "low": 50.0,
+          "high": 64.0
+        },
+        "two-lose": {
+          "gain": 58,
+          "loss": 0,
+          "both": 76,
+          "n": 200,
+          "left": 50,
+          "pp": 29.0,
+          "low": 23.0,
+          "high": 35.01249999999982
+        },
+        "save-two_skip": {
+          "gain": 106,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 53.0,
+          "low": 45.0,
+          "high": 60.5
+        },
+        "two-lose_mlp": {
+          "gain": 72,
+          "loss": 0,
+          "both": 62,
+          "n": 200,
+          "left": 50,
+          "pp": 36.0,
+          "low": 29.5,
+          "high": 42.5
+        },
+        "save_mlp-two_skip": {
+          "gain": 106,
+          "loss": 0,
+          "both": 20,
+          "n": 200,
+          "left": 50,
+          "pp": 53.0,
+          "low": 45.5,
+          "high": 60.5
+        }
+      }
+    },
+    "after": {
+      "indices": {
+        "R": 26,
+        "E": 27,
+        "U": 32,
+        "role": 34,
+        "N": 35,
+        "P": 37
+      },
+      "router": {
+        "plain": {
+          "E": {
+            "63": {
+              "active": 199,
+              "weight": 0.2178369140625
+            },
+            "86": {
+              "active": 151,
+              "weight": 0.0734619140625
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.16833740234375
+            }
+          },
+          "U": {
+            "63": {
+              "active": 135,
+              "weight": 0.12683837890625
+            },
+            "86": {
+              "active": 113,
+              "weight": 0.06794677734375
+            },
+            "135": {
+              "active": 140,
+              "weight": 0.1105517578125
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.2067822265625
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.146162109375
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1758935546875
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.15974853515625
+            },
+            "86": {
+              "active": 199,
+              "weight": 0.11385498046875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.190302734375
+            }
+          }
+        },
+        "all": {
+          "E": {
+            "63": {
+              "active": 199,
+              "weight": 0.21805908203125
+            },
+            "86": {
+              "active": 151,
+              "weight": 0.072841796875
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.17230224609375
+            }
+          },
+          "U": {
+            "63": {
+              "active": 136,
+              "weight": 0.127158203125
+            },
+            "86": {
+              "active": 112,
+              "weight": 0.06901123046875
+            },
+            "135": {
+              "active": 140,
+              "weight": 0.11071533203125
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.2115283203125
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.1442822265625
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.177919921875
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.1630908203125
+            },
+            "86": {
+              "active": 199,
+              "weight": 0.11053466796875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1957861328125
+            }
+          }
+        },
+        "two": {
+          "E": {
+            "63": {
+              "active": 199,
+              "weight": 0.21925537109375
+            },
+            "86": {
+              "active": 157,
+              "weight": 0.07435302734375
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.17560546875
+            }
+          },
+          "U": {
+            "63": {
+              "active": 135,
+              "weight": 0.12678955078125
+            },
+            "86": {
+              "active": 115,
+              "weight": 0.0718115234375
+            },
+            "135": {
+              "active": 141,
+              "weight": 0.110341796875
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.21234375
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.14615966796875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1759619140625
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.1631640625
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.112236328125
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.1953173828125
+            }
+          }
+        },
+        "two_skip": {
+          "E": {
+            "63": {
+              "active": 199,
+              "weight": 0.21925537109375
+            },
+            "86": {
+              "active": 157,
+              "weight": 0.07435302734375
+            },
+            "135": {
+              "active": 199,
+              "weight": 0.17560546875
+            }
+          },
+          "U": {
+            "63": {
+              "active": 135,
+              "weight": 0.12678955078125
+            },
+            "86": {
+              "active": 115,
+              "weight": 0.0718115234375
+            },
+            "135": {
+              "active": 141,
+              "weight": 0.110341796875
+            }
+          },
+          "role": {
+            "63": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "86": {
+              "active": 0,
+              "weight": 0.0
+            },
+            "135": {
+              "active": 0,
+              "weight": 0.0
+            }
+          },
+          "N": {
+            "63": {
+              "active": 200,
+              "weight": 0.2072705078125
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.143701171875
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.179697265625
+            }
+          },
+          "P": {
+            "63": {
+              "active": 200,
+              "weight": 0.1627880859375
+            },
+            "86": {
+              "active": 200,
+              "weight": 0.11142822265625
+            },
+            "135": {
+              "active": 200,
+              "weight": 0.19611328125
+            }
+          }
+        }
+      },
+      "base": 200,
+      "target": 200,
+      "raw": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 84,
+            "loss": 0
+          },
+          "all": {
+            "first": 116,
+            "exact": 116,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "skip_U": {
+            "first": 97,
+            "exact": 97,
+            "reference": "all",
+            "gain": 0,
+            "loss": 19
+          },
+          "skip_N": {
+            "first": 7,
+            "exact": 7,
+            "reference": "all",
+            "gain": 0,
+            "loss": 109
+          },
+          "skip_E": {
+            "first": 116,
+            "exact": 116,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 115,
+            "exact": 115,
+            "reference": "all",
+            "gain": 1,
+            "loss": 2
+          },
+          "skip_P": {
+            "first": 115,
+            "exact": 115,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "neither": {
+            "first": 5,
+            "exact": 5,
+            "reference": "all",
+            "gain": 0,
+            "loss": 111
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "just_N": {
+            "first": 9,
+            "exact": 9,
+            "reference": "all",
+            "gain": 0,
+            "loss": 107
+          },
+          "four": {
+            "first": 109,
+            "exact": 109,
+            "reference": "all",
+            "gain": 1,
+            "loss": 8
+          },
+          "two": {
+            "first": 160,
+            "exact": 160,
+            "reference": "all",
+            "gain": 44,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 94,
+            "exact": 94,
+            "reference": "two",
+            "gain": 0,
+            "loss": 66
+          },
+          "two_only": {
+            "first": 115,
+            "exact": 112,
+            "reference": "two",
+            "gain": 0,
+            "loss": 48
+          },
+          "two_all": {
+            "first": 162,
+            "exact": 162,
+            "reference": "all",
+            "gain": 46,
+            "loss": 0
+          },
+          "second": {
+            "first": 2,
+            "exact": 2,
+            "reference": "all",
+            "gain": 2,
+            "loss": 116
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "all_N": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 94
+          },
+          "all_rest": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 94
+          },
+          "two_135": {
+            "first": 1,
+            "exact": 1,
+            "reference": "two",
+            "gain": 0,
+            "loss": 159
+          },
+          "two_N": {
+            "first": 127,
+            "exact": 127,
+            "reference": "two",
+            "gain": 0,
+            "loss": 33
+          },
+          "two_rest": {
+            "first": 65,
+            "exact": 65,
+            "reference": "two",
+            "gain": 0,
+            "loss": 95
+          },
+          "at_E": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_U": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_63": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_86": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 160
+          },
+          "mlp_N": {
+            "first": 122,
+            "exact": 122,
+            "reference": "two",
+            "gain": 0,
+            "loss": 38
+          },
+          "mlp_rest": {
+            "first": 58,
+            "exact": 58,
+            "reference": "two",
+            "gain": 0,
+            "loss": 102
+          },
+          "lose": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 26
+          },
+          "save": {
+            "first": 158,
+            "exact": 158,
+            "reference": "two_skip",
+            "gain": 64,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 127,
+            "exact": 127,
+            "reference": "two",
+            "gain": 0,
+            "loss": 33
+          },
+          "save_mlp": {
+            "first": 159,
+            "exact": 159,
+            "reference": "two_skip",
+            "gain": 65,
+            "loss": 0
+          },
+          "sham": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 7,
+            "exact": 5,
+            "reference": "plain",
+            "gain": 5,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 10,
+            "exact": 8,
+            "reference": "plain",
+            "gain": 8,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 90,
+          "loss": 0,
+          "both": 7,
+          "n": 200,
+          "left": 50,
+          "pp": 45.0,
+          "low": 37.5,
+          "high": 52.5
+        },
+        "obey": {
+          "gain": 9,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 4.5,
+          "low": 2.0,
+          "high": 7.5
+        },
+        "two-two_N": {
+          "gain": 33,
+          "loss": 0,
+          "both": 127,
+          "n": 200,
+          "left": 50,
+          "pp": 16.5,
+          "low": 11.5,
+          "high": 22.0
+        },
+        "two-two_skip": {
+          "gain": 66,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 33.0,
+          "low": 25.5,
+          "high": 41.0
+        },
+        "two-lose": {
+          "gain": 26,
+          "loss": 0,
+          "both": 134,
+          "n": 200,
+          "left": 50,
+          "pp": 13.0,
+          "low": 8.5,
+          "high": 18.0
+        },
+        "save-two_skip": {
+          "gain": 64,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 32.0,
+          "low": 24.5,
+          "high": 39.5
+        },
+        "two-lose_mlp": {
+          "gain": 33,
+          "loss": 0,
+          "both": 127,
+          "n": 200,
+          "left": 50,
+          "pp": 16.5,
+          "low": 11.0,
+          "high": 22.5
+        },
+        "save_mlp-two_skip": {
+          "gain": 65,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 32.5,
+          "low": 25.0,
+          "high": 40.5
+        }
+      },
+      "eligible": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 84,
+            "loss": 0
+          },
+          "all": {
+            "first": 116,
+            "exact": 116,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "skip_U": {
+            "first": 97,
+            "exact": 97,
+            "reference": "all",
+            "gain": 0,
+            "loss": 19
+          },
+          "skip_N": {
+            "first": 7,
+            "exact": 7,
+            "reference": "all",
+            "gain": 0,
+            "loss": 109
+          },
+          "skip_E": {
+            "first": 116,
+            "exact": 116,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 115,
+            "exact": 115,
+            "reference": "all",
+            "gain": 1,
+            "loss": 2
+          },
+          "skip_P": {
+            "first": 115,
+            "exact": 115,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "neither": {
+            "first": 5,
+            "exact": 5,
+            "reference": "all",
+            "gain": 0,
+            "loss": 111
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "just_N": {
+            "first": 9,
+            "exact": 9,
+            "reference": "all",
+            "gain": 0,
+            "loss": 107
+          },
+          "four": {
+            "first": 109,
+            "exact": 109,
+            "reference": "all",
+            "gain": 1,
+            "loss": 8
+          },
+          "two": {
+            "first": 160,
+            "exact": 160,
+            "reference": "all",
+            "gain": 44,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 94,
+            "exact": 94,
+            "reference": "two",
+            "gain": 0,
+            "loss": 66
+          },
+          "two_only": {
+            "first": 115,
+            "exact": 112,
+            "reference": "two",
+            "gain": 0,
+            "loss": 48
+          },
+          "two_all": {
+            "first": 162,
+            "exact": 162,
+            "reference": "all",
+            "gain": 46,
+            "loss": 0
+          },
+          "second": {
+            "first": 2,
+            "exact": 2,
+            "reference": "all",
+            "gain": 2,
+            "loss": 116
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "all_N": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 94
+          },
+          "all_rest": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 94
+          },
+          "two_135": {
+            "first": 1,
+            "exact": 1,
+            "reference": "two",
+            "gain": 0,
+            "loss": 159
+          },
+          "two_N": {
+            "first": 127,
+            "exact": 127,
+            "reference": "two",
+            "gain": 0,
+            "loss": 33
+          },
+          "two_rest": {
+            "first": 65,
+            "exact": 65,
+            "reference": "two",
+            "gain": 0,
+            "loss": 95
+          },
+          "at_E": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_U": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_63": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_86": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 160
+          },
+          "mlp_N": {
+            "first": 122,
+            "exact": 122,
+            "reference": "two",
+            "gain": 0,
+            "loss": 38
+          },
+          "mlp_rest": {
+            "first": 58,
+            "exact": 58,
+            "reference": "two",
+            "gain": 0,
+            "loss": 102
+          },
+          "lose": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 26
+          },
+          "save": {
+            "first": 158,
+            "exact": 158,
+            "reference": "two_skip",
+            "gain": 64,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 127,
+            "exact": 127,
+            "reference": "two",
+            "gain": 0,
+            "loss": 33
+          },
+          "save_mlp": {
+            "first": 159,
+            "exact": 159,
+            "reference": "two_skip",
+            "gain": 65,
+            "loss": 0
+          },
+          "sham": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 7,
+            "exact": 5,
+            "reference": "plain",
+            "gain": 5,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 10,
+            "exact": 8,
+            "reference": "plain",
+            "gain": 8,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 90,
+          "loss": 0,
+          "both": 7,
+          "n": 200,
+          "left": 50,
+          "pp": 45.0,
+          "low": 37.5,
+          "high": 52.5
+        },
+        "obey": {
+          "gain": 9,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 4.5,
+          "low": 2.0,
+          "high": 7.5
+        },
+        "two-two_N": {
+          "gain": 33,
+          "loss": 0,
+          "both": 127,
+          "n": 200,
+          "left": 50,
+          "pp": 16.5,
+          "low": 11.5,
+          "high": 22.0
+        },
+        "two-two_skip": {
+          "gain": 66,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 33.0,
+          "low": 25.5,
+          "high": 41.0
+        },
+        "two-lose": {
+          "gain": 26,
+          "loss": 0,
+          "both": 134,
+          "n": 200,
+          "left": 50,
+          "pp": 13.0,
+          "low": 8.5,
+          "high": 18.0
+        },
+        "save-two_skip": {
+          "gain": 64,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 32.0,
+          "low": 24.5,
+          "high": 39.5
+        },
+        "two-lose_mlp": {
+          "gain": 33,
+          "loss": 0,
+          "both": 127,
+          "n": 200,
+          "left": 50,
+          "pp": 16.5,
+          "low": 11.0,
+          "high": 22.5
+        },
+        "save_mlp-two_skip": {
+          "gain": 65,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 32.5,
+          "low": 25.0,
+          "high": 40.5
+        }
+      },
+      "common": {
+        "n": 200,
+        "left": 50,
+        "branches": {
+          "plain": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "clean": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "reference": "all",
+            "gain": 84,
+            "loss": 0
+          },
+          "all": {
+            "first": 116,
+            "exact": 116,
+            "reference": "all",
+            "gain": 0,
+            "loss": 0
+          },
+          "empty": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "skip_U": {
+            "first": 97,
+            "exact": 97,
+            "reference": "all",
+            "gain": 0,
+            "loss": 19
+          },
+          "skip_N": {
+            "first": 7,
+            "exact": 7,
+            "reference": "all",
+            "gain": 0,
+            "loss": 109
+          },
+          "skip_E": {
+            "first": 116,
+            "exact": 116,
+            "reference": "all",
+            "gain": 1,
+            "loss": 1
+          },
+          "skip_role": {
+            "first": 115,
+            "exact": 115,
+            "reference": "all",
+            "gain": 1,
+            "loss": 2
+          },
+          "skip_P": {
+            "first": 115,
+            "exact": 115,
+            "reference": "all",
+            "gain": 0,
+            "loss": 1
+          },
+          "neither": {
+            "first": 5,
+            "exact": 5,
+            "reference": "all",
+            "gain": 0,
+            "loss": 111
+          },
+          "just_U": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "just_N": {
+            "first": 9,
+            "exact": 9,
+            "reference": "all",
+            "gain": 0,
+            "loss": 107
+          },
+          "four": {
+            "first": 109,
+            "exact": 109,
+            "reference": "all",
+            "gain": 1,
+            "loss": 8
+          },
+          "two": {
+            "first": 160,
+            "exact": 160,
+            "reference": "all",
+            "gain": 44,
+            "loss": 0
+          },
+          "two_skip": {
+            "first": 94,
+            "exact": 94,
+            "reference": "two",
+            "gain": 0,
+            "loss": 66
+          },
+          "two_only": {
+            "first": 115,
+            "exact": 112,
+            "reference": "two",
+            "gain": 0,
+            "loss": 48
+          },
+          "two_all": {
+            "first": 162,
+            "exact": 162,
+            "reference": "all",
+            "gain": 46,
+            "loss": 0
+          },
+          "second": {
+            "first": 2,
+            "exact": 2,
+            "reference": "all",
+            "gain": 2,
+            "loss": 116
+          },
+          "all_135": {
+            "first": 0,
+            "exact": 0,
+            "reference": "all",
+            "gain": 0,
+            "loss": 116
+          },
+          "all_N": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 94
+          },
+          "all_rest": {
+            "first": 22,
+            "exact": 22,
+            "reference": "all",
+            "gain": 0,
+            "loss": 94
+          },
+          "two_135": {
+            "first": 1,
+            "exact": 1,
+            "reference": "two",
+            "gain": 0,
+            "loss": 159
+          },
+          "two_N": {
+            "first": 127,
+            "exact": 127,
+            "reference": "two",
+            "gain": 0,
+            "loss": 33
+          },
+          "two_rest": {
+            "first": 65,
+            "exact": 65,
+            "reference": "two",
+            "gain": 0,
+            "loss": 95
+          },
+          "at_E": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_U": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_role": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_P": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_63": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "at_86": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "mlp_all": {
+            "first": 0,
+            "exact": 0,
+            "reference": "two",
+            "gain": 0,
+            "loss": 160
+          },
+          "mlp_N": {
+            "first": 122,
+            "exact": 122,
+            "reference": "two",
+            "gain": 0,
+            "loss": 38
+          },
+          "mlp_rest": {
+            "first": 58,
+            "exact": 58,
+            "reference": "two",
+            "gain": 0,
+            "loss": 102
+          },
+          "lose": {
+            "first": 134,
+            "exact": 134,
+            "reference": "two",
+            "gain": 0,
+            "loss": 26
+          },
+          "save": {
+            "first": 158,
+            "exact": 158,
+            "reference": "two_skip",
+            "gain": 64,
+            "loss": 0
+          },
+          "lose_mlp": {
+            "first": 127,
+            "exact": 127,
+            "reference": "two",
+            "gain": 0,
+            "loss": 33
+          },
+          "save_mlp": {
+            "first": 159,
+            "exact": 159,
+            "reference": "two_skip",
+            "gain": 65,
+            "loss": 0
+          },
+          "sham": {
+            "first": 160,
+            "exact": 160,
+            "reference": "two",
+            "gain": 0,
+            "loss": 0
+          },
+          "give": {
+            "first": 7,
+            "exact": 5,
+            "reference": "plain",
+            "gain": 5,
+            "loss": 0
+          },
+          "give_mlp": {
+            "first": 10,
+            "exact": 8,
+            "reference": "plain",
+            "gain": 8,
+            "loss": 0
+          }
+        },
+        "omit": {
+          "gain": 90,
+          "loss": 0,
+          "both": 7,
+          "n": 200,
+          "left": 50,
+          "pp": 45.0,
+          "low": 37.5,
+          "high": 52.5
+        },
+        "obey": {
+          "gain": 9,
+          "loss": 0,
+          "both": 0,
+          "n": 200,
+          "left": 50,
+          "pp": 4.5,
+          "low": 2.0,
+          "high": 7.5
+        },
+        "two-two_N": {
+          "gain": 33,
+          "loss": 0,
+          "both": 127,
+          "n": 200,
+          "left": 50,
+          "pp": 16.5,
+          "low": 11.5,
+          "high": 22.0
+        },
+        "two-two_skip": {
+          "gain": 66,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 33.0,
+          "low": 25.5,
+          "high": 41.0
+        },
+        "two-lose": {
+          "gain": 26,
+          "loss": 0,
+          "both": 134,
+          "n": 200,
+          "left": 50,
+          "pp": 13.0,
+          "low": 8.5,
+          "high": 18.0
+        },
+        "save-two_skip": {
+          "gain": 64,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 32.0,
+          "low": 24.5,
+          "high": 39.5
+        },
+        "two-lose_mlp": {
+          "gain": 33,
+          "loss": 0,
+          "both": 127,
+          "n": 200,
+          "left": 50,
+          "pp": 16.5,
+          "low": 11.0,
+          "high": 22.5
+        },
+        "save_mlp-two_skip": {
+          "gain": 65,
+          "loss": 0,
+          "both": 94,
+          "n": 200,
+          "left": 50,
+          "pp": 32.5,
+          "low": 25.0,
+          "high": 40.5
+        }
+      }
+    }
+  }
+}

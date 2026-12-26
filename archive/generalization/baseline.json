@@ -1,0 +1,3340 @@
+{
+  "q25": {
+    "total": 273,
+    "recipients": 100,
+    "totals": 47,
+    "clean": 243,
+    "clean_totals": 42,
+    "cells": {
+      "both0": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 487,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 174,
+          "off_kept": 72,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.18315018315018314,
+            0.0,
+            0.6269592476489028
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 437,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 169,
+          "off_kept": 72,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both1": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 484,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 129,
+          "off_kept": 55,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.18315018315018314,
+            0.0,
+            0.6269592476489028
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 437,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 127,
+          "off_kept": 53,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both2": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 480,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 115,
+          "off_kept": 44,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 435,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 112,
+          "off_kept": 42,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both3": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 481,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 86,
+          "off_kept": 60,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 1,
+          "multiplier": 435,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 83,
+          "off_kept": 55,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both4": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 471,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 92,
+          "off_kept": 56,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 426,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 89,
+          "off_kept": 51,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both5": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 464,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 98,
+          "off_kept": 59,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 421,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 95,
+          "off_kept": 54,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both6": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 461,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 80,
+          "off_kept": 52,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 418,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 78,
+          "off_kept": 50,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both7": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 460,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 75,
+          "off_kept": 55,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.18315018315018314,
+            0.0,
+            0.5376344086021506
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 3,
+          "multiplier": 418,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 73,
+          "off_kept": 52,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.205761316872428,
+            0.0,
+            0.6072874493927125
+          ]
+        }
+      },
+      "both8": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 440,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 64,
+          "off_kept": 48,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.18315018315018314,
+            0.0,
+            0.5376344086021506
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 399,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 62,
+          "off_kept": 45,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.205761316872428,
+            0.0,
+            0.6072874493927125
+          ]
+        }
+      },
+      "both9": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 434,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 2,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 53,
+          "off_kept": 51,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.3663003663003663,
+            0.0,
+            0.9090909090909091
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 395,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 2,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 51,
+          "off_kept": 45,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.411522633744856,
+            0.0,
+            1.0204081632653061
+          ]
+        }
+      },
+      "both10": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 419,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 51,
+          "off_kept": 39,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 380,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 50,
+          "off_kept": 36,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both11": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 401,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 49,
+          "off_kept": 38,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 364,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 48,
+          "off_kept": 36,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both12": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 383,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 55,
+          "off_kept": 39,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 347,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 54,
+          "off_kept": 37,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both13": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 379,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 50,
+          "off_kept": 32,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 342,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 48,
+          "off_kept": 29,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both14": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 382,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 52,
+          "off_kept": 37,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 2,
+          "multiplier": 345,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 51,
+          "off_kept": 34,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both15": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 400,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 39,
+          "off_kept": 55,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 360,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 38,
+          "off_kept": 52,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both16": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 396,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 45,
+          "off_kept": 41,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.18315018315018314,
+            0.0,
+            0.625
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 355,
+          "unchanged": 0,
+          "rev_n": 455,
+          "rev_ok": 0,
+          "row": 1,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 45,
+          "off_kept": 38,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.205761316872428,
+            0.0,
+            0.7010168487560867
+          ]
+        }
+      },
+      "both17": {
+        "all": {
+          "n": 273,
+          "cal": 290,
+          "paired": 59,
+          "cal_paired": 45,
+          "single": 175,
+          "multiplier": 0,
+          "unchanged": 52,
+          "rev_n": 514,
+          "rev_ok": 485,
+          "row": 2,
+          "col": 1,
+          "row_hit": 1,
+          "col_hit": 0,
+          "off_m": 1,
+          "off_kept": 101,
+          "both": 4,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 22,
+          "interval": [
+            0.18315018315018314,
+            -0.3787878787878788,
+            0.8928571428571428
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 259,
+          "paired": 54,
+          "cal_paired": 40,
+          "single": 157,
+          "multiplier": 0,
+          "unchanged": 45,
+          "rev_n": 455,
+          "rev_ok": 452,
+          "row": 2,
+          "col": 1,
+          "row_hit": 1,
+          "col_hit": 0,
+          "off_m": 1,
+          "off_kept": 96,
+          "both": 4,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 21,
+          "interval": [
+            0.205761316872428,
+            -0.4310811315121659,
+            1.0040412907913057
+          ]
+        }
+      },
+      "both18": {
+        "all": {
+          "n": 273,
+          "cal": 292,
+          "paired": 62,
+          "cal_paired": 46,
+          "single": 190,
+          "multiplier": 0,
+          "unchanged": 58,
+          "rev_n": 514,
+          "rev_ok": 483,
+          "row": 2,
+          "col": 1,
+          "row_hit": 1,
+          "col_hit": 0,
+          "off_m": 1,
+          "off_kept": 116,
+          "both": 5,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 20,
+          "interval": [
+            0.18315018315018314,
+            -0.38167938931297707,
+            0.851063829787234
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 261,
+          "paired": 54,
+          "cal_paired": 39,
+          "single": 162,
+          "multiplier": 0,
+          "unchanged": 53,
+          "rev_n": 455,
+          "rev_ok": 454,
+          "row": 2,
+          "col": 1,
+          "row_hit": 1,
+          "col_hit": 0,
+          "off_m": 1,
+          "off_kept": 107,
+          "both": 4,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 19,
+          "interval": [
+            0.205761316872428,
+            -0.4273504273504274,
+            0.9728338236689749
+          ]
+        }
+      },
+      "both19": {
+        "all": {
+          "n": 273,
+          "cal": 206,
+          "paired": 24,
+          "cal_paired": 13,
+          "single": 118,
+          "multiplier": 0,
+          "unchanged": 61,
+          "rev_n": 514,
+          "rev_ok": 477,
+          "row": 3,
+          "col": 0,
+          "row_hit": 2,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 144,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 14,
+          "interval": [
+            0.5494505494505495,
+            0.0,
+            1.2411347517730498
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 183,
+          "paired": 19,
+          "cal_paired": 10,
+          "single": 99,
+          "multiplier": 0,
+          "unchanged": 55,
+          "rev_n": 455,
+          "rev_ok": 452,
+          "row": 3,
+          "col": 0,
+          "row_hit": 2,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 129,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 12,
+          "interval": [
+            0.6172839506172839,
+            0.0,
+            1.366120218579235
+          ]
+        }
+      },
+      "both20": {
+        "all": {
+          "n": 273,
+          "cal": 135,
+          "paired": 20,
+          "cal_paired": 8,
+          "single": 90,
+          "multiplier": 0,
+          "unchanged": 95,
+          "rev_n": 514,
+          "rev_ok": 477,
+          "row": 4,
+          "col": 4,
+          "row_hit": 1,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 223,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 12,
+          "interval": [
+            0.0,
+            -1.1393309222423145,
+            1.119444816277357
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 119,
+          "paired": 17,
+          "cal_paired": 7,
+          "single": 78,
+          "multiplier": 0,
+          "unchanged": 84,
+          "rev_n": 455,
+          "rev_ok": 452,
+          "row": 3,
+          "col": 3,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 204,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 10,
+          "interval": [
+            0.0,
+            -1.158317139277404,
+            1.0964912280701753
+          ]
+        }
+      },
+      "both21": {
+        "all": {
+          "n": 273,
+          "cal": 129,
+          "paired": 22,
+          "cal_paired": 8,
+          "single": 63,
+          "multiplier": 0,
+          "unchanged": 141,
+          "rev_n": 514,
+          "rev_ok": 472,
+          "row": 14,
+          "col": 18,
+          "row_hit": 9,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 179,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 14,
+          "interval": [
+            -0.7326007326007326,
+            -3.035143769968051,
+            1.6260162601626018
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 114,
+          "paired": 17,
+          "cal_paired": 6,
+          "single": 50,
+          "multiplier": 0,
+          "unchanged": 124,
+          "rev_n": 455,
+          "rev_ok": 447,
+          "row": 9,
+          "col": 17,
+          "row_hit": 4,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 168,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 11,
+          "interval": [
+            -1.646090534979424,
+            -3.8675195788455454,
+            0.6382978723404255
+          ]
+        }
+      },
+      "both22": {
+        "all": {
+          "n": 273,
+          "cal": 126,
+          "paired": 18,
+          "cal_paired": 7,
+          "single": 41,
+          "multiplier": 0,
+          "unchanged": 153,
+          "rev_n": 514,
+          "rev_ok": 477,
+          "row": 21,
+          "col": 14,
+          "row_hit": 10,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 183,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 12,
+          "interval": [
+            1.282051282051282,
+            -1.5846342505902464,
+            4.270538674453264
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 111,
+          "paired": 14,
+          "cal_paired": 6,
+          "single": 32,
+          "multiplier": 0,
+          "unchanged": 135,
+          "rev_n": 455,
+          "rev_ok": 452,
+          "row": 17,
+          "col": 13,
+          "row_hit": 6,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 173,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 10,
+          "interval": [
+            0.823045267489712,
+            -2.2083473989314024,
+            4.000190839694654
+          ]
+        }
+      },
+      "both23": {
+        "all": {
+          "n": 273,
+          "cal": 61,
+          "paired": 9,
+          "cal_paired": 4,
+          "single": 19,
+          "multiplier": 0,
+          "unchanged": 163,
+          "rev_n": 514,
+          "rev_ok": 481,
+          "row": 8,
+          "col": 6,
+          "row_hit": 6,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 157,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 5,
+          "interval": [
+            0.3663003663003663,
+            -1.0081154284783316,
+            1.9048123486682802
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 57,
+          "paired": 7,
+          "cal_paired": 4,
+          "single": 15,
+          "multiplier": 0,
+          "unchanged": 147,
+          "rev_n": 455,
+          "rev_ok": 454,
+          "row": 6,
+          "col": 5,
+          "row_hit": 4,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 147,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 4,
+          "interval": [
+            0.205761316872428,
+            -1.1049723756906076,
+            1.6194566276803115
+          ]
+        }
+      },
+      "both24": {
+        "all": {
+          "n": 273,
+          "cal": 62,
+          "paired": 8,
+          "cal_paired": 3,
+          "single": 17,
+          "multiplier": 0,
+          "unchanged": 171,
+          "rev_n": 514,
+          "rev_ok": 477,
+          "row": 8,
+          "col": 6,
+          "row_hit": 5,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 173,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 5,
+          "interval": [
+            0.3663003663003663,
+            -1.0081154284783316,
+            1.9048123486682802
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 58,
+          "paired": 6,
+          "cal_paired": 3,
+          "single": 13,
+          "multiplier": 0,
+          "unchanged": 154,
+          "rev_n": 455,
+          "rev_ok": 452,
+          "row": 6,
+          "col": 5,
+          "row_hit": 3,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 163,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 4,
+          "interval": [
+            0.205761316872428,
+            -1.1049723756906076,
+            1.6194566276803115
+          ]
+        }
+      },
+      "right": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 2,
+          "cal_paired": 0,
+          "single": 4,
+          "multiplier": 0,
+          "unchanged": 511,
+          "rev_n": 514,
+          "rev_ok": 482,
+          "row": 2,
+          "col": 1,
+          "row_hit": 2,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 509,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 1,
+          "interval": [
+            0.18315018315018314,
+            -0.5084745762711864,
+            1.1406844106463878
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 0,
+          "unchanged": 483,
+          "rev_n": 455,
+          "rev_ok": 455,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 481,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "equals": {
+        "all": {
+          "n": 273,
+          "cal": 272,
+          "paired": 57,
+          "cal_paired": 42,
+          "single": 174,
+          "multiplier": 0,
+          "unchanged": 56,
+          "rev_n": 514,
+          "rev_ok": 479,
+          "row": 2,
+          "col": 1,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 104,
+          "both": 4,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 21,
+          "interval": [
+            0.18315018315018314,
+            -0.3787878787878788,
+            0.8928571428571428
+          ]
+        },
+        "clean": {
+          "n": 243,
+          "cal": 243,
+          "paired": 53,
+          "cal_paired": 39,
+          "single": 157,
+          "multiplier": 0,
+          "unchanged": 49,
+          "rev_n": 455,
+          "rev_ok": 452,
+          "row": 2,
+          "col": 1,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 100,
+          "both": 4,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 42,
+          "n_pair": 20,
+          "interval": [
+            0.205761316872428,
+            -0.4310811315121659,
+            1.0040412907913057
+          ]
+        }
+      }
+    },
+    "special": {
+      "both0": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            287,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both1": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            287,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both2": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            287,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both3": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            279,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both4": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both5": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both6": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both7": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both8": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both9": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both10": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both11": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both12": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both13": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both14": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both15": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both16": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            289,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both17": {
+        "all": {
+          "n": 36,
+          "single": [
+            4,
+            2,
+            3,
+            3
+          ],
+          "first": 2,
+          "second": 2,
+          "either": 2,
+          "three": 2,
+          "four": 2,
+          "all_cal": 18
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            3,
+            2,
+            3,
+            3
+          ],
+          "first": 2,
+          "second": 2,
+          "either": 2,
+          "three": 2,
+          "four": 2,
+          "all_cal": 17
+        },
+        "motivating": {
+          "88": [
+            272,
+            272,
+            272,
+            272
+          ],
+          "93": [
+            272,
+            272,
+            272,
+            272
+          ]
+        },
+        "all_four": [
+          88,
+          89
+        ]
+      },
+      "both18": {
+        "all": {
+          "n": 36,
+          "single": [
+            5,
+            4,
+            4,
+            5
+          ],
+          "first": 4,
+          "second": 4,
+          "either": 4,
+          "three": 4,
+          "four": 4,
+          "all_cal": 18
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            5,
+            4,
+            4,
+            5
+          ],
+          "first": 4,
+          "second": 4,
+          "either": 4,
+          "three": 4,
+          "four": 4,
+          "all_cal": 17
+        },
+        "motivating": {
+          "88": [
+            272,
+            272,
+            272,
+            272
+          ],
+          "93": [
+            272,
+            272,
+            272,
+            272
+          ]
+        },
+        "all_four": [
+          38,
+          59,
+          88,
+          89
+        ]
+      },
+      "both19": {
+        "all": {
+          "n": 36,
+          "single": [
+            4,
+            1,
+            1,
+            4
+          ],
+          "first": 1,
+          "second": 1,
+          "either": 1,
+          "three": 1,
+          "four": 1,
+          "all_cal": 18
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            4,
+            1,
+            1,
+            4
+          ],
+          "first": 1,
+          "second": 1,
+          "either": 1,
+          "three": 1,
+          "four": 1,
+          "all_cal": 17
+        },
+        "motivating": {
+          "88": [
+            272,
+            272,
+            272,
+            272
+          ],
+          "93": [
+            272,
+            272,
+            272,
+            272
+          ]
+        },
+        "all_four": [
+          88
+        ]
+      },
+      "both20": {
+        "all": {
+          "n": 36,
+          "single": [
+            3,
+            1,
+            1,
+            3
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 12
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            3,
+            1,
+            1,
+            3
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 11
+        },
+        "motivating": {
+          "88": [
+            272,
+            352,
+            352,
+            272
+          ],
+          "93": [
+            272,
+            272,
+            272,
+            272
+          ]
+        },
+        "all_four": []
+      },
+      "both21": {
+        "all": {
+          "n": 36,
+          "single": [
+            3,
+            1,
+            1,
+            3
+          ],
+          "first": 1,
+          "second": 1,
+          "either": 1,
+          "three": 1,
+          "four": 1,
+          "all_cal": 12
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            3,
+            1,
+            1,
+            3
+          ],
+          "first": 1,
+          "second": 1,
+          "either": 1,
+          "three": 1,
+          "four": 1,
+          "all_cal": 11
+        },
+        "motivating": {
+          "88": [
+            272,
+            352,
+            352,
+            272
+          ],
+          "93": [
+            272,
+            272,
+            272,
+            272
+          ]
+        },
+        "all_four": [
+          46
+        ]
+      },
+      "both22": {
+        "all": {
+          "n": 36,
+          "single": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 12
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 11
+        },
+        "motivating": {
+          "88": [
+            272,
+            352,
+            352,
+            272
+          ],
+          "93": [
+            272,
+            272,
+            272,
+            272
+          ]
+        },
+        "all_four": []
+      },
+      "both23": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 6
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 5
+        },
+        "motivating": {
+          "88": [
+            212,
+            212,
+            212,
+            212
+          ],
+          "93": [
+            202,
+            202,
+            202,
+            202
+          ]
+        },
+        "all_four": []
+      },
+      "both24": {
+        "all": {
+          "n": 36,
+          "single": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "first": 1,
+          "second": 1,
+          "either": 1,
+          "three": 1,
+          "four": 1,
+          "all_cal": 6
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 5
+        },
+        "motivating": {
+          "88": [
+            212,
+            212,
+            212,
+            212
+          ],
+          "93": [
+            202,
+            202,
+            202,
+            202
+          ]
+        },
+        "all_four": [
+          87
+        ]
+      },
+      "right": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            352,
+            352,
+            352,
+            352
+          ],
+          "93": [
+            372,
+            372,
+            372,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "equals": {
+        "all": {
+          "n": 36,
+          "single": [
+            4,
+            2,
+            3,
+            3
+          ],
+          "first": 2,
+          "second": 2,
+          "either": 2,
+          "three": 2,
+          "four": 2,
+          "all_cal": 18
+        },
+        "clean": {
+          "n": 34,
+          "single": [
+            3,
+            2,
+            3,
+            3
+          ],
+          "first": 2,
+          "second": 2,
+          "either": 2,
+          "three": 2,
+          "four": 2,
+          "all_cal": 17
+        },
+        "motivating": {
+          "88": [
+            272,
+            272,
+            272,
+            272
+          ],
+          "93": [
+            272,
+            272,
+            272,
+            272
+          ]
+        },
+        "all_four": [
+          88,
+          89
+        ]
+      }
+    }
+  },
+  "q35b": {
+    "total": 273,
+    "recipients": 100,
+    "totals": 47,
+    "clean": 273,
+    "clean_totals": 47,
+    "cells": {
+      "both19": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 546,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 154,
+          "off_kept": 147,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 546,
+          "unchanged": 0,
+          "rev_n": 514,
+          "rev_ok": 0,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 154,
+          "off_kept": 147,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both20": {
+        "all": {
+          "n": 273,
+          "cal": 462,
+          "paired": 8,
+          "cal_paired": 8,
+          "single": 45,
+          "multiplier": 85,
+          "unchanged": 19,
+          "rev_n": 514,
+          "rev_ok": 322,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 14,
+          "off_kept": 293,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 6,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 273,
+          "cal": 462,
+          "paired": 8,
+          "cal_paired": 8,
+          "single": 45,
+          "multiplier": 85,
+          "unchanged": 19,
+          "rev_n": 514,
+          "rev_ok": 322,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 14,
+          "off_kept": 293,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 6,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "both21": {
+        "all": {
+          "n": 273,
+          "cal": 463,
+          "paired": 7,
+          "cal_paired": 7,
+          "single": 43,
+          "multiplier": 14,
+          "unchanged": 51,
+          "rev_n": 514,
+          "rev_ok": 395,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 9,
+          "off_kept": 300,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 6,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 273,
+          "cal": 463,
+          "paired": 7,
+          "cal_paired": 7,
+          "single": 43,
+          "multiplier": 14,
+          "unchanged": 51,
+          "rev_n": 514,
+          "rev_ok": 395,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 9,
+          "off_kept": 300,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 6,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "right": {
+        "all": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 0,
+          "unchanged": 546,
+          "rev_n": 514,
+          "rev_ok": 514,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 546,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 273,
+          "cal": 0,
+          "paired": 0,
+          "cal_paired": 0,
+          "single": 0,
+          "multiplier": 0,
+          "unchanged": 546,
+          "rev_n": 514,
+          "rev_ok": 514,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 0,
+          "off_kept": 546,
+          "both": 0,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 0,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "equals": {
+        "all": {
+          "n": 273,
+          "cal": 238,
+          "paired": 5,
+          "cal_paired": 3,
+          "single": 42,
+          "multiplier": 8,
+          "unchanged": 156,
+          "rev_n": 514,
+          "rev_ok": 482,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 3,
+          "off_kept": 443,
+          "both": 1,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 4,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "clean": {
+          "n": 273,
+          "cal": 238,
+          "paired": 5,
+          "cal_paired": 3,
+          "single": 42,
+          "multiplier": 8,
+          "unchanged": 156,
+          "rev_n": 514,
+          "rev_ok": 482,
+          "row": 0,
+          "col": 0,
+          "row_hit": 0,
+          "col_hit": 0,
+          "off_m": 3,
+          "off_kept": 443,
+          "both": 1,
+          "eight_row": 0,
+          "eight_col": 0,
+          "n_total": 47,
+          "n_pair": 4,
+          "interval": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "special": {
+      "both19": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            528,
+            704,
+            264,
+            352
+          ],
+          "93": [
+            558,
+            744,
+            279,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "both20": {
+        "all": {
+          "n": 36,
+          "single": [
+            12,
+            3,
+            10,
+            12
+          ],
+          "first": 3,
+          "second": 7,
+          "either": 10,
+          "three": 0,
+          "four": 0,
+          "all_cal": 30
+        },
+        "clean": {
+          "n": 36,
+          "single": [
+            12,
+            3,
+            10,
+            12
+          ],
+          "first": 3,
+          "second": 7,
+          "either": 10,
+          "three": 0,
+          "four": 0,
+          "all_cal": 30
+        },
+        "motivating": {
+          "88": [
+            272,
+            272,
+            264,
+            272
+          ],
+          "93": [
+            252,
+            264,
+            252,
+            252
+          ]
+        },
+        "all_four": []
+      },
+      "both21": {
+        "all": {
+          "n": 36,
+          "single": [
+            12,
+            6,
+            7,
+            7
+          ],
+          "first": 3,
+          "second": 6,
+          "either": 7,
+          "three": 2,
+          "four": 2,
+          "all_cal": 30
+        },
+        "clean": {
+          "n": 36,
+          "single": [
+            12,
+            6,
+            7,
+            7
+          ],
+          "first": 3,
+          "second": 6,
+          "either": 7,
+          "three": 2,
+          "four": 2,
+          "all_cal": 30
+        },
+        "motivating": {
+          "88": [
+            264,
+            272,
+            264,
+            272
+          ],
+          "93": [
+            272,
+            246,
+            272,
+            252
+          ]
+        },
+        "all_four": [
+          87,
+          89
+        ]
+      },
+      "right": {
+        "all": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "clean": {
+          "n": 36,
+          "single": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": 0,
+          "second": 0,
+          "either": 0,
+          "three": 0,
+          "four": 0,
+          "all_cal": 0
+        },
+        "motivating": {
+          "88": [
+            352,
+            352,
+            352,
+            352
+          ],
+          "93": [
+            372,
+            372,
+            372,
+            372
+          ]
+        },
+        "all_four": []
+      },
+      "equals": {
+        "all": {
+          "n": 36,
+          "single": [
+            9,
+            0,
+            5,
+            8
+          ],
+          "first": 0,
+          "second": 4,
+          "either": 4,
+          "three": 0,
+          "four": 0,
+          "all_cal": 6
+        },
+        "clean": {
+          "n": 36,
+          "single": [
+            9,
+            0,
+            5,
+            8
+          ],
+          "first": 0,
+          "second": 4,
+          "either": 4,
+          "three": 0,
+          "four": 0,
+          "all_cal": 6
+        },
+        "motivating": {
+          "88": [
+            272,
+            352,
+            264,
+            272
+          ],
+          "93": [
+            252,
+            264,
+            252,
+            252
+          ]
+        },
+        "all_four": []
+      }
+    }
+  }
+}

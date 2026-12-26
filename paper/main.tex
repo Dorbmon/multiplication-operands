@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{amsmath,amssymb,booktabs,graphicx,alphalph}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{times}
+\fi
+\usepackage{microtype}
+% Read generated alignment rows without adding tokens after their last row.
+\makeatletter\let\inputrows\@@input\makeatother
+% Preserve large math delimiters when copying or searching PDF text.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+\fi
+\hypersetup{pdftitle={How Language Models Read and Combine the Operands of Multiplication},
+            pdfsubject={Causal tests of arithmetic in language models},
+            pdfkeywords={mechanistic interpretability, multiplication, attention, causal intervention}}
+\title{How Language Models Read and Combine the Operands of Multiplication}
+\author{Anonymous ACL submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+Qwen2.5-0.5B answers both $34\times6$ and $68\times3$ with 204. We change how two attention heads read the multiplier in the first equation by supplying the value vector from the second. The model answers 102, the product of 34 and 3. Across 2,204 contrasts with correct answers at both endpoints, this intervention produces the new product 2,048 times. Changing the same heads only at the equals sign succeeds 441 times. We show why the gap arises. The model reads the multiplier again as it generates later digits. We then supply the two operands from separate equations and trace how their effects interact in downstream MLPs. Across six checkpoints, a drop in the effect of a residual intervention identifies the block where changing the multiplier value has the largest effect.
+\end{abstract}
+\section{Introduction}
+Two facts with the same answer can have very different effects inside a language model. Consider $37\times9=10(3\times9)+7\times9$. If a model used 16 in place of the tens partial product $3\times9$, the new answer would be 223. Suppose we try to make it do so using hidden states from $2\times8$ or $4\times4$. Both donors give 16. But if the model takes the donor's right operand and uses it throughout, the respective answers will be 296 and 148.
+
+The two explanations make different predictions even when the donor answers agree. We use this distinction to identify what transfers, then ask when the model uses it. A model that reads the multiplier once could carry the entire answer forward from the prompt. A model that consults the input repeatedly could produce a correct first digit and still revert to the old multiplier on the next step.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.985\columnwidth]{figures/timeline.pdf}
+\caption{A missed read. Each cell gives the effective multiplier for that digit. $R$ is the right digit. The first cell after a transplant reflects the copied state. Later cells show what H7 and H8 read. Copying the $34\times3$ prompt states after block 16 fixes the first digit but leaves the old value available for later queries. Updating those reads completes the substitution.}
+\label{fig:timeline}
+\end{figure}
+
+We test these possibilities by changing what individual attention heads read while leaving the prompt intact. In Qwen2.5-0.5B, two heads in block 16 account for most of the effect of changing the multiplier. Their timing explains why copying prompt states can fail even when the first prediction is correct (Figure~\ref{fig:timeline}). We separate this input signal from later computations by asking whether the model can combine operands it has never seen together in the same prompt.
+
+\paragraph{Related work.}
+Interventions have localized operand and result information \citep{stolfo2023arithmetic}, overlapping heuristics \citep{nikankin2025heuristics} and MLP components specialized by decimal position \citep{baeumel2025modular}. Mixed expressions can depend on intermediate results at the final position \citep{li2025mixed}. For Qwen2.5-0.5B, \citet{hinh2025} proposes that the residual stream stores partial products. Given shared responses across formats \citep{naganna2026invariant}, we ask about reuse across \emph{roles}. Can an isolated answer serve as a partial product?
+
+Models trained for multiplication can divide the work across heads \citep{qiu2024dissecting}, retrieve pairwise products \citep{bai2025multiplication} or encode carries \citep{satariyan2026carry}. Errors in small pretrained models vary with output position \citep{bolton2026close}. We study pretrained models using interchange interventions \citep{geiger2024alignments} and path patching \citep{goldowsky2023path}. Since restoring a component and transferring it can yield different results \citep{vaidyanathan2026mediators,quirke2026stress}, we test both directions.
+
+\section{A transition within one block}
+\label{sec:timing}
+We use Qwen2.5-0.5B \citep{q25card}, numbering its 24 blocks and 14 query heads from zero. The prompt gives \texttt{23*4=92} and \texttt{67*5=335} on separate lines and ends with an equation such as \texttt{34*6=}. Denote the right digit by $R$ and the equals sign by $E$. Each digit is one token. We write M16 for the MLP in block 16. We decode greedily over the whole vocabulary and require the predicted integer followed by a newline. We label tests of individual digits separately.
+
+\subsection{Holding the intervention fixed}
+For $n\times b$ with $n=10a+u$, consider a donor $c\times d$ with product $p=cd$. Two factorizations of $p$ predict the same $10p+ub$ under partial-product substitution (P) and different $nd$ under multiplier substitution (M). We require both outputs predicted by the same rule.
+
+We use 160 recipients from an exploratory depth scan, 32 for each of five donor products. Each recipient requires a carry from the units column. We retain 153 passing the scan controls and clean checks for the recipient, local fact $a\times b$ and both donors. At the output of block 15, add to the recipient's $R,E$ residuals the aligned difference
+\[
+  \Delta_{15}=h_{15}(c,d)-h_{15}(a,b)
+\]
+from isolated prompts. The edit applies once, during prompt processing. To distinguish an effect of timing from a change in the difference itself, we deliver this \emph{same vector} immediately after the attention residual addition in block 16, before M16. We also recompute the difference separately at each later site.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Intervention in block 16 & M & P & Base\\
+\midrule
+\inputrows tables/boundary.tex
+\bottomrule
+\end{tabular}
+\caption{Two donors per recipient. Each count requires both outputs to follow the indicated rule on the same 153 cases. Base means both original answers. Indented rows change one aspect of the preceding intervention.}
+\label{tab:boundary}
+\end{table}
+
+Delaying $\Delta_{15}$ past attention removes all 99 paired M hits and preserves both original answers in 143 cases (Table~\ref{tab:boundary}). Recomputing the difference there gives 17 P hits. Depth thus affects both what we transfer and how the model can use it.
+
+\subsection{Interrupting and restoring a read}
+Which part of attention changes the effect? Let $v_R$ be the value at $R$ and $\alpha_{hqR}$ the recipient's attention weight from query $q$ to $R$ in head $h$. In selected heads we replace just that contribution. Before the output projection the head output becomes
+\begin{equation}
+ z'_{hq}=z_{hq}+\alpha_{hqR}(v'_R-v_R).
+ \label{eq:edge}
+\end{equation}
+Heads 7 and 8 (H7, H8) share $v_R$ with five other heads. Editing at the destination keeps keys, queries and other contributions fixed within this operation. Later activations can respond. We edit at $E$ and every generated query unless stated otherwise.
+
+During early delivery of $\Delta_{15}$, restoring the ordinary $v_R$ contribution in H7 leaves just one M hit. Restoring H8 leaves 56. Restoring the other twelve heads together leaves 95. Conversely, during delayed delivery, supplying the value from the early run in H7 and H8 yields 94 M hits, retaining 88 of the original 99 and adding six. Applying this rescue to the \emph{recomputed} difference gives zero M hits. The read explains a specific timing effect, conditional on the other information present.
+
+\section{What do the two heads transmit?}
+\label{sec:read}
+\paragraph{Natural changes.}
+In $n\times b$ take $v'_R$ from $n\times d$. Enumerate $10\le n\le99$ and distinct $b,d\in\{1,\ldots,9\}$ with three-digit products, excluding demonstrations. Reserve left tens 2, 5 and 8 for development. Of 2,510 directed test contrasts, 2,204 have two correct clean answers, spanning 57 left inputs. Equations recur across studies.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Eligible} & All\\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Block 16 edit & $nd$ & $nb$ & $nd$\\
+\midrule
+\inputrows tables/value.tex
+\bottomrule
+\end{tabular}
+\caption{Exact free completions for 2,204 eligible and all 2,510 contrasts. Other left changes both left digits of the source. Same right uses this other left with $b$.}
+\label{tab:values}
+\end{table}
+
+H7 transfers 1,535 products, H8 three and the pair 2,048 (Table~\ref{tab:values}). Adding H8 gains 554 and loses 41. The gain is positive for each left tens digit. Resampling left operands with replacement 10,000 times gives a central 95\% range of 20.3 to 26.3 percentage points around the observed 23.3. Changing all heads at one block gives 2,079 hits at block 16 and zero at each other block.
+
+\paragraph{Tracing the signal back to the first MLP.}
+In the intact model, transplanting just M0's write at $R$ from $n\times d$ produces $nd$ in 2,189 cases. Restoring H7 and H8's reads leaves one. Conversely, giving just those heads the value produced by the M0 edit yields 2,049. Adding M0's change directly at block 16 without intervening responses gives four.
+
+\paragraph{What does H8 add?}
+H8 alone rarely transfers the multiplier. One possible explanation for its contribution is that it amplifies a signal already supplied by H7. Scaling H7's change by 1.55 gives 2,042 hits, close to the pair's 2,048. Even H11, which gives zero hits at its own attention weight, gives 1,979 when assigned the sum of the weights of H7 and H8. These interventions show that attention weights help determine which heads can transmit the multiplier.
+
+\paragraph{Holding the result fixed.}
+On 404 eligible contrasts a correct donor $m\times d$ has the same answer as $n\times b$. H7 yields $nd$ on 283, the pair on 394. For example, both $68\times3$ and $34\times6$ give 204, yet transferring the pair's value contribution to the latter gives 102.
+
+\paragraph{How much of the value matters?}
+Average each multiplier's shared 64-dimensional value over 29 development left operands. The resulting codes work as often as individual values. Projecting the change onto the span of the nine centered means (rank eight) gives 2,036 hits. The complement gives zero, five norm-matched random spaces give 21 to 75 and a magnitude direction gives one. 
+
+\subsection{Why the prompt transplant failed}
+Copying the actual $R,E$ states of $n\times d$ before block 16 gives 2,162 exact answers. Copying them just afterwards matches the target run's first token on all 2,510 contrasts but gives only 524 exact eligible answers. Block 17 gets the correct prompt states. The block 16 keys and values still come from $n\times b$.
+
+Keeping this late transplant, change only how H7,H8 read $R$ at later queries. Exact answers rise to 2,159, gaining 1,638 and losing three. The timing of the last read matters even when the first two digits are correct. Among 86 cases in which the model reverts to the old units digit, changing only H7's read at the units step repairs 84. H8 repairs five and the pair repairs all 86.
+
+\section{How the operands combine}
+\label{sec:path}
+\subsection{Separating the operand from the answer}
+Let $f,g$ be the different hundreds digits of $nb,nd$. Find a donor $m\times d$ with first digit $f$ and another $z\times b$ with first digit $g$. To change $30\times4$ toward $30\times7$, take $22\times7$ and $51\times4$. Reading the multiplier predicts first tokens $(2,1)$, copying the donor's first digit $(1,2)$ and preserving the recipient $(1,1)$. Swap at $E$ and require four correct unedited answers.
+
+Of 606 contrasts, 558 qualify. H7, H8 and the pair give the multiplier pattern 424, 34 and 550 times respectively, never the digit pattern. Exchanging the write of M20 gives the digit pattern 395 times and the multiplier pattern zero times.
+
+\subsection{Can H7, H8 and M20 explain the edit?}
+Run a second copy of the recipient on the edited model's tokens. Swap MLP inputs, keeping the residual skip. Here 2,164 contrasts qualify.
+
+Changing both reads gives 2,013 products. Restoring M20's input leaves 108. Inserting just its changed input into the original gives 633. Adding only the block 16 attention change to M20's ordinary input gives zero. Removing only this change from its edited input leaves 1,919. Intervening computation matters.
+
+The synchronized runs use a different batch layout from Table~\ref{tab:values}. On the 2,140 contrasts eligible in both layouts and in float32, the two heads give 2,006, 2,002 and 1,999 exact products, respectively. The direct path alone gives zero in both synchronized tests.
+
+\subsection{Combining independently supplied operands}
+Choose four products $nb,mb,nd,md$ with four distinct digits in each decimal column. At block 16, change the value vectors for both left digits and the multiplier across all heads. In $43\times6=258$ supply left values from $95\times6=570$ and the right value from $43\times7=301$. Every digit of 665 differs from all three prompts. The edit uses no states of $95\times7$. Restore queries before $E$ and decode freely.
+
+Of 200 such sets of four equations, 151 have four correct clean answers in Qwen2.5-0.5B. Changing left values alone gives $mb$ in 129 cases and changing the right value alone gives $nd$ in 144. The joint edit gives $md$ in 121 cases. All three edits succeed on the same 100 sets. Restoring M20's output during the joint edit leaves just one correct product.
+
+\subsection{Where do the inputs interact?}
+Does M20 form an interaction or respond to one from earlier layers? We now change both keys and values for seven reads in block 16. H11 reads both left digits, H10 the units digit, H7 the multiplier and H8 all three digits. Write $a_J$ for an activation under both edits and $a_+$ for the sum of left-only and right-only activations minus the original. For a sublayer $f$ with input $x$, let $f_+$ be the analogous sum of outputs. At $E$, the difference $f(x_J)-f_+$ equals
+\[
+ \underbrace{f(x_+)-f_+}_{\text{local interaction}}+
+ \underbrace{f(x_J)-f(x_+)}_{\text{response to earlier interactions}}.
+\]
+With new demonstrations, 661 of 918 additional sets have four correct answers in float32. Applying the seven changes from $E$ onward gives 495 joint products. Removing only M20's local term at $E$ leaves 109, removing only its response leaves 347 and removing both leaves 44. Keeping M20 as the only local source gives 73.
+
+M20 therefore plays two roles. It combines changes in its own inputs and transmits interactions formed upstream. Its importance under restoration alone cannot distinguish those roles.
+
+\subsection{Do other blocks need the operands?}
+We next remove the original question as a source of information about the operands. The left prefix ends with the tens and units digits $T,U$ and the asterisk. At $R$ use mean keys and values for $b$ over 29 other left numbers. Generate freely from $E$ through all 24 blocks in float32. Disable a head's read of an input position by supplying a fixed mean.
+
+Allowing all $24\times14\times4$ reads of the four input positions gives 519 of 539 products. Block 16 alone gives 483, its complement 11. Minimizing local head error selects four reads at 16. H11 reads $T,U$, H10 reads $U$ and H7 reads $R$. They give 442 products. Replacing the fixed mean with each of 261 real questions reduces this to 184 on average. Block 16 still gives 400 against 3 for its complement.
+
+\section{Does the transition recur?}
+\label{sec:series}
+We compare Qwen2.5-0.5B with three sizes of Qwen3.5 \citep{q35small,q35four,q35base}, Gemma 4 12B IT \citep{gemma4} and Qwen4-35B-A3B \citep{q4card}. Only Gemma adds a beginning-of-sequence token.
+
+Using the same split by left tens digit, we sample up to two contrasts per development left operand and four per test operand (seed 20261212) and require different first answer digits. On 54 development contrasts we locate the largest drop in transfer under successive $R$ swaps. Separately we select the block where replacing values at $R$ yields the most transfers, the two best heads in that block and the MLP whose restoration most reduces transfer. We then generate answers freely on 200 test contrasts.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Checkpoint & Depth & Drop & Read & Heads & MLP & $N$ & Pre & Post & Best & Pair & Rest & All & Clamp\\
+\midrule
+\inputrows tables/series_main.tex 
+\bottomrule
+\end{tabular}
+\caption{Block selection and exact answers on $N$ eligible contrasts. Pre and Post insert the right residual before and after the largest drop. At the strongest read, swap the value for the best head, the pair, its complement, all heads, or all heads with the selected MLP held at its original response.}
+\label{tab:series}
+\end{table*}
+
+For each development contrast we score the target digits and newline under the target prefix. We scan all blocks. In softmax attention we change the multiplier value for all heads in one block and restore the output at $R$. In recurrent layers we change the value after convolution at the update for $R$. We select the block with the most exact transfers, then rank heads within that block. The selected block always uses softmax attention.
+
+We break ties in the drop by choosing the earlier block. For value edits, we first use the logit margin of the target first digit over the original one, then the lower index. The two searches select the same block in all six models (Table~\ref{tab:series}). This agreement concerns the location of the read. The number of heads needed to use it varies. In Gemma, one head gives 166 of 179 products. In Qwen4, the best individual head gives zero of 200 and the pair gives ten, while changing all heads gives 133. A search for a single effective head would miss this result.
+
+\section{Discussion}
+The equal-answer test rules out copying the donor's answer as an explanation for the transferred products. The timing test explains why an intervention at the prompt can appear decisive for the first token and weak for the full answer. Even after the prompt states have been replaced, later queries can still retrieve the original operand.
+
+These results leave open whether the model computes partial products internally. Recomputing the donor difference after attention gives 17 paired partial-product matches (Table~\ref{tab:boundary}). A change in the units calculation, or a mismatch between the representations of isolated and embedded facts, could mask other uses of partial products. The evidence for repeated access to the multiplier is stronger because a targeted intervention can both interrupt and restore it.
+
+\section*{Limitations}
+We study short digit strings with two demonstrations and greedy decoding. The prompts bypass chat templates. Restricting evaluation to correct endpoints favors easier facts, and repeated equations make contrasts statistically dependent. Our initial depth scans informed the choice of model and heads. The development split governs specific searches, while several experiments reuse evaluation inputs. The six checkpoints differ in architecture, training and tokenization, so the comparison cannot isolate a causal effect of scale.
+
+The interventions modify internal states and can produce combinations outside the ordinary activation distribution. The separate-input experiment depends on how we replace disabled reads. None of these tests establishes a unique multiplication algorithm.
+
+\paragraph{Reproducibility.}
+Appendices~\ref{app:design}--\ref{app:models} give the protocols, controls and replication checks. Code and recorded predictions are available at \url{https://anonymous.4open.science/r/multiplication-operands-EC16/}. The detailed Qwen2.5 experiments used bfloat16 weights on an NVIDIA RTX A6000 unless otherwise specified. We report changes in eligibility when precision or batching affects clean answers.
+
+\paragraph{AI Assistance.}
+OpenAI Codex was used to assist with experimental design and implementation, execution of the model comparisons, analysis of recorded generations, literature search, figure preparation, and drafting of the manuscript. Human authors directed the research and independently reviewed and verified all code, experimental outputs, analytical conclusions, figures, and manuscript text. In particular, all references identified during literature search were manually verified against primary sources to prevent inaccurate or fabricated citations, and the manuscript was checked for originality. The authors take full responsibility for the accuracy, integrity, and scientific validity of the entire work.
+
+\bibliography{references}
+\clearpage
+\appendix
+\input{appendix}
+\end{document}

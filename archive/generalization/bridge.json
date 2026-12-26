@@ -1,0 +1,2778 @@
+{
+  "q35m": {
+    "geometry": [
+      {
+        "layer": 19,
+        "group": 0,
+        "alphabet": {
+          "direct": {
+            "hit": 201,
+            "cosine": 0.5145338844006102
+          },
+          "words": {
+            "hit": 206,
+            "cosine": 0.5378924094671459
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": -0.014181586440056581
+          }
+        },
+        "projected": 0.6714491473484596,
+        "scale": 0.587853191198206,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.7982693382353111,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.5227588143477289,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 0,
+            "mean": -0.007625125083527741,
+            "rank": 221803,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9961758427585546,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8328102513423652
+      },
+      {
+        "layer": 19,
+        "group": 1,
+        "alphabet": {
+          "direct": {
+            "hit": 218,
+            "cosine": 0.6578241383352685
+          },
+          "words": {
+            "hit": 222,
+            "cosine": 0.6948551247883119
+          },
+          "scramble": {
+            "hit": 0,
+            "cosine": -0.06770858786398037
+          }
+        },
+        "projected": 0.7594512741910268,
+        "scale": 0.5751239551318515,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.8618107540173823,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.547807400656821,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 0,
+            "mean": -0.056788026614673776,
+            "rank": 362118,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9923909865740926,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8790314615653958
+      },
+      {
+        "layer": 19,
+        "group": 2,
+        "alphabet": {
+          "direct": {
+            "hit": 224,
+            "cosine": 0.5901923811624051
+          },
+          "words": {
+            "hit": 228,
+            "cosine": 0.6190855791875991
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": -0.012435637355994381
+          }
+        },
+        "projected": 0.8153622368761243,
+        "scale": 0.5224482537776003,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.8968844082221568,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.6227418847028197,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 0,
+            "mean": -0.03407563822097257,
+            "rank": 333704,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9971005947546264,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8692738880352198
+      },
+      {
+        "layer": 19,
+        "group": 3,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.8028119564408502
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.8143845642451006
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": -0.002996559518658046
+          }
+        },
+        "projected": 0.8542349050027358,
+        "scale": 0.5870770921675985,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.9194849787284683,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.7968831770966611,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 2,
+            "mean": 0.01676253274851286,
+            "rank": 84991,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9976008294428537,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.9133777008028106
+      },
+      {
+        "layer": 23,
+        "group": 0,
+        "alphabet": {
+          "direct": {
+            "hit": 254,
+            "cosine": 0.8145933164841618
+          },
+          "words": {
+            "hit": 255,
+            "cosine": 0.8267359020912144
+          },
+          "scramble": {
+            "hit": 3,
+            "cosine": 0.010244741796628475
+          }
+        },
+        "projected": 0.9046048636728927,
+        "scale": 0.5884633425721608,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.949277764066223,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.8970623533538549,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 2,
+            "mean": 0.035090962565299574,
+            "rank": 22681,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9992218735921897,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.9239827879407473
+      },
+      {
+        "layer": 23,
+        "group": 1,
+        "alphabet": {
+          "direct": {
+            "hit": 254,
+            "cosine": 0.7254959674242116
+          },
+          "words": {
+            "hit": 253,
+            "cosine": 0.7779756433305988
+          },
+          "scramble": {
+            "hit": 3,
+            "cosine": 0.005232859992776029
+          }
+        },
+        "projected": 0.859775225641374,
+        "scale": 0.5621131011462149,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.9227879023071109,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.8720622125100793,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 3,
+            "mean": 0.03575443747415915,
+            "rank": 18201,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9994320314451066,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.882640756959366
+      },
+      {
+        "layer": 23,
+        "group": 2,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.7736734996295577
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.7922290466417956
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": -0.003211437951296893
+          }
+        },
+        "projected": 0.6833704907657483,
+        "scale": 0.6141372785771343,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.8173744546274623,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.799737442823222,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 1,
+            "mean": 0.022262220780645776,
+            "rank": 57149,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9983706231129221,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8437516431959802
+      },
+      {
+        "layer": 23,
+        "group": 3,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.781434977147321
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.7997170358137013
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": -0.013047662661381389
+          }
+        },
+        "projected": 0.6901087377171542,
+        "scale": 0.7096246063209855,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.793242718123549,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.7821260847102727,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 3,
+            "mean": 0.027188935799873297,
+            "rank": 56273,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9914320906101841,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8111390321505477
+      }
+    ],
+    "results": {
+      "all": {
+        "n": 200,
+        "left": 50,
+        "first": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 184,
+          "actual_both": 200,
+          "replay": 184,
+          "later": 0,
+          "native_full": 188,
+          "native_pair": 186,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 199,
+          "raw_pair": 199,
+          "raw_outside": 0,
+          "raw_both": 200,
+          "center_full": 191,
+          "center_pair": 190,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 75,
+          "wrong_pair": 74,
+          "wrong_outside": 0,
+          "wrong_both": 81,
+          "perm1_full": 11,
+          "perm1_pair": 7,
+          "perm1_outside": 0,
+          "perm1_both": 21,
+          "perm2_full": 8,
+          "perm2_pair": 4,
+          "perm2_outside": 0,
+          "perm2_both": 22,
+          "perm3_full": 1,
+          "perm3_pair": 2,
+          "perm3_outside": 0,
+          "perm3_both": 8,
+          "switch_full": 27,
+          "switch_pair": 17,
+          "switch_outside": 0,
+          "switch_both": 65,
+          "span_full": 189,
+          "span_pair": 187,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 48,
+          "rest_pair": 43,
+          "rest_outside": 0,
+          "rest_both": 124,
+          "words_full": 185,
+          "words_pair": 180,
+          "words_outside": 0,
+          "words_both": 200,
+          "scramble_full": 4,
+          "scramble_pair": 2,
+          "scramble_outside": 0,
+          "scramble_both": 8,
+          "digits_full": 188,
+          "digits_pair": 186,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "exact": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 178,
+          "actual_both": 200,
+          "replay": 178,
+          "later": 0,
+          "native_full": 181,
+          "native_pair": 172,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 199,
+          "raw_pair": 198,
+          "raw_outside": 0,
+          "raw_both": 200,
+          "center_full": 185,
+          "center_pair": 178,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 0,
+          "wrong_pair": 0,
+          "wrong_outside": 0,
+          "wrong_both": 0,
+          "perm1_full": 5,
+          "perm1_pair": 4,
+          "perm1_outside": 0,
+          "perm1_both": 14,
+          "perm2_full": 5,
+          "perm2_pair": 2,
+          "perm2_outside": 0,
+          "perm2_both": 11,
+          "perm3_full": 0,
+          "perm3_pair": 1,
+          "perm3_outside": 0,
+          "perm3_both": 0,
+          "switch_full": 18,
+          "switch_pair": 9,
+          "switch_outside": 0,
+          "switch_both": 63,
+          "span_full": 183,
+          "span_pair": 175,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 35,
+          "rest_pair": 24,
+          "rest_outside": 0,
+          "rest_both": 116,
+          "words_full": 178,
+          "words_pair": 164,
+          "words_outside": 0,
+          "words_both": 200,
+          "scramble_full": 1,
+          "scramble_pair": 0,
+          "scramble_outside": 0,
+          "scramble_both": 1,
+          "digits_full": 182,
+          "digits_pair": 172,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "digit_margin": {
+          "reference": -8.43,
+          "target": 8.4946875,
+          "clean": -8.43,
+          "identity": -8.43,
+          "sham": -8.43,
+          "actual": 5.23625,
+          "actual_both": 6.8240625,
+          "replay": 5.23625,
+          "later": -8.43,
+          "native_full": 5.3075,
+          "native_pair": 4.9840625,
+          "native_outside": -8.4225,
+          "native_both": 6.8146875,
+          "raw_full": 6.7259375,
+          "raw_pair": 6.4865625,
+          "raw_outside": -8.4696875,
+          "raw_both": 7.040625,
+          "center_full": 5.6271875,
+          "center_pair": 5.3253125,
+          "center_outside": -8.42,
+          "center_both": 6.8634375,
+          "wrong_full": -0.3159375,
+          "wrong_pair": -0.570625,
+          "wrong_outside": -8.4165625,
+          "wrong_both": 0.8975,
+          "perm1_full": -6.685,
+          "perm1_pair": -6.8828125,
+          "perm1_outside": -8.425,
+          "perm1_both": -4.5765625,
+          "perm2_full": -6.6403125,
+          "perm2_pair": -6.9559375,
+          "perm2_outside": -8.4303125,
+          "perm2_both": -4.6734375,
+          "perm3_full": -7.165625,
+          "perm3_pair": -7.294375,
+          "perm3_outside": -8.42625,
+          "perm3_both": -5.47875,
+          "switch_full": -5.25875,
+          "switch_pair": -5.6734375,
+          "switch_outside": -8.424375,
+          "switch_both": -1.59125,
+          "span_full": 5.42125,
+          "span_pair": 5.104375,
+          "span_outside": -8.425625,
+          "span_both": 6.840625,
+          "rest_full": -2.99125,
+          "rest_pair": -3.6628125,
+          "rest_outside": -8.41,
+          "rest_both": 1.0578125,
+          "words_full": 4.985,
+          "words_pair": 4.5596875,
+          "words_outside": -8.4275,
+          "words_both": 6.696875,
+          "scramble_full": -6.9171875,
+          "scramble_pair": -7.1503125,
+          "scramble_outside": -8.4178125,
+          "scramble_both": -4.899375,
+          "digits_full": 5.42375,
+          "digits_pair": 5.1084375,
+          "digits_outside": -8.4265625,
+          "digits_both": 6.8403125
+        },
+        "comparisons": {
+          "raw_native_full": {
+            "gain": 18,
+            "loss": 0,
+            "points": 9.0,
+            "low": 4.5,
+            "high": 14.5
+          },
+          "raw_center_full": {
+            "gain": 14,
+            "loss": 0,
+            "points": 7.000000000000001,
+            "low": 3.0,
+            "high": 11.5
+          },
+          "center_wrong_full": {
+            "gain": 185,
+            "loss": 0,
+            "points": 92.5,
+            "low": 87.5,
+            "high": 96.5
+          },
+          "center_switch_full": {
+            "gain": 167,
+            "loss": 0,
+            "points": 83.5,
+            "low": 77.0,
+            "high": 89.5
+          },
+          "center_perm1_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 84.5,
+            "high": 94.5
+          },
+          "center_perm2_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 84.5,
+            "high": 94.5
+          },
+          "center_perm3_full": {
+            "gain": 185,
+            "loss": 0,
+            "points": 92.5,
+            "low": 87.5,
+            "high": 96.5
+          },
+          "words_center_full": {
+            "gain": 0,
+            "loss": 7,
+            "points": -3.5000000000000004,
+            "low": -6.0,
+            "high": -1.5
+          },
+          "words_scramble_full": {
+            "gain": 177,
+            "loss": 0,
+            "points": 88.5,
+            "low": 82.5,
+            "high": 94.0
+          },
+          "span_rest_full": {
+            "gain": 148,
+            "loss": 0,
+            "points": 74.0,
+            "low": 67.0,
+            "high": 81.0
+          },
+          "digits_native_full": {
+            "gain": 2,
+            "loss": 1,
+            "points": 0.5,
+            "low": -1.0,
+            "high": 2.5
+          },
+          "raw_native_pair": {
+            "gain": 26,
+            "loss": 0,
+            "points": 13.0,
+            "low": 8.0,
+            "high": 18.5
+          },
+          "raw_center_pair": {
+            "gain": 20,
+            "loss": 0,
+            "points": 10.0,
+            "low": 6.0,
+            "high": 14.5
+          },
+          "center_wrong_pair": {
+            "gain": 178,
+            "loss": 0,
+            "points": 89.0,
+            "low": 84.0,
+            "high": 93.5
+          },
+          "center_switch_pair": {
+            "gain": 169,
+            "loss": 0,
+            "points": 84.5,
+            "low": 78.5,
+            "high": 90.0
+          },
+          "center_perm1_pair": {
+            "gain": 174,
+            "loss": 0,
+            "points": 87.0,
+            "low": 82.0,
+            "high": 91.5
+          },
+          "center_perm2_pair": {
+            "gain": 176,
+            "loss": 0,
+            "points": 88.0,
+            "low": 82.5,
+            "high": 92.5
+          },
+          "center_perm3_pair": {
+            "gain": 177,
+            "loss": 0,
+            "points": 88.5,
+            "low": 83.5,
+            "high": 93.0
+          },
+          "words_center_pair": {
+            "gain": 0,
+            "loss": 14,
+            "points": -7.000000000000001,
+            "low": -11.0,
+            "high": -3.5
+          },
+          "words_scramble_pair": {
+            "gain": 164,
+            "loss": 0,
+            "points": 82.0,
+            "low": 75.0,
+            "high": 88.5
+          },
+          "span_rest_pair": {
+            "gain": 151,
+            "loss": 0,
+            "points": 75.5,
+            "low": 68.5,
+            "high": 82.0
+          },
+          "digits_native_pair": {
+            "gain": 1,
+            "loss": 1,
+            "points": 0.0,
+            "low": -1.5,
+            "high": 1.5
+          },
+          "raw_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_wrong_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_switch_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm1_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm2_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm3_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_scramble_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "span_rest_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "digits_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_native_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_center_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_wrong_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "center_switch_both": {
+            "gain": 137,
+            "loss": 0,
+            "points": 68.5,
+            "low": 61.5,
+            "high": 75.5
+          },
+          "center_perm1_both": {
+            "gain": 186,
+            "loss": 0,
+            "points": 93.0,
+            "low": 89.5,
+            "high": 96.0
+          },
+          "center_perm2_both": {
+            "gain": 189,
+            "loss": 0,
+            "points": 94.5,
+            "low": 90.5,
+            "high": 97.5
+          },
+          "center_perm3_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "words_center_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_scramble_both": {
+            "gain": 199,
+            "loss": 0,
+            "points": 99.5,
+            "low": 98.5,
+            "high": 100.0
+          },
+          "span_rest_both": {
+            "gain": 84,
+            "loss": 0,
+            "points": 42.0,
+            "low": 36.5,
+            "high": 48.0
+          },
+          "digits_native_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      },
+      "clean": {
+        "n": 200,
+        "left": 50,
+        "first": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 184,
+          "actual_both": 200,
+          "replay": 184,
+          "later": 0,
+          "native_full": 188,
+          "native_pair": 186,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 199,
+          "raw_pair": 199,
+          "raw_outside": 0,
+          "raw_both": 200,
+          "center_full": 191,
+          "center_pair": 190,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 75,
+          "wrong_pair": 74,
+          "wrong_outside": 0,
+          "wrong_both": 81,
+          "perm1_full": 11,
+          "perm1_pair": 7,
+          "perm1_outside": 0,
+          "perm1_both": 21,
+          "perm2_full": 8,
+          "perm2_pair": 4,
+          "perm2_outside": 0,
+          "perm2_both": 22,
+          "perm3_full": 1,
+          "perm3_pair": 2,
+          "perm3_outside": 0,
+          "perm3_both": 8,
+          "switch_full": 27,
+          "switch_pair": 17,
+          "switch_outside": 0,
+          "switch_both": 65,
+          "span_full": 189,
+          "span_pair": 187,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 48,
+          "rest_pair": 43,
+          "rest_outside": 0,
+          "rest_both": 124,
+          "words_full": 185,
+          "words_pair": 180,
+          "words_outside": 0,
+          "words_both": 200,
+          "scramble_full": 4,
+          "scramble_pair": 2,
+          "scramble_outside": 0,
+          "scramble_both": 8,
+          "digits_full": 188,
+          "digits_pair": 186,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "exact": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 178,
+          "actual_both": 200,
+          "replay": 178,
+          "later": 0,
+          "native_full": 181,
+          "native_pair": 172,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 199,
+          "raw_pair": 198,
+          "raw_outside": 0,
+          "raw_both": 200,
+          "center_full": 185,
+          "center_pair": 178,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 0,
+          "wrong_pair": 0,
+          "wrong_outside": 0,
+          "wrong_both": 0,
+          "perm1_full": 5,
+          "perm1_pair": 4,
+          "perm1_outside": 0,
+          "perm1_both": 14,
+          "perm2_full": 5,
+          "perm2_pair": 2,
+          "perm2_outside": 0,
+          "perm2_both": 11,
+          "perm3_full": 0,
+          "perm3_pair": 1,
+          "perm3_outside": 0,
+          "perm3_both": 0,
+          "switch_full": 18,
+          "switch_pair": 9,
+          "switch_outside": 0,
+          "switch_both": 63,
+          "span_full": 183,
+          "span_pair": 175,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 35,
+          "rest_pair": 24,
+          "rest_outside": 0,
+          "rest_both": 116,
+          "words_full": 178,
+          "words_pair": 164,
+          "words_outside": 0,
+          "words_both": 200,
+          "scramble_full": 1,
+          "scramble_pair": 0,
+          "scramble_outside": 0,
+          "scramble_both": 1,
+          "digits_full": 182,
+          "digits_pair": 172,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "digit_margin": {
+          "reference": -8.43,
+          "target": 8.4946875,
+          "clean": -8.43,
+          "identity": -8.43,
+          "sham": -8.43,
+          "actual": 5.23625,
+          "actual_both": 6.8240625,
+          "replay": 5.23625,
+          "later": -8.43,
+          "native_full": 5.3075,
+          "native_pair": 4.9840625,
+          "native_outside": -8.4225,
+          "native_both": 6.8146875,
+          "raw_full": 6.7259375,
+          "raw_pair": 6.4865625,
+          "raw_outside": -8.4696875,
+          "raw_both": 7.040625,
+          "center_full": 5.6271875,
+          "center_pair": 5.3253125,
+          "center_outside": -8.42,
+          "center_both": 6.8634375,
+          "wrong_full": -0.3159375,
+          "wrong_pair": -0.570625,
+          "wrong_outside": -8.4165625,
+          "wrong_both": 0.8975,
+          "perm1_full": -6.685,
+          "perm1_pair": -6.8828125,
+          "perm1_outside": -8.425,
+          "perm1_both": -4.5765625,
+          "perm2_full": -6.6403125,
+          "perm2_pair": -6.9559375,
+          "perm2_outside": -8.4303125,
+          "perm2_both": -4.6734375,
+          "perm3_full": -7.165625,
+          "perm3_pair": -7.294375,
+          "perm3_outside": -8.42625,
+          "perm3_both": -5.47875,
+          "switch_full": -5.25875,
+          "switch_pair": -5.6734375,
+          "switch_outside": -8.424375,
+          "switch_both": -1.59125,
+          "span_full": 5.42125,
+          "span_pair": 5.104375,
+          "span_outside": -8.425625,
+          "span_both": 6.840625,
+          "rest_full": -2.99125,
+          "rest_pair": -3.6628125,
+          "rest_outside": -8.41,
+          "rest_both": 1.0578125,
+          "words_full": 4.985,
+          "words_pair": 4.5596875,
+          "words_outside": -8.4275,
+          "words_both": 6.696875,
+          "scramble_full": -6.9171875,
+          "scramble_pair": -7.1503125,
+          "scramble_outside": -8.4178125,
+          "scramble_both": -4.899375,
+          "digits_full": 5.42375,
+          "digits_pair": 5.1084375,
+          "digits_outside": -8.4265625,
+          "digits_both": 6.8403125
+        },
+        "comparisons": {
+          "raw_native_full": {
+            "gain": 18,
+            "loss": 0,
+            "points": 9.0,
+            "low": 4.5,
+            "high": 14.5
+          },
+          "raw_center_full": {
+            "gain": 14,
+            "loss": 0,
+            "points": 7.000000000000001,
+            "low": 3.0,
+            "high": 11.5
+          },
+          "center_wrong_full": {
+            "gain": 185,
+            "loss": 0,
+            "points": 92.5,
+            "low": 87.5,
+            "high": 96.5
+          },
+          "center_switch_full": {
+            "gain": 167,
+            "loss": 0,
+            "points": 83.5,
+            "low": 77.0,
+            "high": 89.5
+          },
+          "center_perm1_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 84.5,
+            "high": 94.5
+          },
+          "center_perm2_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 84.5,
+            "high": 94.5
+          },
+          "center_perm3_full": {
+            "gain": 185,
+            "loss": 0,
+            "points": 92.5,
+            "low": 87.5,
+            "high": 96.5
+          },
+          "words_center_full": {
+            "gain": 0,
+            "loss": 7,
+            "points": -3.5000000000000004,
+            "low": -6.0,
+            "high": -1.5
+          },
+          "words_scramble_full": {
+            "gain": 177,
+            "loss": 0,
+            "points": 88.5,
+            "low": 82.5,
+            "high": 94.0
+          },
+          "span_rest_full": {
+            "gain": 148,
+            "loss": 0,
+            "points": 74.0,
+            "low": 67.0,
+            "high": 81.0
+          },
+          "digits_native_full": {
+            "gain": 2,
+            "loss": 1,
+            "points": 0.5,
+            "low": -1.0,
+            "high": 2.5
+          },
+          "raw_native_pair": {
+            "gain": 26,
+            "loss": 0,
+            "points": 13.0,
+            "low": 8.0,
+            "high": 18.5
+          },
+          "raw_center_pair": {
+            "gain": 20,
+            "loss": 0,
+            "points": 10.0,
+            "low": 6.0,
+            "high": 14.5
+          },
+          "center_wrong_pair": {
+            "gain": 178,
+            "loss": 0,
+            "points": 89.0,
+            "low": 84.0,
+            "high": 93.5
+          },
+          "center_switch_pair": {
+            "gain": 169,
+            "loss": 0,
+            "points": 84.5,
+            "low": 78.5,
+            "high": 90.0
+          },
+          "center_perm1_pair": {
+            "gain": 174,
+            "loss": 0,
+            "points": 87.0,
+            "low": 82.0,
+            "high": 91.5
+          },
+          "center_perm2_pair": {
+            "gain": 176,
+            "loss": 0,
+            "points": 88.0,
+            "low": 82.5,
+            "high": 92.5
+          },
+          "center_perm3_pair": {
+            "gain": 177,
+            "loss": 0,
+            "points": 88.5,
+            "low": 83.5,
+            "high": 93.0
+          },
+          "words_center_pair": {
+            "gain": 0,
+            "loss": 14,
+            "points": -7.000000000000001,
+            "low": -11.0,
+            "high": -3.5
+          },
+          "words_scramble_pair": {
+            "gain": 164,
+            "loss": 0,
+            "points": 82.0,
+            "low": 75.0,
+            "high": 88.5
+          },
+          "span_rest_pair": {
+            "gain": 151,
+            "loss": 0,
+            "points": 75.5,
+            "low": 68.5,
+            "high": 82.0
+          },
+          "digits_native_pair": {
+            "gain": 1,
+            "loss": 1,
+            "points": 0.0,
+            "low": -1.5,
+            "high": 1.5
+          },
+          "raw_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_wrong_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_switch_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm1_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm2_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm3_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_scramble_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "span_rest_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "digits_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_native_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_center_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_wrong_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "center_switch_both": {
+            "gain": 137,
+            "loss": 0,
+            "points": 68.5,
+            "low": 61.5,
+            "high": 75.5
+          },
+          "center_perm1_both": {
+            "gain": 186,
+            "loss": 0,
+            "points": 93.0,
+            "low": 89.5,
+            "high": 96.0
+          },
+          "center_perm2_both": {
+            "gain": 189,
+            "loss": 0,
+            "points": 94.5,
+            "low": 90.5,
+            "high": 97.5
+          },
+          "center_perm3_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "words_center_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_scramble_both": {
+            "gain": 199,
+            "loss": 0,
+            "points": 99.5,
+            "low": 98.5,
+            "high": 100.0
+          },
+          "span_rest_both": {
+            "gain": 84,
+            "loss": 0,
+            "points": 42.0,
+            "low": 36.5,
+            "high": 48.0
+          },
+          "digits_native_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      }
+    }
+  },
+  "q35b": {
+    "geometry": [
+      {
+        "layer": 19,
+        "group": 0,
+        "alphabet": {
+          "direct": {
+            "hit": 204,
+            "cosine": 0.5145338844006102
+          },
+          "words": {
+            "hit": 205,
+            "cosine": 0.5378924094671459
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": -0.011402714668298827
+          }
+        },
+        "projected": 0.6649778866780685,
+        "scale": 1.7011049952144102,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.7982693382353111,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.5227588146073116,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 2,
+            "mean": 0.031619421511686806,
+            "rank": 21568,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9961758429895549,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8328102513423652
+      },
+      {
+        "layer": 19,
+        "group": 1,
+        "alphabet": {
+          "direct": {
+            "hit": 220,
+            "cosine": 0.6578241383352685
+          },
+          "words": {
+            "hit": 208,
+            "cosine": 0.6948551247883119
+          },
+          "scramble": {
+            "hit": 2,
+            "cosine": -0.062062351857105874
+          }
+        },
+        "projected": 0.7595990800453377,
+        "scale": 1.7387556040345118,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.8618107540173823,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.5478073991483776,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 2,
+            "mean": -0.012049507400809671,
+            "rank": 255216,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9923909869022174,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8790314615653958
+      },
+      {
+        "layer": 19,
+        "group": 2,
+        "alphabet": {
+          "direct": {
+            "hit": 227,
+            "cosine": 0.5901923811624051
+          },
+          "words": {
+            "hit": 226,
+            "cosine": 0.619085579187599
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": -0.0030009443622268477
+          }
+        },
+        "projected": 0.8116723712867236,
+        "scale": 1.9140651591223188,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.8968844082221568,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.6227418841667259,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 1,
+            "mean": -0.012505774620423129,
+            "rank": 259579,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9971005947474916,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8692738880352198
+      },
+      {
+        "layer": 19,
+        "group": 3,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.8028119564408502
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.8143845642451008
+          },
+          "scramble": {
+            "hit": 2,
+            "cosine": 0.008931469562082791
+          }
+        },
+        "projected": 0.8516753464306857,
+        "scale": 1.7033538070916936,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.9194849787284683,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.796883177013497,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 1,
+            "mean": -0.012102434168069177,
+            "rank": 254621,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9976008295602701,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.9133777008028106
+      },
+      {
+        "layer": 23,
+        "group": 0,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.8145933164841618
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.8267359020912143
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": 0.01091045987983465
+          }
+        },
+        "projected": 0.9039346220829289,
+        "scale": 1.699341195373396,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.949277764066223,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.8970623536671616,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 0,
+            "mean": 0.040016633652753264,
+            "rank": 13212,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9992218735766679,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.9239827879407473
+      },
+      {
+        "layer": 23,
+        "group": 1,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.7254959674242116
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.7779756433305988
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": 0.006366686998591804
+          }
+        },
+        "projected": 0.8601191930559454,
+        "scale": 1.7790014108564307,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.9227879023071109,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.8720622119921421,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 1,
+            "mean": 0.04949921948276349,
+            "rank": 3224,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9994320314340498,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.882640756959366
+      },
+      {
+        "layer": 23,
+        "group": 2,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.7736734996295577
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.7922290466417955
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": 0.008566036335204693
+          }
+        },
+        "projected": 0.6807465728052163,
+        "scale": 1.6283004384896695,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.8173744546274623,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.7997374427557271,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 1,
+            "mean": 0.009930978832106994,
+            "rank": 133039,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9983706232487095,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8437516431959802
+      },
+      {
+        "layer": 23,
+        "group": 3,
+        "alphabet": {
+          "direct": {
+            "hit": 256,
+            "cosine": 0.781434977147321
+          },
+          "words": {
+            "hit": 256,
+            "cosine": 0.7997170358137013
+          },
+          "scramble": {
+            "hit": 1,
+            "cosine": 0.013630394366743178
+          }
+        },
+        "projected": 0.6714049671748544,
+        "scale": 1.4091957791380034,
+        "digits": {
+          "raw": {
+            "hit": 9,
+            "mean": 0.793242718123549,
+            "rank": 1,
+            "tied": 1
+          },
+          "words": {
+            "hit": 9,
+            "mean": 0.7821260855678792,
+            "rank": 1,
+            "tied": 1
+          },
+          "scramble": {
+            "hit": 2,
+            "mean": 0.031063050406964037,
+            "rank": 28719,
+            "tied": 1
+          },
+          "digits": {
+            "hit": 9,
+            "mean": 0.9914320907663622,
+            "rank": 1,
+            "tied": 1
+          }
+        },
+        "direct": 0.8111390321505477
+      }
+    ],
+    "results": {
+      "all": {
+        "n": 200,
+        "left": 50,
+        "first": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 194,
+          "actual_both": 200,
+          "replay": 194,
+          "later": 0,
+          "native_full": 195,
+          "native_pair": 189,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 118,
+          "raw_pair": 89,
+          "raw_outside": 0,
+          "raw_both": 193,
+          "center_full": 185,
+          "center_pair": 177,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 67,
+          "wrong_pair": 63,
+          "wrong_outside": 0,
+          "wrong_both": 81,
+          "perm1_full": 2,
+          "perm1_pair": 1,
+          "perm1_outside": 0,
+          "perm1_both": 12,
+          "perm2_full": 1,
+          "perm2_pair": 1,
+          "perm2_outside": 0,
+          "perm2_both": 12,
+          "perm3_full": 0,
+          "perm3_pair": 1,
+          "perm3_outside": 0,
+          "perm3_both": 6,
+          "switch_full": 13,
+          "switch_pair": 4,
+          "switch_outside": 0,
+          "switch_both": 73,
+          "span_full": 194,
+          "span_pair": 186,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 2,
+          "rest_pair": 1,
+          "rest_outside": 0,
+          "rest_both": 13,
+          "words_full": 164,
+          "words_pair": 155,
+          "words_outside": 0,
+          "words_both": 199,
+          "scramble_full": 1,
+          "scramble_pair": 1,
+          "scramble_outside": 0,
+          "scramble_both": 8,
+          "digits_full": 194,
+          "digits_pair": 187,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "exact": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 194,
+          "actual_both": 200,
+          "replay": 194,
+          "later": 0,
+          "native_full": 195,
+          "native_pair": 177,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 105,
+          "raw_pair": 70,
+          "raw_outside": 0,
+          "raw_both": 193,
+          "center_full": 180,
+          "center_pair": 159,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 0,
+          "wrong_pair": 0,
+          "wrong_outside": 0,
+          "wrong_both": 0,
+          "perm1_full": 1,
+          "perm1_pair": 0,
+          "perm1_outside": 0,
+          "perm1_both": 3,
+          "perm2_full": 0,
+          "perm2_pair": 0,
+          "perm2_outside": 0,
+          "perm2_both": 3,
+          "perm3_full": 0,
+          "perm3_pair": 0,
+          "perm3_outside": 0,
+          "perm3_both": 0,
+          "switch_full": 9,
+          "switch_pair": 2,
+          "switch_outside": 0,
+          "switch_both": 73,
+          "span_full": 193,
+          "span_pair": 173,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 0,
+          "rest_pair": 0,
+          "rest_outside": 0,
+          "rest_both": 3,
+          "words_full": 155,
+          "words_pair": 134,
+          "words_outside": 0,
+          "words_both": 199,
+          "scramble_full": 0,
+          "scramble_pair": 0,
+          "scramble_outside": 0,
+          "scramble_both": 0,
+          "digits_full": 193,
+          "digits_pair": 174,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "digit_margin": {
+          "reference": -7.9453125,
+          "target": 7.9959375,
+          "clean": -7.9453125,
+          "identity": -7.9453125,
+          "sham": -7.9453125,
+          "actual": 4.17625,
+          "actual_both": 5.316875,
+          "replay": 4.17625,
+          "later": -7.9453125,
+          "native_full": 4.18,
+          "native_pair": 3.6359375,
+          "native_outside": -7.9334375,
+          "native_both": 5.2975,
+          "raw_full": 0.436875,
+          "raw_pair": -0.8053125,
+          "raw_outside": -7.9415625,
+          "raw_both": 3.8259375,
+          "center_full": 3.7078125,
+          "center_pair": 3.048125,
+          "center_outside": -7.9365625,
+          "center_both": 5.1265625,
+          "wrong_full": -1.4884375,
+          "wrong_pair": -1.961875,
+          "wrong_outside": -7.94625,
+          "wrong_both": -0.175625,
+          "perm1_full": -6.5496875,
+          "perm1_pair": -6.8665625,
+          "perm1_outside": -7.9553125,
+          "perm1_both": -4.9071875,
+          "perm2_full": -6.4159375,
+          "perm2_pair": -6.839375,
+          "perm2_outside": -7.94,
+          "perm2_both": -4.8790625,
+          "perm3_full": -6.7221875,
+          "perm3_pair": -7.0509375,
+          "perm3_outside": -7.9484375,
+          "perm3_both": -5.208125,
+          "switch_full": -5.6753125,
+          "switch_pair": -6.2621875,
+          "switch_outside": -7.9340625,
+          "switch_both": -1.9659375,
+          "span_full": 4.1021875,
+          "span_pair": 3.5584375,
+          "span_outside": -7.9321875,
+          "span_both": 5.2734375,
+          "rest_full": -6.6134375,
+          "rest_pair": -6.925,
+          "rest_outside": -7.9590625,
+          "rest_both": -4.9534375,
+          "words_full": 2.9628125,
+          "words_pair": 2.24,
+          "words_outside": -7.94875,
+          "words_both": 4.83875,
+          "scramble_full": -6.5009375,
+          "scramble_pair": -6.79875,
+          "scramble_outside": -7.95,
+          "scramble_both": -4.989375,
+          "digits_full": 4.106875,
+          "digits_pair": 3.5646875,
+          "digits_outside": -7.9334375,
+          "digits_both": 5.274375
+        },
+        "comparisons": {
+          "raw_native_full": {
+            "gain": 0,
+            "loss": 90,
+            "points": -45.0,
+            "low": -52.51249999999999,
+            "high": -37.0
+          },
+          "raw_center_full": {
+            "gain": 0,
+            "loss": 75,
+            "points": -37.5,
+            "low": -44.5,
+            "high": -30.5
+          },
+          "center_wrong_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 86.0,
+            "high": 93.5
+          },
+          "center_switch_full": {
+            "gain": 171,
+            "loss": 0,
+            "points": 85.5,
+            "low": 81.5,
+            "high": 89.5
+          },
+          "center_perm1_full": {
+            "gain": 179,
+            "loss": 0,
+            "points": 89.5,
+            "low": 85.5,
+            "high": 93.5
+          },
+          "center_perm2_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 86.0,
+            "high": 93.5
+          },
+          "center_perm3_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 86.0,
+            "high": 93.5
+          },
+          "words_center_full": {
+            "gain": 0,
+            "loss": 25,
+            "points": -12.5,
+            "low": -17.5,
+            "high": -8.0
+          },
+          "words_scramble_full": {
+            "gain": 155,
+            "loss": 0,
+            "points": 77.5,
+            "low": 71.5,
+            "high": 83.0
+          },
+          "span_rest_full": {
+            "gain": 193,
+            "loss": 0,
+            "points": 96.5,
+            "low": 94.0,
+            "high": 98.5
+          },
+          "digits_native_full": {
+            "gain": 0,
+            "loss": 2,
+            "points": -1.0,
+            "low": -2.5,
+            "high": 0.0
+          },
+          "raw_native_pair": {
+            "gain": 0,
+            "loss": 107,
+            "points": -53.5,
+            "low": -60.0,
+            "high": -47.0
+          },
+          "raw_center_pair": {
+            "gain": 0,
+            "loss": 89,
+            "points": -44.5,
+            "low": -51.0,
+            "high": -38.0
+          },
+          "center_wrong_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "center_switch_pair": {
+            "gain": 157,
+            "loss": 0,
+            "points": 78.5,
+            "low": 72.5,
+            "high": 84.0
+          },
+          "center_perm1_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "center_perm2_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "center_perm3_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "words_center_pair": {
+            "gain": 0,
+            "loss": 25,
+            "points": -12.5,
+            "low": -16.5,
+            "high": -8.5
+          },
+          "words_scramble_pair": {
+            "gain": 134,
+            "loss": 0,
+            "points": 67.0,
+            "low": 60.5,
+            "high": 73.5
+          },
+          "span_rest_pair": {
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 82.0,
+            "high": 91.0
+          },
+          "digits_native_pair": {
+            "gain": 2,
+            "loss": 5,
+            "points": -1.5,
+            "low": -4.5,
+            "high": 1.0
+          },
+          "raw_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_wrong_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_switch_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm1_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm2_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm3_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_scramble_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "span_rest_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "digits_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_native_both": {
+            "gain": 0,
+            "loss": 7,
+            "points": -3.5000000000000004,
+            "low": -6.0,
+            "high": -1.5
+          },
+          "raw_center_both": {
+            "gain": 0,
+            "loss": 7,
+            "points": -3.5000000000000004,
+            "low": -6.0,
+            "high": -1.5
+          },
+          "center_wrong_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "center_switch_both": {
+            "gain": 127,
+            "loss": 0,
+            "points": 63.5,
+            "low": 56.5,
+            "high": 70.5
+          },
+          "center_perm1_both": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "center_perm2_both": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "center_perm3_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "words_center_both": {
+            "gain": 0,
+            "loss": 1,
+            "points": -0.5,
+            "low": -1.5,
+            "high": 0.0
+          },
+          "words_scramble_both": {
+            "gain": 199,
+            "loss": 0,
+            "points": 99.5,
+            "low": 98.5,
+            "high": 100.0
+          },
+          "span_rest_both": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "digits_native_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      },
+      "clean": {
+        "n": 200,
+        "left": 50,
+        "first": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 194,
+          "actual_both": 200,
+          "replay": 194,
+          "later": 0,
+          "native_full": 195,
+          "native_pair": 189,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 118,
+          "raw_pair": 89,
+          "raw_outside": 0,
+          "raw_both": 193,
+          "center_full": 185,
+          "center_pair": 177,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 67,
+          "wrong_pair": 63,
+          "wrong_outside": 0,
+          "wrong_both": 81,
+          "perm1_full": 2,
+          "perm1_pair": 1,
+          "perm1_outside": 0,
+          "perm1_both": 12,
+          "perm2_full": 1,
+          "perm2_pair": 1,
+          "perm2_outside": 0,
+          "perm2_both": 12,
+          "perm3_full": 0,
+          "perm3_pair": 1,
+          "perm3_outside": 0,
+          "perm3_both": 6,
+          "switch_full": 13,
+          "switch_pair": 4,
+          "switch_outside": 0,
+          "switch_both": 73,
+          "span_full": 194,
+          "span_pair": 186,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 2,
+          "rest_pair": 1,
+          "rest_outside": 0,
+          "rest_both": 13,
+          "words_full": 164,
+          "words_pair": 155,
+          "words_outside": 0,
+          "words_both": 199,
+          "scramble_full": 1,
+          "scramble_pair": 1,
+          "scramble_outside": 0,
+          "scramble_both": 8,
+          "digits_full": 194,
+          "digits_pair": 187,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "exact": {
+          "reference": 0,
+          "target": 200,
+          "clean": 0,
+          "identity": 0,
+          "sham": 0,
+          "actual": 194,
+          "actual_both": 200,
+          "replay": 194,
+          "later": 0,
+          "native_full": 195,
+          "native_pair": 177,
+          "native_outside": 0,
+          "native_both": 200,
+          "raw_full": 105,
+          "raw_pair": 70,
+          "raw_outside": 0,
+          "raw_both": 193,
+          "center_full": 180,
+          "center_pair": 159,
+          "center_outside": 0,
+          "center_both": 200,
+          "wrong_full": 0,
+          "wrong_pair": 0,
+          "wrong_outside": 0,
+          "wrong_both": 0,
+          "perm1_full": 1,
+          "perm1_pair": 0,
+          "perm1_outside": 0,
+          "perm1_both": 3,
+          "perm2_full": 0,
+          "perm2_pair": 0,
+          "perm2_outside": 0,
+          "perm2_both": 3,
+          "perm3_full": 0,
+          "perm3_pair": 0,
+          "perm3_outside": 0,
+          "perm3_both": 0,
+          "switch_full": 9,
+          "switch_pair": 2,
+          "switch_outside": 0,
+          "switch_both": 73,
+          "span_full": 193,
+          "span_pair": 173,
+          "span_outside": 0,
+          "span_both": 200,
+          "rest_full": 0,
+          "rest_pair": 0,
+          "rest_outside": 0,
+          "rest_both": 3,
+          "words_full": 155,
+          "words_pair": 134,
+          "words_outside": 0,
+          "words_both": 199,
+          "scramble_full": 0,
+          "scramble_pair": 0,
+          "scramble_outside": 0,
+          "scramble_both": 0,
+          "digits_full": 193,
+          "digits_pair": 174,
+          "digits_outside": 0,
+          "digits_both": 200
+        },
+        "digit_margin": {
+          "reference": -7.9453125,
+          "target": 7.9959375,
+          "clean": -7.9453125,
+          "identity": -7.9453125,
+          "sham": -7.9453125,
+          "actual": 4.17625,
+          "actual_both": 5.316875,
+          "replay": 4.17625,
+          "later": -7.9453125,
+          "native_full": 4.18,
+          "native_pair": 3.6359375,
+          "native_outside": -7.9334375,
+          "native_both": 5.2975,
+          "raw_full": 0.436875,
+          "raw_pair": -0.8053125,
+          "raw_outside": -7.9415625,
+          "raw_both": 3.8259375,
+          "center_full": 3.7078125,
+          "center_pair": 3.048125,
+          "center_outside": -7.9365625,
+          "center_both": 5.1265625,
+          "wrong_full": -1.4884375,
+          "wrong_pair": -1.961875,
+          "wrong_outside": -7.94625,
+          "wrong_both": -0.175625,
+          "perm1_full": -6.5496875,
+          "perm1_pair": -6.8665625,
+          "perm1_outside": -7.9553125,
+          "perm1_both": -4.9071875,
+          "perm2_full": -6.4159375,
+          "perm2_pair": -6.839375,
+          "perm2_outside": -7.94,
+          "perm2_both": -4.8790625,
+          "perm3_full": -6.7221875,
+          "perm3_pair": -7.0509375,
+          "perm3_outside": -7.9484375,
+          "perm3_both": -5.208125,
+          "switch_full": -5.6753125,
+          "switch_pair": -6.2621875,
+          "switch_outside": -7.9340625,
+          "switch_both": -1.9659375,
+          "span_full": 4.1021875,
+          "span_pair": 3.5584375,
+          "span_outside": -7.9321875,
+          "span_both": 5.2734375,
+          "rest_full": -6.6134375,
+          "rest_pair": -6.925,
+          "rest_outside": -7.9590625,
+          "rest_both": -4.9534375,
+          "words_full": 2.9628125,
+          "words_pair": 2.24,
+          "words_outside": -7.94875,
+          "words_both": 4.83875,
+          "scramble_full": -6.5009375,
+          "scramble_pair": -6.79875,
+          "scramble_outside": -7.95,
+          "scramble_both": -4.989375,
+          "digits_full": 4.106875,
+          "digits_pair": 3.5646875,
+          "digits_outside": -7.9334375,
+          "digits_both": 5.274375
+        },
+        "comparisons": {
+          "raw_native_full": {
+            "gain": 0,
+            "loss": 90,
+            "points": -45.0,
+            "low": -52.51249999999999,
+            "high": -37.0
+          },
+          "raw_center_full": {
+            "gain": 0,
+            "loss": 75,
+            "points": -37.5,
+            "low": -44.5,
+            "high": -30.5
+          },
+          "center_wrong_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 86.0,
+            "high": 93.5
+          },
+          "center_switch_full": {
+            "gain": 171,
+            "loss": 0,
+            "points": 85.5,
+            "low": 81.5,
+            "high": 89.5
+          },
+          "center_perm1_full": {
+            "gain": 179,
+            "loss": 0,
+            "points": 89.5,
+            "low": 85.5,
+            "high": 93.5
+          },
+          "center_perm2_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 86.0,
+            "high": 93.5
+          },
+          "center_perm3_full": {
+            "gain": 180,
+            "loss": 0,
+            "points": 90.0,
+            "low": 86.0,
+            "high": 93.5
+          },
+          "words_center_full": {
+            "gain": 0,
+            "loss": 25,
+            "points": -12.5,
+            "low": -17.5,
+            "high": -8.0
+          },
+          "words_scramble_full": {
+            "gain": 155,
+            "loss": 0,
+            "points": 77.5,
+            "low": 71.5,
+            "high": 83.0
+          },
+          "span_rest_full": {
+            "gain": 193,
+            "loss": 0,
+            "points": 96.5,
+            "low": 94.0,
+            "high": 98.5
+          },
+          "digits_native_full": {
+            "gain": 0,
+            "loss": 2,
+            "points": -1.0,
+            "low": -2.5,
+            "high": 0.0
+          },
+          "raw_native_pair": {
+            "gain": 0,
+            "loss": 107,
+            "points": -53.5,
+            "low": -60.0,
+            "high": -47.0
+          },
+          "raw_center_pair": {
+            "gain": 0,
+            "loss": 89,
+            "points": -44.5,
+            "low": -51.0,
+            "high": -38.0
+          },
+          "center_wrong_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "center_switch_pair": {
+            "gain": 157,
+            "loss": 0,
+            "points": 78.5,
+            "low": 72.5,
+            "high": 84.0
+          },
+          "center_perm1_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "center_perm2_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "center_perm3_pair": {
+            "gain": 159,
+            "loss": 0,
+            "points": 79.5,
+            "low": 73.5,
+            "high": 85.0
+          },
+          "words_center_pair": {
+            "gain": 0,
+            "loss": 25,
+            "points": -12.5,
+            "low": -16.5,
+            "high": -8.5
+          },
+          "words_scramble_pair": {
+            "gain": 134,
+            "loss": 0,
+            "points": 67.0,
+            "low": 60.5,
+            "high": 73.5
+          },
+          "span_rest_pair": {
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 82.0,
+            "high": 91.0
+          },
+          "digits_native_pair": {
+            "gain": 2,
+            "loss": 5,
+            "points": -1.5,
+            "low": -4.5,
+            "high": 1.0
+          },
+          "raw_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_wrong_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_switch_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm1_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm2_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "center_perm3_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_center_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "words_scramble_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "span_rest_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "digits_native_outside": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "raw_native_both": {
+            "gain": 0,
+            "loss": 7,
+            "points": -3.5000000000000004,
+            "low": -6.0,
+            "high": -1.5
+          },
+          "raw_center_both": {
+            "gain": 0,
+            "loss": 7,
+            "points": -3.5000000000000004,
+            "low": -6.0,
+            "high": -1.5
+          },
+          "center_wrong_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "center_switch_both": {
+            "gain": 127,
+            "loss": 0,
+            "points": 63.5,
+            "low": 56.5,
+            "high": 70.5
+          },
+          "center_perm1_both": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "center_perm2_both": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "center_perm3_both": {
+            "gain": 200,
+            "loss": 0,
+            "points": 100.0,
+            "low": 100.0,
+            "high": 100.0
+          },
+          "words_center_both": {
+            "gain": 0,
+            "loss": 1,
+            "points": -0.5,
+            "low": -1.5,
+            "high": 0.0
+          },
+          "words_scramble_both": {
+            "gain": 199,
+            "loss": 0,
+            "points": 99.5,
+            "low": 98.5,
+            "high": 100.0
+          },
+          "span_rest_both": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "digits_native_both": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      }
+    }
+  }
+}

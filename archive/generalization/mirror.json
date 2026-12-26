@@ -1,0 +1,676 @@
+{
+  "common": 174,
+  "operands": 49,
+  "orders": {
+    "direct": {
+      "n": 187,
+      "scores": {
+        "base": {
+          "hit": 0,
+          "first": 0,
+          "base": 187,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "sham": {
+          "hit": 0,
+          "first": 0,
+          "base": 187,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "every": {
+          "hit": 171,
+          "first": 183,
+          "base": 0,
+          "shared": 162,
+          "kept": 0,
+          "raw": 177
+        },
+        "seven": {
+          "hit": 66,
+          "first": 78,
+          "base": 26,
+          "shared": 62,
+          "kept": 26,
+          "raw": 68
+        },
+        "eight": {
+          "hit": 3,
+          "first": 28,
+          "base": 137,
+          "shared": 3,
+          "kept": 130,
+          "raw": 3
+        },
+        "pair": {
+          "hit": 169,
+          "first": 181,
+          "base": 0,
+          "shared": 160,
+          "kept": 0,
+          "raw": 176
+        },
+        "eleven": {
+          "hit": 0,
+          "first": 0,
+          "base": 186,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "other": {
+          "hit": 0,
+          "first": 0,
+          "base": 187,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "early": {
+          "hit": 0,
+          "first": 0,
+          "base": 187,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "answer": {
+          "hit": 169,
+          "first": 181,
+          "base": 0,
+          "shared": 160,
+          "kept": 0,
+          "raw": 176
+        },
+        "every_early": {
+          "hit": 0,
+          "first": 0,
+          "base": 187,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "every_answer": {
+          "hit": 171,
+          "first": 183,
+          "base": 0,
+          "shared": 162,
+          "kept": 0,
+          "raw": 177
+        },
+        "other_early": {
+          "hit": 0,
+          "first": 0,
+          "base": 187,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "other_answer": {
+          "hit": 0,
+          "first": 0,
+          "base": 187,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "cross": {
+          "hit": 152,
+          "first": 169,
+          "base": 0,
+          "shared": 146,
+          "kept": 0,
+          "raw": 156
+        },
+        "opposite": {
+          "hit": 154,
+          "first": 173,
+          "base": 0,
+          "shared": 146,
+          "kept": 0,
+          "raw": 159
+        },
+        "same": {
+          "hit": 0,
+          "first": 0,
+          "base": 169,
+          "shared": 0,
+          "kept": 161,
+          "raw": 0
+        },
+        "same_all": {
+          "hit": 0,
+          "first": 0,
+          "base": 170,
+          "shared": 0,
+          "kept": 162,
+          "raw": 0
+        },
+        "first": {
+          "hit": 186,
+          "first": 186,
+          "base": 0,
+          "shared": 174,
+          "kept": 0,
+          "raw": 191
+        },
+        "stop": {
+          "hit": 0,
+          "first": 0,
+          "base": 162,
+          "shared": 0,
+          "kept": 155,
+          "raw": 0
+        },
+        "stop_other": {
+          "hit": 186,
+          "first": 186,
+          "base": 0,
+          "shared": 173,
+          "kept": 0,
+          "raw": 194
+        },
+        "stop_all": {
+          "hit": 0,
+          "first": 0,
+          "base": 165,
+          "shared": 0,
+          "kept": 157,
+          "raw": 0
+        },
+        "stop_before": {
+          "hit": 186,
+          "first": 186,
+          "base": 0,
+          "shared": 174,
+          "kept": 0,
+          "raw": 191
+        },
+        "stop_direct": {
+          "hit": 0,
+          "first": 0,
+          "base": 162,
+          "shared": 0,
+          "kept": 155,
+          "raw": 0
+        },
+        "stop_before_all": {
+          "hit": 186,
+          "first": 186,
+          "base": 0,
+          "shared": 174,
+          "kept": 0,
+          "raw": 191
+        },
+        "stop_direct_all": {
+          "hit": 0,
+          "first": 0,
+          "base": 165,
+          "shared": 0,
+          "kept": 157,
+          "raw": 0
+        },
+        "first_cross": {
+          "hit": 185,
+          "first": 185,
+          "base": 0,
+          "shared": 173,
+          "kept": 0,
+          "raw": 191
+        },
+        "first_same": {
+          "hit": 0,
+          "first": 1,
+          "base": 184,
+          "shared": 0,
+          "kept": 173,
+          "raw": 0
+        },
+        "target": {
+          "hit": 187,
+          "first": 187,
+          "base": 0,
+          "shared": 174,
+          "kept": 0,
+          "raw": 192
+        }
+      },
+      "comparisons": {
+        "answer-early": {
+          "gain": 169,
+          "loss": 0,
+          "both": 0,
+          "positive": 50,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.8571428571428571,
+            0.9459459459459459
+          ]
+        },
+        "answer-other_answer": {
+          "gain": 169,
+          "loss": 0,
+          "both": 0,
+          "positive": 50,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.8571428571428571,
+            0.9459459459459459
+          ]
+        },
+        "answer-cross": {
+          "gain": 17,
+          "loss": 0,
+          "both": 152,
+          "positive": 12,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.0425531914893617,
+            0.14673913043478262
+          ]
+        },
+        "first-stop_direct": {
+          "gain": 186,
+          "loss": 0,
+          "both": 0,
+          "positive": 50,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.9835164835164835,
+            1.0
+          ]
+        },
+        "first-stop": {
+          "gain": 186,
+          "loss": 0,
+          "both": 0,
+          "positive": 50,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.9835164835164835,
+            1.0
+          ]
+        },
+        "first-first_cross": {
+          "gain": 1,
+          "loss": 0,
+          "both": 185,
+          "positive": 1,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.0,
+            0.016483516483516484
+          ]
+        },
+        "pair-eleven": {
+          "gain": 169,
+          "loss": 0,
+          "both": 0,
+          "positive": 50,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.8571428571428571,
+            0.9459459459459459
+          ]
+        },
+        "every_answer-answer": {
+          "gain": 3,
+          "loss": 1,
+          "both": 168,
+          "positive": 2,
+          "negative": 1,
+          "number": 50,
+          "interval": [
+            -0.010810810810810811,
+            0.038461538461538464
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "n": 182,
+      "scores": {
+        "base": {
+          "hit": 0,
+          "first": 0,
+          "base": 182,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "sham": {
+          "hit": 0,
+          "first": 0,
+          "base": 182,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "every": {
+          "hit": 166,
+          "first": 171,
+          "base": 0,
+          "shared": 160,
+          "kept": 0,
+          "raw": 178
+        },
+        "seven": {
+          "hit": 0,
+          "first": 0,
+          "base": 182,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "eight": {
+          "hit": 0,
+          "first": 1,
+          "base": 181,
+          "shared": 0,
+          "kept": 173,
+          "raw": 0
+        },
+        "pair": {
+          "hit": 0,
+          "first": 1,
+          "base": 181,
+          "shared": 0,
+          "kept": 173,
+          "raw": 0
+        },
+        "eleven": {
+          "hit": 153,
+          "first": 162,
+          "base": 0,
+          "shared": 148,
+          "kept": 0,
+          "raw": 164
+        },
+        "other": {
+          "hit": 0,
+          "first": 1,
+          "base": 176,
+          "shared": 0,
+          "kept": 169,
+          "raw": 0
+        },
+        "early": {
+          "hit": 0,
+          "first": 0,
+          "base": 182,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "answer": {
+          "hit": 152,
+          "first": 161,
+          "base": 0,
+          "shared": 147,
+          "kept": 0,
+          "raw": 163
+        },
+        "every_early": {
+          "hit": 0,
+          "first": 0,
+          "base": 181,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "every_answer": {
+          "hit": 166,
+          "first": 171,
+          "base": 0,
+          "shared": 160,
+          "kept": 0,
+          "raw": 178
+        },
+        "other_early": {
+          "hit": 0,
+          "first": 0,
+          "base": 182,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "other_answer": {
+          "hit": 0,
+          "first": 1,
+          "base": 176,
+          "shared": 0,
+          "kept": 169,
+          "raw": 0
+        },
+        "cross": {
+          "hit": 156,
+          "first": 166,
+          "base": 0,
+          "shared": 151,
+          "kept": 0,
+          "raw": 169
+        },
+        "opposite": {
+          "hit": 166,
+          "first": 173,
+          "base": 0,
+          "shared": 161,
+          "kept": 0,
+          "raw": 181
+        },
+        "same": {
+          "hit": 0,
+          "first": 0,
+          "base": 181,
+          "shared": 0,
+          "kept": 173,
+          "raw": 0
+        },
+        "same_all": {
+          "hit": 0,
+          "first": 0,
+          "base": 180,
+          "shared": 0,
+          "kept": 172,
+          "raw": 0
+        },
+        "first": {
+          "hit": 180,
+          "first": 181,
+          "base": 0,
+          "shared": 172,
+          "kept": 0,
+          "raw": 191
+        },
+        "stop": {
+          "hit": 1,
+          "first": 7,
+          "base": 151,
+          "shared": 1,
+          "kept": 145,
+          "raw": 1
+        },
+        "stop_other": {
+          "hit": 178,
+          "first": 180,
+          "base": 0,
+          "shared": 171,
+          "kept": 0,
+          "raw": 191
+        },
+        "stop_all": {
+          "hit": 0,
+          "first": 1,
+          "base": 166,
+          "shared": 0,
+          "kept": 158,
+          "raw": 0
+        },
+        "stop_before": {
+          "hit": 179,
+          "first": 181,
+          "base": 0,
+          "shared": 171,
+          "kept": 0,
+          "raw": 190
+        },
+        "stop_direct": {
+          "hit": 1,
+          "first": 6,
+          "base": 152,
+          "shared": 1,
+          "kept": 145,
+          "raw": 1
+        },
+        "stop_before_all": {
+          "hit": 181,
+          "first": 181,
+          "base": 0,
+          "shared": 173,
+          "kept": 0,
+          "raw": 192
+        },
+        "stop_direct_all": {
+          "hit": 0,
+          "first": 1,
+          "base": 164,
+          "shared": 0,
+          "kept": 156,
+          "raw": 0
+        },
+        "first_cross": {
+          "hit": 180,
+          "first": 182,
+          "base": 0,
+          "shared": 172,
+          "kept": 0,
+          "raw": 190
+        },
+        "first_same": {
+          "hit": 0,
+          "first": 0,
+          "base": 182,
+          "shared": 0,
+          "kept": 174,
+          "raw": 0
+        },
+        "target": {
+          "hit": 182,
+          "first": 182,
+          "base": 0,
+          "shared": 174,
+          "kept": 0,
+          "raw": 192
+        }
+      },
+      "comparisons": {
+        "answer-early": {
+          "gain": 152,
+          "loss": 0,
+          "both": 0,
+          "positive": 47,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.7796610169491526,
+            0.8852459016393442
+          ]
+        },
+        "answer-other_answer": {
+          "gain": 152,
+          "loss": 0,
+          "both": 0,
+          "positive": 47,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.7796610169491526,
+            0.8852459016393442
+          ]
+        },
+        "answer-cross": {
+          "gain": 6,
+          "loss": 10,
+          "both": 146,
+          "positive": 5,
+          "negative": 10,
+          "number": 50,
+          "interval": [
+            -0.06741573033707865,
+            0.022598870056497175
+          ]
+        },
+        "first-stop_direct": {
+          "gain": 179,
+          "loss": 0,
+          "both": 1,
+          "positive": 50,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.9625668449197861,
+            1.0
+          ]
+        },
+        "first-stop": {
+          "gain": 179,
+          "loss": 0,
+          "both": 1,
+          "positive": 50,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.9625668449197861,
+            1.0
+          ]
+        },
+        "first-first_cross": {
+          "gain": 1,
+          "loss": 1,
+          "both": 179,
+          "positive": 1,
+          "negative": 1,
+          "number": 50,
+          "interval": [
+            -0.016216216216216217,
+            0.016574585635359115
+          ]
+        },
+        "pair-eleven": {
+          "gain": 0,
+          "loss": 153,
+          "both": 0,
+          "positive": 0,
+          "negative": 47,
+          "number": 50,
+          "interval": [
+            -0.8913043478260869,
+            -0.7853107344632768
+          ]
+        },
+        "every_answer-answer": {
+          "gain": 14,
+          "loss": 0,
+          "both": 152,
+          "positive": 13,
+          "negative": 0,
+          "number": 50,
+          "interval": [
+            0.041666666666666664,
+            0.11834319526627218
+          ]
+        }
+      }
+    }
+  }
+}

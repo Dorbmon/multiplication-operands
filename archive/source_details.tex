@@ -1,0 +1,348 @@
+\clearpage
+\subsection{Where does the interaction originate?}
+\label{app:sources}
+We now follow the joint change past attention.
+The ability to disrupt transfer by holding an
+MLP fixed has two possible explanations.
+The MLP could introduce an interaction between
+its inputs. It could also respond to an interaction
+already present in the residual. We can intervene
+on these two contributions separately.
+
+\paragraph{A common input history.}
+Use the seven reads of Appendix~\ref{app:competition}
+with Qwen2.5-0.5B in float32. Run four copies
+of $n\times b$. Supply neither donor ($B$),
+only the left entries ($L$), only the right
+entries ($R$), or both ($J$). We distinguish
+these branches from the four \emph{ordinary}
+equations in the single-MLP test in
+Section~\ref{sec:mixed}. Here all four copies
+have exactly the same cache entries before
+$E$. We check equality at each later attention
+layer. As a result, at $E$ each sublayer after
+block 16 attention computes the same function
+$f$ of its input residual $x$ in the four copies,
+including its normalization.
+
+\paragraph{An exact recurrence.}
+For any measured activation $a$ write
+$a_+=a_L+a_R-a_B$. Let $h$ be a deviation
+from $x_+$. The residual after applying a
+sublayer at $x_++h$ is
+\[
+ \underbrace{x_++f_+}_{\text{additive reference}}
+             +h+s_f+D_f(h),
+\]
+where $f_+=f(x_L)+f(x_R)-f(x_B)$ and
+\begin{align}
+ s_f &= f(x_+)-f_+, \nonumber\\
+ D_f(h)&=f(x_++h)-f(x_+).
+ \label{eq:sources}
+\end{align}
+The source $s_f$ is what the function adds to
+the interaction even if none comes in. The
+response $D_f$ is zero for zero input deviation.
+It can depend nonlinearly on $h$ and on both
+input changes. It need not be a linear relay.
+The residual skip always carries $h$.
+
+Begin with $h=x_J-x_+$ just after attention
+in block 16. This is the projected H8 interaction
+from Eq.~\ref{eq:competition} up to rounding.
+In each subsequent sublayer update
+\[
+ h\ \leftarrow\ h+\gamma_f s_f+D_f(h).
+\]
+Use ten switches. One includes or excludes
+the initial H8 term. Eight control the sources
+at M16 through M23 separately. One shared
+switch controls the seven later attention
+sources. When all are on we get the ordinary
+joint intervention. With all off we get the
+additive final residual. We recompute $D_f$
+using the new $h$ at every step in both cases
+and in the other 1,022 settings.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+Set & Total & Eligible & Lefts & $nb$ & $mb$ & $nd$ & $md$ & Function & Off & On & First & Recheck & Free\\
+\midrule
+\inputrows tables/source_check.tex
+\bottomrule
+\end{tabular}
+\caption{Ordinary successes and checks in float32. Lefts counts distinct eligible $n$. Function is the largest absolute discrepancy in recomputing a sublayer write. Off and On compare final residuals to the additive and joint references. First counts mismatches on the joint first token. Recheck counts first-token mismatches across masks repeated during free generation. Free counts joint sequences differing across the two batch layouts.}
+\label{tab:sourcecheck}
+\end{table*}
+
+\paragraph{Choice and verification.}
+We use the original demonstrations and all
+335 rectangles satisfying the digit constraints
+with both left tens in the development set.
+Shuffle with seed 706 and cycle over the four
+orientations. For each setting, measure how
+many of the correct first tokens from $J$ it
+retains. Also measure the mean margin of the
+target leading digit over the best other
+decimal digit. The actual token decision
+uses the full vocabulary. Choose the fewest
+sources retaining at least 95\% of both the
+correct tokens and the margin improvement
+from all off to all on. Break ties by higher
+mean margin and then lower mask index in
+the order of Table~\ref{tab:sourcephi}, H8
+being the least significant bit. We also
+report 90\% and 99\% and the best single
+source by margin. Use every development
+input irrespective of the ordinary answers.
+
+Evaluate each of the 1,024 settings on both
+test sets. We calculate the first prediction
+using grouped attention with seven queries
+per key and value, and the original projection
+and MLP weights. Use PyTorch math attention
+with TF32 disabled throughout. We compare the
+on and off trajectories to the references after
+every sublayer. We separately repeat the
+selected interventions by editing the actual
+module outputs during generation. This second
+method needs only subtraction of the measured
+$s_f$ to turn off a source. The eligibility
+sets differ from the bfloat16 ones in
+Appendix~\ref{app:competition}.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrl*{9}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Development}&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{Extra}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Rule & Size & Sources & First & Keep & Gap & First & Keep & Gap & First & Keep & Gap\\
+\midrule
+\inputrows tables/source_selection.tex
+\bottomrule
+\end{tabular}
+\caption{First tokens under the selected settings. First counts correct predictions and Keep the part shared with the full joint intervention. Gap is the mean lead over the strongest other digit in logits. The test columns require four correct ordinary answers.}
+\label{tab:sourceselection}
+\end{table*}
+
+\paragraph{Average effects across orders.}
+Add the sources one by one starting from the
+additive computation. For each source and each
+subset of $k$ other sources already present,
+weight the change by $1/(10\binom{9}{k})$.
+These Shapley values are averages over all
+orders. They sum to the observed all-on
+minus all-off difference for each score.
+They concern the specified interventions,
+including the grouping of later attention.
+We also present direct comparisons to the
+two endpoints.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{2}{c}{Development}
+&\multicolumn{4}{c}{Original}
+&\multicolumn{4}{c}{Extra}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-11}
+Source & Raw & Gap & First & Gap & Raw & Gap & First & Gap & Raw & Gap\\
+\midrule
+\inputrows tables/source_phi.tex
+\bottomrule
+\end{tabular}
+\caption{Average contribution of each local interaction to leading-digit accuracy in counts, and to mean logit margin. First includes eligible cases and Raw includes all cases. Each adjacent Gap uses the same cases. A denotes the attention sources after block 16.}
+\label{tab:sourcephi}
+\end{table*}
+
+\paragraph{Testing propagation.}
+For the second intervention at a given site,
+set $D_f$ to zero while retaining $s_f$.
+This fixes the write to $f(x_+)$. Turning
+both terms off gives $f_+$. Apply all source
+and response restrictions at $E$ alone. The
+later queries receive all seven operand reads
+and run normally on the model's own history,
+including the new state of $E$. Score three
+digits and a newline in free generation.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.65pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{8}{c}{Original}&\multicolumn{8}{c}{Extra}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+&\multicolumn{2}{c}{Only $s$}&\multicolumn{2}{c}{Omit $s$}&\multicolumn{2}{c}{Stop $D$}&\multicolumn{2}{c}{Both}
+&\multicolumn{2}{c}{Only $s$}&\multicolumn{2}{c}{Omit $s$}&\multicolumn{2}{c}{Stop $D$}&\multicolumn{2}{c}{Both}\\
+Site & H & All & H & All & H & All & H & All & H & All & H & All & H & All & H & All\\
+\midrule
+\inputrows tables/source_sites.tex
+\bottomrule
+\end{tabular}
+\caption{Does this site introduce an interaction or respond to one? H counts correct first digits and All complete products on eligible cases. Only enables the indicated source alone. Omit disables that source alone. Stop eliminates the response to incoming interactions. Both disables both terms at that site.}
+\label{tab:sourcesites}
+\end{table*}
+
+\paragraph{M20 contributes in two ways.}
+On the extra set, the joint read gives 495
+exact products among 661 eligible rectangles.
+Subtracting only $s_{20}$ loses 394 and gains
+eight. Setting only $D_{20}$ to zero loses 163
+and gains 15. The net loss is 58.4 versus
+22.4 percentage points. The difference between
+these losses remains positive when resampling
+original left inputs (31.0 to 41.3 points).
+Turning off both contributions leaves 44.
+On the original set the corresponding counts
+are 114, 36, 79 and ten among 146 eligible cases.
+
+The balance changes downstream. At M21 on
+the extra cases, removing $s$ leaves 364 and
+removing $D$ leaves 246. At M22 the numbers
+are 484 and 329. Removing both M22 terms
+leaves 437. Thus retaining just one term can
+hurt more than removing both. The terms can
+partly cancel, and later computations respond
+to their combination.
+
+Across source orders, M20 accounts for
+277.6 of the net increase of 598 correct
+leading digits on the extra set. M19 accounts
+for 123.4. H8's own normalization interaction
+accounts for 1.0. This distinction matters.
+H8 can deliver both operands even when
+there is little benefit from coupling their
+attention weights. Disabling these sources
+does not disable the underlying reads.
+
+The seven selected MLP sources give 476
+complete products, gaining 15 and losing 34
+compared with all ten sources. With only
+the best single source, M20, there are 73.
+Retaining every source but blocking all
+responses $D_f$ gives 27. Accuracy therefore
+depends on where these terms enter and on
+what happens afterwards.
+
+\paragraph{Which part of the local write?}
+For every MLP, the source is the sum of
+the first three terms in Eq.~\ref{eq:telescope}.
+These are the gate times up cross term $C$,
+the effect of gate curvature and the effect
+of input normalization. Replace $s_f$ at
+\emph{every} upper MLP by one component, or
+remove that component at every MLP. The
+response $D_f$ still uses the current residual.
+Changing only the component of $s_f$ therefore
+does not remove all nonlinearities of that
+kind in the model. The attribution depends
+on the additive reference and the order of
+the expansion.
+
+Removing $C$ at M20 alone leaves 111 exact
+products on the extra set. Removing it at
+all eight MLPs leaves 19. Keeping only $C$
+as a local source across MLPs gives 236, or
+233 with the attention sources also disabled.
+The corresponding counts for gate curvature
+and normalization alone with attention sources
+present are 14 and ten. None of these single
+terms reproduces the full computation.
+
+\paragraph{An example and a failure.}
+Start with $78\times6$. Supply the left
+digits of $97\times6$ and the multiplier of
+$78\times8$. The model gives 776. Removing
+M20's local term gives 696. Blocking only
+its response to earlier interactions leaves
+776. For $62\times7$ with donors $39\times7$
+and $62\times5$, the joint answer is 195.
+Keeping only the seven selected sources gives
+205. The selection targets the leading digit
+and does not guarantee the suffix, even
+with the same interventions after $E$.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+Set & Setting & First & $nb$ & $mb$ & $nd$ & $md$ & Raw & Gain & Loss & Same\\
+\midrule
+\inputrows tables/source_extra.tex
+\bottomrule
+\end{tabular}
+\caption{Interventions on the sources at $E$. First counts eligible first digits for $md$. The next four columns count exact eligible products. Raw counts exact $md$ among all. Gain and Loss compare eligible successes to full, Same counts matching four-token sequences. Stop all disables all $D$ terms. Cross, gate and norm retain that part of each MLP source, preserving the attention sources. Just cross also disables the attention sources. Except20 removes the cross term at M20 alone.}
+\label{tab:sourceextra}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+Set & Site & Source & Response & Joint & Cross & Gate & Norm\\
+\midrule
+\inputrows tables/source_norms.tex
+\bottomrule
+\end{tabular}
+\caption{RMS norms of the local source, the response to incoming interaction in the joint run, their sum and the three terms of the local MLP source. The last three vectors can cancel. All rectangles contribute.}
+\label{tab:sourcenorms}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{5}{r}@{}}
+\toprule
+Set & First & Second & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/source_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Differences on exact eligible joint products. Win and Loss favor the first and second conditions. Differences in percentage points favor the first. Central 95\% ranges resample $n$ 10,000 times and do not account for shared donors.}
+\label{tab:sourceeffects}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+Set & Case & $n$ & $b$ & $m$ & $d$ & Full & Off & p95 & Only & Omit & Stop & Both & Just cross\\
+\midrule
+\inputrows tables/source_examples.tex
+\bottomrule
+\end{tabular}
+\caption{Examples of retaining and missing a success under the 95\% rule. The four columns after p95 change M20 as in Table~\ref{tab:sourcesites}. Among eligible successes of Full, take the first retained and first missed, preferring cases in which Omit and Stop differ on correctness. These are selected illustrations.}
+\label{tab:sourceexamples}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+Setting & First & $nb$ & $mb$ & $nd$ & $md$ & Raw & Gain & Loss & Same\\
+\midrule
+\inputrows tables/source_original_sites.tex
+\bottomrule
+\end{tabular}
+\caption{Changes at individual sites under the original demonstrations. Columns follow Table~\ref{tab:sourceextra} and interventions follow Table~\ref{tab:sourcesites}.}
+\label{tab:sourceoriginal}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+Setting & First & $nb$ & $mb$ & $nd$ & $md$ & Raw & Gain & Loss & Same\\
+\midrule
+\inputrows tables/source_extra_sites.tex
+\bottomrule
+\end{tabular}
+\caption{Changes at individual sites on the remaining rectangles with new demonstrations. Columns and interventions follow Table~\ref{tab:sourceoriginal}.}
+\label{tab:sourceextrasites}
+\end{table*}

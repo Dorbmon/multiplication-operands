@@ -1,0 +1,294 @@
+\clearpage
+\subsection{Following a read as two newlines move}
+\label{app:newline}
+Does a query matter because it is
+at a particular distance from $R$?
+Consider two newlines with the same
+token ID in every prompt.
+Call the newline after the end of the
+user turn $U$, and the newline after
+the assistant role $N$. Here $U$ is
+a template position, unrelated to any
+digit of the left operand. Token $N$
+is three positions after $U$ and six
+positions after $R$. We designed this
+test after the earlier chat results in
+Qwen3.5 and Gemma and the development
+results in Qwen4.
+
+\paragraph{Moving the question.}
+Keep the 200 test requests and use
+three layouts. Original repeats the
+user message in Appendix~\ref{app:turn}.
+Before prepends the sentence
+\emph{Answer only.}\ followed by a
+space to that message. After instead
+adds a space and the same sentence
+directly after the equals sign. Use the
+same templating procedure in all three.
+We verify the tokens independently for
+each equation and each model.
+
+In Qwen4, for instance, the positions are
+\[
+\begin{array}{lrrrr}
+ &R&U&N&P\\
+ \text{Original}&26&29&32&34\\
+ \text{Before}&29&32&35&37\\
+ \text{After}&26&32&35&37
+\end{array}
+\]
+In all four models $U$ takes the previous
+absolute position of $N$ in both modified
+prompts. In After it also takes that
+token's earlier distance from $R$.
+Thus an effect tracking $N$ in After
+would be difficult to explain by either
+of these positions alone. The experiment
+leaves distance to the next prediction,
+local context and role intertwined.
+
+\paragraph{Omitting one query.}
+Use all heads at the block selected on
+plain equations. Give them the new
+value from $R$ at every query after $R$.
+Restore the original head outputs before
+projection at $U$ or at $N$. Compare
+the two omissions, then the two queries
+alone, omitting both and omitting other
+queries one at a time. Use the causal
+test with supplied answer tokens, with
+the same end-of-turn requirement as
+before. For the main comparison keep
+the intersection of correct ordinary
+endpoints in all three layouts, within
+each model. For uncertainty resample
+whole left operands with replacement
+10,000 times.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+&&&&&&\multicolumn{2}{c}{Omit}&\multicolumn{2}{c}{Only}&\multicolumn{4}{c}{Omit}\\
+\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-14}
+Model & Prompt & Set & Size & Left & Full & $U$ & $N$ & $U$ & $N$ & Both & $E$ & Role & $P$\\
+\midrule
+\inputrows tables/newline_main.tex
+\bottomrule
+\end{tabular}
+\caption{One changed read in three assistant turns. The 0.8B and 4B models are Qwen3.5. All keeps all test cases. Clean requires both ordinary answers correct for that prompt. Left counts distinct multiplicands. Full changes every query after $R$ at one block. Role is the assistant role token just before $N$.}
+\label{tab:nlmain}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&&&&\multicolumn{2}{c}{Omit}&\multicolumn{2}{c}{Only}&\multicolumn{5}{c}{Omit $U$ minus omit $N$}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-14}
+Model & Prompt & Size & Left & Full & $U$ & $N$ & $U$ & $N$ & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/newline_common.tex
+\bottomrule
+\end{tabular}
+\caption{Same requests over three layouts. Win and Loss are discordant pairs. Diff. is the difference in percentage points, followed by a central 95\% interval over resampled left operands. A positive difference means the edit works more often when $N$ can receive the new read and $U$ cannot than in the reverse situation.}
+\label{tab:nlcommon}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{Eligible}&\multicolumn{3}{c}{Full}&\multicolumn{3}{c}{Omit $U$}&\multicolumn{3}{c}{Omit $N$}&\multicolumn{3}{c}{Only $N$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+Model & Old & New & Ch. & Old & New & Ch. & Old & New & Ch. & Old & New & Ch. & Old & New & Ch.\\
+\midrule
+\inputrows tables/newline_layout.tex
+\bottomrule
+\end{tabular}
+\caption{Same Original prompt, different batch layout. Old uses Appendix~\ref{app:turn}, New the current layout, Ch. the number of requests on which the two disagree. Transfers use all 200 requests.}
+\label{tab:nllayout}
+\end{table*}
+
+\paragraph{Qwen3.5-0.8B.}
+On Original the new batch changes
+the correctness of one recipient
+and one target, losing two eligible
+requests. Seven ordinary prediction
+sequences differ in at least one
+position, which may be after the first
+error. Before and After leave only 101
+and 139 eligible, respectively.
+On the 96 requests shared across the
+three layouts, omitting $N$ costs five
+to 18 transfers relative to omitting $U$.
+Neither query alone gives a single
+complete transfer. Omitting $P$ in
+Original eliminates every transfer even
+with both newline reads available.
+
+\paragraph{Qwen3.5-4B.}
+The corresponding losses are
+72, 86 and 76 out of 199.
+In After, 78 requests favor
+leaving the change at $N$ and
+two favor leaving it at $U$.
+Omitting $P$ leaves at most one
+success on any layout. Again,
+the change at $N$ alone never
+gives the entire reply.
+
+\paragraph{Gemma 4.}
+All 200 requests qualify in all three
+layouts. The repeat of Original gives
+98 complete changes, up one under
+the new batch layout. Leaving $U$
+unchanged gives 100, 78 and 99
+changes across the three prompts.
+Leaving $N$ unchanged gives 37, 22
+and 42. No request favors keeping the
+edit at $U$ over keeping it at $N$
+in any layout. In After, $U$ occupies
+the absolute position and distance
+from $R$ formerly occupied by $N$.
+The difference therefore tracks the
+context of the newline more closely
+than either of those coordinates.
+The result still allows many
+explanations involving the other
+tokens near $N$. Editing either
+newline alone gives zero.
+
+\paragraph{Testing the recipient in Qwen4.}
+In the plain equations, the input
+to expert 135 at the equals sign
+in block 32 matters for transfer
+(Appendix~\ref{app:consensus}).
+Moving a read can change where it
+is used. To test this, repeat the
+intervention on four heads in block
+27 and all heads in block 31. Call
+this run Two. Compare to changing
+only the four heads, all heads at
+27, all at 31 or all at both. Omit
+the query at $N$ or use just that
+query in the four-head change while
+retaining the full read at 31.
+
+At M32 restore the input to expert
+135 from the same original question
+with the same supplied answer.
+Use the expert indices and weights
+of the receiving branch throughout.
+Keep the other routed and shared
+contributions. We also replace the
+entire MLP output at particular
+positions, leaving the skip as it
+was. Check each reconstruction with
+the receiver's own input and check
+that a change to an inactive expert
+has no effect before it becomes active.
+For all branch pairs, earlier sites
+receive the same tokens.
+
+\paragraph{Passing on the change.}
+To isolate the contribution of just
+one query in the first read, compare
+Two and Two skip, which differ only
+in allowing the change at $N$ in
+block 27. Give the input to expert
+135 at $N$ from Two to Two skip
+(Save), or make the reverse exchange
+(Lose). The source and recipient
+both have the second read. Measure
+recovery and disruption in both
+directions and repeat for all of
+M32 at $N$. These comparisons
+condition on changes elsewhere in
+the model. They test a dependency
+within this intervention.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Before}&\multicolumn{4}{c}{After}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Run & First & Exact & Win & Loss & First & Exact & Win & Loss & First & Exact & Win & Loss\\
+\midrule
+\inputrows tables/newline_expert.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen4 on clean pairs per layout. All, second, four and two all change all heads at 27, all at 31, four at 27 and all at both sites respectively. Two skip and two only apply the block 27 part of Two everywhere except $N$ or only at $N$. Suffixes 135, N and rest restore expert 135 downstream of $R$, at $N$ or everywhere downstream except $N$. Rows starting with at restore 135 in Two at the indicated position, or the named expert at $N$. Mlp restores complete M32 writes in Two. Give supplies the expert input or whole write at $N$ from Two in the unaltered recipient. Win and Loss are changes in exact transfers against the starting branch for restores, Give, Lose and Save. They use Two for two skip and two only, and all for other read changes.}
+\label{tab:nlexpert}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{$E$}&\multicolumn{2}{c}{$U$}&\multicolumn{2}{c}{Role}&\multicolumn{2}{c}{$N$}&\multicolumn{2}{c}{$P$}&\multicolumn{2}{c}{At $N$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+Prompt & Run & On & Wt. & On & Wt. & On & Wt. & On & Wt. & On & Wt. & 63 & 86\\
+\midrule
+\inputrows tables/newline_route.tex
+\bottomrule
+\end{tabular}
+\caption{Activity of expert 135 in block 32. On counts selection out of 200, Wt. gives mean weight including zeros. The last columns report selection of the other two experts at $N$. Plain is the chat prompt with no change to the read.}
+\label{tab:nlroute}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+Prompt & A vs B & Size & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/newline_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes in complete transfers in Qwen4 over the same eligible requests in all three layouts. Positive differences favor A. Units and resampling as in Table~\ref{tab:nlcommon}.}
+\label{tab:nlchanges}
+\end{table*}
+
+\paragraph{Which position changes in chat?}
+All 200 ordinary pairs qualify in all three
+Qwen4 layouts. At block 27, withholding the
+change at $U$ gives 89, 96 and 97 transfers.
+Withholding it at $N$ gives one, one and
+seven. Changing only $N$ gives 28, 16 and
+nine. The relocation persists in After,
+where both absolute position and distance
+from $R$ would predict $U$.
+
+Two gives 161, 134 and 160. Restoring
+the input to expert 135 throughout the
+suffix leaves three, zero and one.
+Doing so just at $E$ leaves 160, 134
+and 160, whereas at $N$ it leaves 82,
+61 and 127. The same restoration at
+$N$ for expert 63 leaves 160, 133
+and 160, and expert 86 leaves every
+success. The three experts are all
+selected at $N$ on every request.
+The effect of 135 at $N$ therefore
+cannot be explained by the other two
+being inactive there.
+
+Omitting $N$ from the block 27 part
+of Two leaves 39, 20 and 94. Supplying
+only the consequent change to 135's
+input at $N$ raises those counts to
+151, 126 and 158. The reverse exchange
+leaves 95, 76 and 134. Giving an
+ordinary recipient 135's input at $N$
+from Two gives only eight, five and
+five transfers. The strong effect in Save
+depends on changes present elsewhere,
+including the later read at block 31.

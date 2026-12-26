@@ -1,0 +1,307 @@
+\clearpage
+\subsection{Reading the operand in a chat turn}
+\label{app:turn}
+The main prompt leaves only one token,
+the equals sign, between $R$ and the
+first answer token. A chat template
+can place several more in between.
+When can a change of multiplier
+still be effective?
+
+\paragraph{Format.}
+Take the four chat checkpoints with
+single-digit tokens in the new-model
+comparison. For each of the 54 development
+and 200 test requests in the primary scan
+use one user turn containing the sentence
+\emph{Reply with just the integer.}
+followed by a newline and the equation
+up to and including the equals sign,
+without spaces in the equation. Use
+the checkpoint's generation prompt
+with thinking disabled and no worked
+examples. For Qwen4 we use the release's
+compatibility template with reasoning
+effort off, including the resulting
+system message. Keep the beginning of
+sequence token supplied by Gemma 4.
+Require the three digits followed by
+the end of an assistant turn, token
+248046 for Qwen and 106 for Gemma 4.
+Report digits alone separately.
+The study tests one form of chat.
+Demonstrations, instruction and distance
+all differ from the plain format.
+
+At inference verify every input
+against the tokenizer's application
+of the template. The independent scorer
+uses a fixed token layout and recomputes
+each digit in the questions and answers.
+Use full-vocabulary causal prefix checks
+with the same limitation on interpreting
+tokens after divergence as in the plain
+format. Check the unmodified answer
+with its own continuation. Verify that
+two suffixes agree on the first prediction.
+Identity controls and a value replacement
+from the question itself must reproduce
+the corresponding unaltered prediction
+sequence and initial digit logits.
+Changing all inputs that distinguish
+the prompts must reproduce the target.
+In both Qwen3.5 models and Gemma the
+input embedding suffices for this check.
+
+The Qwen4 pilot failed this identity
+check with the embedding alone. Qwen4
+also uses the token IDs for an n-gram
+lookup at block 1. We added controls
+changing the ID at $R$ in that lookup
+alone and together with the embedding.
+Only the combined change has to agree
+exactly with the target in digit logits
+and winning tokens. The original depth
+scan retains the recipient IDs throughout.
+
+\paragraph{Depth and heads.}
+Repeat the persistent replacement and
+single-block value exchange at every
+block. Identify the sites of largest
+drop and best read by the development
+criteria of the primary scan. The test
+ranks are descriptive. At the attention
+site selected on \emph{plain} development
+prompts, test each head and the original
+pair. Test the complement of the pair,
+except in Qwen4 where we test the
+previously studied four heads, their
+complement and the two-site edit.
+The choice of heads uses no chat replies.
+
+\paragraph{Queries.}
+At the original attention site restore
+the output of each head before projection
+at every query excluded from the intervention.
+The reference branch sees the same supplied
+continuation. We change the read at
+each of 16 subsets of four groups.
+$E$ is the equals sign. $T$ includes
+every template token strictly between
+$E$ and the final token $P$ of the
+prompt. This last token is the query
+that predicts the first digit. $D$
+contains the next three queries on
+answer tokens. We also test the individual
+positions in $T$ by inclusion and exclusion.
+Require the empty and full sets to recover
+the unmodified and value-edited predictions.
+Adding $D$ must preserve all ten digit
+logits at the first prediction. Interventions
+before $P$ can propagate to $P$ through
+later blocks.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{13}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Digits}&\multicolumn{3}{c}{With turn end}&\multicolumn{3}{c}{Depth}&\multicolumn{3}{c}{Transfers}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+Model & Split & $N$ & Old & New & Both & Old & New & Both & Plain & Drop & Read & Plain & Dev. & All\\
+\midrule
+\inputrows tables/chat_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Assistant turns. The first two models are Qwen3.5-0.8B and 4B. Old and New count the correct unedited answers, Both requires both. Depth gives the plain read and the drop and read selected within the indicated chat split. Transfers use the plain read, the chat development read, or a simultaneous value exchange at every block, and require both originals correct including the end of turn.}
+\label{tab:chat}
+\end{table*}
+
+\newcommand{\chatdepth}[3]{
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}r*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Persistent residual}&\multicolumn{6}{c}{Single value exchange}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+&\multicolumn{3}{c}{Dev.}&\multicolumn{3}{c}{Test}&\multicolumn{3}{c}{Dev.}&\multicolumn{3}{c}{Test}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Block & Raw & Exact & First & Raw & Exact & First & Raw & Exact & First & Raw & Exact & First\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{#2 in the assistant format. Raw requires the whole numeral and end of turn on all requests. Exact and First score the same outcome or the first digit, retaining only cases with both unmodified answers correct through turn end.}
+\label{#3}
+\end{table*}}
+\chatdepth{tables/chat_depth_q35s.tex}{Qwen3.5-0.8B}{tab:chatdepths}
+\chatdepth{tables/chat_depth_q35m.tex}{Qwen3.5-4B}{tab:chatdepthm}
+\chatdepth{tables/chat_depth_g4.tex}{Gemma 4 12B IT}{tab:chatdepthg}
+\chatdepth{tables/chat_depth_q4.tex}{Qwen4-35B-A3B}{tab:chatdepthq}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\begin{tabular}{@{}lr*{6}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Development}&\multicolumn{3}{c}{Test}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Model & Head & Raw & Exact & First & Raw & Exact & First\\
+\midrule
+\inputrows tables/chat_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Single heads in the assistant format at the block identified on plain equations. Each row uses the denominators in Table~\ref{tab:chat} and the outcomes in Table~\ref{tab:chatdepths}.}
+\label{tab:chatheads}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Development}&\multicolumn{3}{c}{Test}&\multicolumn{2}{c}{Test digits}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+Model & Edit & Raw & Exact & First & Raw & Exact & First & Raw & Exact\\
+\midrule
+\inputrows tables/chat_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Value exchanges in chat. A number after v specifies the block. The pair comes from the plain scan. Rest changes all heads except the pair, or except the four in Qwen4. Both uses all heads at 27 and 31 in Qwen4. All applies a value exchange to every block. R0, ngram and inputs change the embedding, the n-gram ID or both. The last two columns ignore the turn end for both outcome and eligibility.}
+\label{tab:chatcontrol}
+\end{table*}
+
+\newcommand{\chattime}[3]{
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Development}&\multicolumn{3}{c}{Test}&\multicolumn{2}{c}{Test digits}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+Model & Queries & Raw & Exact & First & Raw & Exact & First & Raw & Exact\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Timing the value read in #2. Letters indicate the queries that can receive the new value. At a single index we allow just that query. Skip excludes just that query. Token indices start at zero. Outcomes as in Tables~\ref{tab:chatdepths} and~\ref{tab:chatcontrol}.}
+\label{#3}
+\end{table*}}
+\chattime{tables/chat_time_q35s.tex}{Qwen3.5-0.8B}{tab:chattimes}
+\chattime{tables/chat_time_q35m.tex}{Qwen3.5-4B}{tab:chattimem}
+\chattime{tables/chat_time_g4.tex}{Gemma 4 12B IT}{tab:chattimeg}
+\chattime{tables/chat_time_q4.tex}{Qwen4-35B-A3B}{tab:chattimeq}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{All test requests}&\multicolumn{5}{c}{Clean pairs}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+Model & A & B & Gain & Loss & Diff. & Low & High & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/chat_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Changes in transfers of the complete answer through turn end in chat, using A in place of B. Gain and Loss count individual requests. Intervals on the difference in percentage points give the 2.5th and 97.5th percentiles of 10,000 bootstrap samples of left operands.}
+\label{tab:chateffects}
+\end{table*}
+
+\paragraph{The query can move.}
+In Qwen3.5-0.8B both depth criteria
+still give 15 in each split. Among 163
+eligible test requests, changing the
+read only at the equals sign gives
+zero successful first digits. At $P$
+alone it gives 149 first digits and
+39 complete replies. Extending the
+change to $D$ gives 142 replies. Including
+all earlier queries too gives 150,
+compared with 133 for the pair of heads
+alone. The location in depth is stable
+even though the query predicting the
+first answer has moved away from the
+mathematical expression.
+
+\paragraph{A particular template token.}
+All 200 test requests have both answers
+correct in Qwen3.5-4B. The selected
+block is 19 in both formats. Changing
+the read at $P$ alone yields 66 correct
+first digits and 26 complete transfers.
+At $P,D$ the count of complete transfers
+is 51. Adding the earlier template
+queries $T$ raises this to 126.
+Including $E$ makes no further difference
+to which transfers succeed.
+
+The location matters within $T$. With
+all changes except the one at token
+position 19 we get only 55 complete
+transfers. Omitting any other single
+position in $T$ gives 126 or 127. The
+same contrast is visible on development
+inputs (19 compared with 33 or 34).
+Position 19 is the newline after the
+assistant role name. It precedes the
+empty reasoning markers. At that position
+alone there are zero transfers. Thus a
+template token can contribute even though
+it is identical across the problems and
+changing its read alone is ineffective.
+In Qwen3.5-0.8B omitting that particular
+query leaves 143 of 163 transfers.
+
+\paragraph{Gemma 4 12B IT.}
+All 200 ordinary pairs are correct.
+Both development searches still select
+block 34. Its value change gives 97
+products. The original head pair gives
+98 and its complement zero. A change to
+the read at every layer gives all 200.
+Within block 34, including $E$, $P$ and
+the answer queries but omitting all
+of $T$ gives zero. Using only $T$
+gives 34. Omitting just position 19,
+the role token \texttt{model}, leaves
+65. Omitting the newline that follows
+it leaves 40. Omitting any other single
+position within $T$ leaves at least
+94. As in Qwen3.5-4B, the read on
+that newline by itself gives zero.
+
+\paragraph{Qwen4.}
+Both searches select block 27 in chat,
+on both splits. All ordinary questions
+are correct. Giving all heads the new
+value at 27 yields 111 of 200 test
+answers. The four heads selected on
+plain equations give 109 and share
+107 successes with the full read.
+Giving all heads the value at 31 alone
+gives one. Using both blocks gives 163.
+Giving the value at every block also
+gives 163, with 159 successes shared.
+
+The particular query effect is
+pronounced. Omitting position 32, the
+newline following the assistant role,
+leaves two of 111. Changing only this
+query gives 49 complete answers, all
+among the 111. Changing only the
+newline at 29, after the user turn,
+gives zero. Omitting that query
+leaves 98. We move both positions
+in Appendix~\ref{app:newline}.
+
+The input check provides a separate
+example of equal answers under
+different internal conditions.
+The embedding change alone gives
+all 200 test answers, while changing
+only the n-gram input gives none.
+The embedding edit differs from the
+ordinary target on at least one of
+the ten initial digit logits in every
+one of the 54 development and 200
+test requests. Changing both inputs
+reproduces all these logits exactly.

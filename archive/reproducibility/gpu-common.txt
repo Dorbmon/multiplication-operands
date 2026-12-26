@@ -1,0 +1,7 @@
+# Use the CUDA 13 build of torch that matches the host environment.
+-r analysis.txt
+torch==2.14.0
+triton==3.8.0
+safetensors==0.8.0
+accelerate==1.15.0
+pillow==12.3.0

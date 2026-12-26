@@ -1,0 +1,229 @@
+\subsection{What part of the activation in expert 135 matters?}
+\label{app:expert}
+We selected this expert after inspecting the
+first 192 contrasts of Table~\ref{tab:q4core}.
+The analyses below follow that observation.
+We test a different set of pairings, then examine
+how the two factors of the expert's gated MLP
+combine. We score only the token immediately
+after the equals sign in this subsection.
+
+\paragraph{Changing the features.}
+At the input of expert 135's down projection,
+record the 512 activations $z$ in an ordinary
+forward pass on each of the 613 three-digit facts.
+We use no answer tokens. Let $g$ be the gate
+preactivation and $u$ the up projection. Then
+$z=\mathrm{SiLU}(g)\odot u$.
+Modify $z$ at $E$ and keep all other experts,
+the router weights, the shared path and the
+residual skip fixed at that operation. Run all
+seven subsequent blocks normally. If 135 is
+absent from a route, the edit does nothing. We
+check the gated activation and the output of the
+down projection against the routed computation.
+Replaying unchanged activations must preserve
+every digit logit and the argmax over the whole
+vocabulary.
+
+For each equation $n\times b$ consider a second
+equation $n\times d$ with a different first digit
+of the product. Use the six evaluation left tens.
+Exclude both orders of any such comparison
+from the 200 multiplier tests and the 606
+opposed-donor tests. This leaves 659 unordered
+pairs. The equations themselves recur. Apply
+each intervention in both directions and count
+a reciprocal hit only when each prediction
+moves to the other first digit. Require the two
+ordinary predictions to be right. As a second
+condition use the examples \texttt{13*6=78},
+\texttt{25*7=175} and \texttt{82*4=328}, one
+per line. All class means and directions come
+from the 215 development facts with the
+original demonstrations.
+
+\paragraph{Class means.}
+Average $z$ by leading digit and take the span
+of the eight centered means. It has dimension
+seven. With $P$ the orthogonal projector on
+this span and $d_z$ the change from recipient
+to donor, use $Pd_z$ or $(I-P)d_z$ as the
+change. In an additional test, rescale each
+change to the original length $\|d_z\|$.
+The projection is the same for all cases. It
+never needs the correct label at test time. A
+separate diagnostic replaces $z$ by the mean
+for the donor's class, explicitly using the
+correct digit. Other controls replace it by the
+mean for its own class or the overall mean.
+
+Repeat the construction using the tens digit
+of the answer, the carry $\lfloor (n\bmod
+10)b/10\rfloor$, the right multiplier or a
+permutation of first-digit labels. Retain up to
+seven leading singular vectors of the centered
+means. Also test the top seven principal
+components of the development activations, five
+random orthonormal bases, and individual
+directions proportional to the covariance of
+$z$ with the first digit or product. Rank
+coordinates by the standard deviation of their
+eight class means, giving each class equal weight.
+Allow or block the highest ranked coordinates.
+Finally copy only $\mathrm{SiLU}(g)$ or only
+$u$ before the two factors multiply.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+&\multicolumn{7}{c}{Original prompt}&\multicolumn{7}{c}{New demonstrations}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-15}
+Edit & Size & One & Both & Keep & Raw & Gain & Resc. & Size & One & Both & Keep & Raw & Gain & Resc.\\
+\midrule
+\inputrows tables/expert_pairs.tex
+\bottomrule
+\end{tabular}
+\caption{First digits after interchanging expert activations in Qwen4. Size gives the fraction of squared change in a subspace over all directions. One counts successful directions, Both successful reciprocal pairs, Keep reciprocal hits shared with the full donor exchange, Raw reciprocal hits without eligibility filtering. Gain gives the average change in the logit of the donor digit minus that of the recipient digit. Resc. counts reciprocal hits after norm matching. The first-digit span is First, its complement Omit first.}
+\label{tab:expertpairs}
+\end{table*}
+
+Expert 135 is active on all 613 equations under
+both prompts. All 659 comparisons have both
+leading digits correct. The full donor exchange
+transfers 537 of 1,318 digits with the original
+examples and 460 with new examples. Requiring
+both directions gives 162 and 73 pairs. Thus
+the demonstrations matter even when every
+starting prediction is right.
+
+The leading-digit span contains 22\% of the
+squared length of the activation change on
+the original prompt. Swapping it transfers
+two digits. Swapping everything outside it
+transfers 48. Even the average margin changes
+of 0.90 and 2.08 sum to less than half the
+change of 6.17 from the full swap. Matching
+the length of the leading-digit projection to
+the full change raises the reciprocal count
+from zero to 42. The same operation on each
+of five random subspaces yields zero. The
+64 highest ranked coordinates alone transfer
+77 individual digits. Holding them fixed and
+changing all other coordinates transfers zero.
+The selected coordinates matter to this effect,
+but account for only a fraction of the successes
+in isolation.
+
+\subsubsection{Which interactions originate in the expert?}
+\label{app:expertlocal}
+We can distinguish a response to interactions
+upstream of expert 135 from an interaction of
+the gate and up projection in the expert itself.
+Use the same 918 additional rectangles as in
+Section~\ref{sec:mixed}. Write $F(g,u)$ for
+$\mathrm{SiLU}(g)\odot u$ before the down
+projection. Use subscript $*$ to denote
+additive predictions, e.g.,
+$g_*=g_L+g_R-g_B$. Let $O=z_L+z_R-z_B$
+and $C$ be the mixed term of Eq.~\ref{eq:cross}
+before the down projection, with differences
+of the \emph{activated} gates. Then
+\begin{align*}
+ D &= F(g_*,u_*)-O-C,\\
+ A &= F(g_J,u_J)-F(g_*,u_*),\\
+ z_J &= O+C+D+A .
+\end{align*}
+$D$ includes the failure of the activated gate
+to be additive when given additive inputs.
+$C+D$ is entirely determined by the first
+three inputs to the expert. $A$ depends on how
+the true fourth input differs from that prediction,
+as transformed by the expert. An effect of $A$
+alone would not tell us which preceding layer
+computed this difference.
+
+Compute all four terms in float32 from the
+actual expert inputs. Keep the small discrepancy
+between this calculation and the native activation
+by subtracting $C+D+A$ from the latter when
+testing the sum. Add components back separately.
+Also use $O$ and $O+C+D$ directly, and test
+recomputing $z_J$ in float32. All proposals are
+cast to bfloat16 before the original down
+projection and weighted sum. In Table~\ref{tab:expertlocal}
+Reflect subtracts twice the full interaction
+from the true activation. Noise and Scale
+add to the sum a normal vector or the change
+from $z_B$ to the sum, scaled to the length
+of $C$. Signs uses independent sign flips of
+the coordinates of $C$.
+
+For a stronger test, use the 431 pairs of
+rectangles matched on the first three digits
+of interest (Appendix~\ref{app:exchanges}).
+From the ordinary fourth corner of each, subtract
+its own component and add the corresponding
+component from the other, leaving all remaining
+activations in place. Require both leading
+digits to switch. Both original fourth corners
+must predict their correct leading digit.
+Control rectangles agree on all four leading
+digits. We test their change in $C$ directly and
+matched in length to the change for the actual
+swap. Also scale the change in $O$ and a normal
+vector to this same length. Reverse changes
+the sign of the exchange. Add C supplies the
+other rectangle's $C$ without subtracting
+the original $C$ (Table~\ref{tab:expertswap}).
+
+\begin{table}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}l*{5}{r}@{}}
+\toprule
+Input & B & L & R & J & Raw\\
+\midrule
+\inputrows tables/expert_rect.tex
+\bottomrule
+\end{tabular}
+\caption{Expert 135 at the fourth corner. Lettered columns count predictions agreeing with each corner's distinct first digit on rectangles with all four correct. Raw counts J hits before filtering. Local uses both C and D. Float recomputes the true activation.}
+\label{tab:expertlocal}
+\end{table}
+
+\begin{table}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l*{5}{r}@{}}
+\toprule
+Exchange & One & Both & Base & Strict & Raw\\
+\midrule
+\inputrows tables/expert_swap.tex
+\bottomrule
+\end{tabular}
+\caption{Reciprocal leading-digit test inside expert 135. One counts individual directions, Both pairs, Base directions retaining the original digit, Strict pairs with all eight original predictions correct and Raw pairs without filtering. Size C is the rescaled control.}
+\label{tab:expertswap}
+\end{table}
+
+Replacing the expert activation by the sum
+gives 349 of 918 correct leading digits.
+Adding $C$ brings this to 918. Removing
+just $C$ from the native activation leaves 383.
+Directly recomputing the local activation from
+the three inputs also gives 918. This procedure
+still uses the recipient's routing weights,
+other experts and downstream network. The
+hit rate is conditional on that background.
+
+More specifically, swapping $C$ changes both
+leading digits as predicted in 121 of 431 pairs.
+The size control gives 13 individual changes
+out of 862 directions and no reciprocal hit.
+Swapping $D$ or $A$ alone gives no individual
+changes, yet adding first $D$, then $A$ to
+the swap of $C$ raises the count of reciprocal
+hits to 131 and 175. The terms that make little
+difference separately can still influence the
+combined response.

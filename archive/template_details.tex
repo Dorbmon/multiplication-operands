@@ -1,0 +1,123 @@
+\subsection{Predicting the scalar from the equals sign and first digit}
+\label{app:template}
+Take the union of the two sets of heads selected on
+development data, $J=\{0,3,4,6\}$ in block 22. They
+share a key and value group. Can we approximate
+channel 3533 using only that group's state at $E$
+and the identity of the first token? We make this
+test after localizing the query effect.
+
+\paragraph{A calculation from the weights.}
+Let $k,v$ be the 64-dimensional key and value of $E$.
+Undo the key rotation and move it into the query,
+including the attention scale $1/8$ in $q_j$.
+For each head $j$ let $L_j$ be the log of the sum
+of exponentiated attention scores excluding $E$.
+Let $P_j$ project a value through the output matrix
+of that head and onto the two weight directions
+$w_u,w_g$ from Appendix~\ref{app:query}. Define
+$m_j$ as the projected average value at all positions
+other than $E$, weighted by attention renormalized
+over those positions. Let $b$ be the projected skip
+plus all unselected projected heads and
+$\sum_{j\in J}m_j$. For any single forward pass,
+\begin{align*}
+ a_j&=\sigma(q_j^\top k-L_j),\\
+ (U,G)^\top&=\rho\left[b+\sum_{j\in J}a_j(P_jv-m_j)\right],\\
+ z&=U\,\mathrm{SiLU}(G).
+\end{align*}
+This restates the computation up to roundoff.
+Before any averaging the mean absolute discrepancy
+on $215\times9$ development observations is 0.015.
+
+For each supplied digit from 1 to 9, independently
+average $q_j,L_j,m_j,b,\rho$ over all 215 development
+inputs on the original prefix, including inconsistent
+histories. The projections $P_j$ are fixed model weights.
+At evaluation time look up these means by the
+\emph{generated} first digit. Only $k,v$ are still
+taken from the equation. Denote the result
+$\widehat z(k,v,h')$. The table uses no regression
+on the desired answers. In contrast, the four
+messages below use the product regression from
+Appendix~\ref{app:onebit}.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+Prefix & Inputs & $r$ & MAE & Order & Rise & $\Delta z$ & Tens & Hit & Raw & Suffix \\
+\midrule
+\inputrows tables/coord_template.tex
+\bottomrule
+\end{tabular}
+\caption{Predicting and replacing channel 3533 on ordinary equations. Base uses the measured activation. K only, V only and Neither replace the omitted inputs by overall development means. True digit indexes the lookup by the correct first digit, leaving the generated token untouched. $r$ is the correlation after removing means for each first digit, MAE the absolute error before centering, Order the fraction of correctly ordered pairs with equal hundreds and different tens digits with half credit for ties. Rise and mean change use the neighboring histories in Table~\ref{tab:history}. Tens and Hit score tens digits and complete answers on 373, 377 and 375 originally correct equations. Raw scores full answers on all 398. Suffix counts correct last two digits and newline for the 15, 15 and 14 initial errors.}
+\label{tab:template}
+\end{table*}
+
+\paragraph{Ordinary equations.}
+The estimate explains 88.1\% of the variance of $z$
+on 373 correct equations, using $1-\mathrm{SSE}/\mathrm{SST}$
+without further fitting. After removing the mean
+within each hundreds digit from both quantities, the
+correlation is 0.944. The estimate orders 91.1\% of
+11,395 pairs with equal hundreds and different tens
+digits. Using only the value gives 76.6\% and using
+only the key gives 54.5\%. Yet the key alone gives the
+correct sign of the mean history effect on all 259
+adjacent comparisons. The key and value play
+different roles in the same formula
+(Table~\ref{tab:template}).
+
+Replacing just $z$ in the intact computation leaves
+371 of the 373 originally correct answers. Even a
+lookup depending only on the generated digit leaves
+368. Intact accuracy by itself is a weak check on the
+calculation. On the 15 incorrect initial predictions,
+indexing the table by the true digit repairs ten
+suffixes while leaving the first digit wrong.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original ($N=268$)}&\multicolumn{5}{c}{New ($N=270$)}&\multicolumn{5}{c}{Fresh ($N=280$)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+Message & MAE & Sign & Hit & Raw & Lost & MAE & Sign & Hit & Raw & Lost & MAE & Sign & Hit & Raw & Lost\\
+\midrule
+\inputrows tables/coord_template_edit.tex
+\bottomrule
+\end{tabular}
+\caption{Replacing a single activation in addition to changing later right reads. MAE uses the measured response to the four messages at H0,H4,H6 as a reference throughout. Sign counts changes from Right alone in the direction expected from the new tens digit. Hit and Raw count exact answers on eligible and all 300 cases. Lost counts successes of Right alone that disappear. Center supplies the conditional center of the product line. Neither uses a single unconditional mean of $k,v$.}
+\label{tab:templateedit}
+\end{table*}
+
+\paragraph{Recomputing after an edit.}
+With the later reads of $R$ changed, use the four
+messages from the restricted graph as inputs $k',v'$
+to the formula. Keep the attention outputs intact
+and replace only $z$ at the tens query. The upper
+rows of Table~\ref{tab:templateedit} supply the
+absolute prediction $\widehat z(k',v',h')$.
+The Add rows supply the difference between the
+new and old predictions, added to the scalar of the
+right-read reference. Neither uses no information
+about the particular edit in the scalar calculation.
+The mean inputs for K only or V only are the same
+on both sides of a difference.
+
+The absolute prediction raises exact transfers from
+73 to 168, retaining all 73. With the conditional
+center it gives 136 and reversing the four symbols
+gives 89. Adding the predicted change instead gives
+171, compared with 80 for changes derived from
+keys alone and 106 for values alone. The actual
+scalar from changing the inputs to three heads
+gives 155 in Table~\ref{tab:short}. The four-head
+approximation has different inputs and sometimes
+changes the answer even more. Neither an increase
+in transfers nor the close scalar fit establishes
+that these four heads are the only way the model
+combines the two signals.

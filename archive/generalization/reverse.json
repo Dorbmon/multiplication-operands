@@ -1,0 +1,1286 @@
+{
+  "test": {
+    "n": 198,
+    "total": 200,
+    "left": 50,
+    "base": 200,
+    "target": 198,
+    "scores": {
+      "clean": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "target": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m0": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m1": {
+        "first": 13,
+        "goal": 3,
+        "same": 133,
+        "raw": 3,
+        "exact_input": 135
+      },
+      "m2": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m3": {
+        "first": 9,
+        "goal": 2,
+        "same": 137,
+        "raw": 2,
+        "exact_input": 139
+      },
+      "m4": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m5": {
+        "first": 8,
+        "goal": 1,
+        "same": 140,
+        "raw": 1,
+        "exact_input": 142
+      },
+      "m6": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m7": {
+        "first": 6,
+        "goal": 0,
+        "same": 143,
+        "raw": 0,
+        "exact_input": 145
+      },
+      "m8": {
+        "first": 184,
+        "goal": 140,
+        "same": 3,
+        "raw": 140,
+        "exact_input": 3
+      },
+      "m9": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m10": {
+        "first": 181,
+        "goal": 138,
+        "same": 5,
+        "raw": 138,
+        "exact_input": 5
+      },
+      "m11": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m12": {
+        "first": 174,
+        "goal": 131,
+        "same": 3,
+        "raw": 131,
+        "exact_input": 3
+      },
+      "m13": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m14": {
+        "first": 169,
+        "goal": 126,
+        "same": 4,
+        "raw": 126,
+        "exact_input": 4
+      },
+      "m15": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m16": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m17": {
+        "first": 14,
+        "goal": 5,
+        "same": 129,
+        "raw": 5,
+        "exact_input": 131
+      },
+      "m18": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m19": {
+        "first": 12,
+        "goal": 3,
+        "same": 132,
+        "raw": 3,
+        "exact_input": 134
+      },
+      "m20": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m21": {
+        "first": 11,
+        "goal": 2,
+        "same": 134,
+        "raw": 2,
+        "exact_input": 136
+      },
+      "m22": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "m23": {
+        "first": 10,
+        "goal": 2,
+        "same": 139,
+        "raw": 2,
+        "exact_input": 141
+      },
+      "m24": {
+        "first": 190,
+        "goal": 143,
+        "same": 2,
+        "raw": 143,
+        "exact_input": 2
+      },
+      "m25": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m26": {
+        "first": 186,
+        "goal": 141,
+        "same": 1,
+        "raw": 141,
+        "exact_input": 1
+      },
+      "m27": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m28": {
+        "first": 181,
+        "goal": 135,
+        "same": 2,
+        "raw": 135,
+        "exact_input": 2
+      },
+      "m29": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "m30": {
+        "first": 174,
+        "goal": 130,
+        "same": 2,
+        "raw": 130,
+        "exact_input": 2
+      },
+      "m31": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 198,
+        "exact_input": 0
+      },
+      "after5": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 199,
+        "exact_input": 0
+      },
+      "after6": {
+        "first": 157,
+        "goal": 115,
+        "same": 18,
+        "raw": 117,
+        "exact_input": 18
+      },
+      "after14": {
+        "first": 141,
+        "goal": 105,
+        "same": 29,
+        "raw": 107,
+        "exact_input": 29
+      },
+      "after15": {
+        "first": 16,
+        "goal": 8,
+        "same": 125,
+        "raw": 8,
+        "exact_input": 127
+      },
+      "alone5": {
+        "first": 11,
+        "goal": 6,
+        "same": 151,
+        "raw": 6,
+        "exact_input": 152
+      },
+      "omit5": {
+        "first": 181,
+        "goal": 153,
+        "same": 3,
+        "raw": 155,
+        "exact_input": 3
+      },
+      "alone14": {
+        "first": 0,
+        "goal": 0,
+        "same": 191,
+        "raw": 0,
+        "exact_input": 193
+      },
+      "omit14": {
+        "first": 198,
+        "goal": 192,
+        "same": 0,
+        "raw": 192,
+        "exact_input": 0
+      },
+      "five_and_fourteen": {
+        "first": 82,
+        "goal": 68,
+        "same": 61,
+        "raw": 68,
+        "exact_input": 62
+      },
+      "holdO": {
+        "first": 144,
+        "goal": 121,
+        "same": 24,
+        "raw": 123,
+        "exact_input": 24
+      },
+      "giveO": {
+        "first": 44,
+        "goal": 28,
+        "same": 124,
+        "raw": 28,
+        "exact_input": 124
+      },
+      "holdN": {
+        "first": 198,
+        "goal": 198,
+        "same": 0,
+        "raw": 199,
+        "exact_input": 0
+      },
+      "giveN": {
+        "first": 0,
+        "goal": 0,
+        "same": 197,
+        "raw": 0,
+        "exact_input": 199
+      },
+      "holdOTU": {
+        "first": 105,
+        "goal": 88,
+        "same": 44,
+        "raw": 90,
+        "exact_input": 44
+      },
+      "giveOTU": {
+        "first": 77,
+        "goal": 51,
+        "same": 94,
+        "raw": 51,
+        "exact_input": 94
+      },
+      "firstS": {
+        "first": 63,
+        "goal": 38,
+        "same": 93,
+        "raw": 38,
+        "exact_input": 94
+      },
+      "firstO": {
+        "first": 23,
+        "goal": 7,
+        "same": 142,
+        "raw": 7,
+        "exact_input": 143
+      },
+      "firstSO": {
+        "first": 191,
+        "goal": 174,
+        "same": 5,
+        "raw": 175,
+        "exact_input": 5
+      },
+      "firstTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "firstSOTU": {
+        "first": 197,
+        "goal": 186,
+        "same": 0,
+        "raw": 187,
+        "exact_input": 0
+      },
+      "lastS": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "lastO": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "lastSO": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "lastTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "lastSOTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "bothS": {
+        "first": 64,
+        "goal": 40,
+        "same": 93,
+        "raw": 40,
+        "exact_input": 94
+      },
+      "bothO": {
+        "first": 23,
+        "goal": 7,
+        "same": 142,
+        "raw": 7,
+        "exact_input": 143
+      },
+      "bothSO": {
+        "first": 191,
+        "goal": 178,
+        "same": 5,
+        "raw": 179,
+        "exact_input": 5
+      },
+      "bothTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 198,
+        "raw": 0,
+        "exact_input": 200
+      },
+      "bothSOTU": {
+        "first": 198,
+        "goal": 186,
+        "same": 0,
+        "raw": 187,
+        "exact_input": 0
+      }
+    },
+    "contributions": {
+      "1": {
+        "mean": 33.43333333333334,
+        "lo": 0,
+        "hi": 72
+      },
+      "2": {
+        "mean": -0.7333333333333334,
+        "lo": -5,
+        "hi": 0
+      },
+      "4": {
+        "mean": -1.9833333333333334,
+        "lo": -12,
+        "hi": 0
+      },
+      "8": {
+        "mean": 166.43333333333334,
+        "lo": 126,
+        "hi": 198
+      },
+      "16": {
+        "mean": 0.8500000000000001,
+        "lo": 0,
+        "hi": 4
+      }
+    },
+    "changes": {
+      "after5-after6": {
+        "gains": 83,
+        "losses": 0,
+        "both": 115,
+        "positive": 42,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.3417085427135678,
+          0.49748743718592964
+        ]
+      },
+      "after14-after15": {
+        "gains": 97,
+        "losses": 0,
+        "both": 8,
+        "positive": 43,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.40703517587939697,
+          0.5728643216080402
+        ]
+      },
+      "m31-holdO": {
+        "gains": 77,
+        "losses": 0,
+        "both": 121,
+        "positive": 41,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.31155778894472363,
+          0.46733668341708545
+        ]
+      },
+      "m31-holdN": {
+        "gains": 0,
+        "losses": 0,
+        "both": 198,
+        "positive": 0,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "m31-holdOTU": {
+        "gains": 110,
+        "losses": 0,
+        "both": 88,
+        "positive": 49,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.4824075963574216,
+          0.628140703517588
+        ]
+      },
+      "giveO-giveN": {
+        "gains": 28,
+        "losses": 0,
+        "both": 0,
+        "positive": 20,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.09,
+          0.19689315434134086
+        ]
+      },
+      "firstSO-firstS": {
+        "gains": 136,
+        "losses": 0,
+        "both": 38,
+        "positive": 49,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.6224489795918368,
+          0.751269035532995
+        ]
+      },
+      "bothSO-bothS": {
+        "gains": 138,
+        "losses": 0,
+        "both": 40,
+        "positive": 49,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.6313131313131313,
+          0.7602040816326531
+        ]
+      },
+      "m31-m30": {
+        "gains": 68,
+        "losses": 0,
+        "both": 130,
+        "positive": 34,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.2613065326633166,
+          0.4292929292929293
+        ]
+      },
+      "m31-m29": {
+        "gains": 0,
+        "losses": 0,
+        "both": 198,
+        "positive": 0,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "m31-m27": {
+        "gains": 0,
+        "losses": 0,
+        "both": 198,
+        "positive": 0,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "m31-m23": {
+        "gains": 196,
+        "losses": 0,
+        "both": 2,
+        "positive": 50,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.9746192893401016,
+          1.0
+        ]
+      },
+      "m31-m15": {
+        "gains": 0,
+        "losses": 0,
+        "both": 198,
+        "positive": 0,
+        "negative": 0,
+        "total": 50,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "screen": {
+    "n": 98,
+    "total": 99,
+    "left": 18,
+    "base": 99,
+    "target": 98,
+    "scores": {
+      "clean": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "target": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m0": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m1": {
+        "first": 1,
+        "goal": 0,
+        "same": 74,
+        "raw": 0,
+        "exact_input": 75
+      },
+      "m2": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m3": {
+        "first": 1,
+        "goal": 0,
+        "same": 75,
+        "raw": 0,
+        "exact_input": 76
+      },
+      "m4": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m5": {
+        "first": 1,
+        "goal": 0,
+        "same": 76,
+        "raw": 0,
+        "exact_input": 77
+      },
+      "m6": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m7": {
+        "first": 1,
+        "goal": 0,
+        "same": 78,
+        "raw": 0,
+        "exact_input": 79
+      },
+      "m8": {
+        "first": 96,
+        "goal": 83,
+        "same": 0,
+        "raw": 83,
+        "exact_input": 0
+      },
+      "m9": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m10": {
+        "first": 95,
+        "goal": 81,
+        "same": 0,
+        "raw": 81,
+        "exact_input": 0
+      },
+      "m11": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m12": {
+        "first": 95,
+        "goal": 79,
+        "same": 0,
+        "raw": 79,
+        "exact_input": 0
+      },
+      "m13": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m14": {
+        "first": 94,
+        "goal": 76,
+        "same": 0,
+        "raw": 76,
+        "exact_input": 0
+      },
+      "m15": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m16": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m17": {
+        "first": 1,
+        "goal": 0,
+        "same": 73,
+        "raw": 0,
+        "exact_input": 74
+      },
+      "m18": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m19": {
+        "first": 1,
+        "goal": 0,
+        "same": 73,
+        "raw": 0,
+        "exact_input": 74
+      },
+      "m20": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m21": {
+        "first": 1,
+        "goal": 0,
+        "same": 75,
+        "raw": 0,
+        "exact_input": 76
+      },
+      "m22": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "m23": {
+        "first": 1,
+        "goal": 0,
+        "same": 76,
+        "raw": 0,
+        "exact_input": 77
+      },
+      "m24": {
+        "first": 96,
+        "goal": 83,
+        "same": 0,
+        "raw": 83,
+        "exact_input": 0
+      },
+      "m25": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m26": {
+        "first": 96,
+        "goal": 82,
+        "same": 0,
+        "raw": 82,
+        "exact_input": 0
+      },
+      "m27": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m28": {
+        "first": 96,
+        "goal": 80,
+        "same": 0,
+        "raw": 80,
+        "exact_input": 0
+      },
+      "m29": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "m30": {
+        "first": 95,
+        "goal": 78,
+        "same": 0,
+        "raw": 78,
+        "exact_input": 0
+      },
+      "m31": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "after5": {
+        "first": 98,
+        "goal": 98,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "after6": {
+        "first": 76,
+        "goal": 57,
+        "same": 8,
+        "raw": 57,
+        "exact_input": 8
+      },
+      "after14": {
+        "first": 69,
+        "goal": 43,
+        "same": 13,
+        "raw": 43,
+        "exact_input": 13
+      },
+      "after15": {
+        "first": 1,
+        "goal": 1,
+        "same": 71,
+        "raw": 1,
+        "exact_input": 72
+      },
+      "alone5": {
+        "first": 1,
+        "goal": 1,
+        "same": 73,
+        "raw": 1,
+        "exact_input": 73
+      },
+      "omit5": {
+        "first": 89,
+        "goal": 69,
+        "same": 1,
+        "raw": 69,
+        "exact_input": 1
+      },
+      "alone14": {
+        "first": 0,
+        "goal": 0,
+        "same": 92,
+        "raw": 0,
+        "exact_input": 93
+      },
+      "omit14": {
+        "first": 98,
+        "goal": 93,
+        "same": 0,
+        "raw": 93,
+        "exact_input": 0
+      },
+      "five_and_fourteen": {
+        "first": 51,
+        "goal": 32,
+        "same": 22,
+        "raw": 32,
+        "exact_input": 22
+      },
+      "holdO": {
+        "first": 68,
+        "goal": 53,
+        "same": 13,
+        "raw": 53,
+        "exact_input": 14
+      },
+      "giveO": {
+        "first": 24,
+        "goal": 13,
+        "same": 56,
+        "raw": 13,
+        "exact_input": 56
+      },
+      "holdN": {
+        "first": 98,
+        "goal": 97,
+        "same": 0,
+        "raw": 98,
+        "exact_input": 0
+      },
+      "giveN": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "holdOTU": {
+        "first": 44,
+        "goal": 33,
+        "same": 29,
+        "raw": 33,
+        "exact_input": 30
+      },
+      "giveOTU": {
+        "first": 52,
+        "goal": 28,
+        "same": 34,
+        "raw": 28,
+        "exact_input": 34
+      },
+      "firstS": {
+        "first": 29,
+        "goal": 18,
+        "same": 47,
+        "raw": 18,
+        "exact_input": 48
+      },
+      "firstO": {
+        "first": 7,
+        "goal": 3,
+        "same": 80,
+        "raw": 3,
+        "exact_input": 81
+      },
+      "firstSO": {
+        "first": 86,
+        "goal": 78,
+        "same": 10,
+        "raw": 78,
+        "exact_input": 10
+      },
+      "firstTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "firstSOTU": {
+        "first": 96,
+        "goal": 82,
+        "same": 0,
+        "raw": 82,
+        "exact_input": 0
+      },
+      "lastS": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "lastO": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "lastSO": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "lastTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "lastSOTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "bothS": {
+        "first": 30,
+        "goal": 18,
+        "same": 47,
+        "raw": 18,
+        "exact_input": 48
+      },
+      "bothO": {
+        "first": 7,
+        "goal": 3,
+        "same": 79,
+        "raw": 3,
+        "exact_input": 80
+      },
+      "bothSO": {
+        "first": 86,
+        "goal": 77,
+        "same": 10,
+        "raw": 77,
+        "exact_input": 10
+      },
+      "bothTU": {
+        "first": 0,
+        "goal": 0,
+        "same": 98,
+        "raw": 0,
+        "exact_input": 99
+      },
+      "bothSOTU": {
+        "first": 96,
+        "goal": 81,
+        "same": 0,
+        "raw": 81,
+        "exact_input": 0
+      }
+    },
+    "contributions": {
+      "1": {
+        "mean": 9.25,
+        "lo": 0,
+        "hi": 22
+      },
+      "2": {
+        "mean": -0.33333333333333337,
+        "lo": -3,
+        "hi": 0
+      },
+      "4": {
+        "mean": -0.6666666666666667,
+        "lo": -5,
+        "hi": 0
+      },
+      "8": {
+        "mean": 89.58333333333333,
+        "lo": 76,
+        "hi": 98
+      },
+      "16": {
+        "mean": 0.16666666666666669,
+        "lo": 0,
+        "hi": 2
+      }
+    },
+    "changes": {
+      "after5-after6": {
+        "gains": 41,
+        "losses": 0,
+        "both": 57,
+        "positive": 15,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.30998809523809523,
+          0.5188709099593981
+        ]
+      },
+      "after14-after15": {
+        "gains": 42,
+        "losses": 0,
+        "both": 1,
+        "positive": 17,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.3404255319148936,
+          0.5252525252525253
+        ]
+      },
+      "m31-holdO": {
+        "gains": 45,
+        "losses": 0,
+        "both": 53,
+        "positive": 15,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.3535204991087344,
+          0.5679012345679012
+        ]
+      },
+      "m31-holdN": {
+        "gains": 1,
+        "losses": 0,
+        "both": 97,
+        "positive": 1,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.0,
+          0.034482758620689655
+        ]
+      },
+      "m31-holdOTU": {
+        "gains": 65,
+        "losses": 0,
+        "both": 33,
+        "positive": 18,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.5934937014205307,
+          0.7380952380952381
+        ]
+      },
+      "giveO-giveN": {
+        "gains": 13,
+        "losses": 0,
+        "both": 0,
+        "positive": 8,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.05747126436781609,
+          0.22105263157894736
+        ]
+      },
+      "firstSO-firstS": {
+        "gains": 60,
+        "losses": 0,
+        "both": 18,
+        "positive": 17,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.528,
+          0.7027093925608776
+        ]
+      },
+      "bothSO-bothS": {
+        "gains": 59,
+        "losses": 0,
+        "both": 18,
+        "positive": 17,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.5181818181818182,
+          0.6893203883495146
+        ]
+      },
+      "m31-m30": {
+        "gains": 20,
+        "losses": 0,
+        "both": 78,
+        "positive": 9,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.10842559426896778,
+          0.300022123893805
+        ]
+      },
+      "m31-m29": {
+        "gains": 0,
+        "losses": 0,
+        "both": 98,
+        "positive": 0,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "m31-m27": {
+        "gains": 0,
+        "losses": 0,
+        "both": 98,
+        "positive": 0,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "m31-m23": {
+        "gains": 98,
+        "losses": 0,
+        "both": 0,
+        "positive": 18,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          1.0,
+          1.0
+        ]
+      },
+      "m31-m15": {
+        "gains": 0,
+        "losses": 0,
+        "both": 98,
+        "positive": 0,
+        "negative": 0,
+        "total": 18,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

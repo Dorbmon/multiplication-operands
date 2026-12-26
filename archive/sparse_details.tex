@@ -1,0 +1,252 @@
+\subsection{How much can the MLP computation be restricted for a whole answer?}
+\label{app:sparse}
+The small calculation in Appendix~\ref{app:short}
+explains part of one decision given the answer's
+first digit. Here we seek a fixed set of channels
+for the entire substitution. Use the synchronized
+reference of Appendix~\ref{app:bounded}. H7,H8 read
+the development multiplier code at $E$ and during
+generation. Only H0,H4,H6 of block 22 may change
+their later attention output, through the key and
+value of $E$ at the first generated token. All
+eight MLPs M16 through M23 may respond. A binary
+mask determines which of the $8\times 4864=38{,}912$
+scalar activations before the down projections can
+change. An unselected channel keeps its value from the
+reference on the same token history. All weights,
+including the downstream weights applied to those
+activations, remain fixed.
+
+\paragraph{Selecting by contribution to digit logits.}
+We use the 1,370 development comparisons with two
+three-digit products. Supply the desired digit history
+and calculate the change in logits in float32. At
+the first generated query, the later read uses the
+new key and value computed from the restricted
+residual at $E$. Its attention weight is recomputed
+from the changed score and the unmodified competing
+scores. The ranking objective for each contrast is
+\[
+ \sum_{t=0}^{2}\left(l_{t,y_t}-
+             \frac{1}{10}\sum_{i=0}^{9} l_{t,i}\right),
+\]
+where $y_t$ is the desired digit. A channel has
+one mask entry shared across queries. As in
+Appendix~\ref{app:upper}, rank by the RMS integrated
+gradient along the joint path from zeros to ones.
+The two sets of attention reads remain available.
+The relative discrepancy in the integral check is
+0.00070. The objective uses development labels and
+excludes the newline. We score the resulting masks
+by free generation in the bfloat16 model, including
+the newline, with neither desired histories nor
+target activations supplied. This separates what the
+ranking favors from what the edited model generates.
+
+\begin{table}[tp]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Per layer}&\multicolumn{2}{c}{Global}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Width & Hit & Kept & Hit & Kept\\
+\midrule
+\inputrows tables/sparse_dev.tex
+\bottomrule
+\end{tabular}
+\caption{Full-answer development selection on 1,205 eligible comparisons. Global uses eight times Width across all MLPs. Kept counts agreement on the 959 successes with all channels available.}
+\label{tab:maskdev}
+\end{table}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+MLP & Retained & Overlap & Share & First & Second & Third & Fourth\\
+\midrule
+\inputrows tables/sparse_allocation.tex
+\bottomrule
+\end{tabular}
+\caption{Allocation of the globally selected channels. Overlap uses a ranking by RMS norm of the change in each channel's write with matched counts per layer. Share is the retained fraction of the layer's sum of squared scores. Last four columns give the top channel indices under the digit objective. Channel 3533, selected independently for its effect on the tens slope, ranks first in M22.}
+\label{tab:allocation}
+\end{table*}
+
+\paragraph{How many does this ranking need?}
+Search widths in Table~\ref{tab:maskdev}, first
+minimizing total size subject to retaining 90\% of
+the successes with all channels available, then
+maximizing exact hits, preferring an equal allocation
+if still tied. The smallest tested size meeting this
+criterion is 32,768, with the global ranking. Even
+the 16,384-channel mask, retaining nearly all the
+largest individual scores, misses the cutoff
+(848 of 959). The rankings from two objectives agree
+on 25 of the top 32 M20 channels when comparing
+whole answers with the earlier leading-digit test.
+The selected allocation preserves most channels in
+the middle of the stack (Table~\ref{tab:allocation}).
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+Prompt & Digits & Total & $N$ & Left & Open & No $E$ & All & Selected & Kept & Raw & First & Early & Late\\
+\midrule
+\inputrows tables/sparse_coverage.tex
+\bottomrule
+\end{tabular}
+\caption{Free answers at every length. Left counts distinct eligible left inputs. Open lets the whole network respond to the H7,H8 change. No $E$ uses all channels but no later attention change. All enables the one additional read. The remaining columns report the selected mask. Kept counts shared successes with All. Raw scores every row. First requires just a correct initial token. Early and Late compare the first newline with its desired position, treating a missing newline as late.}
+\label{tab:coverage}
+\end{table*}
+
+\paragraph{Evaluation.}
+We enumerate all 4,304 directed contrasts on the
+test tens with distinct right inputs, still excluding
+the original demonstration facts at both endpoints.
+All products have two or three digits. In the second
+prompt use \texttt{58*9=522} and \texttt{26*3=78}
+on separate lines. Reuse the same table of right values
+and all masks. We time the changed read from $E$ by
+query number, irrespective of answer length. In this
+implementation the recipient and reference share a
+batch. Clean eligibility is checked again. Every
+reference and every all-channel answer for the first
+2,510 contrasts agrees with the earlier computation
+at the same batch size.
+
+The selected mask gives 1,770 products on the original
+three-digit panel, compared with 1,780 for all channels.
+The difference comprises 33 gains and 43 losses, with
+a range of $-1.48$ to $+0.54$ percentage points across
+10,000 resamples of left inputs. Ranking by the norm
+of the changed write and matching the number per
+layer also gives 1,770. Five random selections with
+these same counts yield 479 to 900. Disabling the
+selected changes in M20 leaves 86. Even with only
+the selected channels, allowing the M20 gate alone to
+respond gives 600 and the up side alone gives 698
+(Table~\ref{tab:maskdetail}). The success of the norm
+criterion and the high retained fraction constrain
+what this selection can tell us about a smaller circuit.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{.96}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original}&\multicolumn{6}{c}{Alternate}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+&\multicolumn{3}{c}{Three digits}&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Three digits}&\multicolumn{3}{c}{All}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Mask & Hit & Kept & Raw & Hit & Kept & Raw & Hit & Kept & Raw & Hit & Kept & Raw\\
+\midrule
+\inputrows tables/sparse_detail.tex
+\bottomrule
+\end{tabular}
+\caption{Free answers with fixed channel masks. Denominators as in Table~\ref{tab:coverage}. Kept always uses All channels as the reference. The single-head, gate, up, timing and MLP deletion controls start from Selected. Width $k$ keeps the highest $8k$ scores across layers.}
+\label{tab:maskdetail}
+\end{table*}
+
+\paragraph{An important failure mode.}
+The selected mask works on 395 of 438 two-digit
+comparisons. However, when the product must grow,
+297 of 633 answers stop early. When it must shrink,
+272 of 633 stop late. Even the unrestricted H7,H8
+intervention yields only 370 and 433 exact answers
+in these two groups. We investigate this separate
+decision in Appendix~\ref{app:stop}.
+
+\subsection{Fitting a binary mask jointly}
+\label{app:fit}
+An individual ranking can overlook interactions
+\citep{syed2024attribution,bhaskar2024prune}.
+After seeing the development result above we tried
+two searches that update a binary subset jointly.
+For a set of cases let $r(m)$ be the vector of
+centered digit logits across the three queries,
+given the development target histories and the
+mask $m$. Fit a mask with $k$ ones, minimizing
+$\mathcal L=\|r(m)-r(\mathbf1)\|^2/|r|$. This
+loss uses the unrestricted \emph{channel} response
+of the same restricted graph, including its errors.
+We learn neither a change of scale nor any new
+model weights. Both searches start with the
+global integral ranking and use seeds 4701 (A)
+and 4702 (B). We retain all six budgets and
+the same tests of free answers.
+
+\paragraph{Updating scores.}
+Following the idea of \citet{ramanujan2020hidden},
+initialize scores to $0.2\log(s_i/s_{(k)})$ clipped
+to $[-3,3]$, where $s_i$ is the RMS attribution
+floored at $10^{-12}$ and $s_{(k)}$ is the $k$th
+largest score before the log transform. Use the top
+$k$ binary mask on each forward pass and the identity
+as a straight-through gradient. Make 400 Adam
+updates with learning rate 0.015, $\epsilon=10^{-7}$
+and shuffled batches of 64 over the full development
+panel. This procedure increased the loss at the four
+smallest budgets on both seeds (Table~\ref{tab:fitdev}).
+We therefore tried a second search.
+
+\paragraph{Checking discrete changes.}
+Use 256 development examples sampled without
+replacement separately for each seed. Check each
+proposal on the same 256. Let $J_i$ be the
+derivative of $r$ with respect to mask entry $i$.
+For adding ($\eta=1$) or removing ($\eta=-1$)
+a channel, rank by
+\[
+ \eta\,\partial_i\mathcal L+\|J_i\|^2/|r|.
+\]
+This is the diagonal Gauss--Newton approximation.
+Estimate the second term by projecting the logits
+on independent random signs, squaring the resulting
+channel derivative per example, then summing over
+examples and dividing by the logit count. We also
+check the derivative of the continuous loss against
+centered finite differences for four directions on
+each seed (step 0.002).
+
+Pair the best insertion with the best deletion
+and so on. Propose all pairs with negative combined
+cost, up to $k/4$. Accept only a decrease in the
+measured loss, reducing the number proposed by
+factors of four down to one if necessary. Use 24
+iterations. Table~\ref{tab:fitdev} gives the total
+number of surviving initial channels after this
+procedure. At 16,384, fewer than 2\% of the
+initial entries have changed on either seed.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lr*{13}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Fit A}&\multicolumn{3}{c}{Fit B}&&\multicolumn{2}{c}{Initial}&\multicolumn{2}{c}{Final A}&\multicolumn{2}{c}{Final B}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-11}\cmidrule(lr){12-13}\cmidrule(l){14-15}
+Search & $k$ & Start & End & Left & Start & End & Left & Both & Hit & Kept & Hit & Kept & Hit & Kept\\
+\midrule
+\inputrows tables/sparse_train.tex
+\bottomrule
+\end{tabular}
+\caption{Mask fitting and free development results. For Scores, Start and End are means over the first and last ten minibatch losses. For Swaps they are the initial and final full losses on the seed's 256 examples. Left counts surviving initial entries. Both counts entries common to A and B at the end. Hit and Kept are as in Table~\ref{tab:maskdev}.}
+\label{tab:fitdev}
+\end{table*}
+
+\paragraph{Selecting a budget.}
+Prefer the smallest budget retaining 90\% of 959
+development successes on both seeds, using all 1,205
+eligible cases for evaluation. If none attains 864,
+use the largest budget and record failure to meet
+the criterion. The score updates fail (860 and 842
+at the largest budget). Swaps reach the threshold
+only at 16,384 (875 and 873). Both methods proceed
+to the test panel at this budget. The selected
+sets occupy 42.1\% of the eight MLPs. This measures
+the number of allowed changes in a response to
+a specific intervention. The synchronized reference
+still runs every layer and every channel.
+\input{sparse_fit_results}

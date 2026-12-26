@@ -1,0 +1,228 @@
+\clearpage
+\subsection{Does the preceding digit act through recurrent memory?}
+\label{app:signals}
+The hundreds position $H$ immediately
+precedes the tens position $T$. If
+changing the representation at $H$
+alters the units prediction at $T$,
+the network could have stored this
+change in recurrent memory. It could
+also have used a convolution that
+mixes neighboring positions. We
+separate these two explanations in
+the two blocks with the largest
+single effects of $H$ on the original
+examples, 37 and 38. We chose them
+before seeing the full scan on
+fresh examples.
+
+\paragraph{Two routes.}
+Use the notation of
+Appendix~\ref{app:lag38}. For a
+single value head let $S_H$ be its
+state through $H$. The readout at
+$T$ before normalization is
+\begin{align*}
+  \lambda_T &= \beta_T q_T^\top k_T,\\
+  o_T &= \gamma_T S_H^\top(q_T-\lambda_T k_T)
+                    + \lambda_T v_T.
+\end{align*}
+For fixed input at $T$, changing the
+input at $H$ can change $q_T,k_T,v_T$
+through the one-step lag of the
+convolution. It leaves the immediate
+controls $\beta_T,\gamma_T$ and
+the output gate unchanged. It can
+also change $S_H$ via the key,
+value, log decay and write coefficient
+at $H$. The query at $H$ does not
+enter this state. Here Memory changes
+$S_H$ itself. Lag can change both
+terms of $o_T$, including how $T$
+reads a fixed $S_H$.
+
+\paragraph{Counterfactual histories.}
+Use the positions and interventions
+of Appendix~\ref{app:historypaths}.
+All other choices stay at Keep. In
+37K we vary the input from $H$ at
+block 37 and use Keep for $H$ at
+38. In 37R we use Reset at 38.
+Likewise 38K and 38R specify the
+choice at 37 while varying 38.
+Every variant recomputes the state
+at $T$ from the preceding block.
+In particular, changing block 37
+can change the input at $T$ in 38
+even in the K condition.
+
+Within the chosen block take the same
+input at $T$ and form both versions
+of the seven variables using the
+two versions of $H$. Insert every
+subset of the Reset terms in the
+Keep computation after convolution
+and before the gated delta rule.
+This gives 128 combinations. Average
+each term's marginal effect over
+all orders. Also test each of the
+32 gated value heads alone and each
+omission at $T$ just before the
+output projection. The fixed head
+is the best single head under the
+original demonstrations, breaking
+ties by smaller index.
+
+\paragraph{Scoring and verification.}
+Use the same two panels as in
+Appendix~\ref{app:historypaths}.
+Measure the next token only. We
+check both endpoints against the
+native gated head outputs and block
+outputs before proceeding. We also
+require the same winners and the
+same stored logits for every digit
+and the newline as in the previous
+scan at the corresponding choices.
+For every contrast we draw 10,000
+paired resamples of left operands,
+retaining all their requests.
+
+\paragraph{The source of the change.}
+On the 502 requests with correct
+prefixes and controls, changing
+only the lag at 38 gives 245 desired
+units, compared with 112 under Keep.
+Changing only the state carried from
+$H$ gives 103. Changing both gives
+227. With the Reset input at $H$
+in block 37 the corresponding counts
+are 322, 171, 155 and 313.
+The largest average contribution
+in all four comparisons is from
+the convolved value at $T$. In 38K
+it contributes 101.8 desired units
+on average over orders. The value
+at $H$ contributes $-14.5$. The
+dependence on a prior position does
+not by itself identify a dependence
+on stored recurrent state.
+
+With fresh examples the order is
+the same. In 38K, Lag gives 226
+desired units, Start 129, Memory
+114 and Joint 209 on 504 requests.
+Lag gains 119 and loses seven
+relative to Memory. The net advantage
+is 22.2 points (95\% interval
+17.0 to 27.8). In 38R it is 31.9
+points. The convolved value at $T$
+again contributes most in every
+comparison.
+
+The individually strongest head in
+37K and 37R is 20 in both layouts.
+In 38K it is 18. In 38R the head
+selected on the original examples,
+26, gives 194 with fresh examples.
+Head 18 gives 214. Neither matches
+the 288 from changing all heads at
+38 in this condition.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+& Clean & Prefix & Groups & Digits or newline & Trials & Endpoints & Logits\\
+\midrule
+\inputrows tables/signals_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Coverage with original (O) and fresh (F) examples. Clean, Prefix and Groups use Table~\ref{tab:historychecks}. The last two columns count comparisons with the 8,192-way experiment, including repeated endpoints.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.65pt}
+\begin{tabular}{@{}lllr*{13}{r}@{}}
+\toprule
+&&&&\multicolumn{3}{c}{Start}&\multicolumn{3}{c}{Lag}&\multicolumn{3}{c}{Memory}&\multicolumn{3}{c}{Joint}&\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+& Cases & Test & $n$ & Unit & Donor & Four & Unit & Donor & Four & Unit & Donor & Four & Unit & Donor & Four & Int.\\
+\midrule
+\inputrows tables/signals_focus.tex
+\bottomrule
+\end{tabular}
+\caption{Start keeps the tested $H$ input. Joint switches both routes there. The letter in Test specifies the other block. Match requires the correct first two tokens and controls. Unit and Donor count desired and conflicting units. Four counts groups with all four desired units. Int.\ is Joint minus Lag minus Memory plus Start on the Unit score.}
+\label{tab:signalroutes}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&&&&&\multicolumn{3}{c}{Alone}&\multicolumn{3}{c}{Omitted}\\
+\cmidrule(lr){8-10}\cmidrule(l){11-13}
+& Cases & Test & $n$ & Best & Unit & Fixed & Unit & Donor & Four & Unit & Donor & Four\\
+\midrule
+\inputrows tables/signals_fixed.tex
+\bottomrule
+\end{tabular}
+\caption{Best is the strongest singleton on the given panel. Alone changes only the head selected on original examples (Fixed). Omitted switches every head except that one. The selected heads are local to blocks 37 and 38.}
+\end{table*}
+
+\newcommand{\signaleffects}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll*{7}{r}@{}}
+\toprule
+Cases & Test & Change & $n$ & Left & Gain & Loss & Points & Low & High\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Paired changes in desired units under #1 examples. Left counts distinct left operands. The first three contrasts use Start. Lag vs M compares Lag to Memory. Points and 95\% intervals are in percentage points.}
+\end{table*}}
+\signaleffects{original}{tables/signals_effectsO.tex}
+\signaleffects{fresh}{tables/signals_effectsF.tex}
+
+\newcommand{\signalterms}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Alone}&\multicolumn{3}{c}{Omitted}&\multicolumn{3}{c}{Average change}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Cases & Test & Term & Unit & Donor & Four & Unit & Donor & Four & Unit & Donor & Four\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Terms with #1 examples. The three terms at $T$ change the convolution input to the gated delta rule. The four terms at $H$ change memory. Alone and Omitted give counts. The last three columns average changes in counts over all orders of introducing the terms.}
+\end{table*}}
+\signalterms{original}{tables/signals_termsO.tex}
+\signalterms{fresh}{tables/signals_termsF.tex}
+
+\newcommand{\signalheads}[3]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llr*{12}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{37K}&\multicolumn{3}{c}{37R}&\multicolumn{3}{c}{38K}&\multicolumn{3}{c}{38R}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(l){13-15}
+& Cases & Head & Rank & Only & Omit & Rank & Only & Omit & Rank & Only & Omit & Rank & Only & Omit\\
+\midrule
+\inputrows #3
+\bottomrule
+\end{tabular}
+\caption{Gated head outputs at $T$ with #1 examples on #2. Only and Omit give counts of desired units. Rank is one plus the number of singleton heads strictly better on this panel.}
+\end{table*}}
+\signalheads{original}{all requests}{tables/signals_headsOAll.tex}
+\signalheads{fresh}{all requests}{tables/signals_headsFAll.tex}
+\signalheads{original}{matched requests}{tables/signals_headsOMatch.tex}
+\signalheads{fresh}{matched requests}{tables/signals_headsFMatch.tex}

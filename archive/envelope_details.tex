@@ -1,0 +1,319 @@
+\clearpage
+\subsection{Which digits can one channel select?}
+\label{app:envelope}
+Why might an intervention move a score
+in the predicted direction yet rarely
+change an answer? On the original
+examples 13,754 of the 17,140 individual
+exchanges in the two opposing groups
+improve the donor margin through channel
+3533. The median gain is 0.84 logits
+and the median starting deficit on
+these same requests is 9.43. In 13,719
+of the 13,732 improved misses, the
+original digit still beats the donor.
+The main obstacle is overcoming the
+old choice (Table~\ref{tab:ampmargin}).
+
+\paragraph{Giving the channel more latitude.}
+Take the 210 development and 398 test
+questions with three-digit products.
+Record channel 3533 of M22 when each
+equation generates its own first token
+and the model chooses the second.
+For each test recipient insert each of
+the 608 activations at that same step.
+Everything else up to and including
+the other channels of M22 stays on the
+recipient's ordinary trajectory.
+Recompute the last block and take the
+highest logit over the entire vocabulary.
+We evaluate the second token only.
+
+We retain the clean Left and Right pairs
+of Appendix~\ref{app:order}, asking if the
+donor's tens digit can be obtained in
+each direction. Giving the recipient the
+donor's own activation yields seven pairs,
+up from zero through the three heads.
+Allowing any development value gives 126
+and any of the 608 values gives 151.
+With new demonstrations the counts are
+eight, 105 and 143. This is a search with
+the desired digit known. It gives the
+best attainable count on the finite set
+of values, with a separate choice for
+each direction. It gives no procedure
+for inferring that choice from operands.
+Many pairs pose the same second-digit
+request for the same recipient.
+
+\paragraph{A bound for a direct change.}
+Let $r$ be the ordinary final residual
+at this query and $D$ the output column
+of M22 for channel 3533. Hold the two
+writes of block 23 at their ordinary
+outputs. A change $t$ in the scalar
+now gives final residual $r+tD$.
+For digit $j$, let $u_j$ be its output
+row multiplied elementwise by the gain
+of the final RMS normalization. This
+model has no readout bias. Apart from
+a common positive denominator, the ten
+scores are
+\[
+ b_j+t s_j,\qquad b_j=u_j^\top r,\quad
+ s_j=u_j^\top D .
+\]
+To match or beat every other digit,
+candidate $j$ must satisfy
+\[
+ (s_j-s_k)t\ge b_k-b_j
+ \quad\text{for every }k\ne j.
+\]
+Intersect these nine half-lines. An empty
+intersection rules out the digit for
+every real change under the fixed writes.
+A nonempty interval may still lose to a
+non-digit. The calculation allows ties.
+It omits all nonlinear responses of the
+last block. We solve the inequalities in
+double precision and independently using
+exact fractions of the stored coefficients.
+
+The largest slope belongs to digit 1,
+slightly above that for 0. The smallest
+belongs to 9. Thus 1 and 9 can each beat
+the other digits for a sufficiently large
+change of the appropriate sign. This
+explains why permitting arbitrarily large
+changes can favor particular targets
+(Table~\ref{tab:ampdigits}). Over the
+608 actual values, recomputing block 23
+can also enable digits the direct change
+could never select.
+
+\paragraph{Where do the additional choices arise?}
+Write $x$ for the residual after M22,
+$A$ for the attention write of block 23
+including the effect of its normalization
+and $M$ for the corresponding MLP write.
+Earlier history stays fixed. Use $A_0$
+and $M_0$ for the original outputs in
+the absence of the intervention. In
+addition to the fixed and live
+computations we evaluate
+\begin{align*}
+  x+A(x)+M_0,&\\
+  x+A_0+M(x+A_0),&\\
+  x+A_0+M(x+A(x)).&
+\end{align*}
+The last expression allows attention
+to reach the MLP while removing the
+change in the attention skip.
+
+On each layout, 94 of the pairs that
+can swap both predictions using recorded
+activations have an empty interval
+in at least one direction. These sets
+are selected by the earlier outcomes.
+Require the same choices of activations
+to succeed with the live network and
+with the indicated restriction. Attention
+alone retains none in either layout.
+The MLP alone retains 94 and 87
+(Table~\ref{tab:amppaths}). Changes in
+the last MLP can therefore alter which
+digits are reachable from one earlier
+channel. This result concerns particular
+values and inputs. Other choices could
+work through different paths.
+
+\paragraph{Repeated requests.}
+The sets of 94 overlap in 52 pairs.
+Of those 52, 48 retain both directions
+with just the MLP responding under
+both layouts. A separate count collapses
+all donors specifying the same target
+digit for a given recipient. The 17,140
+and 17,884 directions represent 3,136
+and 3,192 distinct recipient and digit
+combinations. On each layout, 83 of
+those combinations succeed with a live
+last block but have an empty interval.
+Of the 52 combinations shared between
+these sets, 49 work with the MLP alone
+in both layouts and none with attention
+alone. The successful values may differ
+across layouts. Pair counts require
+both directions, while distinct
+requests are one-way tests.
+
+\paragraph{Two incompatible requirements.}
+For $44\times4=176$ ask for the tens
+digit 3 from $15\times9=135$.
+With both writes fixed and the original
+examples, 3 needs $t\ge40.00$ to match 7
+and $t\le28.89$ to match 1, rounded to
+two decimals. No change meets both.
+Giving the channel its value from
+$51\times6=306$ changes it by $44.35$.
+With just the MLP able to respond, the
+model chooses 3. The same input and
+source work under the other demonstrations
+(Table~\ref{tab:ampchecks}). The source
+itself has tens digit 0.
+
+We selected this illustration after the
+test. Of 16,680 directions common to
+both layouts, 209 have an empty interval
+in both and admit the same development
+question as source for the full and
+MLP-only successes in both. We excluded
+the development demonstrations as
+sources and maximized the smallest of
+the four winning margins. This example
+illustrates what is possible. The counts
+above describe how often it happens.
+
+\paragraph{Independent forward pass.}
+We checked a sample using the standard
+Transformers implementation with eager
+attention in float32 and the entire
+prompt on every pass. We replaced the
+input to the M22 output projection at
+one coordinate. We separately restored
+the outputs of attention or the MLP at
+block 23. To restrict attention to the
+MLP path, we reversed its contribution
+to the skip after M23 ran.
+We checked all 608 values for the example
+recipient, all 398 recipients for the
+example source and a seeded random source
+for every recipient. The union has 1,401
+settings per layout. The first two
+ordinary choices agreed on all 608
+questions per layout. Across five paths
+and two layouts all 14,010 intervention
+winners agreed. The largest difference
+in the gap between the top two logits
+was below 0.00015.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& Requests & Gain & Miss & Old higher & Tie & Donor higher & Deficit & Change\\
+\midrule
+\inputrows tables/envelope_margin.tex
+\bottomrule
+\end{tabular}
+\caption{Why a gain can fail to change the tens digit. O and N denote original and new demonstrations.
+Gain improves the donor margin through channel 3533 alone on the path from M20.
+Miss counts gains that still fail. The next three columns partition Miss by the final relative scores.
+The last two columns are medians over all gains.}
+\label{tab:ampmargin}
+
+\bigskip
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+\inputrows tables/envelope_slope.tex
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Last block responds}&\multicolumn{3}{c}{Fixed writes}&\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-10}
+& Target & Total & Path & Donor & Dev & Live & Sample & Range & Real & Outside\\
+\midrule
+\inputrows tables/envelope_digits.tex
+\midrule
+\inputrows tables/envelope_paired.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Pairs}&\multicolumn{5}{c}{Distinct requests}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+& All & Live & Out & MLP & Attn & All & Live & Out & MLP & Attn\\
+\midrule
+\inputrows tables/envelope_coverage.tex
+\bottomrule
+\end{tabular}
+\caption{Direct slopes $s_j$ and attainable choices. Rows are individual directions by target digit,
+then pairs requiring both directions. Ends groups 0 with 9. Inside groups 1 through 8.
+The last four rows split pairs by which operand rises with the product.
+Path uses the response from the M20 exchange. Donor uses the other equation's own scalar.
+Dev and Live allow any of 210 and 608 values, respectively. Sample checks the same 608 values
+directly against the ten score lines with both final writes fixed. Range permits the entire
+interval between the smallest and largest values. Real removes even this restriction.
+Outside counts successes of Live which fail Real. Bottom, Both takes the intersection of
+the two layouts per column. MLP and Attn require the same value to work in Live and with
+only that component responding, on the Outside subset.}
+\label{tab:ampdigits}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+& Unit & Test & Total & Fixed & Attention & MLP & Through MLP & Full\\
+\midrule
+\inputrows tables/envelope_paths.tex
+\bottomrule
+\end{tabular}
+\caption{Which part of the last block enables a new choice? Any allows any of the 608 actual values
+per request. Stable also requires a winning margin of at least $10^{-4}$.
+Live restricts the denominator to Full successes. Same requires success for a value also successful
+in Full. Outside and Together repeat Live and Same on the subset that fails Real in
+Table~\ref{tab:ampdigits}. For a pair the two directions may use different values.}
+\label{tab:amppaths}
+
+\bigskip
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+& Rival & Lower & Rival & Upper & Shift & Fixed & Attn & MLP & Via & Full & Gap M & Gap F\\
+\midrule
+\inputrows tables/envelope_example.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+& Min & Max & Distinct & Ties & Close & Error & Same & Sample & Range & Real & Live & Out\\
+\midrule
+\inputrows tables/envelope_checks.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+& Disagreements & Ties & Close & Fixed & Attention & MLP & Through MLP & Full\\
+\midrule
+\inputrows tables/envelope_pathscheck.tex
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}l*{4}{r}@{}}
+\toprule
+& Scalar difference & Live requests & Live pairs & Donor requests\\
+\midrule
+\inputrows tables/envelope_stable.tex
+\bottomrule
+\end{tabular}
+\caption{Example and checks. First, bounds and actual tens predictions on $44\times4$.
+Via means attention through the MLP. Gaps compare the two highest logits for MLP alone and Full.
+Second, all $398\times608$ interventions per layout. Close includes gaps below $10^{-4}$.
+Error is the largest discrepancy between reconstructed ordinary digit logits and the diagonal.
+Same counts agreements with the fixed score lines. The final five columns count distinct
+recipient and digit combinations, independent of the opposing-pair filter.
+Third, disagreements of the fixed forward pass with the lines, small margins across all five
+settings and counts of non-digit choices for each.
+Fourth, maximum difference in the ordinary activation from the earlier paired runs, then
+counts requiring a gap of at least $10^{-4}$ in the amplitude sweep.}
+\label{tab:ampchecks}
+\end{table*}

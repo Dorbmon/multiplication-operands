@@ -1,0 +1,628 @@
+{
+  "n": 154,
+  "total": 154,
+  "operands": 77,
+  "error": {
+    "base": [
+      1.0,
+      1.0
+    ],
+    "target": [
+      0.0,
+      0.0
+    ],
+    "lag": [
+      1.0,
+      0.031157760390712604
+    ],
+    "early": [
+      1.0,
+      0.9654365811614719
+    ],
+    "late": [
+      1.0,
+      0.038205089634966966
+    ],
+    "keep512": [
+      1.0,
+      0.4688959533656443
+    ],
+    "drop512": [
+      1.0,
+      0.5117150432442041
+    ],
+    "random512": [
+      1.0,
+      0.9951966543735834
+    ],
+    "predicted": [
+      1.0,
+      0.31594136027181324
+    ],
+    "negative": [
+      1.0,
+      1.718190782182652
+    ],
+    "plus": [
+      0.0,
+      2.1863883284242553
+    ],
+    "prior": [
+      0.1629781356735569,
+      1.3044471139772837
+    ]
+  },
+  "live": [
+    [
+      9.599450756256196e-05,
+      0.00046826624358148534
+    ],
+    [
+      9.53758240029255e-05,
+      0.0004744941212314977
+    ]
+  ],
+  "prefix_changed": 0,
+  "counts": {
+    "clean": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "target": {
+      "first": 154,
+      "target": 154,
+      "base": 0,
+      "raw": 154,
+      "same": 133,
+      "retained": 133
+    },
+    "identity": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S": {
+      "first": 43,
+      "target": 32,
+      "base": 65,
+      "raw": 32,
+      "same": 36,
+      "retained": 32
+    },
+    "S0": {
+      "first": 0,
+      "target": 0,
+      "base": 112,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S1": {
+      "first": 0,
+      "target": 0,
+      "base": 147,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S2": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S3": {
+      "first": 4,
+      "target": 0,
+      "base": 147,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S4": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S5": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S6": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "S7": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "O": {
+      "first": 32,
+      "target": 6,
+      "base": 102,
+      "raw": 6,
+      "same": 12,
+      "retained": 6
+    },
+    "O0": {
+      "first": 0,
+      "target": 0,
+      "base": 153,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "O1": {
+      "first": 20,
+      "target": 2,
+      "base": 120,
+      "raw": 2,
+      "same": 7,
+      "retained": 2
+    },
+    "O2": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "O3": {
+      "first": 0,
+      "target": 0,
+      "base": 152,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "O4": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "O5": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "O6": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "O7": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "SO": {
+      "first": 146,
+      "target": 133,
+      "base": 4,
+      "raw": 133,
+      "same": 154,
+      "retained": 133
+    },
+    "SO0": {
+      "first": 0,
+      "target": 0,
+      "base": 95,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "SO1": {
+      "first": 96,
+      "target": 30,
+      "base": 38,
+      "raw": 30,
+      "same": 36,
+      "retained": 30
+    },
+    "SO2": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "SO3": {
+      "first": 5,
+      "target": 0,
+      "base": 144,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "SO4": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "SO5": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "SO6": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "SO7": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "omit0": {
+      "first": 146,
+      "target": 63,
+      "base": 5,
+      "raw": 63,
+      "same": 75,
+      "retained": 63
+    },
+    "omit1": {
+      "first": 8,
+      "target": 3,
+      "base": 75,
+      "raw": 3,
+      "same": 7,
+      "retained": 3
+    },
+    "omit2": {
+      "first": 146,
+      "target": 131,
+      "base": 4,
+      "raw": 131,
+      "same": 151,
+      "retained": 131
+    },
+    "omit3": {
+      "first": 104,
+      "target": 88,
+      "base": 13,
+      "raw": 88,
+      "same": 98,
+      "retained": 88
+    },
+    "omit4": {
+      "first": 146,
+      "target": 134,
+      "base": 4,
+      "raw": 134,
+      "same": 153,
+      "retained": 133
+    },
+    "omit5": {
+      "first": 141,
+      "target": 128,
+      "base": 6,
+      "raw": 128,
+      "same": 144,
+      "retained": 128
+    },
+    "omit6": {
+      "first": 146,
+      "target": 133,
+      "base": 4,
+      "raw": 133,
+      "same": 154,
+      "retained": 133
+    },
+    "omit7": {
+      "first": 146,
+      "target": 133,
+      "base": 4,
+      "raw": 133,
+      "same": 153,
+      "retained": 133
+    },
+    "pair": {
+      "first": 6,
+      "target": 2,
+      "base": 81,
+      "raw": 2,
+      "same": 6,
+      "retained": 2
+    },
+    "same": {
+      "first": 0,
+      "target": 0,
+      "base": 154,
+      "raw": 0,
+      "same": 4,
+      "retained": 0
+    },
+    "prefix": {
+      "first": 146,
+      "target": 133,
+      "base": 4,
+      "raw": 133,
+      "same": 154,
+      "retained": 133
+    },
+    "plus": {
+      "first": 146,
+      "target": 135,
+      "base": 5,
+      "raw": 135,
+      "same": 138,
+      "retained": 128
+    },
+    "operator": {
+      "first": 37,
+      "target": 6,
+      "base": 100,
+      "raw": 6,
+      "same": 12,
+      "retained": 6
+    },
+    "lag": {
+      "first": 146,
+      "target": 135,
+      "base": 4,
+      "raw": 135,
+      "same": 152,
+      "retained": 133
+    },
+    "early": {
+      "first": 47,
+      "target": 34,
+      "base": 64,
+      "raw": 34,
+      "same": 38,
+      "retained": 34
+    },
+    "late": {
+      "first": 146,
+      "target": 133,
+      "base": 4,
+      "raw": 133,
+      "same": 153,
+      "retained": 133
+    },
+    "keep512": {
+      "first": 134,
+      "target": 108,
+      "base": 10,
+      "raw": 108,
+      "same": 120,
+      "retained": 108
+    },
+    "drop512": {
+      "first": 91,
+      "target": 70,
+      "base": 33,
+      "raw": 70,
+      "same": 76,
+      "retained": 70
+    },
+    "random512": {
+      "first": 43,
+      "target": 32,
+      "base": 65,
+      "raw": 32,
+      "same": 36,
+      "retained": 32
+    },
+    "predicted": {
+      "first": 129,
+      "target": 105,
+      "base": 12,
+      "raw": 105,
+      "same": 111,
+      "retained": 105
+    },
+    "negative": {
+      "first": 17,
+      "target": 11,
+      "base": 96,
+      "raw": 11,
+      "same": 15,
+      "retained": 11
+    },
+    "prior_S": {
+      "first": 36,
+      "target": 28,
+      "base": 72,
+      "raw": 28,
+      "same": 32,
+      "retained": 28
+    },
+    "prior_O": {
+      "first": 13,
+      "target": 2,
+      "base": 133,
+      "raw": 2,
+      "same": 6,
+      "retained": 2
+    },
+    "prior": {
+      "first": 129,
+      "target": 103,
+      "base": 12,
+      "raw": 103,
+      "same": 109,
+      "retained": 103
+    },
+    "opposite": {
+      "first": 17,
+      "target": 11,
+      "base": 99,
+      "raw": 11,
+      "same": 15,
+      "retained": 11
+    },
+    "average": {
+      "first": 118,
+      "target": 59,
+      "base": 10,
+      "raw": 59,
+      "same": 63,
+      "retained": 58
+    }
+  },
+  "differences": {
+    "SO-S": {
+      "gain": 101,
+      "loss": 0,
+      "positive": 66,
+      "negative": 0,
+      "interval": [
+        0.577922077922078,
+        0.7337662337662337
+      ]
+    },
+    "SO-O": {
+      "gain": 127,
+      "loss": 0,
+      "positive": 74,
+      "negative": 0,
+      "interval": [
+        0.7597402597402597,
+        0.8831168831168831
+      ]
+    },
+    "SO-prefix": {
+      "gain": 0,
+      "loss": 0,
+      "positive": 0,
+      "negative": 0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "SO-lag": {
+      "gain": 0,
+      "loss": 2,
+      "positive": 0,
+      "negative": 2,
+      "interval": [
+        -0.032467532467532464,
+        0.0
+      ]
+    },
+    "SO-prior": {
+      "gain": 30,
+      "loss": 0,
+      "positive": 26,
+      "negative": 0,
+      "interval": [
+        0.12987012987012986,
+        0.2597402597402597
+      ]
+    },
+    "lag-keep512": {
+      "gain": 27,
+      "loss": 0,
+      "positive": 25,
+      "negative": 0,
+      "interval": [
+        0.11688311688311688,
+        0.23376623376623376
+      ]
+    },
+    "lag-drop512": {
+      "gain": 65,
+      "loss": 0,
+      "positive": 50,
+      "negative": 0,
+      "interval": [
+        0.34415584415584416,
+        0.5
+      ]
+    },
+    "prior-prior_S": {
+      "gain": 75,
+      "loss": 0,
+      "positive": 56,
+      "negative": 0,
+      "interval": [
+        0.4090909090909091,
+        0.5714285714285714
+      ]
+    },
+    "prior-prior_O": {
+      "gain": 101,
+      "loss": 0,
+      "positive": 67,
+      "negative": 0,
+      "interval": [
+        0.577922077922078,
+        0.7337662337662337
+      ]
+    },
+    "prior-opposite": {
+      "gain": 92,
+      "loss": 0,
+      "positive": 63,
+      "negative": 0,
+      "interval": [
+        0.5194805194805194,
+        0.6753246753246753
+      ]
+    },
+    "prior-average": {
+      "gain": 49,
+      "loss": 5,
+      "positive": 40,
+      "negative": 2,
+      "interval": [
+        0.21428571428571427,
+        0.36363636363636365
+      ]
+    }
+  }
+}

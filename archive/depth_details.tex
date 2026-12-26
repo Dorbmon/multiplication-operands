@@ -1,0 +1,125 @@
+\subsection{From one cached position to the tens logits}
+\label{app:depth}
+The three heads have the same source key and value in
+block 22. To see what each head can do with a change at
+$E$, let $a$ be its original attention probability on $E$
+and $v$ the value there. Let $u_*$ be the average value at
+the remaining positions, renormalizing their weights to sum
+to one. If the rotated key changes by $\delta k$ and the
+value by $\delta v$, the updated weight and output change
+are
+\begin{align}
+ a' &= \sigma\left(\log\tfrac{a}{1-a}
+             +q^\top\delta k/8\right),\nonumber\\
+ \Delta z &= (a'-a)(v-u_*)+a'\delta v .
+ \label{eq:single}
+\end{align}
+Here $q$ is the rotated query, $\sigma$ the logistic function,
+and the head dimension is 64. This expression is exact in
+real arithmetic since the odds for $E$ alone change. We
+compare with recomputing the entire softmax. Across the
+four panels the relative Euclidean error in $\Delta z$ is
+below $2.3\times10^{-7}$. On rounding the changed head
+outputs back to bfloat16, a digit logit can differ by 0.125.
+Every recorded argmax still matches.
+
+\paragraph{What happens after the read?}
+We give these changes to the three heads only for the
+query predicting the tens digit. The skip connection always
+carries the resulting attention write forward. At each of
+the remaining three sublayers in turn, let the output
+respond to the change (1) or hold it at its reference
+value (0). The references for ordinary examples are their
+unaltered responses. For substitutions the reference
+already includes the H7,H8 multiplier change on later
+queries. Other queries run normally. Holding the output
+of attention at block 23 (A23) leaves its keys and values
+available for future queries.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{9}{c}{Original prompt}&\multicolumn{9}{c}{New prompt}\\
+\cmidrule(lr){2-10}\cmidrule(l){11-19}
+&\multicolumn{4}{c}{Ordinary}&\multicolumn{5}{c}{Substitute}&\multicolumn{4}{c}{Ordinary}&\multicolumn{5}{c}{Substitute}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}\cmidrule(lr){11-14}\cmidrule(l){15-19}
+Edit & Mean & Pos. & Up & Dn. & Tens & Hit & Raw & Gain & Lost & Mean & Pos. & Up & Dn. & Tens & Hit & Raw & Gain & Lost\\
+\midrule
+\inputrows tables/coord_clamps.tex
+\bottomrule
+\end{tabular}
+\caption{Intervening on three responses. From left to right the bits control M22, A23, M23. Ordinary compares $+50$ with $-50$ as in Table~\ref{tab:curve}. Substitute uses the four messages of Table~\ref{tab:bits}. Gain and Lost count changes in exact answers relative to later right reads alone. All rows below the masks allow all three responses except the last two, which hold all three fixed.}
+\label{tab:coordclamps}
+\end{table*}
+
+The skip alone gives 94 complete substitutions of 268
+(Table~\ref{tab:coordclamps}). Allowing just M22 to respond
+gives 179. Adding M23 brings this to 220. With all three
+responses we also obtain 220. The second prompt gives
+97, 182, 220 and 220 of 270. The two MLPs have quite
+different effects on ordinary equations. With just M22
+the average slope reaches 0.999 and the argmax increases
+in 44 cases. Adding M23 \emph{reduces} the mean to 0.875
+yet yields 135 increases.
+
+\paragraph{Is a change of key necessary?}
+Change only the key (the first term of Eq.~\ref{eq:single})
+or only the value ($a\delta v$). The value gives 189
+answers and the key 116. Using a fixed attention weight
+$\bar a_h$ in place of $a$, averaged separately by head
+and generated leading digit on the 215 development prompts,
+gives 193. For the Fixed step row we use
+$\bar a_h(t'-t)\beta_{h,V}$, where $t$ is the original
+coordinate and $t'$ the new one. This leaves the original
+value off the line intact. It gives 172 answers, or 203
+if we also include the key term. Reverse negates the entire
+change in Eq.~\ref{eq:single}, leaving 20 answers.
+
+\paragraph{Separating the logit contributions.}
+For digit $i$, let $w_i$ be its readout row. With the
+final RMSNorm weights $\gamma$ define
+\[
+ b_*=\gamma\odot\frac{\sum_{i=0}^9 (i-4.5)w_i}
+                                  {\sum_{i=0}^9(i-4.5)^2}.
+\]
+Then the slope for final residual $r$ is, up to numerical
+error, $\rho\, b_*^\top r$ with
+$\rho=(\operatorname{mean}(r^2)+\epsilon)^{-1/2}$.
+To separate the terms of the change between opposite
+shifts use the identity
+\[
+ \Delta(\rho\, b_*^\top r)=
+ \bar\rho\, b_*^\top\Delta r+
+ \Delta\rho\, b_*^\top\bar r ,
+\]
+where bars average the two runs. Split $\Delta r$ into the
+input to block 22 and the four sublayer writes. Record
+separately the discrepancy from rounded residual additions
+and the difference between this calculation and the recorded
+logits. The resulting terms sum to the observed change
+for each input. They describe the actual trajectories in
+the unrestricted run and can differ from the effects of
+holding individual outputs fixed.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Original prompt}&\multicolumn{4}{c}{New prompt}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Term & Mean & Magnitude & Raw & Pos. & Mean & Magnitude & Raw & Pos.\\
+\midrule
+\inputrows tables/coord_terms.tex
+\bottomrule
+\end{tabular}
+\caption{Signed and absolute mean contributions to the slope change between the two ordinary displacements. Pos.\ counts positive contributions. Raw averages the signed contributions for all 398 equations. The residual entering block 22 is identical on both runs.}
+\label{tab:coordterms}
+\end{table*}
+
+The block 22 attention and MLP writes contribute 0.424
+and 0.603 in the original prompt. The final MLP contributes
+$-0.152$ and the normalization term $-0.014$
+(Table~\ref{tab:coordterms}). Measuring the slope
+alone would miss an important part of this computation.

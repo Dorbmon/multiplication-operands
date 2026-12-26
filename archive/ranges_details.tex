@@ -1,0 +1,223 @@
+\clearpage
+\subsection{Restricting the downstream response to observed ranges}
+\label{app:ranges}
+Amplifying H7 nearly matches using two
+heads (Appendix~\ref{app:gain}). Could
+one of these edits rely more than the
+other on unusual downstream activity?
+Patching can recruit pathways unused
+on ordinary prompts \citep{makelov2024illusion}.
+Following the suggestion of restricting
+downstream units to observed ranges
+\citep{liu2026divergence}, we measure
+how often a successful transfer survives
+such a restriction. We use a common
+range independent of the answer. This
+differs from conditioning on the natural
+output. It allows comparison with an
+unedited run that needs to produce
+the same answer.
+
+\paragraph{Calibration.}
+Use 208 development equations with
+three-digit products. Exclude $n=23$
+and all demonstrations under both
+prefixes. Keep every greedy response
+including errors. For each query $t$
+from $E$ through the units digit,
+block $j=16,\dots,23$ and MLP channel
+$k$, record the minimum $l_{tjk}$ and
+maximum $h_{tjk}$ of the gated activation
+before the down projection. Repeat for
+the second prompt. No calibration left
+operand occurs at test time. We designed
+this comparison after the gain and
+derivative experiments.
+
+\paragraph{A comparison on the same input pairs.}
+Use the same 2,510 contrasts as in
+Appendix~\ref{app:follow}. Target is the
+ordinary computation of $nd$. Start the
+other three runs with $nb$. Use H7
+alone at its observed weight, H7 with
+the earlier gain of 1.55 or both heads
+at ordinary weights (Pair). At every
+query, clip channel activation $z$
+to $[l_{tjk},h_{tjk}]$. This permits
+the unedited read to produce a different
+answer too. Compare each to a branch
+with no clipping. Verify that using
+$[z,z]$ gives identical scores for all
+digits and newline and identical winning
+tokens. At the first step compare
+clipping just at $E$ with clipping at
+all queries and compare clipping only
+later with no clipping. Every subsequent
+query uses its own generated tokens.
+
+\paragraph{Separating the effects.}
+Limit the restriction to M16 through
+M19, to M20, or to M21 through M23.
+Apply it only at $E$ or only later.
+Use only the 128 selected channels per
+MLP from Appendix~\ref{app:nonlinear}
+or only their complement. Finally extend
+each interval by half its width on
+both sides. The main comparison is
+Pair against Gain on Common in
+Table~\ref{tab:ranges}. This conditions
+on both methods already having succeeded.
+Also compare the two with Target on
+the same cases. We use 10,000 draws
+of whole left operands with replacement
+and central 95\% ranges of the resulting
+differences.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+&&&&&\multicolumn{2}{c}{First}&\multicolumn{2}{c}{Exact}&\multicolumn{5}{c}{Change in exact answers}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-14}
+Set & Panel & Run & $N$ & Left & Raw & Clip & Raw & Clip & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/ranges_main.tex
+\bottomrule
+\end{tabular}
+\caption{Clipping the upper MLPs in Qwen2.5-0.5B. O and F use the original and fresh demonstrations. Left counts distinct $n$. Clean requires both $nb$ and $nd$ correct in ordinary runs. Common also requires Pair and Gain correct with no clipping. Four adds H7 alone to these requirements. H7 can therefore gain successes on Common. The last three columns are in percentage points.}
+\label{tab:ranges}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{All}&\multicolumn{4}{c}{Common}&\multicolumn{4}{c}{Four}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Set & Clip & Target & H7 & Gain & Pair & Target & H7 & Gain & Pair & Target & H7 & Gain & Pair\\
+\midrule
+\inputrows tables/ranges_arms.tex
+\bottomrule
+\end{tabular}
+\caption{Entire products with restrictions on the set of channels clipped or on the width of the intervals. Before and After exclude M20. Selected and Rest refer to the 128 channels per layer and the remaining 4,736 respectively.}
+\label{tab:rangesarms}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lll*{15}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{Pair minus Gain}&\multicolumn{5}{c}{Pair minus Target}&\multicolumn{5}{c}{Gain minus Target}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}\cmidrule(lr){14-18}
+Set & Panel & Clip & Win & Loss & Diff. & Low & High & Win & Loss & Diff. & Low & High & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/ranges_joint.tex
+\bottomrule
+\end{tabular}
+\caption{Matched retention. Both methods are initially successful. Win counts cases where only the first still gives an exact answer. Loss counts the reverse. Differences in percentage points.}
+\label{tab:rangesjoint}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{All}&\multicolumn{2}{c}{$E$}&\multicolumn{2}{c}{$H$}&\multicolumn{2}{c}{$T$}&\multicolumn{2}{c}{$U$}&\multicolumn{2}{c}{M20}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}
+Set & Panel & Run & Out & Norm & Out & Norm & Out & Norm & Out & Norm & Out & Norm & Out & Norm\\
+\midrule
+\inputrows tables/ranges_outside.tex
+\bottomrule
+\end{tabular}
+\caption{Measure each unrestricted trajectory without propagating any changes. Out is the mean number of channels outside the observed interval per MLP per query out of 4,864. Norm is the Euclidean length of all excesses relative to the length of all activations in percent. $H,T,U$ use the queries at the generated hundreds, tens and units digits. We require identical answer histories across the methods in each panel.}
+\label{tab:rangesoutside}
+\end{table*}
+
+\paragraph{How many answers survive?}
+On the original demonstrations, clipping
+preserves 1,869 of the 1,950 Common
+products for Pair and 1,862 for Gain.
+There are 52 wins and 45 losses for Pair
+($+0.4$ percentage points, central 95\%
+range $-1.1$ to $+1.7$). Even the
+ordinary calculation loses 45 answers
+to this restriction. At M20 alone,
+Pair retains 1,891 and Gain 1,900.
+Extending each range by half its width
+on each side brings retention to 1,937
+and 1,935 across the full stack.
+
+The new layout changes at least one
+of the first four tokens relative to
+Appendix~\ref{app:gain} on 19 ordinary
+target runs, 74 with H7, 23 with Gain
+and 20 with Pair, each out of 2,510.
+Use the 2,174 eligible changes in the
+new layout for Clean.
+
+\paragraph{Were some answers already close?}
+Among the 1,445 cases where all four
+work before clipping, H7 retains only
+1,233 after clipping, compared with
+1,399 for Pair. We therefore compared
+how far the winning token was ahead,
+using logits before clipping. We can
+check only the best competitor among
+the digits and newline. At the first
+query the mean lead is 2.99 with H7
+and 4.35 with Pair. The mean of the
+smallest lead across four queries is
+2.32 and 3.62, respectively.
+
+In the 267 cases where that smallest
+lead for H7 equals or exceeds the one
+for Pair, clipping leaves 238 successes
+with H7 and 234 with Pair. Requiring
+this ordering at every query leaves just
+nine cases. The comparison selects
+different inputs and cannot isolate
+the causal effect of the margin.
+With identical histories, Gain has
+more excursions per layer and query
+than Pair (135 versus 114 on Four).
+Their answers show similar sensitivity
+to clipping. These observations argue
+against using the number of unusual
+coordinates alone to assess the read.
+An unusual \emph{combination} of values
+can survive every restriction here.
+
+\paragraph{Changing the demonstrations.}
+With the fresh examples, Pair keeps
+1,866 and Gain keeps 1,853 of 1,956
+Common products. The difference is
+$+0.7$ percentage points (central
+95\% range $-0.4$ to $+1.6$). Target
+keeps 1,932. The comparison with H7
+also repeats. Among 1,374 cases in Four,
+H7 keeps 1,173 and Pair 1,333.
+Restricting to the 198 cases where
+H7 has at least as large a minimum
+lead, they keep 176 and 175.
+The two prompts reuse the same
+arithmetic questions.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+&&&&&\multicolumn{2}{c}{Leading}&\multicolumn{2}{c}{Exact}&\multicolumn{5}{c}{First method minus second}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-14}
+Set & A vs B & Filter & $N$ & Left & A & B & A & B & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/ranges_margins.tex
+\bottomrule
+\end{tabular}
+\caption{Clipping in subsets of Four. Everyone keeps all of Four. First requires the original margin of A to be at least as large as B's at the initial prediction. Weakest compares the two minima over the four decisions. Every requires this ordering at each prediction. Wins, losses and differences in percentage points use exact answers.}
+\label{tab:rangesmargins}
+\end{table*}

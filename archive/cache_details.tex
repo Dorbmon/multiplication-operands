@@ -1,0 +1,140 @@
+\section{What can the later queries retrieve?}
+\label{app:cache}
+Changing the first answer token can determine subsequent predictions. We remove this explanation by comparing equations $n\times b,n\times d$ with the same hundreds digit and different tens and units digits. We use every such three-digit contrast in the same partition, excluding the demonstrations. There are 208 directed development contrasts and 300 test contrasts. The test set contains 150 reciprocal pairs of equations.
+
+\paragraph{Isolating a prompt position.}
+Before each chosen block, supply the desired state at $R$, $E$ or both. At the block output restore \emph{every} prompt position, including $E$, to the untouched recipient's state. The edit can affect only the answer-token positions. The model starts at the ordinary unfinished prompt. Its first prediction is identical to the original first prediction in every intervention, including failures. We re-evaluate the resulting trajectory at each step. We score a hit only for the exact new answer and newline.
+
+We select the best single read for each position independently on development data. We maximize exact substitutions, break ties by the new minus old tens-digit logit at the common hundreds token, and finally prefer earlier depth. A separate scan tests the value alone at each position with the same rule. For the head tests we restrict value-site selection to softmax layers and use the same ranking on individual heads. We report the actual development counts, including zero-hit selections where margins determine the site. Selection in isolation can miss components that become effective only together.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& &\multicolumn{4}{c}{Best single block}&\multicolumn{3}{c}{Every block}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-9}
+Model & $N$ & $R$ & $E$ & $V_R$ & $V_E$ & $R$ & $E$ & Both\\
+\midrule
+\inputrows tables/cache_dev.tex
+\bottomrule
+\end{tabular}
+\caption{Development results on the common-hundreds panel, using the causal candidate test. The single-site maxima here include recurrent blocks.}
+\label{tab:cachedev}
+\end{table}
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Site}&\multicolumn{3}{c}{Every block}&\multicolumn{3}{c}{Selected}&\multicolumn{2}{c}{Omit}&\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}
+Model & $N$ & $i_R$ & $i_E$ & $R$ & $E$ & Both & $R$ & $E$ & Both & $R$ & $E$ & Split\\
+\midrule
+\inputrows tables/cache_main.tex
+\bottomrule
+\end{tabular}
+\caption{Free completions from the original prompt. Selected supplies each state only at its own chosen site. Omit supplies both states everywhere except for the indicated position at its chosen site. Split gives $R$ through the original one-operand transition and $E$ in later blocks.}
+\label{tab:cachemain}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Right}&\multicolumn{2}{c}{Equals}&\multicolumn{3}{c}{All heads}&\multicolumn{3}{c}{Top two each}&\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+Model & $N$ & Site & Heads & Site & Heads & $R$ & $E$ & Both & $R$ & $E$ & Both & Top three\\
+\midrule
+\inputrows tables/cache_value.tex
+\bottomrule
+\end{tabular}
+\caption{Free answers from values alone at the two selected softmax blocks. Top three gives the top three heads at each position. When sites coincide the joint intervention uses the union of the selected heads for both changes.}
+\label{tab:cachevalue}
+\end{table*}
+
+Gemma 4 illustrates the risk of testing isolated sites.
+Providing the changed $R$ state at every block yields
+zero of 276 complete substitutions. Providing $E$
+everywhere gives 79. Supplying both everywhere gives
+276. The two best sites selected independently recover
+74 when used together. A simple time split, supplying
+$R$ through block 34 and $E$ thereafter, recovers 269
+(Table~\ref{tab:cachemain}).
+
+\input{cache_split_details}
+\input{units_details}
+\clearpage
+\subsection{Reconstructing the equals state in Qwen2.5}
+\label{app:relay}
+The two searches select $R$ in block 16 and $E$ in block 22. The value rankings recover H7,H8 and H4,H6,H0, respectively. To test how these sites are connected we return to the original implementation with an explicit key--value cache. Both clean equations are correct in 268 of 300 cases in this layout. The prompt is processed without intervention. From the query predicting the tens digit onward, change just the two reads. The ordinary target run supplies a positive control. The reconstruction uses only recipient activations, a digit index and the mean table.
+
+Let $s_{22,E}$ be the recipient residual at $E$ entering block 22. Compute the changes $\delta_j$ at that prompt position using Eq.~\ref{eq:graph}, with its selected edges into M16 through M21. Then form
+\[
+  \widehat s_{22,E} = s_{22,E}+\delta_7+\delta_8+
+  \sum_{j=16}^{21}\delta_j .
+\]
+The final sum uses every changed write because it reconstructs the residual before attention at block 22. Later attention contributions in that sum are held at their recipient values. Apply the actual block 22 input norm and value projection to $\widehat s_{22,E}$, and use this value only for reads of $E$ by the three selected heads. The key condition also applies the native key projection and positional rotation to this state and changes the key at $E$ for both key--value groups. This permits other heads to respond through their attention scores. The same mean multiplier code supplies the later $R$ reads in H7,H8. All computations after the reads can respond in this experiment.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Sources & Two digits & Exact & All\\
+\midrule
+\inputrows tables/links_relay.tex
+\bottomrule
+\end{tabular}
+\caption{Later reads on the common-hundreds panel in the cached layout. The first two counts use the same 268 eligible cases. All gives exact completions out of 300. The last two rows include the reconstructed key and vary the MLPs used to reconstruct $E$.}
+\label{tab:relay}
+\end{table}
+
+\paragraph{Where does the change at $E$ originate?}
+With the actual target value for $R$, form a synthetic $E$ value from the original residual plus one MLP's output difference between the natural target and recipient. For the reverse test subtract that difference from the target residual. In each case recalculate the norm and value and change the same three heads, keeping keys fixed. Finally, omit one MLP from the graph reconstruction entirely and allow that omission to affect the other estimates. In this version $R$ uses the mean code. These tests distinguish a direct contribution to the residual from a contribution through other nodes.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+MLP & Only difference & Subtract & Omit node\\
+\midrule
+\inputrows tables/links_paths.tex
+\bottomrule
+\end{tabular}
+\caption{Exact answers on the 268 eligible contrasts. The corresponding unrestricted counts for these three comparisons are 205, 205 and 198.}
+\label{tab:relaypaths}
+\end{table}
+
+\paragraph{What does the late read carry?}
+We return to the 4,234 eligible contrasts in Appendix~\ref{app:carry}. At the tens query, give the recipient the other equation's key, value or both from $E$. The leading digit is shared and the four candidate tens digits differ. Table~\ref{tab:relayterms} shows a modest preference for the high term over the carry, but many original digits survive, and transferring both terms is also common. This test does not identify $E$ with a single named arithmetic variable.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Edit & Base & High & Carry & Both\\
+\midrule
+\inputrows tables/links_terms.tex
+\bottomrule
+\end{tabular}
+\caption{Tens predictions on the four-way panel. All blocks means blocks 16 through 23. The remaining rows use block 22. Triple refers to H4,H6,H0. Outputs outside the four predictions are omitted.}
+\label{tab:relayterms}
+\end{table}
+
+\clearpage
+\input{bounded}
+\input{coordinate_details}
+\input{depth_details}
+\clearpage
+\input{mix_details}
+\input{short_details}
+\clearpage
+\input{history_details}
+\input{template_details}
+\clearpage
+\input{upper_details}
+\clearpage
+\input{sparse_details}
+\clearpage
+\input{stopping_details}

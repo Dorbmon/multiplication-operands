@@ -1,0 +1,266 @@
+\clearpage
+\subsection{What if a disabled read sees a real question?}
+\label{app:neutral}
+Consider asking for $34\times6$ while
+the unavailable reads see $28\times3$.
+The two sides can now support 204,
+102, 168 or 84. An average key and
+value in an unavailable read need
+not have the same effect as this
+particular alternative. Even an
+average over the answers obtained
+from individual keys need not agree
+with the answer at the average key.
+The key affects the softmax
+denominator. Changing one value can
+change both a token and the
+subsequent computation.
+
+Circuit scores depend on the
+ablation \citep{miller2024faithfulness}.
+A replacement can itself be
+optimized \citep{li2024optimal}.
+Here we keep every original
+choice of reads fixed and vary the
+background without optimizing it.
+Joint interventions can reveal
+effects hidden in separate tests
+\citep{kadu2026geometry}. We
+therefore change the two right
+reads separately and together.
+
+\paragraph{Taking apart the mean.}
+For each demonstration set, take all
+261 development questions whose keys
+and values enter the mean in
+Appendix~\ref{app:cutset}. For each
+one, give every unavailable read
+its key and value from that question.
+Use a single question $m\times d$
+at all unavailable positions, layers
+and queries throughout the answer.
+This includes the operator. Preserve
+the pairing of keys with values.
+Use all 539 test inputs $n,b$
+with every background, without
+screening for ordinary accuracy.
+This gives 140,679 combinations per
+layout. The background left number
+is always different from $n$.
+The background may be a demonstration.
+
+For enabled inputs take $T,U,O$
+from the prefix ending with the
+operator and $R$ from the independent
+mean for $b$, as before. It is only
+the replacement at unavailable reads
+that changes. In particular this
+does not test a single natural
+source for $b$. Generate four tokens
+in float32, using the full vocabulary.
+Require all digits of $nb$ and
+the first newline. Treat all output
+tokens through the first newline
+as the answer when counting identical
+mistakes, retaining all four tokens
+when no newline occurs.
+
+\paragraph{Which reads are available?}
+Use the same assignments of four
+and eight reads as before. The 40,
+90 and 286 reads meet the 90, 95
+and 99 percent criteria for local
+error reduction. Compare all of
+block 16 with all but 16. Also omit
+the right read of H7, H8 or both
+from the unrestricted calculation.
+To the eight reads or block 16 add
+the two earlier right reads of H4
+in block 10 and H13 in block 14
+from Appendix~\ref{app:before}.
+To the eight also add all 224
+earlier right reads. These changes
+affect the entire subsequent
+calculation. They can influence the
+query as well as the residual skip.
+
+\paragraph{Checks.}
+Verify equality of the stored
+reference and the arithmetic mean of
+the 261 replacement tensors. Compare
+against NumPy in every common
+mean condition. For real
+backgrounds 1, 131 and 261 in
+lexicographic order, check every
+90th test request starting with the
+first in five conditions. Use Four,
+Eight with the earlier pair, 16,
+40 and Except both. These checks
+compare all four predictions. When
+all reads are available the
+background is unused, so reuse
+the same result. When none are
+available check that all 539 requests
+in each setting give identical tokens.
+
+\paragraph{Interpreting the counts.}
+One comparison treats the 261
+backgrounds equally and asks how
+often an edit succeeds on average.
+Another asks which requests succeed
+in every background. This second
+criterion can fail even when almost
+every individual answer is correct.
+It only covers the finite grid.
+For paired intervals resample the
+60 left numbers 10,000 times,
+preserving all their multipliers and
+all 261 backgrounds. The choice of
+conditions follows earlier results
+on these inputs.
+
+\paragraph{Which findings survive?}
+The four reads selected by local
+error give 442 products with the mean
+and 184.0 on average with real
+backgrounds, from 37 to 339. With
+new demonstrations they give 432
+and 172.4. No question succeeds
+on all 261 backgrounds with those
+four reads in either layout. The
+contrast between allowing all
+reads in block 16 and allowing all
+reads outside it survives on average.
+The counts are 399.6 against 2.6
+and 398.3 against 2.5.
+The 286 selected reads are more
+robust, giving the correct answer
+on every background for 510 and
+504 test inputs.
+
+The conflicting answers also help
+identify the information in a read.
+When $nb,nd,mb,md$ are distinct,
+disabling just H7's right read
+gives $nd$ in 72,794 of 124,532
+combinations. Disabling H8's right
+read instead gives $nd$ in 542.
+With new examples the counts are
+72,027 and 485.
+
+\paragraph{A repeated equation.}
+We investigated a zero minimum in
+the second layout after collecting
+the results. With $87\times3$ as the
+background and only block 16 enabled,
+the answer is 261 on all 539 inputs.
+The second layout includes this
+equation as a demonstration.
+In the first layout the same
+background gives 402 correct
+answers. Removing the three new
+demonstrations from both sets
+of backgrounds raises the new
+minimum for block 16 from zero
+to 146 and its average to 401.7.
+It leaves the four-read average
+low at 174.1. The demonstrations
+change together, so the comparison
+does not isolate the cause of
+this particular repetition.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+& Reads & Size & Mean & Average & Low & High & Any & Every & Fixed & Gained\\
+\midrule
+\inputrows tables/neutral_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Exact products of 539, original and new examples. Mean uses a single averaged replacement. Average, Low and High summarize counts over 261 real backgrounds. Any and Every count test questions correct in at least one or in all backgrounds. Fixed counts identical answers in all real backgrounds, including identical errors. Gained counts questions correct in every background but missed with the mean. Except H7, H8 and both refer only to the right reads at block 16.}
+\label{tab:neutral}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}ll*{10}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Other 258 backgrounds}&\multicolumn{2}{c}{$21\times4$}&\multicolumn{2}{c}{$58\times6$}&\multicolumn{2}{c}{$87\times3$}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+& Reads & Average & Low & High & Every & Hit & Copy & Hit & Copy & Hit & Copy\\
+\midrule
+\inputrows tables/neutral_repeated.tex
+\bottomrule
+\end{tabular}
+\caption{Exploratory check excluding the three new demonstrations as backgrounds, using identical exclusions under both layouts. Hit counts correct answers and Copy counts outputs equal to the background product. The two may coincide.}
+\label{tab:neutralrepeat}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+& Mean runs & Diff & Real runs & Diff & Gap & Ties & Fixed correct\\
+\midrule
+\inputrows tables/neutral_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Four-token comparisons with NumPy using means and real questions. Gap is the maximum absolute difference in the minimum top-two logit margin over the four tokens on the real comparisons. Ties counts stored trajectories with a zero margin, including tokens following newline and repeated unrestricted controls. Fixed correct counts exact products of the 261 backgrounds when no reads are available.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llrr*{6}{r}@{}}
+\toprule
+& & \multicolumn{2}{c}{Background}&\multicolumn{3}{c}{Average minus Mean}&\multicolumn{3}{c}{Every minus Mean}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+& Reads & Worst & Best & Diff & Low & High & Diff & Low & High\\
+\midrule
+\inputrows tables/neutral_background.tex
+\bottomrule
+\end{tabular}
+\caption{Replacing the mean. For ties in background accuracy report the first equation in lexicographic order. Intervals in percentage points give the central 95 percent over paired resamples.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+& & & & &\multicolumn{3}{c}{Average}&\multicolumn{3}{c}{Every}\\
+\cmidrule(lr){6-8}\cmidrule(l){9-11}
+& A & B & Gains & Losses & Diff & Low & High & Diff & Low & High\\
+\midrule
+\inputrows tables/neutral_paired.tex
+\bottomrule
+\end{tabular}
+\caption{A minus B. Gains and losses count individual request and background combinations. Intervals as above.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\renewcommand{\arraystretch}{.82}
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+& Reads & Restriction & Cases & $nb$ & $nd$ & $mb$ & $md$ & Other\\
+\midrule
+\inputrows tables/neutral_choices.tex
+\bottomrule
+\end{tabular}
+\caption{Where all four products are distinct, classify each output. Different units additionally requires the last digits of $n$ and $m$ to differ. Other includes incomplete or invalid answers.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{7}{r}@{}}
+\toprule
+& Reads & $d=b$ & $U$ same & Both & Neither & $d=1$ & $b=1$ & Both larger\\
+\midrule
+\inputrows tables/neutral_strata.tex
+\bottomrule
+\end{tabular}
+\caption{Exact products over cases by overlap with the background. $U$ same denotes coincident units in the two left numbers. Each of the last three columns requires $d\ne b$. Both larger requires both multipliers to exceed one.}
+\end{table*}

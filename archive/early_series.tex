@@ -1,0 +1,104 @@
+\subsection{Where does the right digit first enter the read?}
+\label{app:firstseries}
+In Qwen2.5 a change at M0 is particularly effective. To test
+whether this result generalizes, return to the 200 right-digit
+changes. At position $R$, compare replacing the block 0 output,
+the write of its token mixer (A0), and the write of its MLP (M0).
+A0 is the output projection of attention or of the gated recurrent
+layer. Each write excludes the residual skip. A change to A0 can
+also affect the MLP in that block. Clamp holds M0 fixed at
+its original write during the A0 change. Via supplies only
+the M0 write induced by that change. Joint supplies both
+ordinary writes from the new input. The digit embedding
+remains unchanged for all these interventions except the
+whole block comparison, which copies the full block output.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Block 0}&\multicolumn{2}{c}{M0 controls}&
+&\multicolumn{2}{c}{Supply}&\multicolumn{2}{c}{Restore}&\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Model & $N$ & Block & A0 & M0 & Fixed & Keep & V & All & Pair & All & Pair & Raw\\
+\midrule
+\inputrows tables/series_initial.tex
+\bottomrule
+\end{tabular}
+\caption{Transferring the right operand through M0 in free generation. All counts target the product with the new multiplier. V gives the native donor value at the selected read. Supply and Restore use the M0 intervention as the source of the change. Raw is M0 on all 200.}
+\label{tab:seriesinitial}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{4}{c}{Block 0}&\multicolumn{4}{c}{A0 controls}&
+\multicolumn{2}{c}{Supply}&\multicolumn{2}{c}{Restore}&\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+Model & $N$ & Block & A0 & M0 & Joint & Fixed & Keep & Clamp & Via & All & Pair & All & Pair & Raw\\
+\midrule
+\inputrows tables/series_entrance.tex
+\bottomrule
+\end{tabular}
+\caption{Companion experiment for A0. Raw gives A0 on all 200. Comparisons with M0 use the first five columns in the same layout. Changes in $N$ across tables reflect differences in native decoding under different batch shapes.}
+\label{tab:seriesentrance}
+\end{table*}
+
+Fixed takes the indicated write from $24\times d$, independent
+of the current left operand. Keep starts with $n\times d$ and
+restores that write from $n\times b$. Supply returns to the original
+prompt and gives its selected read the $R$ value induced by the
+early intervention. Restore keeps the early intervention but
+reinstates the original $R$ value in the read. The value affects
+queries from $E$ onwards. In the pair conditions, all other query
+heads retain their ordinary outputs in the relevant branch.
+A comparison branch always receives the same previously generated
+tokens as the intervention it controls.
+
+In Qwen2.5, M0 gives 175 of 176 transfers in its dedicated run and
+the two selected heads alone give 166, with 165 in common
+(Table~\ref{tab:seriesinitial}). In Qwen3.5-0.8B the effective
+early site is A0. It gives 195 of 200 and keeping its change while
+clamping M0 still gives 191. Supplying only the subsequent M0
+response gives zero. The selected value read conveys 183 changes,
+or 174 if restricted to the selected heads. Restoring the original
+value there leaves zero (Table~\ref{tab:seriesentrance}).
+The site of an effective early change can differ even when the
+later attention read plays a similar role.
+
+Qwen3.5-4B gives 21 of 200 with A0
+in the companion comparison, zero with
+M0 and 200 with both native writes.
+For Qwen3.5-9B-Base these numbers are
+zero, zero and zero. Yet copying the
+block output gives 200 for both models.
+The output also contains the initial
+embedding, which we vary separately
+in Appendix~\ref{app:entry}.
+
+Gemma 4 gives a clean separation. On the 180 eligible
+examples M0 gives 180 transfers, even when taken from the
+same digit after 24. A0 gives zero. Using only the effect
+of M0 on the pair's later value read gives 175, and
+restoring the original pair's read during the M0 change
+leaves zero. Giving the value to all heads gives fewer
+successes than giving it to just the pair (161 versus 175).
+
+In Qwen4 the initial comparison gives 200 of 200 transfers
+for A0 and 47 for M0. Restoring the original value in all
+heads at block 27 eliminates every M0 success, but supplying
+the M0-induced value change alone yields only two. The
+interruption and the isolated transplant need not give
+symmetric results.
+The A0 control run gives 200 for A0 and 44 for M0 in
+its own batch layout. Clamping M0 during the A0
+change retains 155. Transferring the M0 response
+elicited by A0 gives zero. Supplying only the change
+induced by A0 at block 27 yields 113 products, and
+restoring that value during the A0 change leaves 68.
+Restricting the restoration to the selected pair
+leaves 187. The dependence on the pair is much
+weaker than in the smaller dense model.

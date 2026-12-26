@@ -1,0 +1,206 @@
+\clearpage
+\subsection{How many channels have to respond nonlinearly?}
+\label{app:nonlinear}
+A fitted correction depends on the selected
+channels. Even if three quarters of a write
+is nearly linear in the residual, a small
+selection might fail to recover it. We
+therefore change the question. Suppose we
+retain the linear response of \emph{every}
+channel to the normalized input. How many
+also need their nonlinear response?
+
+\paragraph{An exact decomposition.}
+For each step in each MLP take the mean $m$
+of its RMS-normalized input $x$ over the same
+261 development prompts and the reference
+decoder's own histories. Use row vectors.
+Write $g=xG$, $u=xU$, $s=\mathrm{SiLU}$
+and $D$ for the down projection. Subscript
+0 denotes evaluation at $m$. Set
+$\delta g=g-g_0$, $\delta u=u-u_0$ and
+$\delta s=s(g)-s(g_0)$. With elementwise
+products the activation change is exactly
+$L+A+B$, where
+\begin{align*}
+ L &= s'(g_0)u_0\,\delta g+s(g_0)\,\delta u,\\
+ A &= (\delta s-s'(g_0)\,\delta g)u_0,\\
+ B &= \delta s\,\delta u.
+\end{align*}
+The first term is linear in $x-m$. The other
+two are the gate curvature at fixed $u_0$
+and the product of the two changes. Here
+both changes can depend on both operands
+and earlier tokens. $B$ has a different
+meaning from $C$ in Eq.~\eqref{eq:cross}.
+
+For channels $S$ we use the approximation
+\[
+ \overline F+(x-m)J+
+  (A+B-\overline{A+B})_S D_S,
+\]
+where $F=s(g)uD$, bars denote development
+averages and $J$ is the derivative of $F$ at
+$m$. More explicitly, with $\mathrm{diag}$
+forming a diagonal matrix,
+\begin{align*}
+ J={}&\big[G\,\mathrm{diag}(s'(g_0)u_0)\\
+      &+U\,\mathrm{diag}(s(g_0))\big]D .
+\end{align*}
+No regression coefficients enter. The
+average $\overline F$ may contain interactions
+averaged over the development equations.
+It stays fixed across all test inputs at a
+given step. A control uses $F(m)$ in place
+of $\overline F$ and leaves $A+B$ uncentered.
+
+\paragraph{Selections and controls.}
+For every channel sum the squared centered
+$A+B$ over the four steps and all development
+equations, centering within step. Multiply
+by the squared length of its row of $D$.
+Choose the highest scores within each MLP.
+All steps use the same selection. Freeze
+all MLP quantities under the second prefix.
+Keep the inputs, remaining attention,
+normalizations and vocabulary of the earlier
+restricted decoder unchanged. We compare
+at 128 nonlinear responses per MLP, using
+the earlier development examples. The same
+539 equations per prefix serve as tests.
+This is an exploratory comparison on a
+previously used panel.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original demonstrations}&\multicolumn{5}{c}{New demonstrations}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Count & First & Length & Exact & Kept & Error & First & Length & Exact & Kept & Error\\
+\midrule
+\inputrows tables/nonlinear_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Varying the number of nonlinear channels per query across eight MLPs with the dense derivative fixed. All is the reference decoder using all 38,912 channels. Length counts correct stopping positions. Exact requires the product and newline. Kept and Error count identical correct and identical incorrect answers shared with the reference.}
+\label{tab:nonlinearsize}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original demonstrations}&\multicolumn{5}{c}{New demonstrations}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Change & First & Length & Exact & Kept & Error & First & Length & Exact & Kept & Error\\
+\midrule
+\inputrows tables/nonlinear_tests.tex
+\bottomrule
+\end{tabular}
+\caption{The primary comparison uses 1,024 nonlinear responses. Fitted uses the previous decoder. Rounded uses the portable matrices. Vocabulary checks all vocabulary choices at the histories reached by Selected. Activity uses centered total activation times down-vector length. At mean uses the tangent through $F(m)$. Gate and Product use the $A$ and $B$ terms alone.}
+\label{tab:nonlineartests}
+\end{table*}
+
+As a further control, substitute the
+second-order approximation
+\[
+  \tfrac{1}{2}s''(g_0)u_0\,\delta g^2+
+           s'(g_0)\,\delta g\,\delta u
+\]
+for $A+B$. Center each change over
+development examples at each step. Repeat
+the trial varying the right reads and later
+attention heads. Check the derivative by
+central differences along eight random unit
+directions per MLP and step with a step
+size of $10^{-4}$. Check the full expansion
+on the development trajectories. On all
+test inputs compare the folded matrix
+calculation to one evaluating all original
+gate and up projections. For the standalone
+program store $J$ in IEEE half precision,
+other MLP parameters in single precision
+and compute in double precision.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{Shared}&\multicolumn{3}{c}{Top channels}&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{New}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+MLP & Score & Act. & QR & 1 & 2 & 3 & Lose & Only & Mean & Lose & Only & Mean\\
+\midrule
+\inputrows tables/nonlinear_layers.tex
+\bottomrule
+\end{tabular}
+\caption{Score is the percentage of the total channel selection score in the chosen 128. Shared counts common channels with the Activity and QR selections. Lose omits just this MLP's nonlinear remainders, Only retains just these and Mean holds its entire write at its step mean. The final six columns count whole products out of 539.}
+\label{tab:nonlinearlayers}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original demonstrations}&\multicolumn{5}{c}{New demonstrations}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Reference & Gain & Loss & Diff. & Low & High & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/nonlinear_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired exact answers for Selected compared with each reference. Linear retains zero nonlinear remainders. Gain and Loss count changed successes. Intervals give the middle 95\% of percentage-point differences in 10,000 paired resamples of the left inputs.}
+\label{tab:nonlinearpairs}
+\end{table*}
+
+This calculation uses all MLP weights
+through $J$. Even in the linear condition,
+the attention heads, normalizations and
+generation loop remain nonlinear. The
+selection measures changes around a
+specified reference. It neither finds a
+minimal circuit nor bounds how many channels
+the original model needs.
+
+\paragraph{Results.}
+Without nonlinear remainders there are 11
+exact answers with the original prompts
+and ten with the new ones. Selecting 128
+channels per MLP raises these to 213
+and 202. Just $A$ gives 13 and 12. Just
+$B$ gives 91 and 81. Both parts through
+second order give 99 and 106. The three
+random sets give eight to twelve and
+seven to thirteen. The older QR selection,
+now using the dense derivative, gives 216
+and 204, slightly above the order based
+on the remainder itself. The difference
+from the fitted correction changes sign
+between the two prompts. At 1,024 channels
+per MLP there are still only 315 and 299
+against 392 and 381 with the full reference.
+
+The largest reduction from removing a single
+layer's remainders occurs at M20. Retaining
+its linear response gives 67 and 60, against
+42 and 30 for a constant write. Letting M20
+alone keep its selected nonlinear responses
+gives 33 and 29. Table~\ref{tab:nonlinearlayers}
+also shows large losses at M19. H7 remains
+important. Without its multiplier input
+there are 17 and 15 correct answers. Adding
+H8 raises the original 213 and 202 to 235
+and 222. These are results in two approximations
+sharing input measurements and attention
+choices. We make no claim that removing
+exactly these remainders in the source model
+will have the same effects.
+
+The maximum relative discrepancy with a
+central difference is below $4\times10^{-10}$.
+The two ways to compute the primary model's
+logits differ by less than $5\times10^{-14}$
+on the test runs. Neither checking the entire
+vocabulary nor rounding the matrices changes
+any test answer through its first newline
+or the end of the four-step budget.

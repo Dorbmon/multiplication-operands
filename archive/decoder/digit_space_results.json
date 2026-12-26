@@ -1,0 +1,7541 @@
+{
+  "names": [
+    "Original",
+    "Changed",
+    "First1 Part",
+    "First1 Rest",
+    "First1 Length",
+    "First1 Other",
+    "First2 Part",
+    "First2 Rest",
+    "First2 Length",
+    "First2 Other",
+    "First3 Part",
+    "First3 Rest",
+    "First3 Length",
+    "First3 Other",
+    "First4 Part",
+    "First4 Rest",
+    "First4 Length",
+    "First4 Other",
+    "First5 Part",
+    "First5 Rest",
+    "First5 Length",
+    "First5 Other",
+    "First6 Part",
+    "First6 Rest",
+    "First6 Length",
+    "First6 Other",
+    "First7 Part",
+    "First7 Rest",
+    "First7 Length",
+    "First7 Other",
+    "First8 Part",
+    "First8 Rest",
+    "First8 Length",
+    "First8 Other",
+    "High Part",
+    "High Rest",
+    "High Length",
+    "High Other",
+    "Tens Part",
+    "Tens Rest",
+    "Tens Length",
+    "Tens Other",
+    "Interaction Part",
+    "Interaction Rest",
+    "Interaction Length",
+    "Interaction Other",
+    "Raw Part",
+    "Raw Rest",
+    "Raw Length",
+    "Raw Other",
+    "Shuffle1 Part",
+    "Shuffle1 Rest",
+    "Shuffle1 Length",
+    "Shuffle1 Other",
+    "Shuffle2 Part",
+    "Shuffle2 Rest",
+    "Shuffle2 Length",
+    "Shuffle2 Other",
+    "Shuffle3 Part",
+    "Shuffle3 Rest",
+    "Shuffle3 Length",
+    "Shuffle3 Other",
+    "Shuffle4 Part",
+    "Shuffle4 Rest",
+    "Shuffle4 Length",
+    "Shuffle4 Other",
+    "Shuffle5 Part",
+    "Shuffle5 Rest",
+    "Shuffle5 Length",
+    "Shuffle5 Other"
+  ],
+  "modes": [
+    "Ordinary",
+    "Edited"
+  ],
+  "bases": [
+    "First1",
+    "First2",
+    "First3",
+    "First4",
+    "First5",
+    "First6",
+    "First7",
+    "First8",
+    "High",
+    "Tens",
+    "Interaction",
+    "Raw",
+    "Shuffle1",
+    "Shuffle2",
+    "Shuffle3",
+    "Shuffle4",
+    "Shuffle5"
+  ],
+  "original": {
+    "classes": {
+      "1.0 All Every": [
+        4312,
+        2277,
+        565,
+        882,
+        1447,
+        380
+      ],
+      "1.0 All Possible": [
+        2886,
+        1788,
+        429,
+        470,
+        949,
+        380
+      ],
+      "1.0 All Impossible": [
+        1426,
+        489,
+        136,
+        412,
+        498,
+        0
+      ],
+      "1.0 Clean Every": [
+        4064,
+        2167,
+        550,
+        861,
+        1368,
+        361
+      ],
+      "1.0 Clean Possible": [
+        2698,
+        1691,
+        418,
+        459,
+        891,
+        361
+      ],
+      "1.0 Clean Impossible": [
+        1366,
+        476,
+        132,
+        402,
+        477,
+        0
+      ],
+      "0.5 All Every": [
+        4312,
+        459,
+        89,
+        3165,
+        3395,
+        109
+      ],
+      "0.5 All Possible": [
+        2886,
+        390,
+        71,
+        2026,
+        2220,
+        109
+      ],
+      "0.5 All Impossible": [
+        1426,
+        69,
+        18,
+        1139,
+        1175,
+        0
+      ],
+      "0.5 Clean Every": [
+        4064,
+        435,
+        88,
+        3098,
+        3243,
+        90
+      ],
+      "0.5 Clean Possible": [
+        2698,
+        366,
+        70,
+        1982,
+        2100,
+        90
+      ],
+      "0.5 Clean Impossible": [
+        1366,
+        69,
+        18,
+        1116,
+        1143,
+        0
+      ],
+      "2.0 All Every": [
+        4312,
+        3123,
+        786,
+        27,
+        652,
+        454
+      ],
+      "2.0 All Possible": [
+        2886,
+        2280,
+        551,
+        16,
+        555,
+        454
+      ],
+      "2.0 All Impossible": [
+        1426,
+        843,
+        235,
+        11,
+        97,
+        0
+      ],
+      "2.0 Clean Every": [
+        4064,
+        2945,
+        765,
+        27,
+        622,
+        436
+      ],
+      "2.0 Clean Possible": [
+        2698,
+        2135,
+        534,
+        16,
+        528,
+        436
+      ],
+      "2.0 Clean Impossible": [
+        1366,
+        810,
+        231,
+        11,
+        94,
+        0
+      ],
+      "-1.0 All Every": [
+        4312,
+        0,
+        0,
+        3852,
+        3783,
+        0
+      ],
+      "-1.0 All Possible": [
+        2886,
+        0,
+        0,
+        2509,
+        2469,
+        0
+      ],
+      "-1.0 All Impossible": [
+        1426,
+        0,
+        0,
+        1343,
+        1314,
+        0
+      ],
+      "-1.0 Clean Every": [
+        4064,
+        0,
+        0,
+        3724,
+        3740,
+        0
+      ],
+      "-1.0 Clean Possible": [
+        2698,
+        0,
+        0,
+        2419,
+        2435,
+        0
+      ],
+      "-1.0 Clean Impossible": [
+        1366,
+        0,
+        0,
+        1305,
+        1305,
+        0
+      ]
+    },
+    "scores": {
+      "Ordinary All": {
+        "n": 2510,
+        "counts": {
+          "Original": [
+            338,
+            0,
+            2314
+          ],
+          "Changed": [
+            1907,
+            174,
+            506
+          ],
+          "First1 Part": [
+            527,
+            12,
+            1857
+          ],
+          "First1 Rest": [
+            1193,
+            83,
+            1078
+          ],
+          "First1 Length": [
+            893,
+            51,
+            576
+          ],
+          "First1 Other": [
+            1262,
+            94,
+            962
+          ],
+          "First2 Part": [
+            721,
+            32,
+            1661
+          ],
+          "First2 Rest": [
+            806,
+            44,
+            1470
+          ],
+          "First2 Length": [
+            1335,
+            115,
+            458
+          ],
+          "First2 Other": [
+            913,
+            55,
+            1270
+          ],
+          "First3 Part": [
+            962,
+            53,
+            1288
+          ],
+          "First3 Rest": [
+            549,
+            18,
+            1797
+          ],
+          "First3 Length": [
+            1544,
+            122,
+            376
+          ],
+          "First3 Other": [
+            646,
+            27,
+            1508
+          ],
+          "First4 Part": [
+            1123,
+            67,
+            1157
+          ],
+          "First4 Rest": [
+            489,
+            11,
+            1900
+          ],
+          "First4 Length": [
+            1760,
+            158,
+            325
+          ],
+          "First4 Other": [
+            564,
+            16,
+            1643
+          ],
+          "First5 Part": [
+            1302,
+            94,
+            1034
+          ],
+          "First5 Rest": [
+            458,
+            6,
+            1963
+          ],
+          "First5 Length": [
+            1869,
+            169,
+            310
+          ],
+          "First5 Other": [
+            510,
+            10,
+            1741
+          ],
+          "First6 Part": [
+            1325,
+            96,
+            1016
+          ],
+          "First6 Rest": [
+            446,
+            4,
+            1974
+          ],
+          "First6 Length": [
+            1875,
+            166,
+            337
+          ],
+          "First6 Other": [
+            507,
+            9,
+            1757
+          ],
+          "First7 Part": [
+            1362,
+            103,
+            985
+          ],
+          "First7 Rest": [
+            432,
+            4,
+            2012
+          ],
+          "First7 Length": [
+            1903,
+            182,
+            342
+          ],
+          "First7 Other": [
+            490,
+            8,
+            1808
+          ],
+          "First8 Part": [
+            1384,
+            103,
+            973
+          ],
+          "First8 Rest": [
+            429,
+            4,
+            2012
+          ],
+          "First8 Length": [
+            1901,
+            177,
+            344
+          ],
+          "First8 Other": [
+            487,
+            7,
+            1815
+          ],
+          "High Part": [
+            1414,
+            107,
+            898
+          ],
+          "High Rest": [
+            434,
+            3,
+            2034
+          ],
+          "High Length": [
+            1920,
+            174,
+            317
+          ],
+          "High Other": [
+            486,
+            6,
+            1784
+          ],
+          "Tens Part": [
+            1010,
+            73,
+            1260
+          ],
+          "Tens Rest": [
+            502,
+            9,
+            1921
+          ],
+          "Tens Length": [
+            1629,
+            138,
+            456
+          ],
+          "Tens Other": [
+            600,
+            19,
+            1645
+          ],
+          "Interaction Part": [
+            1451,
+            111,
+            867
+          ],
+          "Interaction Rest": [
+            422,
+            2,
+            2056
+          ],
+          "Interaction Length": [
+            1934,
+            172,
+            310
+          ],
+          "Interaction Other": [
+            473,
+            5,
+            1806
+          ],
+          "Raw Part": [
+            1248,
+            97,
+            979
+          ],
+          "Raw Rest": [
+            447,
+            6,
+            2050
+          ],
+          "Raw Length": [
+            1669,
+            144,
+            441
+          ],
+          "Raw Other": [
+            526,
+            11,
+            1769
+          ],
+          "Shuffle1 Part": [
+            1072,
+            67,
+            1240
+          ],
+          "Shuffle1 Rest": [
+            488,
+            6,
+            1877
+          ],
+          "Shuffle1 Length": [
+            1779,
+            159,
+            409
+          ],
+          "Shuffle1 Other": [
+            595,
+            20,
+            1654
+          ],
+          "Shuffle2 Part": [
+            775,
+            36,
+            1529
+          ],
+          "Shuffle2 Rest": [
+            626,
+            30,
+            1655
+          ],
+          "Shuffle2 Length": [
+            1392,
+            106,
+            649
+          ],
+          "Shuffle2 Other": [
+            851,
+            50,
+            1261
+          ],
+          "Shuffle3 Part": [
+            991,
+            61,
+            1258
+          ],
+          "Shuffle3 Rest": [
+            505,
+            9,
+            1890
+          ],
+          "Shuffle3 Length": [
+            1677,
+            145,
+            432
+          ],
+          "Shuffle3 Other": [
+            654,
+            20,
+            1536
+          ],
+          "Shuffle4 Part": [
+            910,
+            57,
+            1368
+          ],
+          "Shuffle4 Rest": [
+            533,
+            12,
+            1809
+          ],
+          "Shuffle4 Length": [
+            1611,
+            138,
+            476
+          ],
+          "Shuffle4 Other": [
+            713,
+            21,
+            1447
+          ],
+          "Shuffle5 Part": [
+            961,
+            57,
+            1338
+          ],
+          "Shuffle5 Rest": [
+            526,
+            11,
+            1840
+          ],
+          "Shuffle5 Length": [
+            1652,
+            143,
+            515
+          ],
+          "Shuffle5 Other": [
+            687,
+            26,
+            1512
+          ]
+        }
+      },
+      "Ordinary Eligible": {
+        "n": 2146,
+        "counts": {
+          "Original": [
+            302,
+            0,
+            2146
+          ],
+          "Changed": [
+            1666,
+            163,
+            464
+          ],
+          "First1 Part": [
+            461,
+            12,
+            1659
+          ],
+          "First1 Rest": [
+            1033,
+            76,
+            982
+          ],
+          "First1 Length": [
+            797,
+            49,
+            524
+          ],
+          "First1 Other": [
+            1095,
+            87,
+            877
+          ],
+          "First2 Part": [
+            621,
+            32,
+            1494
+          ],
+          "First2 Rest": [
+            706,
+            41,
+            1343
+          ],
+          "First2 Length": [
+            1172,
+            111,
+            418
+          ],
+          "First2 Other": [
+            801,
+            51,
+            1161
+          ],
+          "First3 Part": [
+            816,
+            51,
+            1175
+          ],
+          "First3 Rest": [
+            487,
+            18,
+            1635
+          ],
+          "First3 Length": [
+            1344,
+            115,
+            345
+          ],
+          "First3 Other": [
+            574,
+            26,
+            1366
+          ],
+          "First4 Part": [
+            960,
+            65,
+            1052
+          ],
+          "First4 Rest": [
+            437,
+            11,
+            1730
+          ],
+          "First4 Length": [
+            1525,
+            150,
+            303
+          ],
+          "First4 Other": [
+            502,
+            16,
+            1492
+          ],
+          "First5 Part": [
+            1116,
+            88,
+            935
+          ],
+          "First5 Rest": [
+            406,
+            6,
+            1796
+          ],
+          "First5 Length": [
+            1629,
+            160,
+            289
+          ],
+          "First5 Other": [
+            454,
+            10,
+            1586
+          ],
+          "First6 Part": [
+            1144,
+            91,
+            921
+          ],
+          "First6 Rest": [
+            391,
+            4,
+            1804
+          ],
+          "First6 Length": [
+            1631,
+            158,
+            316
+          ],
+          "First6 Other": [
+            450,
+            9,
+            1602
+          ],
+          "First7 Part": [
+            1176,
+            98,
+            893
+          ],
+          "First7 Rest": [
+            377,
+            4,
+            1837
+          ],
+          "First7 Length": [
+            1662,
+            173,
+            320
+          ],
+          "First7 Other": [
+            432,
+            8,
+            1649
+          ],
+          "First8 Part": [
+            1193,
+            98,
+            882
+          ],
+          "First8 Rest": [
+            377,
+            4,
+            1839
+          ],
+          "First8 Length": [
+            1656,
+            168,
+            323
+          ],
+          "First8 Other": [
+            431,
+            7,
+            1653
+          ],
+          "High Part": [
+            1216,
+            100,
+            817
+          ],
+          "High Rest": [
+            382,
+            3,
+            1849
+          ],
+          "High Length": [
+            1666,
+            163,
+            296
+          ],
+          "High Other": [
+            430,
+            6,
+            1617
+          ],
+          "Tens Part": [
+            865,
+            67,
+            1150
+          ],
+          "Tens Rest": [
+            439,
+            9,
+            1739
+          ],
+          "Tens Length": [
+            1407,
+            128,
+            424
+          ],
+          "Tens Other": [
+            531,
+            19,
+            1481
+          ],
+          "Interaction Part": [
+            1250,
+            104,
+            787
+          ],
+          "Interaction Rest": [
+            373,
+            2,
+            1870
+          ],
+          "Interaction Length": [
+            1681,
+            161,
+            289
+          ],
+          "Interaction Other": [
+            418,
+            5,
+            1634
+          ],
+          "Raw Part": [
+            1067,
+            90,
+            901
+          ],
+          "Raw Rest": [
+            396,
+            6,
+            1863
+          ],
+          "Raw Length": [
+            1446,
+            134,
+            414
+          ],
+          "Raw Other": [
+            470,
+            11,
+            1600
+          ],
+          "Shuffle1 Part": [
+            935,
+            66,
+            1118
+          ],
+          "Shuffle1 Rest": [
+            430,
+            6,
+            1710
+          ],
+          "Shuffle1 Length": [
+            1559,
+            150,
+            377
+          ],
+          "Shuffle1 Other": [
+            524,
+            20,
+            1511
+          ],
+          "Shuffle2 Part": [
+            667,
+            36,
+            1383
+          ],
+          "Shuffle2 Rest": [
+            559,
+            30,
+            1500
+          ],
+          "Shuffle2 Length": [
+            1201,
+            99,
+            594
+          ],
+          "Shuffle2 Other": [
+            769,
+            50,
+            1137
+          ],
+          "Shuffle3 Part": [
+            849,
+            56,
+            1143
+          ],
+          "Shuffle3 Rest": [
+            443,
+            9,
+            1711
+          ],
+          "Shuffle3 Length": [
+            1447,
+            136,
+            403
+          ],
+          "Shuffle3 Other": [
+            575,
+            20,
+            1391
+          ],
+          "Shuffle4 Part": [
+            791,
+            55,
+            1235
+          ],
+          "Shuffle4 Rest": [
+            475,
+            12,
+            1653
+          ],
+          "Shuffle4 Length": [
+            1395,
+            128,
+            451
+          ],
+          "Shuffle4 Other": [
+            636,
+            21,
+            1326
+          ],
+          "Shuffle5 Part": [
+            825,
+            55,
+            1212
+          ],
+          "Shuffle5 Rest": [
+            461,
+            11,
+            1671
+          ],
+          "Shuffle5 Length": [
+            1419,
+            137,
+            479
+          ],
+          "Shuffle5 Other": [
+            606,
+            26,
+            1362
+          ]
+        }
+      },
+      "Ordinary Different": {
+        "n": 1844,
+        "counts": {
+          "Original": [
+            0,
+            0,
+            1844
+          ],
+          "Changed": [
+            1364,
+            160,
+            203
+          ],
+          "First1 Part": [
+            159,
+            12,
+            1363
+          ],
+          "First1 Rest": [
+            732,
+            75,
+            712
+          ],
+          "First1 Length": [
+            552,
+            48,
+            317
+          ],
+          "First1 Other": [
+            795,
+            86,
+            608
+          ],
+          "First2 Part": [
+            319,
+            31,
+            1208
+          ],
+          "First2 Rest": [
+            404,
+            41,
+            1057
+          ],
+          "First2 Length": [
+            905,
+            108,
+            219
+          ],
+          "First2 Other": [
+            501,
+            51,
+            878
+          ],
+          "First3 Part": [
+            514,
+            50,
+            892
+          ],
+          "First3 Rest": [
+            185,
+            18,
+            1343
+          ],
+          "First3 Length": [
+            1068,
+            111,
+            136
+          ],
+          "First3 Other": [
+            273,
+            26,
+            1078
+          ],
+          "First4 Part": [
+            658,
+            64,
+            774
+          ],
+          "First4 Rest": [
+            135,
+            11,
+            1434
+          ],
+          "First4 Length": [
+            1252,
+            145,
+            96
+          ],
+          "First4 Other": [
+            202,
+            16,
+            1199
+          ],
+          "First5 Part": [
+            814,
+            87,
+            657
+          ],
+          "First5 Rest": [
+            106,
+            6,
+            1502
+          ],
+          "First5 Length": [
+            1356,
+            154,
+            88
+          ],
+          "First5 Other": [
+            155,
+            10,
+            1295
+          ],
+          "First6 Part": [
+            842,
+            89,
+            643
+          ],
+          "First6 Rest": [
+            93,
+            4,
+            1512
+          ],
+          "First6 Length": [
+            1356,
+            152,
+            110
+          ],
+          "First6 Other": [
+            152,
+            9,
+            1311
+          ],
+          "First7 Part": [
+            874,
+            96,
+            616
+          ],
+          "First7 Rest": [
+            79,
+            4,
+            1545
+          ],
+          "First7 Length": [
+            1382,
+            167,
+            105
+          ],
+          "First7 Other": [
+            134,
+            8,
+            1359
+          ],
+          "First8 Part": [
+            891,
+            97,
+            605
+          ],
+          "First8 Rest": [
+            79,
+            4,
+            1547
+          ],
+          "First8 Length": [
+            1377,
+            163,
+            106
+          ],
+          "First8 Other": [
+            133,
+            7,
+            1363
+          ],
+          "High Part": [
+            914,
+            98,
+            546
+          ],
+          "High Rest": [
+            83,
+            3,
+            1555
+          ],
+          "High Length": [
+            1385,
+            159,
+            93
+          ],
+          "High Other": [
+            132,
+            6,
+            1325
+          ],
+          "Tens Part": [
+            563,
+            65,
+            871
+          ],
+          "Tens Rest": [
+            138,
+            9,
+            1443
+          ],
+          "Tens Length": [
+            1116,
+            124,
+            202
+          ],
+          "Tens Other": [
+            230,
+            19,
+            1189
+          ],
+          "Interaction Part": [
+            948,
+            102,
+            515
+          ],
+          "Interaction Rest": [
+            75,
+            2,
+            1575
+          ],
+          "Interaction Length": [
+            1401,
+            158,
+            88
+          ],
+          "Interaction Other": [
+            120,
+            5,
+            1341
+          ],
+          "Raw Part": [
+            765,
+            88,
+            630
+          ],
+          "Raw Rest": [
+            94,
+            6,
+            1563
+          ],
+          "Raw Length": [
+            1158,
+            130,
+            185
+          ],
+          "Raw Other": [
+            169,
+            11,
+            1305
+          ],
+          "Shuffle1 Part": [
+            633,
+            65,
+            836
+          ],
+          "Shuffle1 Rest": [
+            129,
+            6,
+            1418
+          ],
+          "Shuffle1 Length": [
+            1276,
+            145,
+            150
+          ],
+          "Shuffle1 Other": [
+            223,
+            20,
+            1221
+          ],
+          "Shuffle2 Part": [
+            365,
+            35,
+            1103
+          ],
+          "Shuffle2 Rest": [
+            257,
+            30,
+            1207
+          ],
+          "Shuffle2 Length": [
+            914,
+            95,
+            360
+          ],
+          "Shuffle2 Other": [
+            468,
+            50,
+            845
+          ],
+          "Shuffle3 Part": [
+            547,
+            55,
+            865
+          ],
+          "Shuffle3 Rest": [
+            143,
+            9,
+            1415
+          ],
+          "Shuffle3 Length": [
+            1159,
+            129,
+            190
+          ],
+          "Shuffle3 Other": [
+            275,
+            20,
+            1098
+          ],
+          "Shuffle4 Part": [
+            489,
+            53,
+            949
+          ],
+          "Shuffle4 Rest": [
+            173,
+            12,
+            1362
+          ],
+          "Shuffle4 Length": [
+            1107,
+            124,
+            220
+          ],
+          "Shuffle4 Other": [
+            335,
+            21,
+            1039
+          ],
+          "Shuffle5 Part": [
+            523,
+            54,
+            929
+          ],
+          "Shuffle5 Rest": [
+            160,
+            11,
+            1380
+          ],
+          "Shuffle5 Length": [
+            1122,
+            133,
+            241
+          ],
+          "Shuffle5 Other": [
+            305,
+            26,
+            1074
+          ]
+        }
+      },
+      "Ordinary Same": {
+        "n": 302,
+        "counts": {
+          "Original": [
+            302,
+            0,
+            302
+          ],
+          "Changed": [
+            302,
+            3,
+            261
+          ],
+          "First1 Part": [
+            302,
+            0,
+            296
+          ],
+          "First1 Rest": [
+            301,
+            1,
+            270
+          ],
+          "First1 Length": [
+            245,
+            1,
+            207
+          ],
+          "First1 Other": [
+            300,
+            1,
+            269
+          ],
+          "First2 Part": [
+            302,
+            1,
+            286
+          ],
+          "First2 Rest": [
+            302,
+            0,
+            286
+          ],
+          "First2 Length": [
+            267,
+            3,
+            199
+          ],
+          "First2 Other": [
+            300,
+            0,
+            283
+          ],
+          "First3 Part": [
+            302,
+            1,
+            283
+          ],
+          "First3 Rest": [
+            302,
+            0,
+            292
+          ],
+          "First3 Length": [
+            276,
+            4,
+            209
+          ],
+          "First3 Other": [
+            301,
+            0,
+            288
+          ],
+          "First4 Part": [
+            302,
+            1,
+            278
+          ],
+          "First4 Rest": [
+            302,
+            0,
+            296
+          ],
+          "First4 Length": [
+            273,
+            5,
+            207
+          ],
+          "First4 Other": [
+            300,
+            0,
+            293
+          ],
+          "First5 Part": [
+            302,
+            1,
+            278
+          ],
+          "First5 Rest": [
+            300,
+            0,
+            294
+          ],
+          "First5 Length": [
+            273,
+            6,
+            201
+          ],
+          "First5 Other": [
+            299,
+            0,
+            291
+          ],
+          "First6 Part": [
+            302,
+            2,
+            278
+          ],
+          "First6 Rest": [
+            298,
+            0,
+            292
+          ],
+          "First6 Length": [
+            275,
+            6,
+            206
+          ],
+          "First6 Other": [
+            298,
+            0,
+            291
+          ],
+          "First7 Part": [
+            302,
+            2,
+            277
+          ],
+          "First7 Rest": [
+            298,
+            0,
+            292
+          ],
+          "First7 Length": [
+            280,
+            6,
+            215
+          ],
+          "First7 Other": [
+            298,
+            0,
+            290
+          ],
+          "First8 Part": [
+            302,
+            1,
+            277
+          ],
+          "First8 Rest": [
+            298,
+            0,
+            292
+          ],
+          "First8 Length": [
+            279,
+            5,
+            217
+          ],
+          "First8 Other": [
+            298,
+            0,
+            290
+          ],
+          "High Part": [
+            302,
+            2,
+            271
+          ],
+          "High Rest": [
+            299,
+            0,
+            294
+          ],
+          "High Length": [
+            281,
+            4,
+            203
+          ],
+          "High Other": [
+            298,
+            0,
+            292
+          ],
+          "Tens Part": [
+            302,
+            2,
+            279
+          ],
+          "Tens Rest": [
+            301,
+            0,
+            296
+          ],
+          "Tens Length": [
+            291,
+            4,
+            222
+          ],
+          "Tens Other": [
+            301,
+            0,
+            292
+          ],
+          "Interaction Part": [
+            302,
+            2,
+            272
+          ],
+          "Interaction Rest": [
+            298,
+            0,
+            295
+          ],
+          "Interaction Length": [
+            280,
+            3,
+            201
+          ],
+          "Interaction Other": [
+            298,
+            0,
+            293
+          ],
+          "Raw Part": [
+            302,
+            2,
+            271
+          ],
+          "Raw Rest": [
+            302,
+            0,
+            300
+          ],
+          "Raw Length": [
+            288,
+            4,
+            229
+          ],
+          "Raw Other": [
+            301,
+            0,
+            295
+          ],
+          "Shuffle1 Part": [
+            302,
+            1,
+            282
+          ],
+          "Shuffle1 Rest": [
+            301,
+            0,
+            292
+          ],
+          "Shuffle1 Length": [
+            283,
+            5,
+            227
+          ],
+          "Shuffle1 Other": [
+            301,
+            0,
+            290
+          ],
+          "Shuffle2 Part": [
+            302,
+            1,
+            280
+          ],
+          "Shuffle2 Rest": [
+            302,
+            0,
+            293
+          ],
+          "Shuffle2 Length": [
+            287,
+            4,
+            234
+          ],
+          "Shuffle2 Other": [
+            301,
+            0,
+            292
+          ],
+          "Shuffle3 Part": [
+            302,
+            1,
+            278
+          ],
+          "Shuffle3 Rest": [
+            300,
+            0,
+            296
+          ],
+          "Shuffle3 Length": [
+            288,
+            7,
+            213
+          ],
+          "Shuffle3 Other": [
+            300,
+            0,
+            293
+          ],
+          "Shuffle4 Part": [
+            302,
+            2,
+            286
+          ],
+          "Shuffle4 Rest": [
+            302,
+            0,
+            291
+          ],
+          "Shuffle4 Length": [
+            288,
+            4,
+            231
+          ],
+          "Shuffle4 Other": [
+            301,
+            0,
+            287
+          ],
+          "Shuffle5 Part": [
+            302,
+            1,
+            283
+          ],
+          "Shuffle5 Rest": [
+            301,
+            0,
+            291
+          ],
+          "Shuffle5 Length": [
+            297,
+            4,
+            238
+          ],
+          "Shuffle5 Other": [
+            301,
+            0,
+            288
+          ]
+        }
+      },
+      "Edited All": {
+        "n": 2510,
+        "counts": {
+          "Original": [
+            518,
+            410,
+            303
+          ],
+          "Changed": [
+            2336,
+            2213,
+            1
+          ],
+          "First1 Part": [
+            1060,
+            945,
+            176
+          ],
+          "First1 Rest": [
+            1882,
+            1706,
+            37
+          ],
+          "First1 Length": [
+            1259,
+            1087,
+            17
+          ],
+          "First1 Other": [
+            1949,
+            1771,
+            29
+          ],
+          "First2 Part": [
+            1442,
+            1319,
+            101
+          ],
+          "First2 Rest": [
+            1659,
+            1466,
+            78
+          ],
+          "First2 Length": [
+            1590,
+            1435,
+            14
+          ],
+          "First2 Other": [
+            1820,
+            1627,
+            53
+          ],
+          "First3 Part": [
+            1753,
+            1596,
+            48
+          ],
+          "First3 Rest": [
+            1268,
+            1088,
+            128
+          ],
+          "First3 Length": [
+            1855,
+            1685,
+            5
+          ],
+          "First3 Other": [
+            1452,
+            1274,
+            81
+          ],
+          "First4 Part": [
+            1874,
+            1743,
+            31
+          ],
+          "First4 Rest": [
+            1085,
+            928,
+            165
+          ],
+          "First4 Length": [
+            1966,
+            1841,
+            2
+          ],
+          "First4 Other": [
+            1311,
+            1146,
+            112
+          ],
+          "First5 Part": [
+            1960,
+            1825,
+            21
+          ],
+          "First5 Rest": [
+            972,
+            828,
+            204
+          ],
+          "First5 Length": [
+            2057,
+            1921,
+            1
+          ],
+          "First5 Other": [
+            1194,
+            1046,
+            147
+          ],
+          "First6 Part": [
+            1961,
+            1830,
+            18
+          ],
+          "First6 Rest": [
+            945,
+            810,
+            212
+          ],
+          "First6 Length": [
+            2056,
+            1933,
+            1
+          ],
+          "First6 Other": [
+            1193,
+            1037,
+            149
+          ],
+          "First7 Part": [
+            2005,
+            1870,
+            17
+          ],
+          "First7 Rest": [
+            919,
+            786,
+            219
+          ],
+          "First7 Length": [
+            2092,
+            1968,
+            1
+          ],
+          "First7 Other": [
+            1146,
+            997,
+            160
+          ],
+          "First8 Part": [
+            2011,
+            1876,
+            18
+          ],
+          "First8 Rest": [
+            914,
+            784,
+            226
+          ],
+          "First8 Length": [
+            2102,
+            1978,
+            1
+          ],
+          "First8 Other": [
+            1120,
+            978,
+            169
+          ],
+          "High Part": [
+            2020,
+            1874,
+            10
+          ],
+          "High Rest": [
+            869,
+            742,
+            229
+          ],
+          "High Length": [
+            2136,
+            1994,
+            0
+          ],
+          "High Other": [
+            1078,
+            929,
+            172
+          ],
+          "Tens Part": [
+            1888,
+            1731,
+            32
+          ],
+          "Tens Rest": [
+            1188,
+            1018,
+            162
+          ],
+          "Tens Length": [
+            2057,
+            1890,
+            2
+          ],
+          "Tens Other": [
+            1439,
+            1265,
+            105
+          ],
+          "Interaction Part": [
+            2042,
+            1893,
+            8
+          ],
+          "Interaction Rest": [
+            846,
+            719,
+            232
+          ],
+          "Interaction Length": [
+            2152,
+            2008,
+            0
+          ],
+          "Interaction Other": [
+            1023,
+            887,
+            185
+          ],
+          "Raw Part": [
+            2014,
+            1880,
+            19
+          ],
+          "Raw Rest": [
+            916,
+            784,
+            201
+          ],
+          "Raw Length": [
+            2084,
+            1955,
+            4
+          ],
+          "Raw Other": [
+            1227,
+            1065,
+            110
+          ],
+          "Shuffle1 Part": [
+            1876,
+            1714,
+            28
+          ],
+          "Shuffle1 Rest": [
+            1162,
+            1017,
+            171
+          ],
+          "Shuffle1 Length": [
+            2036,
+            1902,
+            1
+          ],
+          "Shuffle1 Other": [
+            1466,
+            1305,
+            101
+          ],
+          "Shuffle2 Part": [
+            1570,
+            1421,
+            88
+          ],
+          "Shuffle2 Rest": [
+            1519,
+            1326,
+            81
+          ],
+          "Shuffle2 Length": [
+            1913,
+            1766,
+            15
+          ],
+          "Shuffle2 Other": [
+            1744,
+            1541,
+            39
+          ],
+          "Shuffle3 Part": [
+            1855,
+            1706,
+            36
+          ],
+          "Shuffle3 Rest": [
+            1214,
+            1040,
+            172
+          ],
+          "Shuffle3 Length": [
+            2010,
+            1862,
+            1
+          ],
+          "Shuffle3 Other": [
+            1442,
+            1263,
+            102
+          ],
+          "Shuffle4 Part": [
+            1778,
+            1611,
+            37
+          ],
+          "Shuffle4 Rest": [
+            1304,
+            1146,
+            142
+          ],
+          "Shuffle4 Length": [
+            1989,
+            1835,
+            1
+          ],
+          "Shuffle4 Other": [
+            1571,
+            1401,
+            86
+          ],
+          "Shuffle5 Part": [
+            1822,
+            1659,
+            44
+          ],
+          "Shuffle5 Rest": [
+            1288,
+            1099,
+            139
+          ],
+          "Shuffle5 Length": [
+            1997,
+            1838,
+            3
+          ],
+          "Shuffle5 Other": [
+            1592,
+            1389,
+            69
+          ]
+        }
+      },
+      "Edited Eligible": {
+        "n": 2146,
+        "counts": {
+          "Original": [
+            459,
+            377,
+            288
+          ],
+          "Changed": [
+            2064,
+            2003,
+            1
+          ],
+          "First1 Part": [
+            952,
+            864,
+            167
+          ],
+          "First1 Rest": [
+            1645,
+            1532,
+            35
+          ],
+          "First1 Length": [
+            1116,
+            989,
+            17
+          ],
+          "First1 Other": [
+            1704,
+            1589,
+            27
+          ],
+          "First2 Part": [
+            1282,
+            1208,
+            93
+          ],
+          "First2 Rest": [
+            1453,
+            1321,
+            76
+          ],
+          "First2 Length": [
+            1416,
+            1318,
+            13
+          ],
+          "First2 Other": [
+            1598,
+            1465,
+            52
+          ],
+          "First3 Part": [
+            1545,
+            1448,
+            47
+          ],
+          "First3 Rest": [
+            1132,
+            996,
+            120
+          ],
+          "First3 Length": [
+            1644,
+            1531,
+            5
+          ],
+          "First3 Other": [
+            1290,
+            1160,
+            77
+          ],
+          "First4 Part": [
+            1651,
+            1581,
+            31
+          ],
+          "First4 Rest": [
+            969,
+            849,
+            155
+          ],
+          "First4 Length": [
+            1742,
+            1672,
+            2
+          ],
+          "First4 Other": [
+            1161,
+            1044,
+            104
+          ],
+          "First5 Part": [
+            1726,
+            1654,
+            21
+          ],
+          "First5 Rest": [
+            862,
+            751,
+            195
+          ],
+          "First5 Length": [
+            1824,
+            1743,
+            1
+          ],
+          "First5 Other": [
+            1059,
+            955,
+            138
+          ],
+          "First6 Part": [
+            1732,
+            1661,
+            18
+          ],
+          "First6 Rest": [
+            834,
+            734,
+            202
+          ],
+          "First6 Length": [
+            1825,
+            1755,
+            1
+          ],
+          "First6 Other": [
+            1055,
+            943,
+            141
+          ],
+          "First7 Part": [
+            1776,
+            1702,
+            17
+          ],
+          "First7 Rest": [
+            809,
+            710,
+            208
+          ],
+          "First7 Length": [
+            1855,
+            1786,
+            1
+          ],
+          "First7 Other": [
+            1016,
+            908,
+            149
+          ],
+          "First8 Part": [
+            1781,
+            1708,
+            18
+          ],
+          "First8 Rest": [
+            808,
+            711,
+            215
+          ],
+          "First8 Length": [
+            1864,
+            1796,
+            1
+          ],
+          "First8 Other": [
+            993,
+            892,
+            158
+          ],
+          "High Part": [
+            1785,
+            1703,
+            10
+          ],
+          "High Rest": [
+            771,
+            676,
+            214
+          ],
+          "High Length": [
+            1886,
+            1800,
+            0
+          ],
+          "High Other": [
+            958,
+            850,
+            164
+          ],
+          "Tens Part": [
+            1668,
+            1573,
+            32
+          ],
+          "Tens Rest": [
+            1050,
+            925,
+            153
+          ],
+          "Tens Length": [
+            1813,
+            1702,
+            2
+          ],
+          "Tens Other": [
+            1275,
+            1150,
+            99
+          ],
+          "Interaction Part": [
+            1807,
+            1721,
+            8
+          ],
+          "Interaction Rest": [
+            748,
+            654,
+            218
+          ],
+          "Interaction Length": [
+            1900,
+            1810,
+            0
+          ],
+          "Interaction Other": [
+            910,
+            807,
+            175
+          ],
+          "Raw Part": [
+            1782,
+            1706,
+            19
+          ],
+          "Raw Rest": [
+            824,
+            721,
+            189
+          ],
+          "Raw Length": [
+            1851,
+            1778,
+            4
+          ],
+          "Raw Other": [
+            1094,
+            976,
+            101
+          ],
+          "Shuffle1 Part": [
+            1666,
+            1567,
+            28
+          ],
+          "Shuffle1 Rest": [
+            1018,
+            915,
+            162
+          ],
+          "Shuffle1 Length": [
+            1818,
+            1745,
+            1
+          ],
+          "Shuffle1 Other": [
+            1285,
+            1174,
+            99
+          ],
+          "Shuffle2 Part": [
+            1375,
+            1292,
+            85
+          ],
+          "Shuffle2 Rest": [
+            1355,
+            1210,
+            79
+          ],
+          "Shuffle2 Length": [
+            1688,
+            1610,
+            14
+          ],
+          "Shuffle2 Other": [
+            1535,
+            1391,
+            37
+          ],
+          "Shuffle3 Part": [
+            1629,
+            1546,
+            36
+          ],
+          "Shuffle3 Rest": [
+            1079,
+            949,
+            164
+          ],
+          "Shuffle3 Length": [
+            1775,
+            1690,
+            1
+          ],
+          "Shuffle3 Other": [
+            1276,
+            1147,
+            98
+          ],
+          "Shuffle4 Part": [
+            1574,
+            1466,
+            37
+          ],
+          "Shuffle4 Rest": [
+            1154,
+            1044,
+            137
+          ],
+          "Shuffle4 Length": [
+            1757,
+            1664,
+            1
+          ],
+          "Shuffle4 Other": [
+            1382,
+            1268,
+            83
+          ],
+          "Shuffle5 Part": [
+            1598,
+            1501,
+            44
+          ],
+          "Shuffle5 Rest": [
+            1146,
+            1006,
+            130
+          ],
+          "Shuffle5 Length": [
+            1763,
+            1678,
+            3
+          ],
+          "Shuffle5 Other": [
+            1414,
+            1267,
+            68
+          ]
+        }
+      },
+      "Edited Different": {
+        "n": 1844,
+        "counts": {
+          "Original": [
+            158,
+            131,
+            279
+          ],
+          "Changed": [
+            1762,
+            1703,
+            1
+          ],
+          "First1 Part": [
+            651,
+            600,
+            164
+          ],
+          "First1 Rest": [
+            1343,
+            1240,
+            33
+          ],
+          "First1 Length": [
+            882,
+            788,
+            16
+          ],
+          "First1 Other": [
+            1402,
+            1292,
+            26
+          ],
+          "First2 Part": [
+            980,
+            923,
+            93
+          ],
+          "First2 Rest": [
+            1151,
+            1040,
+            73
+          ],
+          "First2 Length": [
+            1177,
+            1088,
+            13
+          ],
+          "First2 Other": [
+            1296,
+            1180,
+            49
+          ],
+          "First3 Part": [
+            1243,
+            1158,
+            47
+          ],
+          "First3 Rest": [
+            830,
+            719,
+            117
+          ],
+          "First3 Length": [
+            1397,
+            1293,
+            5
+          ],
+          "First3 Other": [
+            988,
+            879,
+            74
+          ],
+          "First4 Part": [
+            1349,
+            1287,
+            31
+          ],
+          "First4 Rest": [
+            667,
+            579,
+            152
+          ],
+          "First4 Length": [
+            1504,
+            1441,
+            2
+          ],
+          "First4 Other": [
+            859,
+            767,
+            101
+          ],
+          "First5 Part": [
+            1426,
+            1362,
+            21
+          ],
+          "First5 Rest": [
+            560,
+            482,
+            192
+          ],
+          "First5 Length": [
+            1576,
+            1501,
+            1
+          ],
+          "First5 Other": [
+            757,
+            677,
+            135
+          ],
+          "First6 Part": [
+            1432,
+            1369,
+            18
+          ],
+          "First6 Rest": [
+            532,
+            465,
+            199
+          ],
+          "First6 Length": [
+            1574,
+            1509,
+            1
+          ],
+          "First6 Other": [
+            753,
+            666,
+            138
+          ],
+          "First7 Part": [
+            1476,
+            1411,
+            17
+          ],
+          "First7 Rest": [
+            507,
+            441,
+            205
+          ],
+          "First7 Length": [
+            1601,
+            1535,
+            1
+          ],
+          "First7 Other": [
+            714,
+            631,
+            146
+          ],
+          "First8 Part": [
+            1482,
+            1419,
+            18
+          ],
+          "First8 Rest": [
+            506,
+            443,
+            212
+          ],
+          "First8 Length": [
+            1607,
+            1542,
+            1
+          ],
+          "First8 Other": [
+            691,
+            615,
+            155
+          ],
+          "High Part": [
+            1485,
+            1410,
+            10
+          ],
+          "High Rest": [
+            469,
+            411,
+            211
+          ],
+          "High Length": [
+            1622,
+            1540,
+            0
+          ],
+          "High Other": [
+            656,
+            580,
+            161
+          ],
+          "Tens Part": [
+            1366,
+            1279,
+            32
+          ],
+          "Tens Rest": [
+            748,
+            652,
+            150
+          ],
+          "Tens Length": [
+            1541,
+            1434,
+            2
+          ],
+          "Tens Other": [
+            973,
+            870,
+            96
+          ],
+          "Interaction Part": [
+            1508,
+            1429,
+            8
+          ],
+          "Interaction Rest": [
+            446,
+            391,
+            215
+          ],
+          "Interaction Length": [
+            1636,
+            1550,
+            0
+          ],
+          "Interaction Other": [
+            608,
+            538,
+            172
+          ],
+          "Raw Part": [
+            1480,
+            1409,
+            19
+          ],
+          "Raw Rest": [
+            522,
+            455,
+            186
+          ],
+          "Raw Length": [
+            1575,
+            1504,
+            4
+          ],
+          "Raw Other": [
+            792,
+            702,
+            98
+          ],
+          "Shuffle1 Part": [
+            1365,
+            1278,
+            28
+          ],
+          "Shuffle1 Rest": [
+            716,
+            639,
+            160
+          ],
+          "Shuffle1 Length": [
+            1546,
+            1476,
+            1
+          ],
+          "Shuffle1 Other": [
+            983,
+            896,
+            97
+          ],
+          "Shuffle2 Part": [
+            1073,
+            1000,
+            83
+          ],
+          "Shuffle2 Rest": [
+            1053,
+            936,
+            78
+          ],
+          "Shuffle2 Length": [
+            1411,
+            1337,
+            14
+          ],
+          "Shuffle2 Other": [
+            1233,
+            1112,
+            36
+          ],
+          "Shuffle3 Part": [
+            1328,
+            1253,
+            35
+          ],
+          "Shuffle3 Rest": [
+            777,
+            679,
+            161
+          ],
+          "Shuffle3 Length": [
+            1502,
+            1421,
+            1
+          ],
+          "Shuffle3 Other": [
+            974,
+            872,
+            95
+          ],
+          "Shuffle4 Part": [
+            1272,
+            1179,
+            37
+          ],
+          "Shuffle4 Rest": [
+            852,
+            766,
+            134
+          ],
+          "Shuffle4 Length": [
+            1485,
+            1395,
+            1
+          ],
+          "Shuffle4 Other": [
+            1080,
+            982,
+            80
+          ],
+          "Shuffle5 Part": [
+            1297,
+            1213,
+            44
+          ],
+          "Shuffle5 Rest": [
+            844,
+            731,
+            128
+          ],
+          "Shuffle5 Length": [
+            1486,
+            1405,
+            3
+          ],
+          "Shuffle5 Other": [
+            1112,
+            987,
+            66
+          ]
+        }
+      },
+      "Edited Same": {
+        "n": 302,
+        "counts": {
+          "Original": [
+            301,
+            246,
+            9
+          ],
+          "Changed": [
+            302,
+            300,
+            0
+          ],
+          "First1 Part": [
+            301,
+            264,
+            3
+          ],
+          "First1 Rest": [
+            302,
+            292,
+            2
+          ],
+          "First1 Length": [
+            234,
+            201,
+            1
+          ],
+          "First1 Other": [
+            302,
+            297,
+            1
+          ],
+          "First2 Part": [
+            302,
+            285,
+            0
+          ],
+          "First2 Rest": [
+            302,
+            281,
+            3
+          ],
+          "First2 Length": [
+            239,
+            230,
+            0
+          ],
+          "First2 Other": [
+            302,
+            285,
+            3
+          ],
+          "First3 Part": [
+            302,
+            290,
+            0
+          ],
+          "First3 Rest": [
+            302,
+            277,
+            3
+          ],
+          "First3 Length": [
+            247,
+            238,
+            0
+          ],
+          "First3 Other": [
+            302,
+            281,
+            3
+          ],
+          "First4 Part": [
+            302,
+            294,
+            0
+          ],
+          "First4 Rest": [
+            302,
+            270,
+            3
+          ],
+          "First4 Length": [
+            238,
+            231,
+            0
+          ],
+          "First4 Other": [
+            302,
+            277,
+            3
+          ],
+          "First5 Part": [
+            300,
+            292,
+            0
+          ],
+          "First5 Rest": [
+            302,
+            269,
+            3
+          ],
+          "First5 Length": [
+            248,
+            242,
+            0
+          ],
+          "First5 Other": [
+            302,
+            278,
+            3
+          ],
+          "First6 Part": [
+            300,
+            292,
+            0
+          ],
+          "First6 Rest": [
+            302,
+            269,
+            3
+          ],
+          "First6 Length": [
+            251,
+            246,
+            0
+          ],
+          "First6 Other": [
+            302,
+            277,
+            3
+          ],
+          "First7 Part": [
+            300,
+            291,
+            0
+          ],
+          "First7 Rest": [
+            302,
+            269,
+            3
+          ],
+          "First7 Length": [
+            254,
+            251,
+            0
+          ],
+          "First7 Other": [
+            302,
+            277,
+            3
+          ],
+          "First8 Part": [
+            299,
+            289,
+            0
+          ],
+          "First8 Rest": [
+            302,
+            268,
+            3
+          ],
+          "First8 Length": [
+            257,
+            254,
+            0
+          ],
+          "First8 Other": [
+            302,
+            277,
+            3
+          ],
+          "High Part": [
+            300,
+            293,
+            0
+          ],
+          "High Rest": [
+            302,
+            265,
+            3
+          ],
+          "High Length": [
+            264,
+            260,
+            0
+          ],
+          "High Other": [
+            302,
+            270,
+            3
+          ],
+          "Tens Part": [
+            302,
+            294,
+            0
+          ],
+          "Tens Rest": [
+            302,
+            273,
+            3
+          ],
+          "Tens Length": [
+            272,
+            268,
+            0
+          ],
+          "Tens Other": [
+            302,
+            280,
+            3
+          ],
+          "Interaction Part": [
+            299,
+            292,
+            0
+          ],
+          "Interaction Rest": [
+            302,
+            263,
+            3
+          ],
+          "Interaction Length": [
+            264,
+            260,
+            0
+          ],
+          "Interaction Other": [
+            302,
+            269,
+            3
+          ],
+          "Raw Part": [
+            302,
+            297,
+            0
+          ],
+          "Raw Rest": [
+            302,
+            266,
+            3
+          ],
+          "Raw Length": [
+            276,
+            274,
+            0
+          ],
+          "Raw Other": [
+            302,
+            274,
+            3
+          ],
+          "Shuffle1 Part": [
+            301,
+            289,
+            0
+          ],
+          "Shuffle1 Rest": [
+            302,
+            276,
+            2
+          ],
+          "Shuffle1 Length": [
+            272,
+            269,
+            0
+          ],
+          "Shuffle1 Other": [
+            302,
+            278,
+            2
+          ],
+          "Shuffle2 Part": [
+            302,
+            292,
+            2
+          ],
+          "Shuffle2 Rest": [
+            302,
+            274,
+            1
+          ],
+          "Shuffle2 Length": [
+            277,
+            273,
+            0
+          ],
+          "Shuffle2 Other": [
+            302,
+            279,
+            1
+          ],
+          "Shuffle3 Part": [
+            301,
+            293,
+            1
+          ],
+          "Shuffle3 Rest": [
+            302,
+            270,
+            3
+          ],
+          "Shuffle3 Length": [
+            273,
+            269,
+            0
+          ],
+          "Shuffle3 Other": [
+            302,
+            275,
+            3
+          ],
+          "Shuffle4 Part": [
+            302,
+            287,
+            0
+          ],
+          "Shuffle4 Rest": [
+            302,
+            278,
+            3
+          ],
+          "Shuffle4 Length": [
+            272,
+            269,
+            0
+          ],
+          "Shuffle4 Other": [
+            302,
+            286,
+            3
+          ],
+          "Shuffle5 Part": [
+            301,
+            288,
+            0
+          ],
+          "Shuffle5 Rest": [
+            302,
+            275,
+            2
+          ],
+          "Shuffle5 Length": [
+            277,
+            273,
+            0
+          ],
+          "Shuffle5 Other": [
+            302,
+            280,
+            2
+          ]
+        }
+      }
+    },
+    "paired": {
+      "Ordinary First First8 Part vs First8 Rest": [
+        827,
+        15,
+        44.03470715835141,
+        39.102422907488986,
+        48.67523838315515
+      ],
+      "Ordinary First First8 Part vs Original": [
+        891,
+        0,
+        48.318872017353584,
+        43.82996306356803,
+        52.5302714930584
+      ],
+      "Ordinary First Changed vs First8 Part": [
+        530,
+        57,
+        25.650759219088936,
+        21.21685165294188,
+        30.43283526716824
+      ],
+      "Ordinary First First8 Length vs First8 Other": [
+        1270,
+        26,
+        67.46203904555314,
+        63.83414390647919,
+        70.83780655828052
+      ],
+      "Ordinary First First8 Length vs Changed": [
+        187,
+        174,
+        0.7049891540130151,
+        -2.5982292477824744,
+        4.081755298273153
+      ],
+      "Ordinary First First8 Part vs High Part": [
+        104,
+        127,
+        -1.2472885032537961,
+        -3.5442343828372787,
+        0.8602382027153718
+      ],
+      "Ordinary First First8 Part vs Tens Part": [
+        357,
+        29,
+        17.787418655097614,
+        15.916562552314653,
+        19.625729217306755
+      ],
+      "Ordinary First First8 Part vs Interaction Part": [
+        85,
+        142,
+        -3.091106290672451,
+        -5.400736913773079,
+        -0.9462151394422311
+      ],
+      "Ordinary First First8 Part vs Raw Part": [
+        211,
+        85,
+        6.832971800433839,
+        4.9886450974620615,
+        8.574642078261231
+      ],
+      "Ordinary Exact First8 Part vs First8 Rest": [
+        96,
+        2,
+        4.380242311276794,
+        2.422133006043041,
+        6.605693156570001
+      ],
+      "Ordinary Exact First8 Part vs Original": [
+        98,
+        0,
+        4.566635601118359,
+        2.5141776439421024,
+        6.879583722402607
+      ],
+      "Ordinary Exact Changed vs First8 Part": [
+        78,
+        13,
+        3.0288909599254428,
+        1.6191948565490968,
+        4.667332256881261
+      ],
+      "Ordinary Exact First8 Length vs First8 Other": [
+        163,
+        2,
+        7.50232991612302,
+        4.427259569464527,
+        11.00344559695398
+      ],
+      "Ordinary Exact First8 Length vs Changed": [
+        46,
+        41,
+        0.2329916123019571,
+        -0.7426145521528896,
+        1.1882998171846435
+      ],
+      "Ordinary Exact First8 Part vs High Part": [
+        15,
+        17,
+        -0.09319664492078285,
+        -0.6635071090047393,
+        0.5154749980055134
+      ],
+      "Ordinary Exact First8 Part vs Tens Part": [
+        39,
+        8,
+        1.4445479962721341,
+        0.569760101010101,
+        2.4113079274619666
+      ],
+      "Ordinary Exact First8 Part vs Interaction Part": [
+        11,
+        17,
+        -0.27958993476234856,
+        -0.7913022713215317,
+        0.27831255123613896
+      ],
+      "Ordinary Exact First8 Part vs Raw Part": [
+        25,
+        17,
+        0.3727865796831314,
+        -0.18604651162790697,
+        0.9493829113924048
+      ],
+      "Edited First First8 Part vs First8 Rest": [
+        1011,
+        35,
+        52.92841648590022,
+        46.64570693605799,
+        58.86811970746727
+      ],
+      "Edited First First8 Part vs Original": [
+        1325,
+        1,
+        71.8004338394794,
+        66.32745656564713,
+        76.7524469563021
+      ],
+      "Edited First Changed vs First8 Part": [
+        290,
+        10,
+        15.184381778741866,
+        11.388873825018077,
+        19.218842805075596
+      ],
+      "Edited First First8 Length vs First8 Other": [
+        990,
+        74,
+        49.67462039045553,
+        43.49352355982331,
+        55.56141514862176
+      ],
+      "Edited First First8 Length vs Changed": [
+        25,
+        180,
+        -8.405639913232104,
+        -11.150740821701625,
+        -5.822631278538813
+      ],
+      "Edited First First8 Part vs High Part": [
+        64,
+        67,
+        -0.16268980477223427,
+        -1.4604087689408465,
+        1.0881170675476537
+      ],
+      "Edited First First8 Part vs Tens Part": [
+        159,
+        43,
+        6.29067245119306,
+        4.604550379198267,
+        8.047868253767785
+      ],
+      "Edited First First8 Part vs Interaction Part": [
+        51,
+        77,
+        -1.4099783080260302,
+        -2.7120602265951104,
+        -0.1585581819521311
+      ],
+      "Edited First First8 Part vs Raw Part": [
+        71,
+        69,
+        0.10845986984815618,
+        -1.5151515151515151,
+        1.600896546534219
+      ],
+      "Edited Exact First8 Part vs First8 Rest": [
+        1042,
+        45,
+        46.45852749301025,
+        40.50116251730714,
+        52.33419592313573
+      ],
+      "Edited Exact First8 Part vs Original": [
+        1338,
+        7,
+        62.02236719478099,
+        57.09570566801241,
+        66.58730799952922
+      ],
+      "Edited Exact Changed vs First8 Part": [
+        314,
+        19,
+        13.74650512581547,
+        10.515842206447797,
+        17.09046415002689
+      ],
+      "Edited Exact First8 Length vs First8 Other": [
+        1014,
+        110,
+        42.124883504193846,
+        35.88805557755202,
+        48.13276008077649
+      ],
+      "Edited Exact First8 Length vs Changed": [
+        34,
+        241,
+        -9.645852749301024,
+        -11.862934853861978,
+        -7.545310245310248
+      ],
+      "Edited Exact First8 Part vs High Part": [
+        80,
+        75,
+        0.2329916123019571,
+        -1.043651083262089,
+        1.474830730503971
+      ],
+      "Edited Exact First8 Part vs Tens Part": [
+        191,
+        56,
+        6.290773532152842,
+        4.743809886686315,
+        7.867429609526641
+      ],
+      "Edited Exact First8 Part vs Interaction Part": [
+        70,
+        83,
+        -0.6057781919850885,
+        -1.8696186990887886,
+        0.6024096385542169
+      ],
+      "Edited Exact First8 Part vs Raw Part": [
+        83,
+        81,
+        0.09319664492078285,
+        -1.3754494203157395,
+        1.4652317880794696
+      ]
+    },
+    "fraction": {
+      "First1": {
+        "All": [
+          0.1711618210818448,
+          0.10787918223759116
+        ],
+        "Eligible": [
+          0.16889568470209373,
+          0.10343241932800801
+        ],
+        "Different": [
+          0.1842553688355212,
+          0.12430457528923057
+        ],
+        "Same": [
+          0.07511006370196047,
+          0.03898295018176885
+        ]
+      },
+      "First2": {
+        "All": [
+          0.2678162608153054,
+          0.236313396082259
+        ],
+        "Eligible": [
+          0.2641261212235356,
+          0.22751825138249865
+        ],
+        "Different": [
+          0.28441326214011353,
+          0.25723813027414294
+        ],
+        "Same": [
+          0.1402536448984704,
+          0.12631186368443426
+        ]
+      },
+      "First3": {
+        "All": [
+          0.3609327851546436,
+          0.3657207589850323
+        ],
+        "Eligible": [
+          0.3518318163410094,
+          0.3579925664864716
+        ],
+        "Different": [
+          0.38041097591740614,
+          0.38006329570576636
+        ],
+        "Same": [
+          0.17732860356327595,
+          0.15555716853584717
+        ]
+      },
+      "First4": {
+        "All": [
+          0.4030508831756878,
+          0.4105837428528779
+        ],
+        "Eligible": [
+          0.39496600922875985,
+          0.397373971117455
+        ],
+        "Different": [
+          0.42596888352435913,
+          0.4220171526173667
+        ],
+        "Same": [
+          0.20566369068212062,
+          0.18850958171444387
+        ]
+      },
+      "First5": {
+        "All": [
+          0.4370442277917507,
+          0.4470590036428679
+        ],
+        "Eligible": [
+          0.430566716924674,
+          0.44158169928828866
+        ],
+        "Different": [
+          0.4644325621643487,
+          0.4644530527944444
+        ],
+        "Same": [
+          0.22378321155394482,
+          0.20838034748272533
+        ]
+      },
+      "First6": {
+        "All": [
+          0.4513053213133453,
+          0.464280945344264
+        ],
+        "Eligible": [
+          0.445116013450876,
+          0.45960558246234445
+        ],
+        "Different": [
+          0.47940656201187154,
+          0.4811288480446352
+        ],
+        "Same": [
+          0.23573928647579034,
+          0.230518103326246
+        ]
+      },
+      "First7": {
+        "All": [
+          0.46605849310859027,
+          0.4761340586612722
+        ],
+        "Eligible": [
+          0.46053292707175775,
+          0.4728607074718747
+        ],
+        "Different": [
+          0.495659796895203,
+          0.4951342069500426
+        ],
+        "Same": [
+          0.2460496556994637,
+          0.24368755703331887
+        ]
+      },
+      "First8": {
+        "All": [
+          0.47101706103832114,
+          0.4794650456511686
+        ],
+        "Eligible": [
+          0.46565571338748607,
+          0.47641366326945966
+        ],
+        "Different": [
+          0.5005865787732021,
+          0.4999991925028322
+        ],
+        "Same": [
+          0.2523692373237102,
+          0.2514477513043888
+        ]
+      },
+      "High": {
+        "All": [
+          0.4902347246586785,
+          0.5057458504106942
+        ],
+        "Eligible": [
+          0.4844815632726001,
+          0.5008760250922796
+        ],
+        "Different": [
+          0.5199958007554751,
+          0.5220015708487837
+        ],
+        "Same": [
+          0.2676330403639195,
+          0.25993186673693275
+        ]
+      },
+      "Tens": {
+        "All": [
+          0.40770567001878893,
+          0.41811235549677156
+        ],
+        "Eligible": [
+          0.4015298202767235,
+          0.41147867239002317
+        ],
+        "Different": [
+          0.42929537712095966,
+          0.43280339419981007
+        ],
+        "Same": [
+          0.23199443345297693,
+          0.22640557342609174
+        ]
+      },
+      "Interaction": {
+        "All": [
+          0.49593941928131513,
+          0.5146588901902371
+        ],
+        "Eligible": [
+          0.4898890219640057,
+          0.5102680114522855
+        ],
+        "Different": [
+          0.5256836154528879,
+          0.5276703517025924
+        ],
+        "Same": [
+          0.27132865642261855,
+          0.2598742244960903
+        ]
+      },
+      "Raw": {
+        "All": [
+          0.5439910790306117,
+          0.5715595425896268
+        ],
+        "Eligible": [
+          0.5342170570699453,
+          0.5600522601579572
+        ],
+        "Different": [
+          0.5702391151482765,
+          0.5961422035091329
+        ],
+        "Same": [
+          0.31426780178371155,
+          0.27948556035557803
+        ]
+      },
+      "Shuffle1": {
+        "All": [
+          0.39964043832197865,
+          0.3942107446283287
+        ],
+        "Eligible": [
+          0.39584821940429765,
+          0.39283261091700683
+        ],
+        "Different": [
+          0.4258285109243405,
+          0.41435079941319225
+        ],
+        "Same": [
+          0.21278975065277755,
+          0.19315214573062656
+        ]
+      },
+      "Shuffle2": {
+        "All": [
+          0.3562873238707703,
+          0.35007044420827327
+        ],
+        "Eligible": [
+          0.3495293720923229,
+          0.335908990073696
+        ],
+        "Different": [
+          0.3721659240121331,
+          0.3610494752453779
+        ],
+        "Same": [
+          0.21131148553560053,
+          0.1863768827247233
+        ]
+      },
+      "Shuffle3": {
+        "All": [
+          0.4083070986032526,
+          0.4152335238178638
+        ],
+        "Eligible": [
+          0.40236252531163624,
+          0.4111435567854209
+        ],
+        "Different": [
+          0.4312325985441783,
+          0.4351113738179627
+        ],
+        "Same": [
+          0.22608300530896214,
+          0.21354385971816237
+        ]
+      },
+      "Shuffle4": {
+        "All": [
+          0.40530891532613056,
+          0.3988529682922265
+        ],
+        "Eligible": [
+          0.39988884718661233,
+          0.39167678132295203
+        ],
+        "Different": [
+          0.4274049315590264,
+          0.4143467612110713
+        ],
+        "Same": [
+          0.23187672936299802,
+          0.21212642106917787
+        ]
+      },
+      "Shuffle5": {
+        "All": [
+          0.3988734336458516,
+          0.39642726994369604
+        ],
+        "Eligible": [
+          0.39409711924506197,
+          0.39157135868208437
+        ],
+        "Different": [
+          0.422666929077224,
+          0.4117788471307662
+        ],
+        "Same": [
+          0.21965099563411314,
+          0.20646486438734485
+        ]
+      }
+    },
+    "relabel": {
+      "1.0 Every": [
+        997,
+        142.42857142857142,
+        49.81721034870642,
+        47.47435622924737,
+        52.300020604395606
+      ],
+      "1.0 Possible": [
+        736,
+        105.14285714285714,
+        58.778989727840724,
+        56.72072043744792,
+        60.7669561834583
+      ],
+      "1.0 Impossible": [
+        261,
+        37.285714285714285,
+        32.11671198494039,
+        29.987725443599622,
+        34.3839115591102
+      ],
+      "0.5 Every": [
+        478,
+        68.28571428571429,
+        9.023481439820022,
+        7.987437598033302,
+        10.124862214254835
+      ],
+      "0.5 Possible": [
+        443,
+        63.285714285714285,
+        11.219951286667374,
+        9.851115423394816,
+        12.668017294542624
+      ],
+      "0.5 Impossible": [
+        35,
+        5.0,
+        4.685212298682284,
+        3.6816242418376564,
+        5.718233951032035
+      ],
+      "2.0 Every": [
+        1088,
+        155.42857142857142,
+        68.6410292463442,
+        66.64915445344803,
+        70.65404794567236
+      ],
+      "2.0 Possible": [
+        612,
+        87.42857142857143,
+        75.8921952769247,
+        74.06612157853607,
+        77.7008641372687
+      ],
+      "2.0 Impossible": [
+        476,
+        68.0,
+        54.31918008784773,
+        50.991272138276024,
+        58.02587727405134
+      ],
+      "-1.0 Every": [
+        88,
+        12.571428571428571,
+        -0.3093363329583802,
+        -0.43128029654975764,
+        -0.20388076490438692
+      ],
+      "-1.0 Possible": [
+        54,
+        7.714285714285714,
+        -0.2859260828126654,
+        -0.43881121746036245,
+        -0.1482233483793062
+      ],
+      "-1.0 Impossible": [
+        34,
+        4.857142857142857,
+        -0.3555741476678519,
+        -0.5275459834784527,
+        -0.19987192483510596
+      ]
+    }
+  },
+  "new": {
+    "classes": {
+      "1.0 All Every": [
+        4312,
+        2226,
+        508,
+        916,
+        1564,
+        417
+      ],
+      "1.0 All Possible": [
+        2886,
+        1781,
+        400,
+        489,
+        1026,
+        417
+      ],
+      "1.0 All Impossible": [
+        1426,
+        445,
+        108,
+        427,
+        538,
+        0
+      ],
+      "1.0 Clean Every": [
+        4136,
+        2151,
+        502,
+        908,
+        1491,
+        402
+      ],
+      "1.0 Clean Possible": [
+        2759,
+        1719,
+        394,
+        486,
+        974,
+        402
+      ],
+      "1.0 Clean Impossible": [
+        1377,
+        432,
+        108,
+        422,
+        517,
+        0
+      ],
+      "0.5 All Every": [
+        4312,
+        460,
+        79,
+        3193,
+        3430,
+        118
+      ],
+      "0.5 All Possible": [
+        2886,
+        408,
+        68,
+        2032,
+        2227,
+        118
+      ],
+      "0.5 All Impossible": [
+        1426,
+        52,
+        11,
+        1161,
+        1203,
+        0
+      ],
+      "0.5 Clean Every": [
+        4136,
+        442,
+        78,
+        3146,
+        3319,
+        102
+      ],
+      "0.5 Clean Possible": [
+        2759,
+        390,
+        67,
+        2004,
+        2142,
+        102
+      ],
+      "0.5 Clean Impossible": [
+        1377,
+        52,
+        11,
+        1142,
+        1177,
+        0
+      ],
+      "2.0 All Every": [
+        4312,
+        3089,
+        741,
+        29,
+        728,
+        496
+      ],
+      "2.0 All Possible": [
+        2886,
+        2268,
+        533,
+        15,
+        602,
+        496
+      ],
+      "2.0 All Impossible": [
+        1426,
+        821,
+        208,
+        14,
+        126,
+        0
+      ],
+      "2.0 Clean Every": [
+        4136,
+        2971,
+        728,
+        29,
+        700,
+        481
+      ],
+      "2.0 Clean Possible": [
+        2759,
+        2176,
+        521,
+        15,
+        579,
+        481
+      ],
+      "2.0 Clean Impossible": [
+        1377,
+        795,
+        207,
+        14,
+        121,
+        0
+      ],
+      "-1.0 All Every": [
+        4312,
+        0,
+        0,
+        3949,
+        3882,
+        0
+      ],
+      "-1.0 All Possible": [
+        2886,
+        0,
+        0,
+        2600,
+        2559,
+        0
+      ],
+      "-1.0 All Impossible": [
+        1426,
+        0,
+        0,
+        1349,
+        1323,
+        0
+      ],
+      "-1.0 Clean Every": [
+        4136,
+        0,
+        0,
+        3857,
+        3865,
+        0
+      ],
+      "-1.0 Clean Possible": [
+        2759,
+        0,
+        0,
+        2539,
+        2547,
+        0
+      ],
+      "-1.0 Clean Impossible": [
+        1377,
+        0,
+        0,
+        1318,
+        1318,
+        0
+      ]
+    },
+    "scores": {
+      "Ordinary All": {
+        "n": 2510,
+        "counts": {
+          "Original": [
+            339,
+            0,
+            2375
+          ],
+          "Changed": [
+            1916,
+            199,
+            511
+          ],
+          "First1 Part": [
+            529,
+            15,
+            1904
+          ],
+          "First1 Rest": [
+            1211,
+            89,
+            1101
+          ],
+          "First1 Length": [
+            890,
+            54,
+            566
+          ],
+          "First1 Other": [
+            1285,
+            97,
+            965
+          ],
+          "First2 Part": [
+            731,
+            36,
+            1693
+          ],
+          "First2 Rest": [
+            825,
+            52,
+            1501
+          ],
+          "First2 Length": [
+            1358,
+            119,
+            466
+          ],
+          "First2 Other": [
+            937,
+            60,
+            1283
+          ],
+          "First3 Part": [
+            999,
+            63,
+            1318
+          ],
+          "First3 Rest": [
+            554,
+            20,
+            1847
+          ],
+          "First3 Length": [
+            1563,
+            137,
+            399
+          ],
+          "First3 Other": [
+            666,
+            32,
+            1555
+          ],
+          "First4 Part": [
+            1156,
+            77,
+            1201
+          ],
+          "First4 Rest": [
+            485,
+            9,
+            1976
+          ],
+          "First4 Length": [
+            1766,
+            161,
+            336
+          ],
+          "First4 Other": [
+            574,
+            21,
+            1721
+          ],
+          "First5 Part": [
+            1309,
+            103,
+            1071
+          ],
+          "First5 Rest": [
+            447,
+            4,
+            2065
+          ],
+          "First5 Length": [
+            1875,
+            172,
+            312
+          ],
+          "First5 Other": [
+            513,
+            9,
+            1832
+          ],
+          "First6 Part": [
+            1329,
+            103,
+            1048
+          ],
+          "First6 Rest": [
+            437,
+            4,
+            2067
+          ],
+          "First6 Length": [
+            1886,
+            168,
+            333
+          ],
+          "First6 Other": [
+            509,
+            8,
+            1842
+          ],
+          "First7 Part": [
+            1361,
+            105,
+            1020
+          ],
+          "First7 Rest": [
+            431,
+            3,
+            2092
+          ],
+          "First7 Length": [
+            1908,
+            172,
+            341
+          ],
+          "First7 Other": [
+            492,
+            8,
+            1888
+          ],
+          "First8 Part": [
+            1378,
+            109,
+            1004
+          ],
+          "First8 Rest": [
+            425,
+            3,
+            2097
+          ],
+          "First8 Length": [
+            1915,
+            172,
+            342
+          ],
+          "First8 Other": [
+            491,
+            8,
+            1884
+          ],
+          "High Part": [
+            1428,
+            116,
+            939
+          ],
+          "High Rest": [
+            434,
+            3,
+            2128
+          ],
+          "High Length": [
+            1930,
+            185,
+            327
+          ],
+          "High Other": [
+            489,
+            6,
+            1887
+          ],
+          "Tens Part": [
+            1026,
+            67,
+            1307
+          ],
+          "Tens Rest": [
+            503,
+            9,
+            2011
+          ],
+          "Tens Length": [
+            1647,
+            145,
+            470
+          ],
+          "Tens Other": [
+            626,
+            23,
+            1714
+          ],
+          "Interaction Part": [
+            1453,
+            122,
+            904
+          ],
+          "Interaction Rest": [
+            422,
+            2,
+            2156
+          ],
+          "Interaction Length": [
+            1943,
+            185,
+            325
+          ],
+          "Interaction Other": [
+            475,
+            5,
+            1923
+          ],
+          "Raw Part": [
+            1284,
+            98,
+            996
+          ],
+          "Raw Rest": [
+            451,
+            4,
+            2119
+          ],
+          "Raw Length": [
+            1679,
+            151,
+            439
+          ],
+          "Raw Other": [
+            539,
+            14,
+            1831
+          ],
+          "Shuffle1 Part": [
+            1094,
+            68,
+            1283
+          ],
+          "Shuffle1 Rest": [
+            495,
+            9,
+            1955
+          ],
+          "Shuffle1 Length": [
+            1808,
+            182,
+            424
+          ],
+          "Shuffle1 Other": [
+            603,
+            19,
+            1701
+          ],
+          "Shuffle2 Part": [
+            802,
+            36,
+            1569
+          ],
+          "Shuffle2 Rest": [
+            633,
+            27,
+            1706
+          ],
+          "Shuffle2 Length": [
+            1441,
+            123,
+            660
+          ],
+          "Shuffle2 Other": [
+            874,
+            59,
+            1284
+          ],
+          "Shuffle3 Part": [
+            1019,
+            78,
+            1299
+          ],
+          "Shuffle3 Rest": [
+            521,
+            10,
+            1941
+          ],
+          "Shuffle3 Length": [
+            1695,
+            170,
+            452
+          ],
+          "Shuffle3 Other": [
+            660,
+            24,
+            1590
+          ],
+          "Shuffle4 Part": [
+            950,
+            62,
+            1373
+          ],
+          "Shuffle4 Rest": [
+            546,
+            12,
+            1880
+          ],
+          "Shuffle4 Length": [
+            1628,
+            146,
+            489
+          ],
+          "Shuffle4 Other": [
+            720,
+            25,
+            1513
+          ],
+          "Shuffle5 Part": [
+            946,
+            55,
+            1378
+          ],
+          "Shuffle5 Rest": [
+            535,
+            14,
+            1886
+          ],
+          "Shuffle5 Length": [
+            1664,
+            156,
+            513
+          ],
+          "Shuffle5 Other": [
+            697,
+            29,
+            1545
+          ]
+        }
+      },
+      "Ordinary Eligible": {
+        "n": 2248,
+        "counts": {
+          "Original": [
+            308,
+            0,
+            2248
+          ],
+          "Changed": [
+            1750,
+            191,
+            474
+          ],
+          "First1 Part": [
+            475,
+            15,
+            1769
+          ],
+          "First1 Rest": [
+            1101,
+            85,
+            1024
+          ],
+          "First1 Length": [
+            817,
+            54,
+            531
+          ],
+          "First1 Other": [
+            1170,
+            93,
+            901
+          ],
+          "First2 Part": [
+            655,
+            36,
+            1572
+          ],
+          "First2 Rest": [
+            752,
+            51,
+            1403
+          ],
+          "First2 Length": [
+            1240,
+            114,
+            435
+          ],
+          "First2 Other": [
+            860,
+            59,
+            1202
+          ],
+          "First3 Part": [
+            881,
+            63,
+            1231
+          ],
+          "First3 Rest": [
+            507,
+            19,
+            1715
+          ],
+          "First3 Length": [
+            1417,
+            131,
+            371
+          ],
+          "First3 Other": [
+            616,
+            31,
+            1441
+          ],
+          "First4 Part": [
+            1032,
+            77,
+            1121
+          ],
+          "First4 Rest": [
+            443,
+            9,
+            1835
+          ],
+          "First4 Length": [
+            1606,
+            157,
+            311
+          ],
+          "First4 Other": [
+            527,
+            20,
+            1592
+          ],
+          "First5 Part": [
+            1168,
+            100,
+            994
+          ],
+          "First5 Rest": [
+            406,
+            4,
+            1921
+          ],
+          "First5 Length": [
+            1702,
+            167,
+            295
+          ],
+          "First5 Other": [
+            470,
+            9,
+            1693
+          ],
+          "First6 Part": [
+            1191,
+            101,
+            972
+          ],
+          "First6 Rest": [
+            397,
+            4,
+            1927
+          ],
+          "First6 Length": [
+            1708,
+            163,
+            315
+          ],
+          "First6 Other": [
+            466,
+            8,
+            1707
+          ],
+          "First7 Part": [
+            1221,
+            104,
+            945
+          ],
+          "First7 Rest": [
+            389,
+            3,
+            1949
+          ],
+          "First7 Length": [
+            1728,
+            168,
+            323
+          ],
+          "First7 Other": [
+            449,
+            8,
+            1747
+          ],
+          "First8 Part": [
+            1234,
+            107,
+            933
+          ],
+          "First8 Rest": [
+            383,
+            3,
+            1954
+          ],
+          "First8 Length": [
+            1737,
+            168,
+            323
+          ],
+          "First8 Other": [
+            447,
+            8,
+            1744
+          ],
+          "High Part": [
+            1285,
+            113,
+            876
+          ],
+          "High Rest": [
+            391,
+            3,
+            1973
+          ],
+          "High Length": [
+            1755,
+            176,
+            306
+          ],
+          "High Other": [
+            444,
+            6,
+            1730
+          ],
+          "Tens Part": [
+            911,
+            65,
+            1221
+          ],
+          "Tens Rest": [
+            455,
+            9,
+            1848
+          ],
+          "Tens Length": [
+            1498,
+            139,
+            441
+          ],
+          "Tens Other": [
+            570,
+            21,
+            1571
+          ],
+          "Interaction Part": [
+            1310,
+            118,
+            843
+          ],
+          "Interaction Rest": [
+            379,
+            2,
+            1997
+          ],
+          "Interaction Length": [
+            1772,
+            176,
+            303
+          ],
+          "Interaction Other": [
+            430,
+            5,
+            1763
+          ],
+          "Raw Part": [
+            1145,
+            95,
+            939
+          ],
+          "Raw Rest": [
+            408,
+            4,
+            1965
+          ],
+          "Raw Length": [
+            1522,
+            146,
+            415
+          ],
+          "Raw Other": [
+            489,
+            13,
+            1689
+          ],
+          "Shuffle1 Part": [
+            981,
+            68,
+            1190
+          ],
+          "Shuffle1 Rest": [
+            448,
+            9,
+            1823
+          ],
+          "Shuffle1 Length": [
+            1648,
+            175,
+            392
+          ],
+          "Shuffle1 Other": [
+            549,
+            19,
+            1582
+          ],
+          "Shuffle2 Part": [
+            713,
+            33,
+            1456
+          ],
+          "Shuffle2 Rest": [
+            585,
+            27,
+            1575
+          ],
+          "Shuffle2 Length": [
+            1297,
+            116,
+            615
+          ],
+          "Shuffle2 Other": [
+            811,
+            58,
+            1184
+          ],
+          "Shuffle3 Part": [
+            906,
+            76,
+            1213
+          ],
+          "Shuffle3 Rest": [
+            476,
+            10,
+            1801
+          ],
+          "Shuffle3 Length": [
+            1524,
+            163,
+            426
+          ],
+          "Shuffle3 Other": [
+            606,
+            23,
+            1475
+          ],
+          "Shuffle4 Part": [
+            857,
+            60,
+            1276
+          ],
+          "Shuffle4 Rest": [
+            501,
+            11,
+            1741
+          ],
+          "Shuffle4 Length": [
+            1471,
+            139,
+            463
+          ],
+          "Shuffle4 Other": [
+            658,
+            23,
+            1399
+          ],
+          "Shuffle5 Part": [
+            844,
+            55,
+            1287
+          ],
+          "Shuffle5 Rest": [
+            486,
+            13,
+            1758
+          ],
+          "Shuffle5 Length": [
+            1506,
+            152,
+            483
+          ],
+          "Shuffle5 Other": [
+            633,
+            26,
+            1432
+          ]
+        }
+      },
+      "Ordinary Different": {
+        "n": 1940,
+        "counts": {
+          "Original": [
+            0,
+            0,
+            1940
+          ],
+          "Changed": [
+            1442,
+            188,
+            209
+          ],
+          "First1 Part": [
+            168,
+            15,
+            1466
+          ],
+          "First1 Rest": [
+            793,
+            84,
+            741
+          ],
+          "First1 Length": [
+            573,
+            53,
+            327
+          ],
+          "First1 Other": [
+            864,
+            92,
+            622
+          ],
+          "First2 Part": [
+            347,
+            35,
+            1273
+          ],
+          "First2 Rest": [
+            446,
+            51,
+            1105
+          ],
+          "First2 Length": [
+            967,
+            111,
+            231
+          ],
+          "First2 Other": [
+            554,
+            59,
+            906
+          ],
+          "First3 Part": [
+            573,
+            62,
+            937
+          ],
+          "First3 Rest": [
+            201,
+            19,
+            1413
+          ],
+          "First3 Length": [
+            1139,
+            127,
+            154
+          ],
+          "First3 Other": [
+            312,
+            31,
+            1142
+          ],
+          "First4 Part": [
+            724,
+            76,
+            829
+          ],
+          "First4 Rest": [
+            138,
+            9,
+            1531
+          ],
+          "First4 Length": [
+            1335,
+            152,
+            104
+          ],
+          "First4 Other": [
+            224,
+            20,
+            1290
+          ],
+          "First5 Part": [
+            860,
+            99,
+            705
+          ],
+          "First5 Rest": [
+            101,
+            4,
+            1618
+          ],
+          "First5 Length": [
+            1430,
+            161,
+            88
+          ],
+          "First5 Other": [
+            167,
+            9,
+            1392
+          ],
+          "First6 Part": [
+            883,
+            100,
+            684
+          ],
+          "First6 Rest": [
+            93,
+            4,
+            1624
+          ],
+          "First6 Length": [
+            1434,
+            158,
+            104
+          ],
+          "First6 Other": [
+            163,
+            8,
+            1405
+          ],
+          "First7 Part": [
+            913,
+            103,
+            656
+          ],
+          "First7 Rest": [
+            85,
+            3,
+            1646
+          ],
+          "First7 Length": [
+            1450,
+            164,
+            106
+          ],
+          "First7 Other": [
+            146,
+            8,
+            1445
+          ],
+          "First8 Part": [
+            926,
+            106,
+            645
+          ],
+          "First8 Rest": [
+            79,
+            3,
+            1652
+          ],
+          "First8 Length": [
+            1458,
+            163,
+            105
+          ],
+          "First8 Other": [
+            144,
+            8,
+            1443
+          ],
+          "High Part": [
+            977,
+            112,
+            590
+          ],
+          "High Rest": [
+            87,
+            3,
+            1669
+          ],
+          "High Length": [
+            1472,
+            171,
+            93
+          ],
+          "High Other": [
+            141,
+            6,
+            1428
+          ],
+          "Tens Part": [
+            603,
+            64,
+            927
+          ],
+          "Tens Rest": [
+            148,
+            9,
+            1542
+          ],
+          "Tens Length": [
+            1202,
+            138,
+            205
+          ],
+          "Tens Other": [
+            264,
+            21,
+            1269
+          ],
+          "Interaction Part": [
+            1002,
+            117,
+            559
+          ],
+          "Interaction Rest": [
+            75,
+            2,
+            1693
+          ],
+          "Interaction Length": [
+            1487,
+            172,
+            87
+          ],
+          "Interaction Other": [
+            127,
+            5,
+            1460
+          ],
+          "Raw Part": [
+            837,
+            94,
+            657
+          ],
+          "Raw Rest": [
+            100,
+            4,
+            1657
+          ],
+          "Raw Length": [
+            1235,
+            142,
+            182
+          ],
+          "Raw Other": [
+            181,
+            13,
+            1381
+          ],
+          "Shuffle1 Part": [
+            673,
+            68,
+            895
+          ],
+          "Shuffle1 Rest": [
+            143,
+            9,
+            1523
+          ],
+          "Shuffle1 Length": [
+            1362,
+            171,
+            159
+          ],
+          "Shuffle1 Other": [
+            244,
+            19,
+            1283
+          ],
+          "Shuffle2 Part": [
+            406,
+            33,
+            1161
+          ],
+          "Shuffle2 Rest": [
+            279,
+            26,
+            1275
+          ],
+          "Shuffle2 Length": [
+            1007,
+            113,
+            375
+          ],
+          "Shuffle2 Other": [
+            505,
+            57,
+            885
+          ],
+          "Shuffle3 Part": [
+            598,
+            75,
+            922
+          ],
+          "Shuffle3 Rest": [
+            171,
+            10,
+            1497
+          ],
+          "Shuffle3 Length": [
+            1229,
+            158,
+            199
+          ],
+          "Shuffle3 Other": [
+            301,
+            23,
+            1172
+          ],
+          "Shuffle4 Part": [
+            549,
+            59,
+            985
+          ],
+          "Shuffle4 Rest": [
+            193,
+            11,
+            1435
+          ],
+          "Shuffle4 Length": [
+            1181,
+            138,
+            225
+          ],
+          "Shuffle4 Other": [
+            351,
+            23,
+            1096
+          ],
+          "Shuffle5 Part": [
+            536,
+            54,
+            993
+          ],
+          "Shuffle5 Rest": [
+            180,
+            13,
+            1455
+          ],
+          "Shuffle5 Length": [
+            1208,
+            148,
+            241
+          ],
+          "Shuffle5 Other": [
+            327,
+            26,
+            1132
+          ]
+        }
+      },
+      "Ordinary Same": {
+        "n": 308,
+        "counts": {
+          "Original": [
+            308,
+            0,
+            308
+          ],
+          "Changed": [
+            308,
+            3,
+            265
+          ],
+          "First1 Part": [
+            307,
+            0,
+            303
+          ],
+          "First1 Rest": [
+            308,
+            1,
+            283
+          ],
+          "First1 Length": [
+            244,
+            1,
+            204
+          ],
+          "First1 Other": [
+            306,
+            1,
+            279
+          ],
+          "First2 Part": [
+            308,
+            1,
+            299
+          ],
+          "First2 Rest": [
+            306,
+            0,
+            298
+          ],
+          "First2 Length": [
+            273,
+            3,
+            204
+          ],
+          "First2 Other": [
+            306,
+            0,
+            296
+          ],
+          "First3 Part": [
+            308,
+            1,
+            294
+          ],
+          "First3 Rest": [
+            306,
+            0,
+            302
+          ],
+          "First3 Length": [
+            278,
+            4,
+            217
+          ],
+          "First3 Other": [
+            304,
+            0,
+            299
+          ],
+          "First4 Part": [
+            308,
+            1,
+            292
+          ],
+          "First4 Rest": [
+            305,
+            0,
+            304
+          ],
+          "First4 Length": [
+            271,
+            5,
+            207
+          ],
+          "First4 Other": [
+            303,
+            0,
+            302
+          ],
+          "First5 Part": [
+            308,
+            1,
+            289
+          ],
+          "First5 Rest": [
+            305,
+            0,
+            303
+          ],
+          "First5 Length": [
+            272,
+            6,
+            207
+          ],
+          "First5 Other": [
+            303,
+            0,
+            301
+          ],
+          "First6 Part": [
+            308,
+            1,
+            288
+          ],
+          "First6 Rest": [
+            304,
+            0,
+            303
+          ],
+          "First6 Length": [
+            274,
+            5,
+            211
+          ],
+          "First6 Other": [
+            303,
+            0,
+            302
+          ],
+          "First7 Part": [
+            308,
+            1,
+            289
+          ],
+          "First7 Rest": [
+            304,
+            0,
+            303
+          ],
+          "First7 Length": [
+            278,
+            4,
+            217
+          ],
+          "First7 Other": [
+            303,
+            0,
+            302
+          ],
+          "First8 Part": [
+            308,
+            1,
+            288
+          ],
+          "First8 Rest": [
+            304,
+            0,
+            302
+          ],
+          "First8 Length": [
+            279,
+            5,
+            218
+          ],
+          "First8 Other": [
+            303,
+            0,
+            301
+          ],
+          "High Part": [
+            308,
+            1,
+            286
+          ],
+          "High Rest": [
+            304,
+            0,
+            304
+          ],
+          "High Length": [
+            283,
+            5,
+            213
+          ],
+          "High Other": [
+            303,
+            0,
+            302
+          ],
+          "Tens Part": [
+            308,
+            1,
+            294
+          ],
+          "Tens Rest": [
+            307,
+            0,
+            306
+          ],
+          "Tens Length": [
+            296,
+            1,
+            236
+          ],
+          "Tens Other": [
+            306,
+            0,
+            302
+          ],
+          "Interaction Part": [
+            308,
+            1,
+            284
+          ],
+          "Interaction Rest": [
+            304,
+            0,
+            304
+          ],
+          "Interaction Length": [
+            285,
+            4,
+            216
+          ],
+          "Interaction Other": [
+            303,
+            0,
+            303
+          ],
+          "Raw Part": [
+            308,
+            1,
+            282
+          ],
+          "Raw Rest": [
+            308,
+            0,
+            308
+          ],
+          "Raw Length": [
+            287,
+            4,
+            233
+          ],
+          "Raw Other": [
+            308,
+            0,
+            308
+          ],
+          "Shuffle1 Part": [
+            308,
+            0,
+            295
+          ],
+          "Shuffle1 Rest": [
+            305,
+            0,
+            300
+          ],
+          "Shuffle1 Length": [
+            286,
+            4,
+            233
+          ],
+          "Shuffle1 Other": [
+            305,
+            0,
+            299
+          ],
+          "Shuffle2 Part": [
+            307,
+            0,
+            295
+          ],
+          "Shuffle2 Rest": [
+            306,
+            1,
+            300
+          ],
+          "Shuffle2 Length": [
+            290,
+            3,
+            240
+          ],
+          "Shuffle2 Other": [
+            306,
+            1,
+            299
+          ],
+          "Shuffle3 Part": [
+            308,
+            1,
+            291
+          ],
+          "Shuffle3 Rest": [
+            305,
+            0,
+            304
+          ],
+          "Shuffle3 Length": [
+            295,
+            5,
+            227
+          ],
+          "Shuffle3 Other": [
+            305,
+            0,
+            303
+          ],
+          "Shuffle4 Part": [
+            308,
+            1,
+            291
+          ],
+          "Shuffle4 Rest": [
+            308,
+            0,
+            306
+          ],
+          "Shuffle4 Length": [
+            290,
+            1,
+            238
+          ],
+          "Shuffle4 Other": [
+            307,
+            0,
+            303
+          ],
+          "Shuffle5 Part": [
+            308,
+            1,
+            294
+          ],
+          "Shuffle5 Rest": [
+            306,
+            0,
+            303
+          ],
+          "Shuffle5 Length": [
+            298,
+            4,
+            242
+          ],
+          "Shuffle5 Other": [
+            306,
+            0,
+            300
+          ]
+        }
+      },
+      "Edited All": {
+        "n": 2510,
+        "counts": {
+          "Original": [
+            530,
+            425,
+            361
+          ],
+          "Changed": [
+            2316,
+            2196,
+            0
+          ],
+          "First1 Part": [
+            1063,
+            964,
+            201
+          ],
+          "First1 Rest": [
+            1873,
+            1705,
+            42
+          ],
+          "First1 Length": [
+            1254,
+            1113,
+            22
+          ],
+          "First1 Other": [
+            1930,
+            1772,
+            28
+          ],
+          "First2 Part": [
+            1457,
+            1348,
+            118
+          ],
+          "First2 Rest": [
+            1648,
+            1480,
+            87
+          ],
+          "First2 Length": [
+            1607,
+            1483,
+            18
+          ],
+          "First2 Other": [
+            1797,
+            1653,
+            62
+          ],
+          "First3 Part": [
+            1773,
+            1637,
+            53
+          ],
+          "First3 Rest": [
+            1264,
+            1116,
+            144
+          ],
+          "First3 Length": [
+            1864,
+            1720,
+            6
+          ],
+          "First3 Other": [
+            1432,
+            1288,
+            92
+          ],
+          "First4 Part": [
+            1876,
+            1754,
+            33
+          ],
+          "First4 Rest": [
+            1106,
+            979,
+            197
+          ],
+          "First4 Length": [
+            1995,
+            1875,
+            2
+          ],
+          "First4 Other": [
+            1309,
+            1177,
+            132
+          ],
+          "First5 Part": [
+            1972,
+            1850,
+            19
+          ],
+          "First5 Rest": [
+            986,
+            866,
+            230
+          ],
+          "First5 Length": [
+            2076,
+            1956,
+            1
+          ],
+          "First5 Other": [
+            1201,
+            1073,
+            156
+          ],
+          "First6 Part": [
+            1978,
+            1858,
+            18
+          ],
+          "First6 Rest": [
+            960,
+            843,
+            239
+          ],
+          "First6 Length": [
+            2080,
+            1959,
+            1
+          ],
+          "First6 Other": [
+            1178,
+            1059,
+            161
+          ],
+          "First7 Part": [
+            2015,
+            1896,
+            18
+          ],
+          "First7 Rest": [
+            933,
+            817,
+            244
+          ],
+          "First7 Length": [
+            2104,
+            1989,
+            1
+          ],
+          "First7 Other": [
+            1157,
+            1046,
+            165
+          ],
+          "First8 Part": [
+            2023,
+            1900,
+            18
+          ],
+          "First8 Rest": [
+            936,
+            821,
+            246
+          ],
+          "First8 Length": [
+            2110,
+            1995,
+            1
+          ],
+          "First8 Other": [
+            1135,
+            1026,
+            175
+          ],
+          "High Part": [
+            2045,
+            1917,
+            12
+          ],
+          "High Rest": [
+            885,
+            766,
+            252
+          ],
+          "High Length": [
+            2158,
+            2017,
+            0
+          ],
+          "High Other": [
+            1097,
+            968,
+            192
+          ],
+          "Tens Part": [
+            1893,
+            1768,
+            32
+          ],
+          "Tens Rest": [
+            1201,
+            1068,
+            174
+          ],
+          "Tens Length": [
+            2066,
+            1916,
+            3
+          ],
+          "Tens Other": [
+            1422,
+            1286,
+            110
+          ],
+          "Interaction Part": [
+            2069,
+            1943,
+            9
+          ],
+          "Interaction Rest": [
+            857,
+            740,
+            263
+          ],
+          "Interaction Length": [
+            2166,
+            2020,
+            0
+          ],
+          "Interaction Other": [
+            1053,
+            921,
+            204
+          ],
+          "Raw Part": [
+            2033,
+            1918,
+            18
+          ],
+          "Raw Rest": [
+            942,
+            828,
+            229
+          ],
+          "Raw Length": [
+            2095,
+            1982,
+            2
+          ],
+          "Raw Other": [
+            1221,
+            1092,
+            132
+          ],
+          "Shuffle1 Part": [
+            1886,
+            1737,
+            32
+          ],
+          "Shuffle1 Rest": [
+            1159,
+            1032,
+            190
+          ],
+          "Shuffle1 Length": [
+            2042,
+            1918,
+            1
+          ],
+          "Shuffle1 Other": [
+            1449,
+            1322,
+            114
+          ],
+          "Shuffle2 Part": [
+            1594,
+            1456,
+            103
+          ],
+          "Shuffle2 Rest": [
+            1530,
+            1375,
+            92
+          ],
+          "Shuffle2 Length": [
+            1913,
+            1778,
+            15
+          ],
+          "Shuffle2 Other": [
+            1752,
+            1589,
+            36
+          ],
+          "Shuffle3 Part": [
+            1864,
+            1724,
+            34
+          ],
+          "Shuffle3 Rest": [
+            1223,
+            1084,
+            187
+          ],
+          "Shuffle3 Length": [
+            2008,
+            1865,
+            2
+          ],
+          "Shuffle3 Other": [
+            1450,
+            1306,
+            117
+          ],
+          "Shuffle4 Part": [
+            1780,
+            1637,
+            42
+          ],
+          "Shuffle4 Rest": [
+            1314,
+            1169,
+            156
+          ],
+          "Shuffle4 Length": [
+            1989,
+            1855,
+            3
+          ],
+          "Shuffle4 Other": [
+            1583,
+            1437,
+            90
+          ],
+          "Shuffle5 Part": [
+            1824,
+            1671,
+            51
+          ],
+          "Shuffle5 Rest": [
+            1309,
+            1159,
+            152
+          ],
+          "Shuffle5 Length": [
+            2008,
+            1854,
+            3
+          ],
+          "Shuffle5 Other": [
+            1586,
+            1432,
+            79
+          ]
+        }
+      },
+      "Edited Eligible": {
+        "n": 2248,
+        "counts": {
+          "Original": [
+            474,
+            391,
+            351
+          ],
+          "Changed": [
+            2134,
+            2055,
+            0
+          ],
+          "First1 Part": [
+            969,
+            887,
+            196
+          ],
+          "First1 Rest": [
+            1725,
+            1588,
+            41
+          ],
+          "First1 Length": [
+            1147,
+            1034,
+            22
+          ],
+          "First1 Other": [
+            1780,
+            1652,
+            28
+          ],
+          "First2 Part": [
+            1328,
+            1246,
+            116
+          ],
+          "First2 Rest": [
+            1510,
+            1376,
+            86
+          ],
+          "First2 Length": [
+            1474,
+            1389,
+            18
+          ],
+          "First2 Other": [
+            1645,
+            1530,
+            61
+          ],
+          "First3 Part": [
+            1607,
+            1508,
+            53
+          ],
+          "First3 Rest": [
+            1171,
+            1048,
+            142
+          ],
+          "First3 Length": [
+            1701,
+            1596,
+            6
+          ],
+          "First3 Other": [
+            1322,
+            1203,
+            91
+          ],
+          "First4 Part": [
+            1711,
+            1623,
+            33
+          ],
+          "First4 Rest": [
+            1018,
+            916,
+            193
+          ],
+          "First4 Length": [
+            1820,
+            1734,
+            2
+          ],
+          "First4 Other": [
+            1202,
+            1096,
+            131
+          ],
+          "First5 Part": [
+            1794,
+            1711,
+            19
+          ],
+          "First5 Rest": [
+            905,
+            808,
+            226
+          ],
+          "First5 Length": [
+            1896,
+            1816,
+            1
+          ],
+          "First5 Other": [
+            1104,
+            999,
+            155
+          ],
+          "First6 Part": [
+            1806,
+            1726,
+            18
+          ],
+          "First6 Rest": [
+            877,
+            785,
+            235
+          ],
+          "First6 Length": [
+            1899,
+            1821,
+            1
+          ],
+          "First6 Other": [
+            1083,
+            986,
+            160
+          ],
+          "First7 Part": [
+            1835,
+            1757,
+            18
+          ],
+          "First7 Rest": [
+            852,
+            761,
+            240
+          ],
+          "First7 Length": [
+            1922,
+            1849,
+            1
+          ],
+          "First7 Other": [
+            1064,
+            976,
+            163
+          ],
+          "First8 Part": [
+            1843,
+            1762,
+            18
+          ],
+          "First8 Rest": [
+            855,
+            764,
+            242
+          ],
+          "First8 Length": [
+            1930,
+            1857,
+            1
+          ],
+          "First8 Other": [
+            1046,
+            960,
+            174
+          ],
+          "High Part": [
+            1862,
+            1771,
+            12
+          ],
+          "High Rest": [
+            812,
+            715,
+            247
+          ],
+          "High Length": [
+            1975,
+            1870,
+            0
+          ],
+          "High Other": [
+            1002,
+            899,
+            189
+          ],
+          "Tens Part": [
+            1722,
+            1634,
+            32
+          ],
+          "Tens Rest": [
+            1096,
+            994,
+            171
+          ],
+          "Tens Length": [
+            1882,
+            1771,
+            3
+          ],
+          "Tens Other": [
+            1303,
+            1200,
+            108
+          ],
+          "Interaction Part": [
+            1883,
+            1794,
+            9
+          ],
+          "Interaction Rest": [
+            785,
+            690,
+            257
+          ],
+          "Interaction Length": [
+            1986,
+            1876,
+            0
+          ],
+          "Interaction Other": [
+            960,
+            855,
+            201
+          ],
+          "Raw Part": [
+            1855,
+            1776,
+            18
+          ],
+          "Raw Rest": [
+            870,
+            775,
+            224
+          ],
+          "Raw Length": [
+            1927,
+            1850,
+            2
+          ],
+          "Raw Other": [
+            1128,
+            1020,
+            128
+          ],
+          "Shuffle1 Part": [
+            1728,
+            1622,
+            32
+          ],
+          "Shuffle1 Rest": [
+            1056,
+            952,
+            188
+          ],
+          "Shuffle1 Length": [
+            1882,
+            1796,
+            1
+          ],
+          "Shuffle1 Other": [
+            1332,
+            1228,
+            113
+          ],
+          "Shuffle2 Part": [
+            1439,
+            1344,
+            102
+          ],
+          "Shuffle2 Rest": [
+            1409,
+            1283,
+            91
+          ],
+          "Shuffle2 Length": [
+            1744,
+            1647,
+            15
+          ],
+          "Shuffle2 Other": [
+            1612,
+            1478,
+            36
+          ],
+          "Shuffle3 Part": [
+            1695,
+            1600,
+            34
+          ],
+          "Shuffle3 Rest": [
+            1125,
+            1013,
+            185
+          ],
+          "Shuffle3 Length": [
+            1838,
+            1733,
+            2
+          ],
+          "Shuffle3 Other": [
+            1333,
+            1216,
+            116
+          ],
+          "Shuffle4 Part": [
+            1623,
+            1517,
+            42
+          ],
+          "Shuffle4 Rest": [
+            1205,
+            1090,
+            154
+          ],
+          "Shuffle4 Length": [
+            1816,
+            1722,
+            3
+          ],
+          "Shuffle4 Other": [
+            1451,
+            1334,
+            89
+          ],
+          "Shuffle5 Part": [
+            1663,
+            1558,
+            51
+          ],
+          "Shuffle5 Rest": [
+            1200,
+            1078,
+            150
+          ],
+          "Shuffle5 Length": [
+            1834,
+            1732,
+            3
+          ],
+          "Shuffle5 Other": [
+            1460,
+            1334,
+            78
+          ]
+        }
+      },
+      "Edited Different": {
+        "n": 1940,
+        "counts": {
+          "Original": [
+            166,
+            135,
+            345
+          ],
+          "Changed": [
+            1826,
+            1750,
+            0
+          ],
+          "First1 Part": [
+            663,
+            614,
+            193
+          ],
+          "First1 Rest": [
+            1419,
+            1294,
+            38
+          ],
+          "First1 Length": [
+            918,
+            832,
+            22
+          ],
+          "First1 Other": [
+            1474,
+            1355,
+            27
+          ],
+          "First2 Part": [
+            1022,
+            952,
+            116
+          ],
+          "First2 Rest": [
+            1202,
+            1086,
+            83
+          ],
+          "First2 Length": [
+            1235,
+            1157,
+            18
+          ],
+          "First2 Other": [
+            1337,
+            1237,
+            58
+          ],
+          "First3 Part": [
+            1301,
+            1209,
+            53
+          ],
+          "First3 Rest": [
+            863,
+            761,
+            139
+          ],
+          "First3 Length": [
+            1455,
+            1355,
+            6
+          ],
+          "First3 Other": [
+            1014,
+            914,
+            88
+          ],
+          "First4 Part": [
+            1407,
+            1324,
+            33
+          ],
+          "First4 Rest": [
+            710,
+            632,
+            190
+          ],
+          "First4 Length": [
+            1576,
+            1495,
+            2
+          ],
+          "First4 Other": [
+            894,
+            807,
+            128
+          ],
+          "First5 Part": [
+            1492,
+            1415,
+            19
+          ],
+          "First5 Rest": [
+            597,
+            526,
+            224
+          ],
+          "First5 Length": [
+            1646,
+            1572,
+            1
+          ],
+          "First5 Other": [
+            796,
+            712,
+            153
+          ],
+          "First6 Part": [
+            1504,
+            1428,
+            18
+          ],
+          "First6 Rest": [
+            569,
+            504,
+            233
+          ],
+          "First6 Length": [
+            1647,
+            1575,
+            1
+          ],
+          "First6 Other": [
+            775,
+            698,
+            158
+          ],
+          "First7 Part": [
+            1533,
+            1458,
+            18
+          ],
+          "First7 Rest": [
+            544,
+            479,
+            238
+          ],
+          "First7 Length": [
+            1665,
+            1597,
+            1
+          ],
+          "First7 Other": [
+            756,
+            688,
+            161
+          ],
+          "First8 Part": [
+            1541,
+            1463,
+            18
+          ],
+          "First8 Rest": [
+            547,
+            483,
+            240
+          ],
+          "First8 Length": [
+            1671,
+            1603,
+            1
+          ],
+          "First8 Other": [
+            738,
+            672,
+            172
+          ],
+          "High Part": [
+            1560,
+            1472,
+            12
+          ],
+          "High Rest": [
+            504,
+            438,
+            243
+          ],
+          "High Length": [
+            1705,
+            1606,
+            0
+          ],
+          "High Other": [
+            694,
+            615,
+            185
+          ],
+          "Tens Part": [
+            1417,
+            1334,
+            32
+          ],
+          "Tens Rest": [
+            788,
+            709,
+            168
+          ],
+          "Tens Length": [
+            1607,
+            1500,
+            3
+          ],
+          "Tens Other": [
+            995,
+            909,
+            105
+          ],
+          "Interaction Part": [
+            1581,
+            1494,
+            9
+          ],
+          "Interaction Rest": [
+            477,
+            417,
+            253
+          ],
+          "Interaction Length": [
+            1719,
+            1615,
+            0
+          ],
+          "Interaction Other": [
+            652,
+            571,
+            197
+          ],
+          "Raw Part": [
+            1548,
+            1471,
+            18
+          ],
+          "Raw Rest": [
+            562,
+            499,
+            221
+          ],
+          "Raw Length": [
+            1651,
+            1577,
+            2
+          ],
+          "Raw Other": [
+            821,
+            739,
+            125
+          ],
+          "Shuffle1 Part": [
+            1423,
+            1325,
+            31
+          ],
+          "Shuffle1 Rest": [
+            748,
+            666,
+            186
+          ],
+          "Shuffle1 Length": [
+            1616,
+            1535,
+            1
+          ],
+          "Shuffle1 Other": [
+            1024,
+            936,
+            111
+          ],
+          "Shuffle2 Part": [
+            1133,
+            1046,
+            101
+          ],
+          "Shuffle2 Rest": [
+            1101,
+            993,
+            89
+          ],
+          "Shuffle2 Length": [
+            1468,
+            1373,
+            15
+          ],
+          "Shuffle2 Other": [
+            1304,
+            1183,
+            35
+          ],
+          "Shuffle3 Part": [
+            1391,
+            1303,
+            33
+          ],
+          "Shuffle3 Rest": [
+            817,
+            730,
+            182
+          ],
+          "Shuffle3 Length": [
+            1564,
+            1463,
+            2
+          ],
+          "Shuffle3 Other": [
+            1026,
+            928,
+            114
+          ],
+          "Shuffle4 Part": [
+            1316,
+            1218,
+            42
+          ],
+          "Shuffle4 Rest": [
+            897,
+            804,
+            151
+          ],
+          "Shuffle4 Length": [
+            1547,
+            1458,
+            3
+          ],
+          "Shuffle4 Other": [
+            1144,
+            1046,
+            86
+          ],
+          "Shuffle5 Part": [
+            1358,
+            1262,
+            51
+          ],
+          "Shuffle5 Rest": [
+            892,
+            791,
+            148
+          ],
+          "Shuffle5 Length": [
+            1553,
+            1456,
+            3
+          ],
+          "Shuffle5 Other": [
+            1152,
+            1040,
+            76
+          ]
+        }
+      },
+      "Edited Same": {
+        "n": 308,
+        "counts": {
+          "Original": [
+            308,
+            256,
+            6
+          ],
+          "Changed": [
+            308,
+            305,
+            0
+          ],
+          "First1 Part": [
+            306,
+            273,
+            3
+          ],
+          "First1 Rest": [
+            306,
+            294,
+            3
+          ],
+          "First1 Length": [
+            229,
+            202,
+            0
+          ],
+          "First1 Other": [
+            306,
+            297,
+            1
+          ],
+          "First2 Part": [
+            306,
+            294,
+            0
+          ],
+          "First2 Rest": [
+            308,
+            290,
+            3
+          ],
+          "First2 Length": [
+            239,
+            232,
+            0
+          ],
+          "First2 Other": [
+            308,
+            293,
+            3
+          ],
+          "First3 Part": [
+            306,
+            299,
+            0
+          ],
+          "First3 Rest": [
+            308,
+            287,
+            3
+          ],
+          "First3 Length": [
+            246,
+            241,
+            0
+          ],
+          "First3 Other": [
+            308,
+            289,
+            3
+          ],
+          "First4 Part": [
+            304,
+            299,
+            0
+          ],
+          "First4 Rest": [
+            308,
+            284,
+            3
+          ],
+          "First4 Length": [
+            244,
+            239,
+            0
+          ],
+          "First4 Other": [
+            308,
+            289,
+            3
+          ],
+          "First5 Part": [
+            302,
+            296,
+            0
+          ],
+          "First5 Rest": [
+            308,
+            282,
+            2
+          ],
+          "First5 Length": [
+            250,
+            244,
+            0
+          ],
+          "First5 Other": [
+            308,
+            287,
+            2
+          ],
+          "First6 Part": [
+            302,
+            298,
+            0
+          ],
+          "First6 Rest": [
+            308,
+            281,
+            2
+          ],
+          "First6 Length": [
+            252,
+            246,
+            0
+          ],
+          "First6 Other": [
+            308,
+            288,
+            2
+          ],
+          "First7 Part": [
+            302,
+            299,
+            0
+          ],
+          "First7 Rest": [
+            308,
+            282,
+            2
+          ],
+          "First7 Length": [
+            257,
+            252,
+            0
+          ],
+          "First7 Other": [
+            308,
+            288,
+            2
+          ],
+          "First8 Part": [
+            302,
+            299,
+            0
+          ],
+          "First8 Rest": [
+            308,
+            281,
+            2
+          ],
+          "First8 Length": [
+            259,
+            254,
+            0
+          ],
+          "First8 Other": [
+            308,
+            288,
+            2
+          ],
+          "High Part": [
+            302,
+            299,
+            0
+          ],
+          "High Rest": [
+            308,
+            277,
+            4
+          ],
+          "High Length": [
+            270,
+            264,
+            0
+          ],
+          "High Other": [
+            308,
+            284,
+            4
+          ],
+          "Tens Part": [
+            305,
+            300,
+            0
+          ],
+          "Tens Rest": [
+            308,
+            285,
+            3
+          ],
+          "Tens Length": [
+            275,
+            271,
+            0
+          ],
+          "Tens Other": [
+            308,
+            291,
+            3
+          ],
+          "Interaction Part": [
+            302,
+            300,
+            0
+          ],
+          "Interaction Rest": [
+            308,
+            273,
+            4
+          ],
+          "Interaction Length": [
+            267,
+            261,
+            0
+          ],
+          "Interaction Other": [
+            308,
+            284,
+            4
+          ],
+          "Raw Part": [
+            307,
+            305,
+            0
+          ],
+          "Raw Rest": [
+            308,
+            276,
+            3
+          ],
+          "Raw Length": [
+            276,
+            273,
+            0
+          ],
+          "Raw Other": [
+            307,
+            281,
+            3
+          ],
+          "Shuffle1 Part": [
+            305,
+            297,
+            1
+          ],
+          "Shuffle1 Rest": [
+            308,
+            286,
+            2
+          ],
+          "Shuffle1 Length": [
+            266,
+            261,
+            0
+          ],
+          "Shuffle1 Other": [
+            308,
+            292,
+            2
+          ],
+          "Shuffle2 Part": [
+            306,
+            298,
+            1
+          ],
+          "Shuffle2 Rest": [
+            308,
+            290,
+            2
+          ],
+          "Shuffle2 Length": [
+            276,
+            274,
+            0
+          ],
+          "Shuffle2 Other": [
+            308,
+            295,
+            1
+          ],
+          "Shuffle3 Part": [
+            304,
+            297,
+            1
+          ],
+          "Shuffle3 Rest": [
+            308,
+            283,
+            3
+          ],
+          "Shuffle3 Length": [
+            274,
+            270,
+            0
+          ],
+          "Shuffle3 Other": [
+            307,
+            288,
+            2
+          ],
+          "Shuffle4 Part": [
+            307,
+            299,
+            0
+          ],
+          "Shuffle4 Rest": [
+            308,
+            286,
+            3
+          ],
+          "Shuffle4 Length": [
+            269,
+            264,
+            0
+          ],
+          "Shuffle4 Other": [
+            307,
+            288,
+            3
+          ],
+          "Shuffle5 Part": [
+            305,
+            296,
+            0
+          ],
+          "Shuffle5 Rest": [
+            308,
+            287,
+            2
+          ],
+          "Shuffle5 Length": [
+            281,
+            276,
+            0
+          ],
+          "Shuffle5 Other": [
+            308,
+            294,
+            2
+          ]
+        }
+      }
+    },
+    "paired": {
+      "Ordinary First First8 Part vs First8 Rest": [
+        857,
+        10,
+        43.65979381443299,
+        39.5337141710276,
+        47.58492861476739
+      ],
+      "Ordinary First First8 Part vs Original": [
+        926,
+        0,
+        47.7319587628866,
+        44.032884105746234,
+        51.23793468494515
+      ],
+      "Ordinary First Changed vs First8 Part": [
+        574,
+        58,
+        26.5979381443299,
+        22.39656371049362,
+        31.204648065375412
+      ],
+      "Ordinary First First8 Length vs First8 Other": [
+        1343,
+        29,
+        67.7319587628866,
+        64.44423199490122,
+        70.86752118880338
+      ],
+      "Ordinary First First8 Length vs Changed": [
+        193,
+        177,
+        0.8247422680412372,
+        -2.3542413341802506,
+        4.117041212427681
+      ],
+      "Ordinary First First8 Part vs High Part": [
+        95,
+        146,
+        -2.6288659793814433,
+        -4.745267444419987,
+        -0.563495780113313
+      ],
+      "Ordinary First First8 Part vs Tens Part": [
+        356,
+        33,
+        16.649484536082472,
+        14.845340144143771,
+        18.516739005318048
+      ],
+      "Ordinary First First8 Part vs Interaction Part": [
+        82,
+        158,
+        -3.917525773195876,
+        -6.002253847018122,
+        -1.9083969465648856
+      ],
+      "Ordinary First First8 Part vs Raw Part": [
+        198,
+        109,
+        4.587628865979381,
+        2.909242543171114,
+        6.24315443592552
+      ],
+      "Ordinary Exact First8 Part vs First8 Rest": [
+        106,
+        2,
+        4.6263345195729535,
+        2.607038704593253,
+        6.924559842456795
+      ],
+      "Ordinary Exact First8 Part vs Original": [
+        107,
+        0,
+        4.759786476868327,
+        2.6886266774846357,
+        7.119310465018448
+      ],
+      "Ordinary Exact Changed vs First8 Part": [
+        98,
+        14,
+        3.7366548042704624,
+        2.194897424893352,
+        5.56034965981135
+      ],
+      "Ordinary Exact First8 Length vs First8 Other": [
+        164,
+        4,
+        7.11743772241993,
+        4.1284297288556795,
+        10.524214405793352
+      ],
+      "Ordinary Exact First8 Length vs Changed": [
+        38,
+        61,
+        -1.0231316725978647,
+        -2.035628589899794,
+        -0.09122845655543356
+      ],
+      "Ordinary Exact First8 Part vs High Part": [
+        19,
+        25,
+        -0.26690391459074736,
+        -0.851079819212894,
+        0.28737999204680986
+      ],
+      "Ordinary Exact First8 Part vs Tens Part": [
+        47,
+        5,
+        1.8683274021352312,
+        0.9403033912089311,
+        2.9312152273412444
+      ],
+      "Ordinary Exact First8 Part vs Interaction Part": [
+        17,
+        28,
+        -0.4893238434163701,
+        -1.0808993515158447,
+        0.04775777683333102
+      ],
+      "Ordinary Exact First8 Part vs Raw Part": [
+        29,
+        17,
+        0.5338078291814947,
+        0.13203935021739938,
+        0.9803921568627451
+      ],
+      "Edited First First8 Part vs First8 Rest": [
+        1030,
+        36,
+        51.23711340206185,
+        45.38977293044877,
+        56.77396344336355
+      ],
+      "Edited First First8 Part vs Original": [
+        1378,
+        3,
+        70.87628865979381,
+        65.78927208214613,
+        75.57758959468164
+      ],
+      "Edited First Changed vs First8 Part": [
+        296,
+        11,
+        14.690721649484537,
+        11.727696566742344,
+        17.70624203939232
+      ],
+      "Edited First First8 Length vs First8 Other": [
+        1010,
+        77,
+        48.09278350515464,
+        42.08848637850558,
+        53.79490509490509
+      ],
+      "Edited First First8 Length vs Changed": [
+        20,
+        175,
+        -7.989690721649484,
+        -10.177057389645489,
+        -5.836998716641788
+      ],
+      "Edited First First8 Part vs High Part": [
+        60,
+        79,
+        -0.979381443298969,
+        -2.159835748440441,
+        0.1932648835931884
+      ],
+      "Edited First First8 Part vs Tens Part": [
+        171,
+        47,
+        6.391752577319587,
+        4.6786168348077615,
+        8.090456326942155
+      ],
+      "Edited First First8 Part vs Interaction Part": [
+        52,
+        92,
+        -2.0618556701030926,
+        -3.208569989260527,
+        -0.9297280787042963
+      ],
+      "Edited First First8 Part vs Raw Part": [
+        77,
+        84,
+        -0.36082474226804123,
+        -1.8558286784058644,
+        1.0375750636281533
+      ],
+      "Edited Exact First8 Part vs First8 Rest": [
+        1045,
+        47,
+        44.395017793594306,
+        38.71525333582086,
+        49.87180034129693
+      ],
+      "Edited Exact First8 Part vs Original": [
+        1381,
+        10,
+        60.987544483985765,
+        56.30879782009085,
+        65.3145974091551
+      ],
+      "Edited Exact Changed vs First8 Part": [
+        318,
+        25,
+        13.033807829181496,
+        10.443006202023284,
+        15.704373853953186
+      ],
+      "Edited Exact First8 Length vs First8 Other": [
+        1034,
+        137,
+        39.90213523131673,
+        33.648180460676684,
+        45.76602871220024
+      ],
+      "Edited Exact First8 Length vs Changed": [
+        41,
+        239,
+        -8.807829181494661,
+        -10.792760520062195,
+        -6.936923918137791
+      ],
+      "Edited Exact First8 Part vs High Part": [
+        74,
+        83,
+        -0.400355871886121,
+        -1.3940520446096654,
+        0.5772774817446219
+      ],
+      "Edited Exact First8 Part vs Tens Part": [
+        186,
+        58,
+        5.6939501779359425,
+        4.190861489824145,
+        7.142857142857142
+      ],
+      "Edited Exact First8 Part vs Interaction Part": [
+        65,
+        97,
+        -1.4234875444839856,
+        -2.3336816176544817,
+        -0.5362650235611802
+      ],
+      "Edited Exact First8 Part vs Raw Part": [
+        82,
+        96,
+        -0.6227758007117438,
+        -1.934028700504916,
+        0.6820264832450266
+      ]
+    },
+    "fraction": {
+      "First1": {
+        "All": [
+          0.16554251910133916,
+          0.09999405628737573
+        ],
+        "Eligible": [
+          0.16382734141806063,
+          0.09798213962550407
+        ],
+        "Different": [
+          0.17767297805047413,
+          0.11588256060144884
+        ],
+        "Same": [
+          0.07661781198013123,
+          0.04090328665105422
+        ]
+      },
+      "First2": {
+        "All": [
+          0.259164426020853,
+          0.22697710931483803
+        ],
+        "Eligible": [
+          0.257602458715335,
+          0.22054472728348948
+        ],
+        "Different": [
+          0.27690296865023717,
+          0.2519240208720433
+        ],
+        "Same": [
+          0.13603431172276909,
+          0.11966306901752889
+        ]
+      },
+      "First3": {
+        "All": [
+          0.3531294844907183,
+          0.35217656871017033
+        ],
+        "Eligible": [
+          0.3468808378297449,
+          0.3453837424707499
+        ],
+        "Different": [
+          0.374505593031722,
+          0.3748953343308069
+        ],
+        "Same": [
+          0.17288075636274663,
+          0.14764887212558792
+        ]
+      },
+      "First4": {
+        "All": [
+          0.3959084217104995,
+          0.4029772813290845
+        ],
+        "Eligible": [
+          0.3909631139593634,
+          0.39669342760326565
+        ],
+        "Different": [
+          0.42122678802724955,
+          0.41653812669945
+        ],
+        "Same": [
+          0.20034127080449562,
+          0.17881127138804312
+        ]
+      },
+      "First5": {
+        "All": [
+          0.4306431921967677,
+          0.43949209385127763
+        ],
+        "Eligible": [
+          0.42683523446692767,
+          0.43753293717286723
+        ],
+        "Different": [
+          0.45973665737980307,
+          0.4520615473497436
+        ],
+        "Same": [
+          0.2195989992364788,
+          0.19537018838034703
+        ]
+      },
+      "First6": {
+        "All": [
+          0.444893715635059,
+          0.45705471479475485
+        ],
+        "Eligible": [
+          0.4413071857386311,
+          0.4550624150834369
+        ],
+        "Different": [
+          0.47463771508829594,
+          0.470226931344473
+        ],
+        "Same": [
+          0.2313681372374957,
+          0.21796862357164865
+        ]
+      },
+      "First7": {
+        "All": [
+          0.4596713193474618,
+          0.46708254261343657
+        ],
+        "Eligible": [
+          0.4566042757388502,
+          0.46430146308043185
+        ],
+        "Different": [
+          0.49081938919245677,
+          0.4830731841703292
+        ],
+        "Same": [
+          0.241093496193407,
+          0.2275119762669507
+        ]
+      },
+      "First8": {
+        "All": [
+          0.4645469757759518,
+          0.4705903582810125
+        ],
+        "Eligible": [
+          0.4615225596427201,
+          0.4683788562655016
+        ],
+        "Different": [
+          0.495488065824146,
+          0.48856356462925155
+        ],
+        "Same": [
+          0.2475839817467259,
+          0.23622347783127334
+        ]
+      },
+      "High": {
+        "All": [
+          0.48430483469780505,
+          0.49752143924055603
+        ],
+        "Eligible": [
+          0.4811358714785839,
+          0.49603098419381675
+        ],
+        "Different": [
+          0.5157618213147788,
+          0.5162145410725034
+        ],
+        "Same": [
+          0.26303735627657715,
+          0.2430389447395698
+        ]
+      },
+      "Tens": {
+        "All": [
+          0.4011792467481291,
+          0.4120050621856879
+        ],
+        "Eligible": [
+          0.39761672329111974,
+          0.40869914245160865
+        ],
+        "Different": [
+          0.42476720948041496,
+          0.4266972352734165
+        ],
+        "Same": [
+          0.22660392067023435,
+          0.20473812977543498
+        ]
+      },
+      "Interaction": {
+        "All": [
+          0.489953369313371,
+          0.507244330816335
+        ],
+        "Eligible": [
+          0.48660694038226154,
+          0.5060955258882824
+        ],
+        "Different": [
+          0.5215342521373657,
+          0.5236098847527821
+        ],
+        "Same": [
+          0.26661023647024207,
+          0.24700411647635567
+        ]
+      },
+      "Raw": {
+        "All": [
+          0.5366653184391431,
+          0.562679832855908
+        ],
+        "Eligible": [
+          0.5307044043495063,
+          0.5522067527126043
+        ],
+        "Different": [
+          0.5664684027615796,
+          0.5845576809892964
+        ],
+        "Same": [
+          0.3054376611046286,
+          0.2699396586950539
+        ]
+      },
+      "Shuffle1": {
+        "All": [
+          0.3933739398635184,
+          0.38421226384842133
+        ],
+        "Eligible": [
+          0.39018208692444495,
+          0.3813769574784469
+        ],
+        "Different": [
+          0.4190145779649166,
+          0.4073374427730724
+        ],
+        "Same": [
+          0.20857483816303218,
+          0.18076589310743224
+        ]
+      },
+      "Shuffle2": {
+        "All": [
+          0.34937077103450437,
+          0.34079263425209294
+        ],
+        "Eligible": [
+          0.3451403654667693,
+          0.33159153006686404
+        ],
+        "Different": [
+          0.36731987626284923,
+          0.35579749739771205
+        ],
+        "Same": [
+          0.20543825201094104,
+          0.17610727803550402
+        ]
+      },
+      "Shuffle3": {
+        "All": [
+          0.40069433950489963,
+          0.40777242173228634
+        ],
+        "Eligible": [
+          0.39706035063760153,
+          0.4032828361349589
+        ],
+        "Different": [
+          0.4249706893512156,
+          0.42414387834620076
+        ],
+        "Same": [
+          0.22126146393496693,
+          0.19907400752024818
+        ]
+      },
+      "Shuffle4": {
+        "All": [
+          0.3990050453272675,
+          0.39085456080326286
+        ],
+        "Eligible": [
+          0.3957312159030611,
+          0.38440947593152175
+        ],
+        "Different": [
+          0.42239923896693715,
+          0.4054033727972629
+        ],
+        "Same": [
+          0.22775730439682867,
+          0.20208776129188666
+        ]
+      },
+      "Shuffle5": {
+        "All": [
+          0.39129960676793474,
+          0.39265402888139866
+        ],
+        "Eligible": [
+          0.3880722169794104,
+          0.38860816054896363
+        ],
+        "Different": [
+          0.41539124576403264,
+          0.40553185272999104
+        ],
+        "Same": [
+          0.21599781489445216,
+          0.18151403306505487
+        ]
+      }
+    },
+    "relabel": {
+      "1.0 Every": [
+        1035,
+        147.85714285714286,
+        48.4318872616745,
+        46.03094134338827,
+        50.93796380507074
+      ],
+      "1.0 Possible": [
+        769,
+        109.85714285714286,
+        58.32340910267696,
+        56.13336746349391,
+        60.36932256774206
+      ],
+      "1.0 Impossible": [
+        266,
+        38.0,
+        28.612926652142338,
+        25.901817924933486,
+        31.25644975311165
+      ],
+      "0.5 Every": [
+        511,
+        73.0,
+        8.921663442940039,
+        7.9326923076923075,
+        9.96149837887911
+      ],
+      "0.5 Possible": [
+        478,
+        68.28571428571429,
+        11.660539532957076,
+        10.262791625220649,
+        13.121653651684257
+      ],
+      "0.5 Impossible": [
+        33,
+        4.714285714285714,
+        3.4339661790642184,
+        2.4971791413241484,
+        4.322062430765902
+      ],
+      "2.0 Every": [
+        1134,
+        162.0,
+        67.91586073500967,
+        66.00011869097054,
+        69.85379358283036
+      ],
+      "2.0 Possible": [
+        661,
+        94.42857142857143,
+        75.44659037953711,
+        73.42287033378781,
+        77.46530076781369
+      ],
+      "2.0 Impossible": [
+        473,
+        67.57142857142857,
+        52.82705674862538,
+        49.74274499704119,
+        56.12725138372715
+      ],
+      "-1.0 Every": [
+        76,
+        10.857142857142858,
+        -0.2625034539928157,
+        -0.3866748356769717,
+        -0.15705807812713402
+      ],
+      "-1.0 Possible": [
+        53,
+        7.571428571428571,
+        -0.274426552063377,
+        -0.44034966214716353,
+        -0.1301508576181901
+      ],
+      "-1.0 Impossible": [
+        23,
+        3.2857142857142856,
+        -0.23861396410416016,
+        -0.3791805365598711,
+        -0.10847107322015004
+      ]
+    }
+  },
+  "overlap": {
+    "First8": [
+      1.000000000000001,
+      0.6889187796682729,
+      0.5407410236349776,
+      0.6971519762222491,
+      0.5470375681011516
+    ],
+    "High": [
+      0.6889187796682729,
+      0.9999999999999992,
+      0.6249765709438128,
+      0.9932166887860182,
+      0.576341002505794
+    ],
+    "Tens": [
+      0.5407410236349776,
+      0.624976570943813,
+      1.0000000000000013,
+      0.6349792201511865,
+      0.4640794826832025
+    ],
+    "Interaction": [
+      0.6971519762222491,
+      0.9932166887860182,
+      0.6349792201511865,
+      0.9999999999999979,
+      0.5820525728667028
+    ],
+    "Raw": [
+      0.5470375681011516,
+      0.576341002505794,
+      0.4640794826832025,
+      0.5820525728667028,
+      1.0000000000000007
+    ],
+    "Shuffle1": [
+      0.5727783374528078,
+      0.642180378174057,
+      0.4839841043188276,
+      0.6428365792378247,
+      0.4726936512043336
+    ],
+    "Shuffle2": [
+      0.527035745317555,
+      0.5489455602378447,
+      0.42602737055657514,
+      0.5546952743323137,
+      0.40622271769725876
+    ],
+    "Shuffle3": [
+      0.5475353234271169,
+      0.5794008711232372,
+      0.4743460635720647,
+      0.5841523975479924,
+      0.44990024506841103
+    ],
+    "Shuffle4": [
+      0.5294334327170234,
+      0.5238889082075614,
+      0.445958693285788,
+      0.5215622629836749,
+      0.4751585540939335
+    ],
+    "Shuffle5": [
+      0.4877862842665811,
+      0.5568179035285548,
+      0.46450729260312135,
+      0.5601417759882609,
+      0.3893202426731582
+    ]
+  }
+}

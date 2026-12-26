@@ -1,0 +1,898 @@
+{
+  "q35m": {
+    "matched": {
+      "local19": {
+        "different": 0,
+        "free_only": 0,
+        "prior_only": 0
+      },
+      "raw19": {
+        "different": 0,
+        "free_only": 0,
+        "prior_only": 0
+      },
+      "adjusted19": {
+        "different": 1,
+        "free_only": 1,
+        "prior_only": 0
+      },
+      "local": {
+        "different": 0,
+        "free_only": 0,
+        "prior_only": 0
+      },
+      "raw": {
+        "different": 0,
+        "free_only": 0,
+        "prior_only": 0
+      },
+      "adjusted": {
+        "different": 0,
+        "free_only": 0,
+        "prior_only": 0
+      }
+    },
+    "adjustments": [
+      [
+        0.6806306790292191,
+        0.65240738496978,
+        0.6627126761243055,
+        0.5977538376583508
+      ],
+      [
+        0.5546108110260728,
+        0.5124864999212198,
+        0.5784678934209099,
+        0.5943569614430404
+      ]
+    ],
+    "panels": {
+      "all": {
+        "n": 200,
+        "left": 50,
+        "counts": {
+          "base": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "sham": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "local19": {
+            "first": 188,
+            "exact": 181,
+            "kept": 12
+          },
+          "raw19": {
+            "first": 199,
+            "exact": 199,
+            "kept": 1
+          },
+          "adjusted19": {
+            "first": 192,
+            "exact": 186,
+            "kept": 8
+          },
+          "local": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "raw": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "adjusted": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "unpaired": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "selfword": {
+            "first": 199,
+            "exact": 199,
+            "kept": 1
+          },
+          "offset": {
+            "first": 79,
+            "exact": 0,
+            "kept": 22
+          },
+          "direct_ascii": {
+            "first": 199,
+            "exact": 199,
+            "kept": 0
+          },
+          "scaled_ascii": {
+            "first": 194,
+            "exact": 184,
+            "kept": 4
+          },
+          "direct_full": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "scaled_full": {
+            "first": 200,
+            "exact": 199,
+            "kept": 0
+          },
+          "direct_han": {
+            "first": 193,
+            "exact": 190,
+            "kept": 0
+          },
+          "scaled_han": {
+            "first": 196,
+            "exact": 193,
+            "kept": 0
+          },
+          "direct_formal": {
+            "first": 142,
+            "exact": 110,
+            "kept": 15
+          },
+          "scaled_formal": {
+            "first": 148,
+            "exact": 117,
+            "kept": 21
+          },
+          "direct_word": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "scaled_word": {
+            "first": 198,
+            "exact": 197,
+            "kept": 2
+          },
+          "direct_letter": {
+            "first": 32,
+            "exact": 22,
+            "kept": 92
+          },
+          "scaled_letter": {
+            "first": 20,
+            "exact": 14,
+            "kept": 99
+          }
+        },
+        "comparisons": {
+          "scaled_word-offset": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "scaled_word-direct_word": {
+            "gain": 0,
+            "loss": 3,
+            "points": -1.5,
+            "low": -3.5,
+            "high": 0.0
+          },
+          "scaled_word-scaled_letter": {
+            "gain": 183,
+            "loss": 0,
+            "points": 91.5,
+            "low": 87.0,
+            "high": 95.5
+          },
+          "scaled_word-selfword": {
+            "gain": 0,
+            "loss": 2,
+            "points": -1.0,
+            "low": -2.5,
+            "high": 0.0
+          },
+          "unpaired-raw": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "unpaired-adjusted": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      },
+      "clean": {
+        "n": 200,
+        "left": 50,
+        "counts": {
+          "base": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "sham": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "local19": {
+            "first": 188,
+            "exact": 181,
+            "kept": 12
+          },
+          "raw19": {
+            "first": 199,
+            "exact": 199,
+            "kept": 1
+          },
+          "adjusted19": {
+            "first": 192,
+            "exact": 186,
+            "kept": 8
+          },
+          "local": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "raw": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "adjusted": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "unpaired": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "selfword": {
+            "first": 199,
+            "exact": 199,
+            "kept": 1
+          },
+          "offset": {
+            "first": 79,
+            "exact": 0,
+            "kept": 22
+          },
+          "direct_ascii": {
+            "first": 199,
+            "exact": 199,
+            "kept": 0
+          },
+          "scaled_ascii": {
+            "first": 194,
+            "exact": 184,
+            "kept": 4
+          },
+          "direct_full": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "scaled_full": {
+            "first": 200,
+            "exact": 199,
+            "kept": 0
+          },
+          "direct_han": {
+            "first": 193,
+            "exact": 190,
+            "kept": 0
+          },
+          "scaled_han": {
+            "first": 196,
+            "exact": 193,
+            "kept": 0
+          },
+          "direct_formal": {
+            "first": 142,
+            "exact": 110,
+            "kept": 15
+          },
+          "scaled_formal": {
+            "first": 148,
+            "exact": 117,
+            "kept": 21
+          },
+          "direct_word": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "scaled_word": {
+            "first": 198,
+            "exact": 197,
+            "kept": 2
+          },
+          "direct_letter": {
+            "first": 32,
+            "exact": 22,
+            "kept": 92
+          },
+          "scaled_letter": {
+            "first": 20,
+            "exact": 14,
+            "kept": 99
+          }
+        },
+        "comparisons": {
+          "scaled_word-offset": {
+            "gain": 197,
+            "loss": 0,
+            "points": 98.5,
+            "low": 96.5,
+            "high": 100.0
+          },
+          "scaled_word-direct_word": {
+            "gain": 0,
+            "loss": 3,
+            "points": -1.5,
+            "low": -3.5,
+            "high": 0.0
+          },
+          "scaled_word-scaled_letter": {
+            "gain": 183,
+            "loss": 0,
+            "points": 91.5,
+            "low": 87.0,
+            "high": 95.5
+          },
+          "scaled_word-selfword": {
+            "gain": 0,
+            "loss": 2,
+            "points": -1.0,
+            "low": -2.5,
+            "high": 0.0
+          },
+          "unpaired-raw": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "unpaired-adjusted": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      }
+    },
+    "targets": {
+      "1": 0,
+      "2": 20,
+      "3": 19,
+      "4": 26,
+      "5": 22,
+      "6": 33,
+      "7": 26,
+      "8": 27,
+      "9": 27
+    },
+    "shift": {
+      "All": {
+        "n": 200,
+        "left": 50,
+        "facts": 177,
+        "correct": 190,
+        "intended": 0,
+        "direct": 200,
+        "scaled": 197
+      },
+      "Same": {
+        "n": 21,
+        "left": 18,
+        "facts": 21,
+        "correct": 21,
+        "intended": 0,
+        "direct": 21,
+        "scaled": 21
+      },
+      "Changed": {
+        "n": 179,
+        "left": 50,
+        "facts": 158,
+        "correct": 169,
+        "intended": 0,
+        "direct": 179,
+        "scaled": 176
+      },
+      "Two digits": {
+        "n": 27,
+        "left": 24,
+        "facts": 24,
+        "correct": 19,
+        "intended": 0,
+        "direct": 27,
+        "scaled": 27
+      },
+      "Three changed": {
+        "n": 152,
+        "left": 50,
+        "facts": 134,
+        "correct": 150,
+        "intended": 0,
+        "direct": 152,
+        "scaled": 149
+      }
+    }
+  },
+  "q35b": {
+    "matched": {
+      "local19": {
+        "different": 2,
+        "free_only": 1,
+        "prior_only": 1
+      },
+      "raw19": {
+        "different": 2,
+        "free_only": 0,
+        "prior_only": 2
+      },
+      "adjusted19": {
+        "different": 2,
+        "free_only": 2,
+        "prior_only": 0
+      },
+      "local": {
+        "different": 0,
+        "free_only": 0,
+        "prior_only": 0
+      },
+      "raw": {
+        "different": 1,
+        "free_only": 1,
+        "prior_only": 0
+      },
+      "adjusted": {
+        "different": 0,
+        "free_only": 0,
+        "prior_only": 0
+      }
+    },
+    "adjustments": [
+      [
+        1.4755359261712502,
+        1.5448136694550305,
+        1.52847364972809,
+        1.6937182195739136
+      ],
+      [
+        1.8552604739890792,
+        2.0390600319847434,
+        1.7519697446644809,
+        1.7397215750386223
+      ]
+    ],
+    "panels": {
+      "all": {
+        "n": 200,
+        "left": 50,
+        "counts": {
+          "base": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "sham": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "local19": {
+            "first": 196,
+            "exact": 195,
+            "kept": 4
+          },
+          "raw19": {
+            "first": 117,
+            "exact": 103,
+            "kept": 83
+          },
+          "adjusted19": {
+            "first": 186,
+            "exact": 182,
+            "kept": 13
+          },
+          "local": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "raw": {
+            "first": 194,
+            "exact": 194,
+            "kept": 5
+          },
+          "adjusted": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "unpaired": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "selfword": {
+            "first": 197,
+            "exact": 197,
+            "kept": 2
+          },
+          "offset": {
+            "first": 64,
+            "exact": 0,
+            "kept": 42
+          },
+          "direct_ascii": {
+            "first": 111,
+            "exact": 109,
+            "kept": 76
+          },
+          "scaled_ascii": {
+            "first": 182,
+            "exact": 181,
+            "kept": 11
+          },
+          "direct_full": {
+            "first": 127,
+            "exact": 127,
+            "kept": 61
+          },
+          "scaled_full": {
+            "first": 181,
+            "exact": 181,
+            "kept": 12
+          },
+          "direct_han": {
+            "first": 158,
+            "exact": 158,
+            "kept": 36
+          },
+          "scaled_han": {
+            "first": 195,
+            "exact": 195,
+            "kept": 4
+          },
+          "direct_formal": {
+            "first": 100,
+            "exact": 93,
+            "kept": 86
+          },
+          "scaled_formal": {
+            "first": 139,
+            "exact": 132,
+            "kept": 41
+          },
+          "direct_word": {
+            "first": 134,
+            "exact": 133,
+            "kept": 57
+          },
+          "scaled_word": {
+            "first": 194,
+            "exact": 194,
+            "kept": 4
+          },
+          "direct_letter": {
+            "first": 7,
+            "exact": 4,
+            "kept": 173
+          },
+          "scaled_letter": {
+            "first": 11,
+            "exact": 7,
+            "kept": 166
+          }
+        },
+        "comparisons": {
+          "scaled_word-offset": {
+            "gain": 194,
+            "loss": 0,
+            "points": 97.0,
+            "low": 94.0,
+            "high": 99.5
+          },
+          "scaled_word-direct_word": {
+            "gain": 61,
+            "loss": 0,
+            "points": 30.5,
+            "low": 24.5,
+            "high": 36.5
+          },
+          "scaled_word-scaled_letter": {
+            "gain": 187,
+            "loss": 0,
+            "points": 93.5,
+            "low": 90.0,
+            "high": 96.5
+          },
+          "scaled_word-selfword": {
+            "gain": 0,
+            "loss": 3,
+            "points": -1.5,
+            "low": -3.5,
+            "high": 0.0
+          },
+          "unpaired-raw": {
+            "gain": 6,
+            "loss": 0,
+            "points": 3.0,
+            "low": 1.0,
+            "high": 5.5
+          },
+          "unpaired-adjusted": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      },
+      "clean": {
+        "n": 200,
+        "left": 50,
+        "counts": {
+          "base": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "target": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "sham": {
+            "first": 0,
+            "exact": 0,
+            "kept": 200
+          },
+          "local19": {
+            "first": 196,
+            "exact": 195,
+            "kept": 4
+          },
+          "raw19": {
+            "first": 117,
+            "exact": 103,
+            "kept": 83
+          },
+          "adjusted19": {
+            "first": 186,
+            "exact": 182,
+            "kept": 13
+          },
+          "local": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "raw": {
+            "first": 194,
+            "exact": 194,
+            "kept": 5
+          },
+          "adjusted": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "unpaired": {
+            "first": 200,
+            "exact": 200,
+            "kept": 0
+          },
+          "selfword": {
+            "first": 197,
+            "exact": 197,
+            "kept": 2
+          },
+          "offset": {
+            "first": 64,
+            "exact": 0,
+            "kept": 42
+          },
+          "direct_ascii": {
+            "first": 111,
+            "exact": 109,
+            "kept": 76
+          },
+          "scaled_ascii": {
+            "first": 182,
+            "exact": 181,
+            "kept": 11
+          },
+          "direct_full": {
+            "first": 127,
+            "exact": 127,
+            "kept": 61
+          },
+          "scaled_full": {
+            "first": 181,
+            "exact": 181,
+            "kept": 12
+          },
+          "direct_han": {
+            "first": 158,
+            "exact": 158,
+            "kept": 36
+          },
+          "scaled_han": {
+            "first": 195,
+            "exact": 195,
+            "kept": 4
+          },
+          "direct_formal": {
+            "first": 100,
+            "exact": 93,
+            "kept": 86
+          },
+          "scaled_formal": {
+            "first": 139,
+            "exact": 132,
+            "kept": 41
+          },
+          "direct_word": {
+            "first": 134,
+            "exact": 133,
+            "kept": 57
+          },
+          "scaled_word": {
+            "first": 194,
+            "exact": 194,
+            "kept": 4
+          },
+          "direct_letter": {
+            "first": 7,
+            "exact": 4,
+            "kept": 173
+          },
+          "scaled_letter": {
+            "first": 11,
+            "exact": 7,
+            "kept": 166
+          }
+        },
+        "comparisons": {
+          "scaled_word-offset": {
+            "gain": 194,
+            "loss": 0,
+            "points": 97.0,
+            "low": 94.0,
+            "high": 99.5
+          },
+          "scaled_word-direct_word": {
+            "gain": 61,
+            "loss": 0,
+            "points": 30.5,
+            "low": 24.5,
+            "high": 36.5
+          },
+          "scaled_word-scaled_letter": {
+            "gain": 187,
+            "loss": 0,
+            "points": 93.5,
+            "low": 90.0,
+            "high": 96.5
+          },
+          "scaled_word-selfword": {
+            "gain": 0,
+            "loss": 3,
+            "points": -1.5,
+            "low": -3.5,
+            "high": 0.0
+          },
+          "unpaired-raw": {
+            "gain": 6,
+            "loss": 0,
+            "points": 3.0,
+            "low": 1.0,
+            "high": 5.5
+          },
+          "unpaired-adjusted": {
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      }
+    },
+    "targets": {
+      "1": 0,
+      "2": 20,
+      "3": 19,
+      "4": 26,
+      "5": 22,
+      "6": 33,
+      "7": 26,
+      "8": 27,
+      "9": 27
+    },
+    "shift": {
+      "All": {
+        "n": 200,
+        "left": 50,
+        "facts": 177,
+        "correct": 166,
+        "intended": 0,
+        "direct": 133,
+        "scaled": 194
+      },
+      "Same": {
+        "n": 21,
+        "left": 18,
+        "facts": 21,
+        "correct": 21,
+        "intended": 0,
+        "direct": 17,
+        "scaled": 21
+      },
+      "Changed": {
+        "n": 179,
+        "left": 50,
+        "facts": 158,
+        "correct": 145,
+        "intended": 0,
+        "direct": 116,
+        "scaled": 173
+      },
+      "Two digits": {
+        "n": 27,
+        "left": 24,
+        "facts": 24,
+        "correct": 4,
+        "intended": 0,
+        "direct": 13,
+        "scaled": 26
+      },
+      "Three changed": {
+        "n": 152,
+        "left": 50,
+        "facts": 134,
+        "correct": 141,
+        "intended": 0,
+        "direct": 103,
+        "scaled": 147
+      }
+    }
+  }
+}

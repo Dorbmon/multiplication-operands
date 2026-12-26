@@ -1,0 +1,220 @@
+\clearpage
+\subsection{Which part of a read depends on the key?}
+\label{app:key}
+In Qwen2.5 the layer exchange at block
+16 can change the key while keeping the
+value fixed. Changing a key alters the
+weight on its own value \emph{and} on
+other positions. We distinguish these
+effects at the level of the attention
+calculation. This study follows selection
+in Appendix~\ref{app:one}.
+
+\paragraph{An exchange at one position.}
+Use $a,h,d,n$ as in the selection
+experiment. Start with $n\times a$
+and for every prediction in block 16
+use the value at $R$ of $n\times d$ in
+every head. Now switch just the key at $R$
+from the original key to the one for
+$n\times h$. Also run the reverse test,
+starting from $n\times h$ with $d$ again
+supplied at the value and the new key from
+$n\times a$. Use the original output at
+$R$ itself. Nothing at positions through
+$R$ changes at the output of this block.
+We use the original implementation from
+Appendix~\ref{app:procedures} with a cache
+and the same three panels as before.
+The earlier layer exchanges used a different
+implementation and no cache. Score each
+answer with its own history, requiring
+the whole integer and newline. Repeat with
+the key change only at $E$ or only later.
+
+\paragraph{Splitting the key's effect.}
+In one head with a fixed query and
+history let $p$ and $q$ be the attention
+probabilities on $R$ with old and new
+key. Let $v_d$ be the value at $R$.
+Let $B$ be the weighted mean of the
+other values normalized just over the
+remaining positions. As their relative
+weights are unchanged,
+\begin{align*}
+ z_{\mathrm{old}}&=p v_d+(1-p)B,\\
+ z_{\mathrm{new}}&=q v_d+(1-q)B,\\
+ \Delta z&=(q-p)v_d-(q-p)B .
+\end{align*}
+Use the actual rotary query and cached
+keys to compute both weights in float32.
+Add the specified terms to the original
+head output and round back once before
+the output projection. No other head
+receives the change at that query. Check
+all 14 heads separately, H7 and H8
+together, their complement and all heads.
+The two separate terms can break the
+normalization of attention. They are
+experiments on a contribution to a write.
+Physical replacement of the key in
+all heads gives a reference that respects
+the normalization constraint.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrl*{8}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{Start at $a$, key of $h$}&\multicolumn{4}{c}{Start at $h$, key of $a$}\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+$a,h$ & Panel & $N$ & Edit & $nd$ & $na$ & $nh$ & Other & $nd$ & $na$ & $nh$ & Other\\
+\midrule
+\inputrows tables/key_counts.tex
+\bottomrule
+\end{tabular}
+\caption{Exchanging the key in Qwen2.5. Old and New use the original and exchanged keys. First and Later switch just for the indicated queries. Formula applies the change in all heads, Pair in H7 and H8 and Rest in their complement. All rows use $v_d$ in all heads except at the query at $R$ itself. Clean requires correct answers to all three unmodified questions. Same keeps the same $n,d$ as the comparison between 2 and 3.}
+\label{tab:keycounts}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{Starting from $a$}&\multicolumn{5}{c}{Starting from $h$}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+$a,h$& Panel & Edit&Gain&Loss&Diff.&Low&High&Gain&Loss&Diff.&Low&High\\
+\midrule
+\inputrows tables/key_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Changes in exact transfers to $nd$ relative to Old, with 95\% percentile intervals in percentage points resampling $n$ in 10,000 draws. Negative differences in the right half indicate that the key of $a$ reduces transfer if the rest of the prompt specifies $h$.}
+\label{tab:keypaired}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{6}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Starting from $a$}&\multicolumn{3}{c}{Starting from $h$}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$a,h$ & Head & $nd$ & $na$ & $nh$ & $nd$ & $na$ & $nh$\\
+\midrule
+\inputrows tables/key_heads.tex
+\bottomrule
+\end{tabular}
+\caption{All individual heads at block 16 using the sum of the two terms. The 208, 1,064 and 912 requests use the same ordering as Table~\ref{tab:keycounts}.}
+\label{tab:keyheads}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llr*{10}{r}@{}}
+\toprule
+$a,h$ & From & Head & $p$ & $q$ & Odds & Incr. & $R$ & Rest & Left & Both & Old err. & New err.\\
+\midrule
+\inputrows tables/key_weights.tex
+\bottomrule
+\end{tabular}
+\caption{At $E$ in the 1,064 tests. Means of $p,q$ and the change in log odds on $R$. Incr. counts $q>p$. The next four numbers average norms of the two terms, the three left digits' part of the second term and the sum of both terms. Errors are root mean square discrepancies between explicit and native attention outputs divided by the root mean square explicit output, pooled over requests in that head.}
+\label{tab:keyweights}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Both}&\multicolumn{2}{c}{$R$}&\multicolumn{2}{c}{$B$}&\multicolumn{2}{c}{Left}&\multicolumn{2}{c}{Other}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+$a,h$ & From & Heads & $nd$ & $na$ & $nd$ & $na$ & $nd$ & $na$ & $nd$ & $na$ & $nd$ & $na$\\
+\midrule
+\inputrows tables/key_parts.tex
+\bottomrule
+\end{tabular}
+\caption{Separating the effects of the same key. $R$ adds just $(q-p)v_d$. $B$ adds just $-(q-p)B$. Left and Other split the latter term into the positions of the three left digits and everything else. The normalizer in $B$ stays the same in both parts.}
+\label{tab:keyparts}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}llrll*{4}{r}@{}}
+\toprule
+$a,h$ & Panel & $N$ & Source & Key & $nd$ & $na$ & $nh$ & Other\\
+\midrule
+\inputrows tables/key_alone.tex
+\bottomrule
+\end{tabular}
+\caption{Supplying only a key to an ordinary question. The value stays with the source. The final two rows in each group give $n\times d$ the key of $a$ or $h$.}
+\label{tab:keyalone}
+\end{table*}
+
+\paragraph{Replication and scope of the key effect.}
+The cache implementation gives 139 to
+325 transfers starting at 1, and 629 to
+281 starting at 2. For the same conditions
+the earlier counts were 143 to 330 and
+643 to 291. There are 84, 82, 54 and
+97 discrepancies respectively in the
+decoded answer on the 1,064 requests.
+Even 32 ordinary target answers differ.
+Within each implementation the key change
+has a large effect in both directions.
+On the cached trials it adds 189 successes
+and loses three starting at 1. The net
+gain is 17.5 percentage points (15.2 to
+19.8). Applying the two-term formula in
+all heads gives 327 and 281 transfers.
+It disagrees with actual key replacement
+on 40 and 48 decoded answers but just
+eight and six success indicators.
+
+In the original $n\times1$ context,
+switching to the key from $n\times2$
+increases the weight on $R$ at $E$ in
+both H7 and H8 for every $n$.
+We verify that all seven choices of $d$
+per $n$ have identical weights. There
+are 152 distinct questions at this point.
+The mean H7 weight increases from
+0.358 to 0.577. With the reverse switch
+in the other context it falls from
+0.667 to 0.385. The changes in H8
+are smaller, 0.271 to 0.349 and 0.306
+to 0.194. Giving H7 alone the implied
+change gives 286 transfers starting at
+1, H8 alone 174 and both 320. The other
+twelve heads together give 147.
+
+Using only the change in right-value
+weight in all heads gives 324. There
+are 25 differences in which transfers
+succeed compared with changing the key
+directly. Changing just the contributions
+from other positions gives 139, the
+same total as Old with 18 different
+success indicators. The reverse change
+gives 304 and 625 respectively. The
+right-value term accounts for much of
+the effect in this decomposition.
+
+With the ordinary value in place, giving
+$n\times d$ the key from $n\times1$
+lowers accuracy from 798 to 461.
+The model gives $n$ only once. Putting
+the key of 2 in $n\times1$ preserves
+all 1,064 answers. Thus influence over
+the size of a read is compatible with
+little direct transfer of the number
+associated with the key.
+
+The effect also depends on which
+multipliers we compare. On the same
+912 requests for $nd$ with $d$ from
+4 to 9, exchanging the key of 1 for
+that of 2 raises the count from 89
+to 237. The key of 3 in place of 2
+raises it from 503 to 562. The reverse
+changes give 503 to 200 and 710 to
+684, respectively.

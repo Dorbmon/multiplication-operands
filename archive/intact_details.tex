@@ -1,0 +1,185 @@
+\clearpage
+\section{One channel against the full M22}
+\label{app:intact}
+The decoder fits a correction and omits most
+of M22. Is its strongest rescue also the
+strongest in Qwen2.5-0.5B with the original
+weights and all 4,864 channels? We specified
+this prediction after the decoder experiment
+and before running the full comparison. The
+539 equations and both prompts have already
+appeared in earlier tests.
+
+\paragraph{Intervention.}
+At the query for the second token, replace
+the outputs of H0,H3,H4,H6 in block 22,
+before the output projection, by their means
+over the 261 development equations. Average
+separately for each prompt, with the model's
+own first tokens, without conditioning on
+these tokens or on correctness. Recompute
+all later operations. Compare with the same
+change to H0,H4,H6, to the ten heads outside
+the four, and to all 14. The two branches
+always have the same first token.
+
+The M22 input now contains a different
+attention write. The residual skip still
+carries it even if we restore the entire MLP.
+Restore one scalar from the unmodified run,
+after the gate and up product, before the
+down projection. In a converse test start from
+the normal computation and give one channel
+its value from the interrupted run. A third
+test holds the channel at its development
+mean with attention unmodified.
+
+We also interrupt the input from $E$ alone.
+Temporarily replace its cached key, value or
+both by development means to calculate the
+four heads' responses. Copy only those four
+head outputs into a fresh forward pass at the
+second query. This avoids changing the three
+other heads in the key--value group, or any
+subsequent queries to the cache. Replacing
+the cache by itself and restoring the native
+scalar reproduces every original sequence
+and second-query digit logit.
+
+\paragraph{Screen and bound.}
+Make each of the three single-channel changes
+for all 4,864 channels. We score the first two
+tokens by greedy selection over the entire
+vocabulary, with no restriction to initially
+correct cases. This requires 15,730,176
+channel-by-equation comparisons across two
+prompts.\footnote{Each query produces one
+winner. Repeated equations and shared
+activations make these comparisons dependent.}
+The screening procedure keeps the original
+77-equation batches through the M22 scalar
+responses, then evaluates 16 changes together
+through M22's original down projection, block
+23 including its attention and cache, the
+final normalization and the language model
+head. The sequence up to that query, including
+earlier positions at block 23, is identical
+for the 16. We compare with the full model
+run with batches of 77 throughout. Rounding
+can change close decisions
+(Table~\ref{tab:intactranks}).
+
+Once we saw the first ranking, we also tested
+whether the prefix scores bound the ranking
+for complete products. A correct answer must
+start with the correct two digits. Let $P_j$
+count correct prefixes and $H_j$ count correct
+whole answers for restoration of channel $j$,
+with identical calculation through the second
+prediction. Then
+\[
+ H_c>\max_{j\ne c}P_j
+   \quad\Longrightarrow\quad
+ H_c>H_j\ \forall j\ne c.
+\]
+Replay the exact screen groups for $c=3533$
+and a channel with the best competing prefix
+score. Also replay the no-channel and
+all-channel controls. Check every second token in the
+replayed groups. Continue generation with
+the keys and values from the appropriate
+branch of block 23. Up to block 22 all cached
+keys and values are unaffected by the change
+to M22. We use batches of 77 for the remaining
+queries and require the terminating newline.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{Reference}&\multicolumn{3}{c}{Channel 3533}&
+\multicolumn{2}{c}{Strongest other}&\multicolumn{2}{c}{Switches}&\multicolumn{3}{c}{Different}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-14}
+Set & Change & None & All & Both & Rank & Ties & ID & Both & 3533 & Max & None & All & 3533\\
+\midrule
+\inputrows tables/decoder_intact_ranks.tex
+\bottomrule
+\end{tabular}
+\caption{Screen of M22 at the second query in Qwen2.5-0.5B with original (O) and new (N) demonstrations. Both counts correct first two digits out of 539. Restore begins with four heads at their means and favors larger counts. Take gives channels the responses from that interruption, Mean gives them their own development means, and both favor smaller counts. None and All apply the operation to no channels and all channels respectively. Rank is one plus the number strictly better. Ties includes 3533 itself. Switches counts changed second predictions with the first correct, Max the largest among competitors. Different counts disagreements in the second token between the screen and the uniform batch layout.}
+\label{tab:intactranks}
+\end{table*}
+
+\paragraph{Results.}
+The four-head interruption leaves 486 and
+491 correct first pairs of digits in the screen.
+Restoring channel 3533 gives 505 and 508.
+No other restoration exceeds 491 and 497.
+Channel 640 attains both competing maxima.
+For both channels all prefix successes
+also give the exact whole answer in the
+replay. The control runs with no channels
+restored give 486 and 491 whole answers, and
+restoring all channels gives 507 and 510.
+This establishes first rank on
+complete answers for this intervention
+without running suffixes for all competitors.
+
+The reverse experiment gives a different
+picture. Transferring an interrupted response
+into an intact calculation has only a small
+effect on accuracy. Under the second prompt
+five channels tie for the largest reduction.
+Giving one channel its unconditional mean
+instead, 4381 has one fewer correct prefix
+than 3533 on that prompt. A strong rescue
+need not imply that the intact network
+depends uniquely on that scalar.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{.93}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+&\multicolumn{7}{c}{Original demonstrations}&\multicolumn{7}{c}{New demonstrations}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-15}
+Change & Both & HT & 2 & 3 & Hit & Gain & Loss & Both & HT & 2 & 3 & Hit & Gain & Loss\\
+\midrule
+\inputrows tables/decoder_intact.tex
+\bottomrule
+\end{tabular}
+\caption{Full greedy generation, with batches of 77 throughout. Both requires the first two digits, HT the same two on the 398 three-digit products alone. Hit counts complete products across both lengths. The first three indented rows compare with the corresponding interruption, restoring one, all, or all other M22 activations. Take transfers from the interruption into the ordinary model. Other contrasts use Original as reference. Take M22 gives the ordinary run all M22 activations from the four-head interruption.}
+\label{tab:intact}
+\end{table*}
+
+\begin{table}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{.89}
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+Set & Site & Flip & Gain & Loss & Diff & Low & High\\
+\midrule
+\inputrows tables/decoder_intact_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Second-token switches with the first digit correct, and whole-answer comparisons in Table~\ref{tab:intact}. Differences and central 95\% intervals in percentage points use 10,000 resamples by left input. Restore and Take each change only 3533.}
+\label{tab:intacteffects}
+\end{table}
+
+\paragraph{Comparing restorations.}
+In the uniform layout, restoring 3533 to
+the four-head interruption recovers 21
+products and loses two. Restoring the other
+4,863 channels together recovers nine and
+loses six. The second prompt gives 18 and
+three for 3533, 11 and four for the others.
+For both prefixes, replacing the four heads
+by their means costs 25 whole answers on
+net. Restricting the intervention to their
+key and value from $E$ costs 17 and nine.
+The four heads have additional inputs, and
+the other routes through M22 can compensate
+for part of the change
+(Tables~\ref{tab:intact} and~\ref{tab:intacteffects}).

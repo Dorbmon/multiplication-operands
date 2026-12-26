@@ -1,0 +1,272 @@
+\subsection{Testing the sites in different equations}
+\label{app:shift}
+We change the demonstrations to three equations, one per line,
+\texttt{24*7=168}, \texttt{56+6=62} and \texttt{82-8=74}. We
+test the same change of digit $b\to d$ in five expressions,
+holding $n$ fixed. In the last condition we write the new
+two-digit operand literally, as in \texttt{36*47=}. We use
+test tens for $n$ and exclude the two demonstrations of the
+original study as endpoints. Exclude also the 200 original
+test contrasts in either direction. Require both products
+to have three digits, both sums and differences to have two,
+and the leading digit to change in each of those three tasks.
+All 99 remaining unordered contrasts on 19 left inputs qualify
+for the design. Choose one direction at random per contrast
+(seed 42076) and retain the same direction across tasks and
+checkpoints. The extension to a two-digit right input always
+gives two four-digit products. These can share a leading digit.
+The new comparisons can reuse individual equations from
+earlier tests.
+
+We follow the candidate procedure of Table~\ref{tab:devseries}
+and require the complete numeral and newline. We check that
+one source token changes. For models grouping digits this
+can change the entire number token. For $b\times n$ the source
+is the first token of the equation. Every later position can
+respond, including intervening inputs. We scan the residual
+and value at every layer again, retaining the original tie
+rule for a drop. For values and heads we break ties by the
+mean logit margin at the \emph{first differing answer token}
+and then by lower index. Head scans and receiver interruptions
+use the original multiplication site even if a different site
+wins this time. We marked the prediction for $n\times b$
+before the scan. The other four formats test its limits.
+
+\begin{table*}[p]
+\centering\small
+\setlength{\tabcolsep}{3.25pt}
+\renewcommand{\arraystretch}{.88}
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+&&&\multicolumn{2}{c}{Drop}&\multicolumn{2}{c}{Read}&\multicolumn{3}{c}{Original read}&\multicolumn{2}{c}{Best head}&&\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}
+Model & Task & $N$ & Site & Loss & Site & Hits & Site & Hits & Raw & ID & Hits & Pair & Hold\\
+\midrule
+\inputrows tables/shift_main.tex
+\bottomrule
+\end{tabular}
+\caption{The same 99 digit changes across five tasks. $N$ requires both endpoints to be correct. Loss is the decrease in exact hits across a block. Pair uses the two original heads. Hold restores the selected receiver during the full original read. Raw includes all 99. A star indicates a tie in exact counts. A dash means no positive score, so assigning a winning index would be misleading.}
+\label{tab:shift}
+\end{table*}
+
+\begin{table*}[p]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{.88}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+&&&&\multicolumn{3}{c}{All 99}&\multicolumn{2}{c}{Eligible}&\multicolumn{2}{c}{All 99}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & Task & $N$ & Inputs & Drop & Read & Hits & H7 & H8 & Pair & Hold\\
+\midrule
+\inputrows tables/shift_raw.tex
+\bottomrule
+\end{tabular}
+\caption{Unfiltered counterparts to Table~\ref{tab:shift}. Inputs counts distinct $n$ among eligible directions. Drop and Read recompute the winning sites without filtering, Hits scores the winning read. H7 and H8 are conditional single-head counts at the original site for comparison with Qwen2.5. Numbers of heads differ and H8 is absent in some models. Head numbers imply no functional correspondence across checkpoints.}
+\label{tab:shiftraw}
+\end{table*}
+
+In Qwen2.5 the best individual head in block 16 changes from H7
+for multiplication to H8 for addition and subtraction, and H11
+on reversing the equation. In Qwen3.5-0.8B the right operand in
+both addition and subtraction can be changed by H2 in every
+case. The original pair H0,H3 gives zero. Here the layer recurs
+while individual heads change. For the wider multiplication
+Qwen2.5 has only 21 eligible changes covering eight $n$.
+Its total of 18 successful value edits needs this qualification.
+The corresponding count in Qwen3.5-0.8B is 79 of 88.
+
+Qwen3.5-4B selects block 19 in all five scans, even
+when the value swap, the best single head and the pair
+differ sharply. In $n\times b$ the scores are 96, 84 and
+93. In $n+b$ they are 52, zero and zero. In $b\times n$
+a different head, H13, gives 14 hits against 19 for the
+full read, and the pair again gives zero. All 99 qualify
+in each format.
+
+Qwen3.5-9B-Base also selects block 19 for
+the value read in all five formats. The pair
+H15,H11 gives 68 of 99 for multiplication
+but zero on addition and subtraction. Here H8
+alone gives 47 sums and 59 differences. With
+the two-digit multiplier the full read gives
+70, the pair only ten. Reversing multiplication
+leaves 98 eligible changes. The largest drop
+is at block 18, and even the best read gives
+only ten hits.
+
+In Gemma 4 the multiplication value read gives 86 of
+99 hits in block 34. For two-digit multipliers the same
+site gives 52 of 73. The best value site moves to 35
+for addition and subtraction, while the largest residual
+drop stays at 34. In the reversed multiplication both
+searches point to block 14, where the read succeeds on
+only 13 of 79. Agreement on a site need not imply a
+large effect.
+
+In Qwen4 all 99 contrasts qualify on every task. At block
+27, swapping the value gives 51 exact multiplication
+transfers and 92 with a two-digit right operand.
+Addition gives 96 and subtraction 88. In the reversed
+order no single layer yields even one successful value
+swap at the first operand. The largest drop is now at
+block 5. Each of these conclusions uses the same
+single-site test. Other changes to earlier representations
+and joint edits at several layers could give different
+results.
+
+\paragraph{An additional family.}
+In both Granite models block 34 wins
+both searches on all five tasks.
+The single read of the right input
+transfers every sum and difference.
+The multiplication pair H12,H1 transfers
+none of those answers. In each scan the
+two highest ranked heads at block 34
+for addition and subtraction are H20,H13.
+With the changed factor on the left
+H14 wins and H12 follows. H12, H13
+and H14 share keys and values in the
+same group of five query heads.
+
+\subsection{Does a correct number end the answer?}
+\label{app:width}
+Granite 4.2 answered some of the longer
+multiplications with punctuation after the
+number. In one free run the first characters
+after \texttt{34*43=} were
+\texttt{1462? Wait}. Our principal score
+requires the canonical number tokens and a
+newline. We keep it and add two checks
+prompted by this observation.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.25pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{$n\times b$}&\multicolumn{3}{c}{$n+b$}&\multicolumn{3}{c}{$n-b$}&\multicolumn{3}{c}{$b\times n$}&\multicolumn{3}{c}{$n(40+b)$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(l){14-16}
+Model & $N$ & Hit & Raw & $N$ & Hit & Raw & $N$ & Hit & Raw & $N$ & Hit & Raw & $N$ & Hit & Raw\\
+\midrule
+\inputrows tables/shift_numbers.tex
+\bottomrule
+\end{tabular}
+\caption{Ignoring the newline in the scoring of Table~\ref{tab:shift}. $N$ is the count of eligible contrasts under this relaxed criterion. Hit counts successful value edits at the original multiplication site within these, Raw among all 99. Matching the prefix of a sequence can count a response that continues with more digits.}
+\label{tab:shiftnumbers}
+\end{table*}
+
+First, omit the final newline from all
+eligibility and answer checks on the
+recorded predictions. For Granite 4.2 with
+a two-digit multiplier the count of eligible
+contrasts rises from 35 to 96. The original
+read gives 28 of 35 with the newline and
+88 of 96 without. This is a token-prefix
+check. It can accept a correct sequence
+of digits followed by another digit.
+It also misses valid answers using another
+tokenization of the same string.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{13}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Ordinary}&\multicolumn{2}{c}{Before}&\multicolumn{2}{c}{After}&\multicolumn{2}{c}{Value}&\multicolumn{2}{c}{Pair}&\multicolumn{2}{c}{Hold}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}\cmidrule(l){14-15}
+Granite & Score & Base & New & $N$ & Hit & Raw & Hit & Raw & Hit & Raw & Hit & Raw & Hit & Raw\\
+\midrule
+\inputrows tables/whole_wide.tex
+\bottomrule
+\end{tabular}
+\caption{Five free tokens per condition in a new batch for two-digit multipliers. Base and New are ordinary successes and $N$ their intersection. Hit and Raw use the conventions of Table~\ref{tab:shiftnumbers}. The five interventions are residual substitution before or after block 34, the value read there, restriction to H12,H1 and the whole read with M34 restored.}
+\label{tab:widefree}
+\end{table*}
+
+Second, generate five tokens from scratch
+in both Granite models. Compare the canonical
+token sequence (tokens), the exact text through
+newline (newline) and the exact numeral followed
+by any non-digit (numeral). None permit signs,
+leading spaces or extra digits. Each branch
+sees only its own preceding tokens. The
+two types of identity check agree with
+ordinary generation on every token.
+
+In this layout 45 of 99 contrasts in
+Granite 4.2 meet the token criterion. This
+differs from 35 in the first batch.
+Compare scores \emph{within} a layout.
+Among the 99 original questions the
+correct number ends in a newline 70 times
+and a question mark 29 times. Among the
+changed questions the counts are 60 and
+38. With the numeral rule, 98 contrasts
+qualify and the value read gives 91
+products. Only one intervention sequence
+passes the newline rule with different
+tokens. Changing 42 to 48 in $65\times42$
+through the head pair yields the text
+3120 and newline. In Granite 4.1 Base
+the three rules give identical counts.
+Delaying the residual change until after
+block 34 gives zero hits under each rule
+in both models.
+
+\subsection{Following one digit to the other side}
+\label{app:mirror}
+Do heads respond to a particular factor independently of where
+it occurs? The scan in Table~\ref{tab:shift} suggested testing
+H11 for a single digit on the left. We use the 200 contrasts
+excluded from that scan and the same new demonstrations. Read
+the digit from either $n\times b$ or $b\times n$, with the
+same target $nd$. Both answers are generated freely, including
+the newline. In both orders H7,H8 and H11 share the same
+key and value group. Restrict the changed read to the query
+heads indicated, either at intervening inputs (Before) or
+from $E$ onwards (Answer). In the original order there are
+no intervening inputs. We restore the query at the source in
+both orders. All restorations use a synchronized control with
+the same upstream edit and generated history.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{$n\times b$ ($N=187$)}&\multicolumn{5}{c}{$b\times n$ ($N=182$)}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Change & First & Exact & Base & Raw & Both & First & Exact & Base & Raw & Both\\
+\midrule
+\inputrows tables/shift_mirror.tex
+\bottomrule
+\end{tabular}
+\caption{Commuted multiplication in Qwen2.5. First and Exact score $nd$. Base scores $nb$. Raw scores $nd$ on all 200. Both scores $nd$ on the 174 directions eligible in both orders. Unless otherwise specified we intervene in H7,H8 on the right and H11 on the left. Other and Rest use the complementary heads. Rows beginning with Restore and the two timing controls immediately below them start with the M0 change.}
+\label{tab:mirror}
+\end{table*}
+
+Table~\ref{tab:mirror} gives the contrast with and without
+matching eligibility. The 174 common cases cover 49 numbers
+$n$. Even on the larger set eligible in the reversed order
+alone, limiting H11 to answering queries gives 152 hits and
+restricting it to earlier queries gives zero. The gain occurs
+for 47 of 50 numbers, with three ties. Resampling the 50
+numbers with replacement 10,000 times gives a central 95\%
+range of 78.0 to 88.5 percentage points. Conversely, first
+changing the M0 write at the single digit gives 180. Restoring
+the original value at just the H11 answering queries leaves
+one. Restoring the intervening reads instead leaves 179.
+These tests distinguish a direct read during answering from
+a relay at another input position in this block.
+
+Cross supplies the value at the changed digit from the
+\emph{opposite} order, restricting the edit to answer queries.
+Same uses that position with the original digit. For a digit on
+the right, the source on the left has no information about the
+current operator or the other operand. It supplies 152 hits,
+17 fewer than the ordinary source, with no gains. The earlier
+M0 cross intervention loses just one of 186. For a digit on
+the left, crossing the source gives 156 hits, with ten gains and
+six losses relative to the ordinary value. A digit signal can
+survive a position change even though the query heads that use
+it depend strongly on position.

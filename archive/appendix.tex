@@ -1,0 +1,103 @@
+\section{Controls for the original paired experiment}
+\subsection{The Counterfactual Panel}
+\label{app:panel}
+Table~\ref{tab:panel} gives all twenty recipients and the two outcomes central to the comparison. The local fact can be read off the tens digit and multiplier of each recipient. For the final-two-digits hypothesis in Table~\ref{tab:example}, the prediction is $100\lfloor nb/100\rfloor+cd$. All donor products have two digits. We required the donor and local products to differ in their tens digit and all embedded predictions other than donor copying to have three digits. Consequently, the partial-product test changes more than just the units digit of the local fact.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Recipient & Donor 1 & Donor 2 & Partial & Multipliers\\
+\midrule
+\inputrows tables/panel.tex 
+\bottomrule
+\end{tabular}
+\caption{Panel ordered by donor product. The last two columns give the common embedded answer under partial-product substitution and the two embedded answers under multiplier substitution, in donor order.}
+\label{tab:panel}
+\end{table}
+
+We fixed the panel, sites, main conditions and integer predictions before querying these combinations. Some individual expressions had clean baselines from earlier work. We sampled candidate recipients in shuffled order with seed 49137, subject to the numerical constraints in Section~\ref{sec:design} and exclusions for previously reserved items. Each model had to pass at least 16 of the 20 clean cases, and a zero difference had to preserve every eligible answer. The criterion for reliable transfer at a site required both successful isolated donor-answer generation and successful embedded partial-product substitution on at least 80\% of eligible cases each. No site satisfied both conditions. The middle layer was primary and the later layer was a planned sensitivity test. We added the middle-layer partition after examining the initial Qwen3-4B full-suffix results and before observing the partition outcomes. The three newer checkpoints and conditions were fixed before their runs. The isolated $ad$ analysis in Table~\ref{tab:middle} is descriptive.
+
+\subsection{Controls and Matched Comparisons}
+\label{app:controls}
+\paragraph{Baseline and common recipients.}
+The 20 cases yield 56 distinct clean prompts per model. Qwen3.5-4B answered $57\times7$ with 409, and Qwen3-4B answered $72\times6$ with 504. All other clean generations were correct. Restricting analyses to the 18 recipients eligible for every checkpoint preserves both the middle-layer multiplier result and the identity of the two later-layer partial-product hits (Table~\ref{tab:sensitivity}). We give denominators by model because the panel, donor products, and many of the prompts are shared.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Middle} & Later \\
+\cmidrule(lr){3-4}
+Model & $N$ & Multiplier & Partial & Partial \\
+\midrule
+\inputrows tables/sensitivity.tex 
+\bottomrule
+\end{tabular}
+\caption{Paired embedded outcomes on the 18 recipients eligible for all six models.}
+\label{tab:sensitivity}
+\end{table}
+
+\paragraph{Position and layer.}
+For a model with $L$ blocks, we index the middle and later blocks as $\lfloor L/2\rfloor-1$ and $\lfloor 2L/3\rfloor-1$, starting at zero. Table~\ref{tab:position} shows that a right-operand-only change can drive the multiplier substitution at block zero. At the middle block, changing just the positions after that operand usually preserves the original answer. These are sufficiency tests for the two sets of positions under the model's native computation at the remaining positions. In a separate control, adding the local state minus itself to the embedded recipient preserved all baseline answers, including the two incorrect ones. Table~\ref{tab:late} gives later-layer isolated and embedded success with both unconditional and conditional denominators.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & & Block 0 & \multicolumn{2}{c}{Middle block} \\
+\cmidrule(lr){4-5}
+Model & $N$ & Operand & Operand & Following \\
+\midrule
+\inputrows tables/position.tex 
+\bottomrule
+\end{tabular}
+\caption{An operand-only intervention is scored for paired multiplier replacement. An intervention on only the following prompt positions is scored for preserving the original answer under both donors.}
+\label{tab:position}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Model & Blocks & $N$ & Unit & Partial & Joint/unit \\
+\midrule
+\inputrows tables/late.tex 
+\bottomrule
+\end{tabular}
+\caption{Later-layer transfer. Blocks lists middle/later indices. Unit and Partial count isolated donor answers and embedded partial products. The last column conditions on cases for which both isolated donors yielded $cd$. Gemma 4 has no observation for this conditional rate.}
+\label{tab:late}
+\end{table}
+
+\subsection{Prompts and Generation}
+The user message contained the line \texttt{Give only the integer answer.} followed by a newline and the expression, e.g., $37\times9=$, with no intervening spaces. The model's own chat template supplied the assistant prefix with explicit thinking disabled where supported. We used tokenizer character offsets to locate the right digit, checked that the suffix widths matched, and applied the full-vector difference after the chosen decoder block. The subtraction and addition used float32 arithmetic before casting the modified state back to bfloat16. Removing the intervention after the prompt forward pass lets the normal generation procedure propagate its consequences.
+
+We used greedy decoding with a limit of 12 new tokens. We parsed the first direct unsigned integer when followed by an accepted boundary (including a newline) or the model's end-of-sequence marker. Leading whitespace was allowed. Decimal continuations, an invalid prefix, and answers unfinished at the token limit were misses. For each model, the archive contains 56 clean generations and 300 interventions. The latter comprise 40 observations each for the two embedded full-suffix layers, two isolated layers, early operand site, middle operand site, and middle following positions, plus 20 zero-difference controls. The two Qwen3.5 models used GPU layer streaming with CPU embeddings and output projection. The other models ran on CPU. All six used bfloat16 weights. Exact checkpoint revisions, library versions, generated text and token IDs accompany the data.
+
+\subsection{Feature Ablation}
+\label{app:ablation}
+We used the 16K small-L0 affine transcoders for each Gemma 3 instruction-tuned checkpoint. For each source fact we ranked active features by their summed direct contributions to the margins of its two answer digits. Ablation subtracts the selected features' decoded contributions from the native post-normalization MLP outputs. A digit margin is the logit of the correct digit minus the highest competing token logit, measured with the correct preceding answer digits supplied. Free generation separately determines whether the isolated answer changes.
+
+For each source, we tested budgets of 4, 16 and 64 features. At the smallest budget producing a different parseable integer, the drop in its two-digit margin sum had to exceed the largest drop on any eligible operand-disjoint fact by at least two logits, with at least three comparisons. Eight of 16 sources met this criterion on Gemma 3 4B. On Gemma 3 12B, none of the 16 changed its isolated answer at any of the three budgets, so the multidigit ablation proceeded only on 4B.
+
+In the matched multidigit comparison, we computed the target-minus-control difference in margin drop for each clean-correct pair and averaged within source before averaging over the eight sources. For the hundreds digit, targets and controls share the multiplier and the correct hundreds digit. The 42 pairs yield an average difference of $+10.61$ logits ($p=0.0039$). For the tens digit, targets and controls share the tens digit of the left operand and the correct output tens digit, with a different multiplier. The 40 pairs yield $+5.95$ logits, positive for seven of eight facts ($p=0.0547$). The one-sided exact sign-flip tests enumerate all $2^8$ sign patterns of the eight within-source means. The two endpoints were specified separately. Only the hundreds comparison meets its prespecified magnitude and $p<0.05$ criteria. These tests describe the selected fact groups under sign exchangeability. The accompanying archive includes the margins for the individual pairs.
+
+\subsection{All Paired Predictions}
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Model & Site & P & L & R & B & K & D & S & Rest\\
+\midrule
+\inputrows tables/outcomes.tex 
+\bottomrule
+\end{tabular}
+\caption{Embedded paired counts in Table~\ref{tab:example} order. P substitutes the partial product, L the tens digit, R the multiplier and B both factors. K keeps the answer, D copies the donor and S replaces the suffix. Rest includes invalid responses and pairs that fail to match any single rule across donors.}
+\end{table}
+
+As an exploratory check on donor reuse, we omitted each product group in turn. The fraction of remaining eligible cases meeting the joint middle-block multiplier criterion ranged from 33\% to 60\% for Qwen3-4B and 38\% to 63\% for Gemma 3 4B. The other four checkpoints each retained at least 68\% in every subset. These overlapping subsets measure sensitivity to the panel composition and provide no independent replications.

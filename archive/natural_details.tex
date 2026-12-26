@@ -1,0 +1,186 @@
+\subsection{Does the interaction recur with actual donors?}
+\label{app:actual}
+The averages used above can specify an
+impossible outcome. A test with actual
+equations can reveal how far this affects
+our interpretation. We repeat the cuts and
+allocations on all 1,318 directions in
+Appendix~\ref{app:lag38}, using the expert
+response and lagged value from $n\times d$
+in $n\times b$. Both changes still apply
+only at $E$. This uses actual donor messages
+at two sites. Other inputs still come from
+the original equation. We knew the overall
+hit counts and excess over additive logits
+when designing this comparison. We require
+the full set of digit scores and all winners
+to match the earlier four branches.
+For the development means the replication
+must match every previously recorded cut and
+every subset of writes.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{1,318 directions}&\multicolumn{2}{c}{Hits vs.\ Both}&\multicolumn{3}{c}{Gap vs.\ Both}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+& Intervention & Hit & Old & Gap & Gain & Loss & Diff & Low & High\\
+\midrule
+\inputrows tables/natural_overview.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen4 using both inputs from an actual alternative equation. Notation and interventions follow Table~\ref{tab:mixedmain}. For all tables in this section O and F denote the original and fresh prefixes, and intervals resample left operands 10,000 times.}
+\label{tab:actualdonors}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Logit units}&\multicolumn{3}{c}{Percentage points}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Source && Write & Mean & Low & High & Mean & Low & High\\
+\midrule
+\inputrows tables/natural_pieces.tex
+\bottomrule
+\end{tabular}
+\caption{Attribution of the excess over adding scores, using a single alternative donor or two development means. Counts and equations differ between panels. The means repeat Table~\ref{tab:mixedshare} for comparison.}
+\label{tab:actualpieces}
+\end{table*}
+
+\paragraph{What does the final readout do?}
+Let $r$ be the final state of four streams
+$r_s$, with normalization scales $a_s$,
+learned normalization weights $w_s$, and
+coordinate-wise sigmoid weights $t_s$.
+The final hidden state passed to the linear
+unembedding is
+\[
+ y(r)=\tfrac14\sum_{s=1}^4
+     t_s(r)\odot \big[a_s(r)\,w_s\odot r_s\big].
+\]
+Here $a_s$ is the reciprocal root mean
+square with the model's stabilizer. We use
+the trained weights, including the offset
+in $w_s$, and preserve the operations in
+bfloat16 and float32. We check the resulting
+vectors exactly against the forward pass.
+
+Evaluate the margin on $r_{4,+}$ and
+subtract the sum of margins on $r_{4,X}$
+and $r_{4,V}$ less the margin on $r_{4,0}$.
+This is the Final term above. In all four
+evaluations hold $a$, $t$, or both at the
+values in an anchor state, using either
+$r_{4,0}$ or $r_{4,+}$. The map with both
+held fixed is linear up to rounding. For
+each factor, average the two possible orders
+of restoring its actual values. The effect
+assigned to $t$ includes any influence of
+normalization on the computation of $t$.
+These are readout comparisons on recorded
+states, with an exact check on the sum of
+the contributions.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Both fixed}&\multicolumn{3}{c}{Scale $a$}&\multicolumn{3}{c}{Sigmoid $t$}&\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Source && Anchor & Mean & Abs & Mean & Low & High & Mean & Low & High & Final\\
+\midrule
+\inputrows tables/natural_mixer.tex
+\bottomrule
+\end{tabular}
+\caption{Splitting the Final term in logit units. Add uses the additive final state as anchor, Old the original state. Abs is the mean absolute discrepancy for the two fixed factors.}
+\label{tab:actualmixer}
+\end{table*}
+
+\paragraph{How does block 39 use the M38 change?}
+Compare the joint intervention with its
+counterpart omitting $D_2$ just after M38.
+Let $d_j$ be the difference between the
+two observed states at $r_j$, taking
+the joint assignment minus the omission.
+Then $d_2$ includes rounding of the
+intervention. The difference at the
+readout is
+\[
+ d_4=d_2+(d_3-d_2)+(d_4-d_3).
+\]
+These three vectors are the immediate
+effect on the state and the ensuing changes
+in the writes at A39 and M39. Add each
+subset of the three vectors to the
+\emph{final} state of the omission run.
+Recompute the final mixer and unembedding,
+requiring exact recovery at both endpoints.
+Average contributions over all six orders.
+Inserting $d_2$ first measures its direct
+effect when the later writes are those
+of the omission. Inserting it last holds
+both later writes at the joint values.
+Both differ from evaluating an omission
+that allows later layers to respond.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Source && Change & Mean & Low & High\\
+\midrule
+\inputrows tables/natural_response.tex
+\bottomrule
+\end{tabular}
+\caption{Effect of retaining the M38 interaction. The first three entries in each group sum to Total, the difference in margin between Both and Omit M38. First and Last instead give the two direct comparisons for $d_2$.}
+\label{tab:actualresponse}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{7}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Include change}& &\multicolumn{3}{c}{Margin}\\
+\cmidrule(lr){3-5}\cmidrule(lr){7-9}
+Source && M38 & A39 & M39 & Hit & Mean & Low & High\\
+\midrule
+\inputrows tables/natural_subset.tex
+\bottomrule
+\end{tabular}
+\caption{All eight subsets of changes in the last three writes, starting from the result of omitting the M38 interaction before the final block.}
+\label{tab:actualsubset}
+\end{table*}
+
+\paragraph{What survives the change of source?}
+With actual donors the joint edit increases
+the mean target margin over the sum of logit
+changes by 2.469 and 2.681. It gives 1,121
+and 1,111 correct first digits. Omitting the
+interaction at M38 reduces these counts
+to 1,026 and 1,013. The subsequent M39
+response accounts for 0.488 of the 0.510
+margin benefit of retaining the M38 change
+on the original prompts, then 0.513 of
+0.592 with new demonstrations. The
+immediate change at M38 accounts for just
+0.037 and 0.083 when averaged over orders.
+A write with a small direct contribution at
+the output can be important to a later layer.
+
+The final readout also matters. Applying
+it once to the additive final state gives
+a margin 1.248 and 1.552 higher than
+adding effects after readout. With the
+original state as anchor the sigmoid weights
+account for 1.091 and 1.284, compared
+with 0.156 and 0.270 for the normalization
+scales. Changing the anchor to the additive
+state leaves this ordering intact. These
+numbers describe a nonlinearity of the
+readout even in the absence of any
+nonadditive writes from the four sites.
+They cannot all be attributed to a hidden
+arithmetic operation in an expert.

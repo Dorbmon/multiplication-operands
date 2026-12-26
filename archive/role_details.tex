@@ -1,0 +1,208 @@
+\clearpage
+\subsection{Reading the same digit for different operations in Granite}
+\label{app:graniteroles}
+The 99 contrasts in Appendix~\ref{app:shift}
+suggested different readers for the same
+position at block 34. In both models H12
+and H1 led on multiplication, H20 and H13
+on addition and subtraction. We use these
+findings to select two pairs, M for H1 and
+H12 and P for H13 and H20. Here P labels
+a pair of heads, independent of the earlier
+partial-product hypothesis.
+
+\paragraph{New comparisons.}
+Keep the demonstrations
+\texttt{24*7=168}, \texttt{56+6=62} and
+\texttt{82-8=74}. Use left operands from
+the test tens digits absent from the 99
+contrasts. For each $n$ take unordered
+$b,d$ from 1 through 9 giving two
+three-digit products, two two-digit sums
+and two two-digit differences. Exclude the
+earlier 200 test contrasts in either order.
+This leaves 473 pairs on 31 left numbers.
+Use both directions for all three operations.
+Each answer number is a single token.
+We require the number and newline, without
+providing the number. An eligible direction
+has six correct unedited answers.
+
+We predicted the ordering of M and P
+would reverse across tasks. We also
+predicted that, with all heads receiving
+the change, omitting the favored pair
+would cost more than omitting the other.
+We recorded the predictions locally
+after the first scan. These are additional
+interventions on arithmetic facts that
+can occur in other studies.
+
+Both predictions hold. All 946 directions
+passed the six ordinary checks in both
+models. In 4.1 Base, M gives 802 products
+and P gives zero. For sums the counts are
+zero and 942, for differences zero and
+944. In 4.2 the corresponding pairs are
+820 and zero, zero and 925, zero and 942.
+For example, changing the right value in
+every head except M gives zero products
+in either model. Omitting P instead gives
+830 and 853. Each task uses the same
+positions, but the number of decimal
+digits in the answer varies with the task.
+
+\paragraph{Where can the reversal arise?}
+At the equals sign of a question using
+operation $o$, add
+\[
+ \alpha_{hER}^{\,s}(n,b)
+  \big[v_{g(h)}^{\,t}(n,d)-v_{g(h)}^{\,t}(n,b)\big]
+\]
+to the output of each selected head
+before the output projection. Here
+$g(h)=\lfloor h/5\rfloor$ indexes its
+value group. Choose the source operations
+$s,t$ independently from multiplication,
+addition and subtraction. If $s=t=o$
+this is the usual value change. When
+$s$ differs from $o$ we only rescale
+the injected change. The recipient's
+other attention contributions remain
+intact. Let subsequent blocks respond
+freely and make no additional edits in
+predicting the newline.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+Model & Op. & $N$ & All & M & P & noM & noP & Four & Other & H1 & H12 & H13 & H20\\
+\midrule
+\inputrows tables/whole_roles_heads.tex
+\midrule
+\inputrows tables/whole_roles_raw.tex
+\bottomrule
+\end{tabular}
+\caption{Transfer of the right digit at block 34. Above the rule, $N$ is the common eligible set and scores are restricted to it. Below, $N$ counts cases with both ordinary answers correct for the indicated operation, but scores include all 946 cases. Four is the union of M and P. Other is its complement. The prefixes noM and noP indicate omissions from All.}
+\label{tab:graniteroles}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Mean attention to $R$}&\multicolumn{4}{c}{H12 only}&\multicolumn{4}{c}{H13 only}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+Model & Op. & H1 & H12 & H13 & H20 & Own & Ex. & Max & Unit & Own & Ex. & Max & Unit\\
+\midrule
+\inputrows tables/whole_roles_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Two heads with the same right value. Change only the multiplier of the injected difference. Ex.\ exchanges the attention weights of H12 and H13. Max gives each head the larger of the two probabilities, computed separately per input. Unit uses weight one. The last eight columns count exact transfers in the common set.}
+\label{tab:granitevalue}
+\end{table*}
+
+\paragraph{An identical input to two heads.}
+H12 and H13 share their right key and
+value. Giving them the same weight
+therefore gives them identical changes
+before the output projection. Test each
+one alone. In 4.2 the mean weight on $R$
+for H12 falls from .820 in multiplication
+to .177 for addition. For H13 it rises
+from .158 to .819. With the same larger
+weight at both heads, H12 gives 145
+multiplications against zero for H13.
+For addition these counts are 23 and 45.
+Giving each head unit weight exaggerates
+the change in some cases. Even when the
+input vectors are identical, the projection
+columns used to write them can matter.
+
+\paragraph{Changing the source of the digit.}
+Consider the multiplication pair in 4.2.
+Keeping the attention weights from the
+multiplication prompt, we can replace its
+value differences by those computed in
+addition or subtraction. The pair then
+gives 770 or 734 products against 820
+with its own values. Conversely, keeping
+the multiplication differences but using
+attention weights from addition or
+subtraction gives zero in each case.
+The same four changes in 4.1 Base give
+745, 642, zero and zero.
+This intervention separates how strongly
+the digit is read from the signal that
+distinguishes two digits. It also shows
+that value changes need not be identical
+to support many of the same requests.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{M}&\multicolumn{3}{c}{P}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Model & Task & Weight & $\times$ & $+$ & $-$ & $\times$ & $+$ & $-$ & $\times$ & $+$ & $-$\\
+\midrule
+\inputrows tables/whole_roles_cross.tex
+\bottomrule
+\end{tabular}
+\caption{Rows specify the recipient operation and which task supplies the attention probability. Columns within each set of heads specify which operation supplies the value difference. Every cell counts exact transfers on the common set.}
+\label{tab:granitecross}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Cosine}&\multicolumn{3}{c}{Changed digit}&\multicolumn{3}{c}{Unchanged digit}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Model & Task & Value & 0 & 2 & 4 & All & M & P & All & M & P\\
+\midrule
+\inputrows tables/whole_roles_literal.tex
+\bottomrule
+\end{tabular}
+\caption{Mean cosine between the changes in value under the two operations in the indicated groups. These groups supply H1, H12 and H13, and H20 respectively. Replace the right value in the indicated heads with the actual value from another operation using either the changed or unchanged digit. All six scores count answers for the changed digit.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+Model & $N$ & Lefts & Rebuild & Direct & Base & Sham & All & M & P & Other\\
+\midrule
+\inputrows tables/whole_roles_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Verification in float32. Rebuild measures maximum error reproducing unedited heads and Direct compares reconstructed with native value swaps, both in millionths. The final six columns count two-token disagreements against ordinary generation, a sham or a repeated intervention. Other sums checks of three additional implementations for the same operation.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{5}{r}@{}}
+\toprule
+Model & Op. & Contrast & Gains & Losses & Difference & Low & High\\
+\midrule
+\inputrows tables/whole_roles_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired differences within task in percentage points with central 95\% intervals over 10,000 resamples of left operands. Each resample retains all directions and operations. Equal, unit and exchanged compare H12 to H13 at the maximum, unit and exchanged weights. Swapped compares M to P after exchanging the weights of H12 with H13 and H1 with H20.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Model & Comparison & First & Reversal & Low & High\\
+\midrule
+\inputrows tables/whole_roles_reversal.tex
+\bottomrule
+\end{tabular}
+\caption{Change of ordering. Subtract the within-task contrast for the comparison operation from that for multiplication, in percentage points. The possible range is $-200$ to 200. M compares with P, noP with noM, and H12 with H13. Common and unit use the same multiplier of the injected difference in both heads.}
+\label{tab:graniteturn}
+\end{table*}

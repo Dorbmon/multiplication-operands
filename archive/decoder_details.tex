@@ -1,0 +1,300 @@
+\clearpage
+\section{A small decoder for the whole answer}
+\label{app:decoder}
+Can the four input reads and six later heads
+generate an answer with fewer MLP channels?
+Here we approximate the computation in
+Appendix~\ref{app:calculator} and release it
+as a standalone program. This gives another
+way to test the roles of H7, M20 and the
+tens channel in M22. The original restricted
+calculation uses $8\times4{,}864$ nonlinear
+MLP responses per query. We allow 128 per
+block, 1,024 in total. We retain the
+896-dimensional residual and full
+attention heads where specified. Linear
+coefficients fitted on development runs
+can summarize omitted channels.
+
+\paragraph{Four reads at block 16.}
+Fix a query step and a string of digits already
+generated. Under the assumptions of the
+earlier reconstruction, every attention query
+at this block is then fixed. Take a head
+with baseline value sum $z$, where each
+value has weight $p_i$ given by attention.
+For each replaced position $i$ in $I$ let
+$p'_i$ denote its new exponentiated score
+divided by the \emph{old} partition function.
+Its key and value come from the individual
+operand tables described above. The
+following change to the head is exact.
+\[
+ \delta z=\frac{\sum_{i\in I}
+ [p'_i(v'_i-z)-p_i(v_i-z)]}
+ {1+\sum_{i\in I}(p'_i-p_i)} .
+\]
+We add the projected changes for H7 at $R$,
+H10 at $U$ and H11 at $T,U$ to the
+residual after baseline attention. The two
+replacements within H11 share a denominator.
+The stored inputs depend on just $a$, $n$ or
+$b$. A separate table of 1,111 histories uses
+only digits the program has generated so far.
+It includes leading zeros and histories that
+never occur in a correct answer.
+
+\paragraph{Later reads and choice of token.}
+For the six active heads we retain the fixed
+pre-$E$ cache and compute keys, values and
+attention from $E$ onwards. The remaining
+heads supply their average writes by step.
+At the end the ten digit scores and a newline
+score determine the next token. The program
+gets neither the correct digits nor a length.
+We stop scoring at the first newline or after
+four predictions. We also check the best of
+all 151,936 tokens on these same histories.
+Once a token outside the alphabet wins,
+the complete answer must be wrong.
+This suffices to test exact success with
+unrestricted decoding.
+
+\paragraph{Choosing and fitting channels.}
+Call the same calculation using all MLP
+channels the teacher. Run it on the 261
+development inputs under the original
+demonstrations, using its own predicted
+histories throughout. For training only,
+extend terminated histories through the
+fourth query, replacing any generated newline
+by zero as input to the following step.
+In each block, stack the responses after
+the SiLU and up product into a matrix.
+Subtract the mean row for each prediction
+step. Multiply each column by the norm
+of its output vector and use QR with column
+pivoting. The first pivot has the largest
+weighted norm and each successive pivot
+maximizes the norm after projection off
+the span of previous choices.
+
+Let $A$ contain just the selected columns,
+centered but without norm weighting. Let
+$Y$ be the teacher's full centered MLP
+write and $W$ the original down projection
+for these columns in row convention. Set
+\begin{align*}
+ \lambda &=10^{-3}\mathrm{tr}(A^\top A)/128,\\
+ C &= (A^\top A+\lambda I)^{-1}
+       A^\top (Y-AW).
+\end{align*}
+Use the actual number of columns in place
+of 128 at other widths. At each query let
+$x$ be the selected activations, computed
+with the original normalization, gate and up
+weights on the decoder's \emph{own} evolving
+state. The write is
+$\bar y_t+(x-\bar x_t)(W+C)$,
+using the step means of the development
+teacher. The version with $C=0$ tests the
+original output columns. The correction can
+approximate the effect of many unselected
+channels, so a good fit does not establish
+sufficiency of the selected subgraph in
+the source model. No answer labels enter
+the fit. We reuse the channels, corrections
+and MLP means with the second set of
+demonstrations, recomputing the attention
+and history tables.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+MLP & First & Second & Third & Variance & Weighted & Raw & Fit & Size\\
+\midrule
+\inputrows tables/decoder_fit.tex
+\bottomrule
+\end{tabular}
+\caption{The first three pivots in each MLP, followed by the number of selected channels also chosen by variance or weighted norm, out of 128. Raw and Fit give the fraction of squared centered development write explained before and after the correction. Size gives $\|C\|_F/\|W\|_F$.}
+\label{tab:decoderfit}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr*{12}{r}@{}}
+\toprule
+&&\multicolumn{6}{c}{Original demonstrations}&\multicolumn{6}{c}{New demonstrations}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+&&\multicolumn{3}{c}{Corrected}&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{Corrected}&\multicolumn{3}{c}{Original}\\
+Order & Total & Hit & First & Kept & Hit & First & Kept & Hit & First & Kept & Hit & First & Kept\\
+\midrule
+\inputrows tables/decoder_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Whole-answer decoding on 539 test equations. Total counts nonlinear responses per query over eight blocks. Original columns omit $C$. Hit requires the entire answer including newline, First the first digit, Kept a correct complete answer shared with the teacher. Norm ranks by the product of the response and output norms. The three random rows use independent selections.}
+\label{tab:decodersize}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{.94}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{8}{c}{Original demonstrations}&\multicolumn{8}{c}{New demonstrations}\\
+\cmidrule(lr){2-9}\cmidrule(lr){10-17}
+& Hit & 2 & 3 & First & Stop & Kept & Same & Live & Hit & 2 & 3 & First & Stop & Kept & Same & Live\\
+\midrule
+\inputrows tables/decoder_scores.tex
+\bottomrule
+\end{tabular}
+\caption{All conditions on the same 539 equations with 141 two-digit and 398 three-digit products. Full scores the unrestricted vocabulary. Stop requires only the correct length. Same and Live require identical sequences through termination to the teacher and intact model respectively, including shared errors. Kept is defined in Table~\ref{tab:decodersize}. Controls from No correction onwards start from Compressed. Removing a response supplies its step mean, removing an input read returns that entry to the fixed baseline.}
+\label{tab:decoder}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original demonstrations}&\multicolumn{5}{c}{New demonstrations}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Comparator & Gain & Loss & Diff & Low & High & Gain & Loss & Diff & Low & High\\
+\midrule
+\inputrows tables/decoder_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Comparing the corrected 1,024-channel decoder with each alternative. Gain and Loss count whole answers. Differences are in percentage points. The central 95\% range resamples the 60 left inputs 10,000 times, grouping equations with the same left input.}
+\label{tab:decodereffect}
+\end{table*}
+
+\paragraph{Numerical checks.}
+The original bfloat16 calculation reproduces
+the four saved tokens on all test equations in
+both prompts at its original batch layout.
+Evaluating the complete grid in order in
+batches of 200 changes three and four scored
+sequences respectively. The corresponding
+counts are 391 and 380, versus 391 and 379
+for the original order. We keep the original
+comparison. For the new calculations in
+double precision, the attention identity at
+block 16 agrees to $3\times10^{-14}$ with
+explicit attention over the entire prefix.
+We check five choices of reads at all four
+queries on 810 inputs under each prefix.
+We also independently run all 14 attention
+heads before masking at the three later blocks with active heads and
+evaluate each full-width MLP before
+selection. The maximum absolute differences
+in the 11 scores are below $10^{-12}$ for
+both versions of the 1,024-channel program,
+with and without corrections.
+
+\paragraph{What can the decoder compute?}
+Tables~\ref{tab:decoderfit}--\ref{tab:decodereffect}
+show substantial limits. The program gets 426
+first digits with either prompt, then 246 and
+249 two-digit prefixes. Only 199 and 219
+predictions are entirely correct. Including the
+excluded $67\times5$ adds an error to each.
+Of the 199 original successes, the teacher
+also gets 187 right. The compressed version
+gives 155 and 152 without the correction.
+The fitted matrices are large relative to
+the retained weights. Other simple orderings
+can do as well. Ranking the contribution
+norm alone gives 213 and 216 successes.
+
+Allowing H8 to read $R$ in addition to H7
+gains 48 and 47 cases, losing 23 and 22.
+Using H8 instead gives just 75 and 85
+successes. With no multiplier read, all nine
+choices of $b$ must give the same output for
+a fixed $n$. We check this invariance explicitly.
+For example, the original decoder gives 204
+for $34\times6$ and incorrectly gives 112 for
+$34\times3$. Removing H7's input gives 172
+for both. With new demonstrations the two
+answers are 204 and 102, then both 212.
+
+For each activation $s(g)u$ with $s$ the
+SiLU function, Drop product subtracts
+$[s(g)-s(\bar g_t)](u-\bar u_t)$ at the
+step means of the raw projections. Gate
+tangent instead keeps
+$s(\bar g_t)u+s'(\bar g_t)(g-\bar g_t)\bar u_t$.
+Each change across all eight MLPs leaves
+at most 11 whole products. This operation
+affects all sources of variation, including
+generated tokens. It does not isolate a
+product of separate operand features.
+Older digits zero changes the history index
+at block 16 to the most recent digit alone,
+with earlier places filled by zeros. Later
+heads retain their live caches.
+
+\subsection{One scalar in the smaller decoder}
+\label{app:decoderchannel}
+The first pivot in M22 is the same channel
+3533 as in the earlier tens experiment
+(Appendix~\ref{app:mix}). The selection used
+every query and no product labels. Holding
+it fixed at its step mean reduces correct
+whole answers from 199 to 182 and from
+219 to 200. Most of this loss occurs at
+the second query, where the model has
+already written one digit. For products with
+two digits this query predicts the units.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original demonstrations}&\multicolumn{6}{c}{New demonstrations}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+& 1st & Both & 2 & 3 & Hit & HT & 1st & Both & 2 & 3 & Hit & HT\\
+\midrule
+\inputrows tables/decoder_scalar.tex
+\bottomrule
+\end{tabular}
+\caption{The first digit, both first digits, correct products by length and overall, then correct hundreds and tens on three-digit answers only. Hold supplies the step mean at all queries or one indicated query. Off replaces heads at the second query only. Into 3533 takes just that scalar from the Off run into the active calculation. Restore gives only this scalar its active value with heads off, followed by the two parts of that intervention.}
+\label{tab:decoderscalar}
+\end{table*}
+
+Replace the four live heads in block 22
+at this query by their step means. Leave
+the skip connection intact. Copy just one
+activation into that calculation from the
+unmodified decoder, after the gate and up
+product. The previous digit is identical in
+both branches. Correct two-digit prefixes
+fall from 246 to 199 under head removal
+and return to 227 with channel 3533.
+Under the other demonstrations these
+counts are 249, 203 and 229. Restoring any
+one of the other 127 channels in this MLP
+gives at most 207 and 206 respectively.
+Restricting to the 426 inputs with a correct
+first digit, restoring 3533 changes 85 and
+90 next predictions against at most 26 and
+22 for the others. The changes include
+errors in both directions.
+
+The rescue could depend on the fitted weights.
+Writing the scalar difference through the
+original output vector alone restores 177
+and 199 complete answers, close to the 181
+and 200 with the fitted vector. Through
+the correction alone it gives 157 and 174
+against 155 and 174 with all four heads off.
+Table~\ref{tab:decoderscalar} includes the
+reciprocal change and the three-head choice
+H0,H4,H6 of the earlier study. The four-head
+choice also includes H3. In all cases the
+intervention is within the decoder. The
+other 4,736 channels in the source MLP
+are outside this comparison.

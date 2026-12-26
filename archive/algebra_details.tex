@@ -1,0 +1,217 @@
+\clearpage
+\section{Which functions predict the interaction?}
+\label{app:algebra}
+A set of channels can change the predicted
+digit without behaving like a number. We
+ask whether their response agrees with
+specific numeric functions after removing
+additive effects. We planned these comparisons
+after seeing the direct calculation in
+Qwen2.5 and the first Qwen3.5 background.
+Use the same 128 channels of each model
+as before throughout. These tests are
+exploratory.
+
+\paragraph{What a product code would imply.}
+Write $\mathcal C$ for centering over the
+30 development left inputs and the nine right
+inputs. For any matrix $U$, including one
+channel's response, this gives
+\begin{align*}
+ (\mathcal C U)_{nb}={}&U_{nb}-\bar U_{n\cdot}
+  -\bar U_{\cdot b}+\bar U_{\cdot\cdot}.
+\end{align*}
+The left means always use the development
+set, including for the evaluation rows.
+If $U_{nb}$ were a particular polynomial in
+$nb$ plus arbitrary additive terms, the latter
+would disappear. For each power $j$, the
+remaining term is proportional to
+\[
+ (n^j-\overline{n^j})(b^j-\overline{b^j}).
+\]
+The exponents must match. Fit the coefficient
+of each such term in each channel to
+$K'_t=\mathcal C K_t$ of Appendix~\ref{app:rule}.
+Use least squares with no intercept on the
+270 development equations. Scale the two
+numbers by 100 and 10 respectively before
+taking powers and discard singular values
+below $10^{-10}$ times the largest. Test
+degrees one, two, four, six and eight.
+
+\paragraph{Controls.}
+Tensor allows both exponents to range
+independently up to the indicated degree.
+Unequal powers uses the quartic tensor
+with its four equal powers omitted. Left
+fits a polynomial in $n$ for each multiplier.
+Also test powers one through four of the
+tens product $ab$, the units product $ub$,
+both sets of powers, the sum $n+10b$,
+or $n(10-b)$. Use the units carry
+$\lfloor ub/10\rfloor$ alone or together with
+the tens terms. Hundreds bin and First digit
+are one-hot functions of the true product.
+They differ on two-digit results. Harmonics
+uses both sine and cosine at frequencies
+$j/1000$ for $j$ from one to the indicated
+maximum, applied to $nb$. Center each
+column in every design. All coefficients
+are fit to the measured interaction. A
+function using the answer tests a hypothesis
+about the activation. Success would not
+show that the model computed the answer
+that way.
+
+\paragraph{Generalization and compression.}
+Keep the additive part of $f_I$ fixed.
+Replace the 128 mixed responses by the
+fitted values and evaluate on the grid in
+Appendix~\ref{app:rule}. For a target $T$
+and estimate $H$ write
+\[
+ F(T,H)=1-\frac{\|T-H\|_F^2}{\|T\|_F^2}.
+\]
+The zero estimate scores zero. This score
+can be negative on new inputs. Compare
+in the space of channels and in the space
+of ten digit scores after projection.
+For 185 unordered pairs with different
+factorizations of the same three-digit
+number, also compare the \emph{differences}
+between fitted responses with the measured
+differences. Centering subtracts different
+row and column means at different
+factorizations, so equality of the centered
+responses is not required even under the
+product hypothesis.
+
+For a descriptive comparison, stack
+the responses of every development
+left number and channel into a matrix
+with nine columns, one per multiplier.
+Use its first $k$ right singular vectors
+to project each measured response across
+multipliers. Even the held-out responses
+are available to this compression method.
+Rank eight must recover the centered
+matrix. For another descriptive comparison
+project onto the centered powers of the
+multiplier, independently for every left
+operand and channel. We report this last
+test only on the full grid.
+
+\newcommand{\algebrahead}{%
+&&\multicolumn{2}{c}{Train}&\multicolumn{2}{c}{Test}&\multicolumn{2}{c}{Long}
+&\multicolumn{2}{c}{Equal}&\multicolumn{3}{c}{Prediction}&\multicolumn{3}{c}{Change}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-13}\cmidrule(l){14-16}
+Basis & Dim & C & S & C & S & C & S & C & S & Hit & Match & Short & O & F & X\\
+\midrule}
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\algebrahead
+\inputrows tables/algebra_q25.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5, original demonstrations, $24\times5$ reference. Dim is the number of independent columns of each fitted design. C and S are $F$ for channel and digit-score interactions on 270 development cases, 539 held-out inputs, the 398 three-digit cases, and 185 differences at equal product. Hit and Match count correct first digits and agreements with the uncompressed 128-channel rule on the 398 cases. Short counts correct first digits on the other 141. Change measures $F$ for the predicted activation changes on all 1,518 directions of Appendix~\ref{app:transport}, after adding $Q$ to the predicted change in centered interaction. O, F and X refer to the three formats.}
+\label{tab:algebra25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\algebrahead
+\inputrows tables/algebra_q35s.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B, original demonstrations, $24\times5$ reference. The columns and scoring are as in Table~\ref{tab:algebra25}. The score keeps later writes fixed, a poor approximation to the full response of this model.}
+\label{tab:algebra35}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Product 4}&\multicolumn{3}{c}{Harmonics 2}
+&\multicolumn{3}{c}{Tensor 4}&\multicolumn{3}{c}{Rank 4}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(l){13-15}
+Qwen & Fmt & Ref & C & S & Hit & C & S & Hit & C & S & Hit & C & S & Hit\\
+\midrule
+\inputrows tables/algebra_other.tex
+\bottomrule
+\end{tabular}
+\caption{The same channel indices with responses measured anew at each of four backgrounds per model. C, S and Hit use the 398 three-digit cases. Ref identifies the two reference prompts by their left number.}
+\label{tab:algebraother}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Channel fit}&\multicolumn{4}{c}{Score fit}&\multicolumn{4}{c}{Hits}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(l){12-15}
+Qwen & Fmt & Ref & Min & Med & Max & GE & Min & Med & Max & GE & Min & Med & Max & GE\\
+\midrule
+\inputrows tables/algebra_permuted.tex
+\bottomrule
+\end{tabular}
+\caption{Replace the multiplier in the quartic product design by a fixed permutation of the nine labels. Each set of columns summarizes 128 distinct nonidentity permutations using the same sample in all rows. GE counts permutations that equal or exceed the score of the true order in Table~\ref{tab:algebraother}, before rounding.}
+\label{tab:algebraperm}
+\end{table*}
+
+\begin{table}[tp]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Qwen & Basis & C & S\\
+\midrule
+\inputrows tables/algebra_compressed.tex
+\bottomrule
+\end{tabular}
+\caption{Descriptive compression over all 810 inputs. Right uses powers of the multiplier. Rank uses the right singular vectors. Both project the measured responses of each left operand in the original $24\times5$ setting.}
+\label{tab:algebracompressed}
+\end{table}
+
+\paragraph{Results.}
+In Qwen2.5, the linear product accounts
+for only 5\% of the squared channel signal
+and 13\% of its digit projection. The quartic
+gives 256 correct digits against 124 with
+no interaction. Yet its squared channel
+error exceeds that of zero. Eleven of the
+128 relabelings match or exceed this channel
+fit, and none match its score fit or digit
+accuracy. With two harmonics the count
+rises to 275. These differences caution
+against inferring an internal scalar product
+from a good digit prediction.
+
+For Qwen3.5-0.8B the quartic has a
+score fit of $0.617$ but a channel fit
+of $-0.072$ on the 398 three-digit cases.
+Of the 128 relabelings, zero match its
+score fit and 14 match or exceed its
+channel fit. It gives 132 correct leading
+digits, up from 111 without an interaction
+and below 159 with the measured mixed
+responses. Using two harmonics gives 154.
+Agreement in the output space leaves much
+of the channel response unexplained.
+
+On the same 398 inputs, four directions
+across multipliers in Qwen2.5 retain
+82\% of the channel signal and 93\% of
+the digit-score signal. In Qwen3.5 the
+corresponding fractions are 78.5\% and 92.6\%.
+These low-dimensional approximations have
+the benefit of the actual single-input tables
+of every left operand. They describe where
+variation lies across the nine multipliers.

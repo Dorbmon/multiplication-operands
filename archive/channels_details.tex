@@ -1,0 +1,198 @@
+\clearpage
+\subsection{Two sources of a subtotal}
+\label{app:channels}
+The joint effect of $I,E$ after block 12
+in Qwen3.5 suggests a test. If $I$ and $E$
+come from different expressions with
+the same subtotal, can we combine them?
+When they disagree, which one determines
+each digit? We designed this comparison
+after observing the earlier depth results.
+It uses a new set of assignments.
+
+\paragraph{An example.}
+Start with $(7*9)+8$. Its answer is 71.
+The inner expression can come from
+$(4*2)+3$ or $(4*3)+3$. These give
+11 and 15. The equals position can
+come from $(3+5)+3$ or $(5+7)+3$,
+also giving 11 and 15. The two requested
+answers on the original addend are
+$8+8=16$ and $12+8=20$.
+All four source answers have the
+same first digit. None of the four
+or the recipient has the desired final
+digit of either sum.
+
+Choose 8 at $I$ and 12 at $E$.
+There are four predictions. Both
+digits might follow $I$ (16) or $E$
+(20). The tens might follow $I$ and
+the units $E$ (10), or vice versa (26).
+Reversing the two choices should
+then give 20, 16, 26 or 10 respectively.
+We require both of these answers and
+both correct answers for agreeing
+sources. Each must end with a newline.
+
+\paragraph{Construction.}
+Choose $p<q$ from subtotals expressible
+by both a product and a sum with disjoint
+sets of arguments in 2 through 9.
+Exclude argument pairs that give the
+same result with either operation.
+Use one seeded choice per subtotal.
+Each operation can supply $I$ or $E$.
+For outer digits $c,h\in\{1,\ldots,9\}$,
+require $p+c,q+c$ to be two-digit
+answers differing in both digits and
+$p+h,q+h$ to have two digits with
+the same leading digit. Neither source
+units digit may occur in the units of
+either requested answer. The 264
+qualifying tuples reuse 92 triples
+$(p,q,c)$ and 24 pairs $(p,q)$.
+All eight subtotals end in digits
+other than one and three.
+
+\paragraph{Two receivers.}
+Use $(7*9)+c$ and $(9*9)+c$, with
+the preceding demonstrations unchanged.
+Each receiver supplies its outer addend
+position and the states for all its own
+generated tokens. Supply $I,E$ at a
+single block input independently from
+the four prompts with addend $h$ or
+from the current receiver. The inner
+expression precedes $h$. Its states
+cannot depend on that digit.
+The four natural targets with $c$
+are separate controls. No intervention
+reads their activations. Repeat the
+assignment at each step on the
+generated prefix. At block zero we
+verify exact agreement of the generated
+tokens and digit and newline logits
+with the literal inputs. We require
+the same checks for unchanged runs
+at every tested site.
+
+\paragraph{Requiring the controls to work.}
+Only four tuples in Qwen2.5 pass all
+ten controls. After observing this we
+added a Targets subset for both models,
+requiring only the four unedited
+recombinations with $c$ to be correct.
+In Qwen2.5 this leaves 49. We give
+the unfiltered counts as well.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{Sources} &\multicolumn{2}{c}{Receivers}&\multicolumn{4}{c}{Targets}&\multicolumn{2}{c}{Strict}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-11}\cmidrule(lr){12-13}
+Qwen & M$p$ & M$q$ & S$p$ & S$q$ & 63 & 81 & M$p$ & M$q$ & S$p$ & S$q$ & $N$ & Pairs\\
+\midrule
+\inputrows tables/channels_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Ordinary exact answers out of 264 for the two-source test. M and S use products and sums respectively. Sources have outer addend $h$, receivers and targets have $c$. Strict requires all ten correct. Pairs counts distinct $(p,q)$ within Strict.}
+\label{tab:channelschecks}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ll*{13}{r}@{}}
+\toprule
+&&&&\multicolumn{6}{c}{Complete answers}&\multicolumn{3}{c}{First digit}&\multicolumn{2}{c}{Single site}\\
+\cmidrule(lr){5-10}\cmidrule(lr){11-13}\cmidrule(lr){14-15}
+Qwen & Set & $i$ & $N$ & Agree & $I$ & $E$ & $I/E$ & $E/I$ & Other & Agree & $I$ & $E$ & $I$ & $E$\\
+\midrule
+\inputrows tables/channels_joint.tex
+\bottomrule
+\end{tabular}
+\caption{Consistency across both receivers and all four pairs of operations at the entrance to block $i$. Agree requires both requested answers when the sources agree. The next five columns partition these cases by the predictions for both disagreements. A slash gives the source of the tens digit before the source of the units digit. Other includes switches of pattern. First digit tests only the leading token. Single site requires both complete answers with only the indicated site changed.}
+\label{tab:channelsjoint}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrl*{15}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{$63+c$}&\multicolumn{5}{c}{$81+c$}&\multicolumn{5}{c}{Both}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}\cmidrule(lr){14-18}
+Qwen & $i$ & Ops & Agree & $I$ & $E$ & $I/E$ & $E/I$ & Agree & $I$ & $E$ & $I/E$ & $E/I$ & Agree & $I$ & $E$ & $I/E$ & $E/I$\\
+\midrule
+\inputrows tables/channels_detail.tex
+\bottomrule
+\end{tabular}
+\caption{Complete answers per choice of operation at $I$ and at $E$. The first letter specifies the source of $I$. Both requires the same pattern on both receivers. We include all 264 cases in each row.}
+\label{tab:channelsdetail}
+\end{table*}
+
+At the input to block 14 in Qwen2.5,
+11 of 264 tuples give both requested
+answers under all four operation
+pairings and both receivers when
+the sources agree. Of these, five
+consistently follow the inner expression
+on disagreement. The other six do
+not follow any one of the four rules.
+At input 15, the two multiplication
+sources still give both agreeing
+answers on 28 tuples with both
+receivers, but requiring all four
+operation pairings leaves none.
+
+\paragraph{When the two donors agree.}
+At input 13 in Qwen3.5-0.8B, take
+only the runs where the two sources
+give the same subtotal. With multiplication
+at both sites we recover both totals on
+both receivers for 106 of 264 tuples.
+With addition at both sites we do so
+for 100. The intersection has 61 tuples.
+For 55 of these, neither way of mixing
+the sources passes this test, even
+though the arithmetic is unchanged
+(Table~\ref{tab:channelsagreement}).
+The 55 span 18 different pairs of
+subtotals. Among the 23 tuples with
+all ten ordinary answers correct, nine
+pass with each operation separately and
+six of those fail both mixtures.
+
+The effect varies with depth. Just
+before block 12 only four of 55
+tuples in the corresponding intersection
+fail both mixtures. Giving the sum
+at $I$ alone also drops from eight
+to zero successes between these inputs.
+The changes show that the source of
+one state can affect how the other
+is used. Mixing operations also
+changes the arguments and separates
+two states previously supplied by a
+single prompt. These results alone
+cannot identify which feature needs
+to agree across sites.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}ll*{13}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{Operation at $I,E$}&\multicolumn{4}{c}{Both MM and SS}&\multicolumn{2}{c}{$I$ alone}&\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}\cmidrule(lr){13-14}
+Qwen & Set & $i$ & $N$ & MM & SS & MS & SM & Both & +MS & +SM & Neither & M & S & Pairs\\
+\midrule
+\inputrows tables/channels_agreement.tex
+\bottomrule
+\end{tabular}
+\caption{Same subtotal at each site. We require both requested answers on both receivers. Both counts tuples succeeding with MM and with SS. Within Both we count those also succeeding with MS, with SM, and with neither. Pairs counts distinct $(p,q)$ in Neither. The two $I$ columns use the original $E$ and the full set indicated on the left.}
+\label{tab:channelsagreement}
+\end{table*}

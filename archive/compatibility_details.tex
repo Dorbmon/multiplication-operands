@@ -1,0 +1,186 @@
+\clearpage
+\subsection{Can a change at one site repair a mismatch?}
+\label{app:compatibility}
+In Appendix~\ref{app:channels}, using
+an addition state with a multiplication
+state sometimes failed even when their
+subtotals agreed. Both the operator and
+the arguments differed. Here we use
+a contrast in which \emph{only} the
+operator differs. We keep all 264
+tuples and both receivers, focusing
+on the input to block 13 of
+Qwen3.5-0.8B. We chose that model,
+site and test after seeing the earlier
+results. We test the same tuples at
+inputs 12 and 15 and check identities
+at the embedding.
+
+\paragraph{One pair with identical arguments.}
+Let $e(t)$ be the state at the equals
+sign in expression $t$. Consider
+\[
+ a=e((2+2)+0)-e((2*2)+0).
+\]
+Both expressions give four, outside
+the tested subtotals. This is the only
+pair of digits in the inner range for
+which product and sum agree with each
+argument held fixed. A contrast at
+these two prompts may still reflect
+features specific to the digit two.
+
+Recalculate $u$ from
+Appendix~\ref{app:opvalue} excluding
+every pair with either subtotal $p,q$
+of the tuple under test. Weight each
+of the six remaining subtotals equally.
+Set $v=a\|u\|/\|a\|$. Thus $v$ uses
+only the direction of $a$ and the
+length of the separate contrast. For
+a control use the difference in mean
+states between the largest and smallest
+remaining subtotals, averaging both
+operations. Remove its projection on
+$u$ and scale to $\|u\|$. At the
+embedding all changes are zero.
+
+\paragraph{Keeping $I$ fixed.}
+Make each of $p+c,q+c$ with a product
+at $I$, then both again with a sum.
+Always use both receivers. Let $m$
+denote the state at $E$ from the
+same donor that supplied $I$. Let $x$
+be the one from the other operation
+with the same subtotal and outer digit
+$h$. The two starting points are
+Match ($m$) and Mix ($x$). Use
+$s=-1$ for a product at $I$ and $+1$
+for a sum. Try $x+sv$ and $x+su$.
+Repeat with opposite signs. Starting
+from Match, Split gives $m-sv$ or
+$m-su$ and Stay gives $m+sv$ or
+$m+su$. Thus the changes use the
+label of $I$ but neither of the
+answers with $c$.
+
+\paragraph{Where does the difference lie?}
+With access to both $m$ and $x$,
+split $m-x$ into the projection on
+$u$ and the orthogonal remainder.
+Add each to $x$ separately and then
+their sum. Check the last against
+copying $m$. Store all distinct edits
+before replaying the next queries and
+reconstruct the changes on CPU.
+As in Appendix~\ref{app:opvalue}, keep
+two fixed slots after $E$ and verify
+earlier predictions and digit and
+newline scores on the final pass.
+The ten ordinary answers, including
+four unedited targets, are defined as in
+Appendix~\ref{app:channels}. We compare
+the original variable-length run and
+this fixed layout before interpreting
+the new edits.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}r*{11}{r}@{}}
+\toprule
+&\multicolumn{2}{c}{$\cos(u,v)$}&&\multicolumn{4}{c}{Reconstruction}&\multicolumn{4}{c}{Earlier layout}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+$i$ & Min & Max & Energy & States & Output & Flip & Logit & Changed & Old & Now & Both\\
+\midrule
+\inputrows tables/compatibility_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Range over the 24 subtotal pairs. At the embedding define cosine as zero. Energy is the percentage of summed squared length of $m-x$ along $u$. When reconstructing Match, count changed states out of 1,056, changed answers out of 2,112 and changes in joint success out of 264. Logit is the largest absolute change in recorded scores. Changed counts differences from the earlier run over 4,224 Match and Mix answers. Old and Now count tuples with Match successful for both operations but Mix failing for both. Both is their intersection.}
+\label{tab:compatibilitygeometry}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}rl*{10}{r}@{}}
+\toprule
+&&\multicolumn{6}{c}{All 264 assignments}&\multicolumn{4}{c}{Failures of both mixtures}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-12}
+$i$ & Edit & M & S & Joint & Pairs & Gain & Loss & M & S & Joint & Pairs\\
+\midrule
+\inputrows tables/compatibility_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Each operation at $I$ must give both requested totals on both receivers including newline. Joint requires both operations. Pairs counts distinct $(p,q)$ in Joint. Gain and Loss compare joint success with Mix. The right panel uses Now in Table~\ref{tab:compatibilitygeometry}. Line, Rest and Rebuild add the projection, the remainder and their sum to the mixed state.}
+\label{tab:compatibilityscores}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rl*{11}{r}@{}}
+\toprule
+$i$ & Subset & $N$ & Pairs & Match & Mix & $v$ & $-v$ & $u$ & $-u$ & Noise & Line & Rest\\
+\midrule
+\inputrows tables/compatibility_subsets.tex
+\bottomrule
+\end{tabular}
+\caption{Joint successes. Pairs counts different $(p,q)$ among $N$ assignments. Strict requires all ten controls. Failures uses Now, Strict failures intersects it with Strict and Earlier uses Old in Table~\ref{tab:compatibilitygeometry}.}
+\label{tab:compatibilitysets}
+\end{table*}
+
+\paragraph{Agreement and repair.}
+At the input to block 13, Match
+gives 61 joint successes. Mix gives
+none. In 55 of the 61, \emph{both}
+operations at $I$ fail the four-answer
+test when mixed. The earlier batch
+layout gives the same count but shares
+53 cases with this one.
+
+On these 55 assignments, moving $E$
+in the direction derived from $2+2$
+and $2\times2$ repairs seven,
+covering four subtotal pairs.
+Using $u$ repairs 14. Neither reverse
+sign nor the length-matched control
+repairs any. The improvement is
+asymmetric. With $v$, a product at
+$I$ works in 44 cases and a sum in
+seven. Only five of the 55 have all
+ten ordinary controls correct. Here
+$v$ works in two and $u$ in three.
+Across all 264 assignments, shifting a
+matching state away by $u$ destroys
+every joint success. Shifting it
+further in the matching direction
+gives 58 joint successes.
+
+Using the actual donor difference
+is a stronger intervention. Its
+projection on $u$ accounts for 69.7\%
+of the squared length at 13 and
+repairs 25 of the 55 cases. The
+orthogonal remainder repairs none.
+Recombining the changes differs at
+the stored precision from copying
+$m$ on 44 of 1,056 states. All winning
+tokens and recorded scores agree.
+
+\paragraph{An instance with all controls correct.}
+The sources are $(5*2)+1$ and $(6*3)+1$,
+or $(7+3)+1$ and $(9+9)+1$.
+The receivers are $(7*9)+2$ and
+$(9*9)+2$. Each should now give
+12 or 20. Match gives all eight
+completions. Mix gives only one,
+despite agreement on the arithmetic
+subtotal. Moving $E$ by $v$ with
+the sign determined by $I$ gives
+all eight again. We have evidence
+that a mismatch between two sites
+can conceal a transfer. A direction
+associated with the operator can
+sometimes repair it. This leaves open
+whether either site encodes the
+subtotal independently of its origin.

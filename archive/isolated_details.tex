@@ -1,0 +1,244 @@
+\clearpage
+\section{Where do the two operands need to meet?}
+\label{app:isolated}
+The swaps in Appendix~\ref{app:separate}
+still use a recipient with the correct answer
+available elsewhere in the computation. We
+can remove this dependence by returning
+to the two fixed backgrounds of Appendix~\ref{app:fixed}.
+Instead of supplying both inputs in one run,
+we measure the effect of a left read and that
+of a right read separately. We then construct a
+prediction using both measurements and test
+the actual network on it. This is a study of
+the first token. The subsequent tests of the
+predicted channel changes include unrestricted
+greedy generation (Appendix~\ref{app:ruleedits}).
+
+\subsection{Two independent inputs}
+Use the previously studied prompts ending
+in \texttt{24*5=} and \texttt{86*9=}. We
+cross these with the original (O) and fresh
+(F) demonstrations of Appendix~\ref{app:expert}.
+Hold the entire background fixed up to the
+attention output projection in block 16 in
+Qwen2.5-0.5B or block 15 in Qwen3.5-0.8B.
+Use all heads for the left read. On the right,
+use H7,H8 in the first model and H0,H3 in
+the second. These were the leading pairs in
+the earlier study.
+
+At $E$, before the output projection, write
+$A$ for the vector of all head outputs. In
+separate runs change just the values at the two
+left positions using entries for $n$ taken before
+the operator, or at $R$ using the mean for $b$
+over 29 other left inputs. These are the tables
+of Appendix~\ref{app:fixed}. Let $L(n)$ and $R(b)$
+denote the respective \emph{changes} at the
+selected heads, zero elsewhere. We restore the
+background outputs at every position before $E$.
+Thus the intervened head output in the joint
+control is
+\[
+ A+L(n)+R(b).
+\]
+Apart from rounding, this follows from linearity
+in the values at fixed attention weights.
+Changing values at other queries cannot
+supply an answer to $E$.
+
+In the first construction the three inputs to
+the output projection are $A$, $A+L(n)$ and
+$A+R(b)$. Run the model on each separately
+through a chosen MLP. For a quantity $s$ denote
+the reference by $s_0$ and the changes from the
+left and right inputs by $\ell_s$ and $r_s$.
+No joint input occurs in these runs.
+
+\paragraph{A single merger.}
+Use M20 in Qwen2.5 and M17 in Qwen3.5.
+Let $x$ denote the skip into the MLP before
+normalization, $y$ its write, $g$ the activated
+gate and $v$ the up projection. For each of
+the three independent inputs measure $x,y,g,v$
+at $E$. Supply to the next block the reference
+post-MLP residual plus the following change
+\begin{align*}
+ S&=\ell_x+r_x+\ell_y+r_y,\\
+ K&=\ell_g\odot r_v+r_g\odot\ell_v,\\
+ \Delta&=S+WK .
+\end{align*}
+$S$ is the additive control. The only term in
+the change that uses both operands simultaneously
+is $WK$. The background is common to every
+equation. All subsequent attention and MLPs
+are allowed to respond. No output tokens are
+present. We score the argmax over the whole
+vocabulary. Separately add the same change
+to the reference final residual to test direct
+transmission without any later responses.
+
+We compute $g,v$ in float32 from the observed
+normalized inputs and original weight matrices.
+The reference state and the writes $y$ are
+native bfloat16. Interventions are added in
+float32 and rounded to bfloat16. Replaying
+the unchanged state and the joint control must
+reproduce their predictions and all ten digit
+scores exactly. The direct path also preserves
+the reference scores at zero change.
+
+\paragraph{Evaluation.}
+Use the earlier 539 test inputs. Of these, 398
+have three-digit answers. The other 141 include
+one fresh demonstration, $13\times6$, when
+using F. We report the latter as a secondary
+length comparison. For the first analysis, also
+exclude the background multiplier. The left
+number already differs because its tens is
+held out. This gives 349 and 340 three-digit
+equations for the two backgrounds respectively,
+with the same inputs under O and F. No
+eligibility filter uses model accuracy.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+Qwen & Set & Prompt & $N$ & Native & Joint & Add & Mix & No int. & Size & Pre & Write & Wins & Losses & Low & High\\
+\midrule
+\inputrows tables/isolated_core.tex
+\bottomrule
+\end{tabular}
+\caption{Both inputs differ from the fixed prompt. Native uses the actual problem. Joint supplies both values at the read. Add and Mix use $S$ and $\Delta$. No int. removes just the doubly centered interaction. Size then matches the norm of $\Delta$. Pre adds preactivations before SiLU. Write fixes the skip. The last four columns compare Mix to No int. on each equation. Low and High give the middle 95\% of the difference in percentage points under 10,000 resamples of left operands.}
+\label{tab:isolated}
+\end{table*}
+
+\paragraph{Removing the interaction.}
+$WK$ can itself include additive effects
+relative to the background. Let $D$ be the
+double centering of $WK$ over all $90\times9$
+operand combinations. For any table $T$, write
+$\tilde T=T-\operatorname{mean}(T)$, where
+the mean is uniform over the relevant input.
+Then, exactly,
+\[
+ D=W[\tilde\ell_g\odot\tilde r_v+
+       \tilde r_g\odot\tilde\ell_v].
+\]
+We verify this against direct subtraction of
+row and column means and addition of the
+overall mean. The control $\Delta-D$ has
+zero interaction in the proposed change. Its
+image under the later network may still depend
+on both operands nonlinearly.
+
+Table~\ref{tab:isoarms} also tests $\Delta-2D$
+(Negate int.), $D$ alone and $WK$ alone. Rotate
+replaces $D(n,b)$ by $D(n,1+(b\bmod9))$.
+Left gate and Right gate use just the first or
+second mixed product with $S$. Skip only uses
+$\ell_x+r_x$. Write only excludes those terms.
+The alternatives marked scaled match each
+change to the length of $\Delta$, except that
+Scalar, scaled matches the single-vector
+estimate of $D$ to $D$ itself. These controls
+can use magnitudes unavailable to the unscaled
+approximations.
+
+\paragraph{Projection controls.}
+A single scalar interaction would be especially
+simple. Fit one vector times $(n-54.5)(b-5)$
+to $D$ by least squares. Alternatively, stack
+the 810 values of $D$ as rows and project onto
+the first $k$ right singular vectors. Add the
+approximation back to $\Delta-D$, or remove
+it from $\Delta$. The rank analysis characterizes
+the whole table. It uses all input combinations
+without product labels and has no held-out
+claims about subspace learning.
+
+\newcommand{\combinationheader}{%
+&\multicolumn{8}{c}{Qwen2.5-0.5B}&\multicolumn{8}{c}{Qwen3.5-0.8B}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}\\
+&\multicolumn{2}{c}{24}&\multicolumn{2}{c}{86}
+&\multicolumn{2}{c}{24}&\multicolumn{2}{c}{86}
+&\multicolumn{2}{c}{24}&\multicolumn{2}{c}{86}
+&\multicolumn{2}{c}{24}&\multicolumn{2}{c}{86}\\}
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\combinationheader
+&\multicolumn{16}{c}{First-digit hits with later responses active and with later responses fixed}\\
+\midrule
+\inputrows tables/isolated_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Single-MLP construction at M20 and M17. The 24 and 86 columns use different backgrounds and their respective $N$ from Table~\ref{tab:isolated}. Each pair of columns compares the intact suffix and the direct path. Rank $k$ uses the projected part of the doubly centered interaction. Omit $k$ uses the remainder.}
+\label{tab:isoarms}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Qwen & Set & Prompt & Center & Numeric & 1 & 2 & 4 & 8 & 16 & 32\\
+\midrule
+\inputrows tables/isolated_size.tex
+\bottomrule
+\end{tabular}
+\caption{Center gives $\sum\|D\|^2/\sum\|WK\|^2$. Remaining entries show the fraction of total squared length of $D$ explained by one numeric product term or by a rank constraint.}
+\label{tab:isosize}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\combinationheader
+&\multicolumn{16}{c}{First-digit hits with and without the doubly centered interaction}\\
+\midrule
+\inputrows tables/isolated_reads.tex
+\bottomrule
+\end{tabular}
+\caption{Which heads supply the independent right table? In the first model First is H7, Second H8. In the second they are H0 and H3. Rest uses their complement. The last row retains the primary pair on the right but restricts the left input to H10 and H11.}
+\label{tab:isoreads}
+\end{table*}
+
+\paragraph{Sensitivity to the reference.}
+In Qwen2.5 with the original demonstrations
+and $24\times5$ as reference, the mixed
+calculation gives 96 hits. This improves on
+35 with additive changes, yet even repeating
+the background prediction gives 100. Using
+$86\times9$ gives 167 hits, compared with
+114 for addition and ten for the unchanged
+background. Both the output distribution
+and the choice of reference matter. Neither
+test approaches the joint control. Removing
+only the centered interaction costs a net
+43 and 57 hits. Across the four conditions,
+a projection onto eight directions retains
+roughly the performance of the whole change.
+A single vector proportional to the centered
+numeric product gives substantially fewer hits.
+
+In Qwen3.5-0.8B the single M17 calculation
+is more effective. On the first background
+it gives 305 out of 349 with the original
+examples and 336 with the fresh examples.
+Addition gives 50 and 59. On the second
+background the respective counts are 317
+and 314 out of 340, compared with 120 and
+125. Removing the doubly centered interaction
+costs between 105 and 171 net hits. Matching
+lengths leaves most of these losses. The
+intact suffix is important, as we examine
+next by varying where the two signals first
+meet.

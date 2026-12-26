@@ -1,0 +1,196 @@
+\clearpage
+\subsection{Which earlier heads read the multiplier?}
+\label{app:before}
+Keep the two branches used to vary
+the skip in Appendix~\ref{app:conflict}.
+Blocks 10 and 14 had the largest effects
+on the earlier multiplier comparison.
+Now separate their 28 query heads.
+For each head, the key and value of
+the earlier right digit can come from
+the constant question or from the
+independent multiplier prefix. Allow
+the choice to change the attention
+weight and the normalization of
+attention over all positions. Only
+the resulting skip is allowed through
+to block 16, which retains its own
+independent operand entries. We score
+all digits through the first newline.
+
+\paragraph{Selecting two heads.}
+Use 261 equations with left tens 2, 5
+or 8, excluding 23. Use just the original
+demonstrations. Let one earlier head
+read the requested right digit and the
+others read the background digit (Give).
+Then let only that head read the
+background digit (Drop). Rank by the
+sum of the improvement on giving the
+head and the cost of dropping it. Up
+to a common additive constant this is
+Give minus Drop, counting exact answers
+in both backgrounds.
+
+Select the top head in each block,
+breaking ties by lower index. This gives
+H4 in block 10 and H13 in block 14.
+The winning counts are 170 versus 224
+and 186 versus 216. The margin over
+the runner up is five questions in the
+first block and 23 in the second.
+We retain these choices for both test
+layouts. This is a new head comparison
+on an existing set of equations.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}rr*{9}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Development}&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{New}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Block & Head & Give & Drop & Diff. & Give & Drop & Diff. & Give & Drop & Diff.\\
+\midrule
+\inputrows tables/before_ranks.tex
+\bottomrule
+\end{tabular}
+\caption{Independent access through the skip, by head. All columns score both backgrounds. There are 261 development equations and 539 test equations per layout. Drop leaves access throughout all earlier blocks except for the specified head.}
+\label{tab:beforeranks}
+\end{table*}
+
+\paragraph{Key and value switches.}
+Use three possible sources indexed 0
+(background), 1 (requested multiplier)
+and 2 (the digit one). For a comparison
+$mij$ begin with all earlier right
+positions using source $i$. Allow source
+$j$ at a subset of four inputs.
+Use the key and value at H4 in
+block 10, then key and value at H13 in
+block 14. In the tables the integer after
+the dot encodes this subset starting
+from the low bit. For instance, m01.10
+supplies only the two values from the
+requested input. m12.15 supplies an
+earlier one in both heads and the
+requested multiplier everywhere else.
+The operand entry at block 16 is always
+the requested one in the sense of
+source 1. Check the results against
+the earlier entire-block changes and
+a direct attention recomputation.
+
+\paragraph{Do these heads explain the whole effect?}
+Both development winners also win on
+the original test layout. In the new
+layout H13 still wins at 14 but H10
+overtakes H4 at 10. With no earlier
+access to the requested multiplier,
+319 and 337 questions succeed across
+both backgrounds. Giving access to
+the two chosen heads raises these
+counts to 347 and 366. Their values
+alone give 364 and 372, their keys
+alone 321 and 337. Conversely, denying
+these heads access while allowing all
+others reduces 444 to 408 and 460
+to 435. The other 26 heads of the
+two blocks can also help on their own
+(351 and 377). In both directions the
+value at H13 has the largest average
+effect across switching orders
+(Table~\ref{tab:beforeeffects}).
+
+\paragraph{Conflicts with one.}
+Ask for $n\times b$ with $b>1$.
+Supply one instead to all earlier
+heads. Across 479 requests the
+result is $n$ in both backgrounds
+on 19 and 30, the requested product
+on 312 and 277. Giving just H4 and
+H13 the correct multiplier cuts the
+copy counts to one and seven and
+raises exact products to 368 and 340.
+Giving them only the correct values
+yields 358 and 325 products, only
+the keys 288 and 264. The reverse
+conflict, giving one to just these
+two heads with other reads correct,
+yields zero copies and 389 and 412
+products. The two heads can avert
+most copies in this setting but do
+not suffice to cause them.
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}ll*{10}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{All 539}&&\multicolumn{3}{c}{$b>1$, product}&\multicolumn{3}{c}{$b>1$, copy}\\
+\cmidrule(lr){3-5}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+& Inputs & S & L & Both & One & S & L & Both & S & L & Both\\
+\midrule
+\inputrows tables/before_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Product and copy counts. Fixed, match, onlypair and droppair use the requested earlier multiplier nowhere, everywhere, at all heads of blocks 10 and 14 alone, or at all other blocks. Rest permits just the other 26 heads of those two blocks. S and L denote small and large backgrounds. One counts correct answers in both for 60 requests with $b=1$. Copy means the left number and newline on the other 479 requests.}
+\label{tab:beforescores}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{7}{r}@{}}
+\toprule
+Examples & Background & $N$ & Left & Error & Repeat & Parsed & Internal & Parsed\\
+\midrule
+\inputrows tables/before_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Maximum absolute reconstruction error before projection in millionths. Repeat compares twelve runs with corresponding arms of Appendix~\ref{app:conflict}. Internal compares seven pairs of equivalent specifications. First count four-token differences, then differences in the resulting integer or failure status.}
+\end{table*}
+
+\newcommand{\beforeheads}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{2}{c}{H4}&\multicolumn{2}{c}{H13}&\multicolumn{3}{c}{All 539}&&&\multicolumn{3}{c}{$b>1$, copy}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(l){11-13}
+& K & V & K & V & S & L & Both & One & Other & S & L & Both\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Comparison m#1. A one switches the input from the first source to the second. One and Other count exact joint successes for $b=1$ and $b>1$ respectively. Other columns follow Table~\ref{tab:beforescores}.}
+\end{table*}}
+\beforeheads{01}{tables/before_01.tex}
+\beforeheads{10}{tables/before_10.tex}
+\beforeheads{12}{tables/before_12.tex}
+\beforeheads{21}{tables/before_21.tex}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llll*{6}{r}@{}}
+\toprule
+& Switch & Cases & Result & Start & End & K10 & V10 & K14 & V14\\
+\midrule
+\inputrows tables/before_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Joint successes assigned to the two keys and values. For each variable average its signed contribution to the change over all 24 orders of switching from Start to End. Exact counts products, left counts copies. Other excludes requests with $b=1$.}
+\label{tab:beforeeffects}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\begin{tabular}{@{}lllll*{5}{r}@{}}
+\toprule
+& Cases & A & B & Result & Gains & Losses & Points & Low & High\\
+\midrule
+\inputrows tables/before_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Counts gained and lost in both backgrounds and paired difference in percentage points, A minus B. Intervals resample left operands 10,000 times. Cases and results as in Table~\ref{tab:beforeeffects}.}
+\label{tab:beforechanges}
+\end{table*}

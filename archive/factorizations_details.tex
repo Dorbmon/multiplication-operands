@@ -1,0 +1,285 @@
+\clearpage
+\subsection{Can one factorization predict another?}
+\label{app:factors}
+To predict the write of M20 in
+$23\times6$, remove every equation
+with left tens and multiplier
+$(2,6)$ or $(6,2)$. The training
+set still includes equations with
+$(3,4)$ and $(4,3)$. Both give the
+same high term $12$. Can we use this
+fact to reconstruct the missing
+write well enough to compute $138$?
+
+\paragraph{What is withheld?}
+For each equation $(10a+u)\times b$,
+let $F$ be an MLP write or the state
+just after a block at $E$. Record
+all 810 equations before changing any
+write. The proposed prediction is
+\begin{align*}
+ \widehat F(a,u,b)&=L(a,u)+R(u,b)\\
+                 &\quad+P(ab).
+\end{align*}
+All functions are arbitrary vector
+tables. The additive comparison
+omits $P$, still allowing every
+function of the units and multiplier,
+including the carry. Fit by ordinary
+least squares on the remaining rows.
+Withhold both orders at all ten
+values of $u$ in every fit, including
+the additive comparison. The model
+itself has seen the entire prompt.
+These are new exclusions in an
+analysis of a previously used grid.
+
+\paragraph{When is a prediction unique?}
+Put indicator columns for $L,R,P$
+in the design $X$. The 810 rows
+have rank 201. If $B$ indexes the
+withheld rows and $C$ the rest, use
+\[
+ W=X_B X_C^+,\qquad \widehat F_B=W F_C
+\]
+only when $W X_C=X_B$. Otherwise
+there exists a change to the
+coefficients that leaves the fit
+unchanged and moves a prediction.
+Of 45 unordered pairs, 18 pass.
+These give 32 ordered pairs, 320
+questions and nine products. Each
+of these products has exactly one
+other unordered factorization in
+the grid. No unique assignment to
+$P$ is needed. For instance a term
+proportional to $\log(ab)$ can be
+moved into $L$ and $R$.
+
+\paragraph{Computation.}
+The additive space consists of ten
+independent sets of row and column
+effects on $9\times9$ slices, with
+$17$ degrees of freedom each.
+Centering each product indicator
+over rows and columns leaves rank
+31. For each pair the training
+mask is identical across slices.
+Split $F$ into its mean over $u$
+and the deviations from that mean.
+The squared errors of the mean and
+deviations add. Use the product
+fit on the mean and an additive fit
+on each deviation. In the other-nine
+condition, use the mean of only the
+nine remaining slices for the
+product correction to the additive
+prediction. The additive prediction
+itself still uses the requested $u$.
+
+\paragraph{Specificity.}
+Compare with arbitrary effects of
+$a+b$ and with the 16 interactions
+of powers 1 through 4 of both
+$a$ and $b$. All 320 predictions
+are estimable under both designs.
+For each exclusion also take 32
+distinct permutations of the digits
+that fix $a$ and $b$. Apply each
+permutation to both high inputs in
+the training design. Exclude any
+permutation retaining the other
+factorization of $ab$. The same
+permutation of the training columns
+of $W$ gives the new fit. It preserves
+row lengths and their inner products.
+The range across shuffles describes
+the controls, without assigning a
+significance level.
+
+\paragraph{Free generation.}
+In Qwen2.5-0.5B use float32 and
+replace only the indicated vector
+at $E$. For M20 preserve the actual
+residual skip. For S20 replace the
+entire state after block 20.
+Recompute all subsequent operations
+including later reads of the actual
+equation. Generate four tokens over
+the entire vocabulary. Require the
+full answer through the first newline.
+M20 was the primary comparison.
+Repeat for M16 through M23 and for
+the corresponding states, using both
+demonstration sets. Use squared
+vector error for all 24 blocks.
+
+\paragraph{Results.}
+The ordinary computation gives 306
+of 320 products on each layout.
+Predicting M20 with the additive fit
+gives 143 and 133. Including $P$
+gives 234 and 236. The first
+difference is 109 gains against
+18 losses, or 28.4 percentage
+points. Its middle 95\% range across
+10,000 resamples of the 18 unordered
+pairs is 16.6 to 39.4 points.
+Dropping the current units slice
+from the correction gives 233 and
+234. The corresponding counts for
+the entire S20 state are 11 and
+10 for the additive fit, 212 and
+212 with $P$.
+
+Three qualifications matter.
+First, the product fit increases the
+M20 squared error by 30\% and 28\%.
+Second, on just the 209 three-digit
+products a sum term gives 156 and
+158 correct answers, compared with
+155 and 156 using the product.
+Third, the gain from $P$ for M20
+does not recur in every MLP. On the
+original layout it reduces the count
+from 220 to 195 at M19 and from 260
+to 242 at M21.
+
+\paragraph{A counterexample.}
+Imagine a lookup table indexed by the
+equation that stores only its answer
+$y$. The numerical table satisfies
+$y=10ab+ub$. Another table stores
+only $\lfloor y/10\rfloor$, which
+equals $ab+\lfloor ub/10\rfloor$.
+The fit recovers both tables exactly
+on every exclusion. Neither lookup
+requires a stored partial product.
+Even with a one-hot code for the
+first digit, $P$ improves the count
+from 48 to 188. This motivates the
+controls in Appendices~\ref{app:witness}
+and~\ref{app:balance}.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+Code & Actual & Add & Product & Nine & Sum & Powers & Min & Mean & Max\\
+\midrule
+\inputrows tables/factors_answer.tex
+\bottomrule
+\end{tabular}
+\caption{Synthetic tables of the final answer only. Integer and Tens up check absolute error below one half on $y$ and $\lfloor y/10\rfloor$. Leading and Exact require the unique maximum on the correct one-hot class, the first digit or the whole answer. The last three columns summarize 32 shuffles. These are recoveries of a code, with no network involved.}
+\end{table*}
+
+\paragraph{Implementation checks.}
+The reduced computation agrees with
+the full 810-row calculation of
+all prediction coefficients, with
+zero weight on every held-out row.
+On a synthetic sum of random $L,R,P$
+tables the ordinary and other-nine
+product fits recover every entry.
+All 32 shuffled designs fail this
+check. Independently recompute
+squared errors from the archived
+Gram matrices of mean and residual
+features, weighting each by its
+coefficient difference from the
+observed row. A second implementation
+using NumPy recomputes 19 complete
+trajectories per condition at M20
+and S20, starting at index zero and
+taking every 17th question.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+& Overlap & Diff & Paths & Ties & M & M fit & S & S fit & Error\\
+\midrule
+\inputrows tables/factors_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Original (O) and new (N) demonstrations. Diff counts discrepancies with the intact runs in Appendix~\ref{app:common} on shared equations. Paths counts discrepancies between intact trajectories across replacement sites. Ties counts zero margins. The next four columns count four-token differences from NumPy on intact and predicted trajectories. Error is the maximum discrepancy in the squared-error check.}
+\end{table*}
+
+\newcommand{\factorscore}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll*{10}{r}@{}}
+\toprule
+& Site & Set & Score & $n$ & Actual & Add & Product & Nine & Sum & Powers & Min & Mean & Max\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{#2 First requires the leading digit. Exact requires the full product and newline. Same counts identical generations through the newline, including identical errors. The last three columns summarize 32 scrambled designs.}
+\end{table*}}
+\factorscore{tables/factors_scoreO.tex}{All 320 equations with the original demonstrations.}
+\factorscore{tables/factors_scoreN.tex}{All 320 equations with the new demonstrations.}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll*{10}{r}@{}}
+\toprule
+& Site & Set & Score & $n$ & Actual & Add & Product & Nine & Sum & Powers & Min & Mean & Max\\
+\midrule
+\inputrows tables/factors_focusO.tex
+\midrule
+\inputrows tables/factors_focusN.tex
+\bottomrule
+\end{tabular}
+\caption{M20 and S20 under three restrictions. Clean requires the ordinary answer. Long requires a three-digit true answer. Omit removes questions appearing in the demonstrations. The last three columns summarize scrambled designs.}
+\end{table*}
+
+\newcommand{\factorchange}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llllrrrrr@{}}
+\toprule
+& Site & Score & Comparison & Gains & Losses & Change & Low & High\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Product fit against each comparison with #2 demonstrations. Gains and losses count individual predictions. Change and the interval from resampling unordered high pairs are in percentage points.}
+\end{table*}}
+\factorchange{tables/factors_deltaO.tex}{original}
+\factorchange{tables/factors_deltaN.tex}{new}
+
+\newcommand{\factorerr}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+& Site & Add & Product & Nine & Sum & Powers & Min & Mean & Max\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{#2 Add gives mean squared Euclidean distance per held-out vector. All other entries divide by the corresponding additive error. Lower is better. The last three columns summarize scrambled designs.}
+\end{table*}}
+\factorerr{tables/factors_errorM.tex}{MLP writes before adding the skip.}
+\factorerr{tables/factors_errorS.tex}{States after adding the skip.}
+
+\newcommand{\factorpair}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ll*{16}{r}@{}}
+\toprule
+&&&&&&\multicolumn{5}{c}{Error relative to Add}&\multicolumn{7}{c}{Exact answers}\\
+\cmidrule(lr){7-11}\cmidrule(l){12-18}
+& Site & $a$ & $b$ & $ab$ & $n$ & P & Nine & Sum & Pow & Avg & Act & Add & P & Nine & Sum & Pow & Avg\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{All exclusions with #2 demonstrations. Each row includes both orders of the pair when distinct. P uses the product, Pow uses the powers, Avg is the shuffle mean and Act uses the ordinary computation.}
+\end{table*}}
+\factorpair{tables/factors_pairsO.tex}{original}
+\factorpair{tables/factors_pairsN.tex}{new}

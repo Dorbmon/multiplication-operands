@@ -1,0 +1,246 @@
+\subsection{When the entire answer stays fixed}
+\label{app:terms}
+Four distinct answers are useful for scoring individual changes,
+but something simpler than partial-product transfer might move
+an answer towards a different donor answer. Consider instead
+\[
+\begin{array}{r|rr|r}
+             & T & K & 10(T+K)+(ub\bmod 10)\\\hline
+ 15\times8 & 8 & 4 & 120\\
+ 24\times5 &10 & 2 & 120
+\end{array}
+\]
+Starting with the first equation, changing $T$ should give 140,
+changing $K$ should give 100, and changing both should return
+120. Copying the donor answer cannot give either individual
+change. Interchanging donor and recipient also interchanges
+the two single-change predictions. Testing both directions
+guards against effects specific to one recipient.
+
+\paragraph{Holding out answer prefixes.}
+Use the 613 equations from Appendix~\ref{app:carry}. Put every
+equation with the same first two answer digits in the same fold.
+Within each hundreds digit, order two-digit prefixes by decreasing
+number of equations, breaking ties by prefix. Assign each successive
+group of up to three prefixes to distinct random folds using seed
+40625. For each of three folds fit projections using only equations
+in the other two. Fitting always uses four distinct tens outcomes,
+all sharing one hundreds digit. Evaluate within the held-out fold.
+The projections need to generalize to unseen answer prefixes,
+but can see the same individual operand digits during training.
+
+All three evaluations require different tens, units and right
+digits, and a common hundreds digit for all four combinations.
+Separate uses 4,246 directed contrasts with distinct tens outcomes.
+Matched uses 1,688 with the same tens digit at the two endpoints
+and different predictions for the individual changes. Exact uses
+its subset of 204 contrasts with identical complete products.
+These are 102 unordered pairs, tested in both directions.
+Endpoint eligibility is always rechecked.
+
+Fit the two orthogonal spaces as before, now using batches of
+64. We use the input to block 19 of Qwen2.5 and to block 17
+of Qwen3.5-0.8B as primary sites. The latter choice comes from
+the local interaction test in Section~\ref{sec:mixed}.
+Also try every site beginning at the strongest read through
+position 24. For each fit we save the actual basis and verify
+its orthonormality. Replaying every original residual at
+every site reproduces the full-vocabulary argmax at the tens
+query. The earlier tokens are represented by their native
+attention caches and, for Qwen3.5, by the convolutional and
+recurrent states as well.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Separate} & \multicolumn{4}{c}{Matched} & \multicolumn{4}{c}{Exact} & Order\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+Model & In & $T$ & $K$ & Two & Three & $T$ & $K$ & Two & Three & $T$ & $K$ & Two & Three & Exact\\
+\midrule
+\inputrows tables/term_depth.tex
+\bottomrule
+\end{tabular}
+\caption{Transfer on held-out answer prefixes by residual site. Two requires two successful individual changes on the same directed case. Three also requires a successful simultaneous change. Fit chooses the highest sum of the two individual counts on each training fold. Denominators appear in Table~\ref{tab:termcontrol}. Order is a separate ridge probe's fraction of correct carry orderings.}
+\label{tab:termdepth}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lllrrrrrrrrrrrr@{}}
+\toprule
+ & & &\multicolumn{4}{c}{All eligible}&\multicolumn{4}{c}{Distinct alternatives}&\multicolumn{4}{c}{Also prefix matched}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(l){12-15}
+Model & Panel & Terms & $N$ & $T$ & $K$ & Two & $N$ & $T$ & $K$ & Two & $N$ & $T$ & $K$ & Two\\
+\midrule
+\inputrows tables/term_control.tex
+\bottomrule
+\end{tabular}
+\caption{Testing the primary sites. Shifted uses $T^*,K^*$ and scores against their own predictions. The middle columns require the alternative single changes to give two further distinct tens digits. On the right these changes must also preserve the hundreds digit.}
+\label{tab:termcontrol}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lllrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Tens} & \multicolumn{6}{c}{Whole answer}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-12}
+Model & Panel & Terms & $N$ & $T$ & $K$ & $T$ & $K$ & Joint & Two & Three & Pairs\\
+\midrule
+\inputrows tables/term_free.tex
+\bottomrule
+\end{tabular}
+\caption{Free generation at the primary sites. A whole answer requires the predicted hundreds and tens digits and the recipient's units and newline. A change requiring a different hundreds digit fails because the intervention comes later. Joint scores the simultaneous intervention. Two and Three are as in Table~\ref{tab:termdepth}. Pairs counts unordered pairs satisfying Three in both directions.}
+\label{tab:termfree}
+\end{table*}
+
+In Qwen2.5 all three folds select block 19
+(Table~\ref{tab:termdepth}). Whole-residual replacement gives
+the common tens digit in all 194 eligible Exact directions.
+It cannot give either individual change. The optimized
+projections give 28 intended $T$ changes and 30 $K$ changes.
+Only three directions give both. The untrained orthogonal
+spaces give no such pair of changes. Requiring complete free
+answers reduces the count to one direction out of 194.
+No unordered pair succeeds in both directions
+(Table~\ref{tab:termfree}).
+
+In Qwen3.5-0.8B all 613 equations pass the clean checks.
+Training chooses blocks 23, 22 and 22 across the three
+folds. These choices give no paired success on the 204
+Exact directions. Among all ten sites only block 16
+gives even one. At the primary block 17 the ordinary
+projection gives one successful $T$ change and one
+successful $K$ change on different directions. The shifted
+decomposition appears to give 22 pairs of changes. All 22 are among 24 directions where \emph{both}
+shifted predictions coincide with the unchanged tens digit.
+The same explains all 12 such hits in Qwen2.5.
+On the 144 directions with distinct competing predictions
+the shifted rule gives no paired success either. This
+illustrates the need to separate predictions before
+interpreting a swap.
+
+\paragraph{Matching the alternative during fitting.}
+An alternative decomposition can prescribe a different
+hundreds digit for a single change. This puts that
+prediction in conflict with the existing answer prefix.
+The last comparison of Table~\ref{tab:termcontrol} drops
+such cases at evaluation. We now drop them from training
+as well. Require both rules to have the original hundreds
+digit and all six tens predictions to differ in training.
+This leaves 1,524, 1,634 and 1,770 training comparisons
+before checking the endpoints, respectively.
+Use seeds 760, 761 and 762. The two decompositions within
+each seed use identical initial directions and sampled rows.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{2.45pt}
+\begin{tabular}{@{}rlrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Fit}&\multicolumn{5}{c}{Separate}&\multicolumn{5}{c}{Matched}&\multicolumn{5}{c}{Exact}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-10}\cmidrule(lr){11-15}\cmidrule(l){16-20}
+Seed & Terms & $N$ & $T$ & $K$ & $N$ & $T$ & $K$ & Two & Alt. & $N$ & $T$ & $K$ & Two & Alt. & $N$ & $T$ & $K$ & Two & Alt.\\
+\midrule
+\multicolumn{20}{l}{Qwen2.5-0.5B, block 19}\\
+\inputrows tables/term_balanced_q25.tex
+\midrule
+\multicolumn{20}{l}{Qwen3.5-0.8B, block 17}\\
+\inputrows tables/term_balanced_q35s.tex
+\bottomrule
+\end{tabular}
+\caption{Both decompositions share a valid hundreds token in training and testing. Alt.\ scores the same two learned interventions against the other rule. Fit sums across folds, so a training equation can count several times. The three fits reuse the test panel.}
+\label{tab:termbalanced}
+\end{table*}
+
+For Qwen2.5 the ordinary rule gives 20--30 paired hits
+on the 478 Matched directions, compared with 1--3 for
+the alternative. On the 62 Exact directions, no fit of
+the ordinary rule achieves both changes. One fit of the
+alternative does so once (Table~\ref{tab:termbalanced}).
+The preference in the larger panel does not yield
+reliable control in the most selective test.
+
+For Qwen3.5-0.8B the difference is small even on the 534
+Matched directions. The ordinary rule gives 0, 3 and 1
+paired hits for the three seeds, the shifted rule 2, 0 and
+1. The 66 Exact directions give zero hits with every
+ordinary fit and one with the first shifted fit. Even
+during fitting, the best high-term result across both
+rules and all seeds is 545 of 4,928. The optimizer and
+the amount of training signal are additional possible
+limits on transfer.
+
+\paragraph{What can be read from the residual?}
+Within each training prefix group, subtract the mean
+of each feature and of $K$. Fit ridge regression from
+the centered features to the centered scalar with penalty
+0.01 times the mean diagonal of the example Gram matrix.
+On held-out pairs with a common prefix, compare the two
+predictions. No test-group mean is needed. The Order
+column of Table~\ref{tab:termdepth} scores ties as one half.
+A probe receiving just the prefix must tie. At block 19,
+the Qwen2.5 probe orders all 97 eligible Exact pairs
+correctly. But even indicators of the three input digits
+give 93 of 97. This makes ordering alone a weak test.
+
+To ask how much the activation adds, first fit the carry
+and the activations by least squares on the three sets of
+digit indicators. Fit ridge regression on the residuals.
+At evaluation apply the same fitted coefficients and add
+the predicted correction to the digit estimate of the carry.
+Check the magnitude as well as the sign of the difference.
+In Qwen2.5, the number of correct rounded differences
+increases from 51 to 79 of 97 with the block 19 correction.
+Differences in the reverse direction repeat the same
+information (Table~\ref{tab:termprobe}).
+
+At the input to block 17 in Qwen3.5-0.8B the correction
+raises the count from 56 to 97 of 102 pairs. The same
+input yielded no pair of successful individual edits.
+The probe and the interchange answer distinct questions.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+ & &\multicolumn{3}{c}{Exact}&\multicolumn{3}{c}{Matched}&\multicolumn{2}{c}{$T$}&\multicolumn{2}{c}{$K$}&\multicolumn{2}{c}{$K$, oracle}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Model & In & Sign & Size & Error & Sign & Size & Error & Hits & RMSE & Hits & RMSE & Hits & RMSE\\
+\midrule
+\inputrows tables/term_probes.tex
+\bottomrule
+\end{tabular}
+\caption{Partial ridge regression. Digits uses only the additive baseline. Sign and Size count correct orderings and rounded differences on directed pairs. Error divides the squared error by that of predicting zero difference. The final six columns use a different split withholding both input pairs. Hits counts predictions rounding to the true integer. RMSE is in the original units. Oracle includes all answer digits in the baseline.}
+\label{tab:termprobe}
+\end{table*}
+
+\paragraph{Generalizing to missing digit combinations.}
+As a separate control assign each equation the two indices
+$(a+b)\bmod3$ and $(u+b)\bmod3$. Train a model for each of
+nine test groups. Training excludes every equation sharing
+\emph{either} index. Neither the high pair $(a,b)$ nor the
+low pair $(u,b)$ occurs in its original role in training.
+A pair can occur in the other role. Answers can repeat.
+Fit on individual clean-correct examples without centering
+within answer prefixes. Include indicators of the input
+digits and the observed hundreds token in the baseline.
+Predict the entire integer $T$ and the carry $K$ separately.
+
+In Qwen2.5 the number of correct carry predictions rises
+from 270 to 386 of 576 with the block 19 correction.
+Rounded high-term accuracy at that block falls from 107
+to 97, despite a lower root mean squared error.
+Including the two remaining answer digits in the baseline
+as an oracle gives 214 and 389 correct carries respectively.
+In the oracle comparison $T+K$ is already given, so a
+carry estimate also specifies the high term. At block 17 in Qwen3.5-0.8B the correction raises
+carry accuracy from 297 to 416 of 613. The oracle
+comparison gives 227 and 374. No comparison determines
+which variable is represented directly.
+These descriptive probes reveal predictive information
+under conditions where targeted transfer often fails.

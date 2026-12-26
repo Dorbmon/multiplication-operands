@@ -1,0 +1,212 @@
+\clearpage
+\subsection{Building the interaction from independent operand tables}
+\label{app:separate}
+The term $C$ in Equation~\ref{eq:cross} is
+computed without the joint prompt $J=md$.
+The remaining three prompts still contain
+particular combinations of both factors. Can
+we construct a change that has a similar
+effect, using each operand only in the presence
+of unrelated values of the other?
+
+\paragraph{Construction.}
+Reuse the 431 paired and 918 individual rectangles
+from Appendix~\ref{app:products}. Write $B=nb$,
+$L=mb$, $R=nd$ for the other corners.
+Use the original and alternate demonstrations
+of Appendix~\ref{app:expert}. We study M20
+in Qwen2.5-0.5B, M17 and M19 in Qwen3.5-0.8B,
+and expert 135 of M32 in Qwen4. This choice
+uses earlier results on these same problems.
+
+Let $F(n,b)=(g,u)$ record the activated gate
+and up projection at $E$ for $n\times b$.
+We evaluate the expert even on auxiliary
+prompts on which its route is inactive. Let
+$S$ contain the twenty left inputs with tens
+digit five or eight. Estimate the two changes as
+\begin{align*}
+ (\ell_g,\ell_u)&=F(m,1)-F(n,1),\\
+ (r_g,r_u)&=\frac{1}{20}\sum_{s\in S}
+     \big[F(s,d)-F(s,b)\big].
+\end{align*}
+All test multipliers are at least three. Neither
+left input is in $S$. These tables need 90 and
+140 ordinary prompts respectively, no answer
+tokens and no fitting to product labels. Define
+\begin{equation}
+ C^*=W\big[\ell_g\odot r_u+r_g\odot\ell_u\big].
+ \label{eq:separate}
+\end{equation}
+Use the down projection $W$ in the dense
+models and the identity for changes to the
+512 inputs of the expert's down projection.
+Apply the recipient route and all later
+computations normally. We compare $C^*$ to
+$C$ in the same coordinates, taking $C$ before
+projection in the expert.
+
+\paragraph{Exchanging proposed terms.}
+In an ordinary run at $J$, add the other
+rectangle's $C^*$ and subtract the recipient's
+$C^*$. Require the correct new leading digit
+in both directions. The recipient can already
+contain information about its own answer. No
+joint prompt is used to construct either $C^*$.
+A control substitutes a rectangle matched on
+all four leading digits. Size control rescales
+this control change to the length of the
+proposed exchange in each direction. The
+earlier measured $C$ has its own analogous
+controls. Rescale matches the proposed change
+to the length of the measured one, using
+additional information from the actual corners.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+Qwen & Block & Set & $N$ & $N_8$ & One & Both & All 8 & Raw & Gain & Ratio & Cos & Wins & Losses & Low & High\\
+\midrule
+\inputrows tables/sep_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Reciprocal first-digit changes using separate tables. O and F use original and fresh demonstrations. $N$ requires both correct joint predictions, $N_8$ all eight correct. One counts successful directions out of $2N$, Both the reciprocal successes out of $N$, All 8 out of $N_8$ and Raw out of 431. Gain is the mean increase in donor versus recipient logit. Ratio compares root mean squared change lengths for the proposed and measured exchanges. Cos averages their cosine. Wins and Losses compare reciprocal hits with the size control on the same pairs. Low and High are the 2.5 and 97.5 percentiles of this net difference in percentage points, resampling groups of matched first-three digits 10,000 times. Groups can share equations.}
+\label{tab:sepsummary}
+\end{table*}
+
+\paragraph{How detailed must the tables be?}
+Replace the left table at one by the table at
+zero, at two, or the mean of the three. Replace
+the twenty right anchors by the single left
+input ten. In another test, keep the measured
+change on one side and use a table for the
+other. Also supply each summand of
+Equation~\ref{eq:separate} separately. Gate L
+uses $\ell_g\odot r_u$, Gate R uses $r_g\odot\ell_u$.
+
+Over the full left table at one, fit the best
+additive prediction from the tens and units
+digits by taking their marginal means and
+subtracting the overall mean. Test the changes
+from each digit and their sum. Finally fit
+a linear regression with intercept for each
+coordinate on $n=10,\ldots,99$ for the left
+table and on $b=3,\ldots,9$ for the right.
+When both tables use the fitted trends, the
+interaction is a single fixed vector times
+$(m-n)(d-b)$. These comparisons test a
+particular scalar construction. They leave
+other parameterizations open.
+
+\newcommand{\sephead}{&
+\multicolumn{4}{c}{2.5 M20}&
+\multicolumn{4}{c}{3.5 M17}&
+\multicolumn{4}{c}{3.5 M19}&
+\multicolumn{4}{c}{4 M32.135}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}\cmidrule(l){14-17}
+&\multicolumn{2}{c}{O}&\multicolumn{2}{c}{F}
+&\multicolumn{2}{c}{O}&\multicolumn{2}{c}{F}
+&\multicolumn{2}{c}{O}&\multicolumn{2}{c}{F}
+&\multicolumn{2}{c}{O}&\multicolumn{2}{c}{F}\\}
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\sephead
+Change & \multicolumn{16}{c}{Reciprocal hits and mean change in the donor versus recipient digit margin}\\
+\midrule
+\inputrows tables/sep_exchange.tex
+\bottomrule
+\end{tabular}
+\caption{Alternative constructions. Entire copies the whole write in the dense models or all of expert 135's down-projection input. Remove subtracts the measured interaction. Matched facts and Matched size control the measured exchange. Control and Size control apply to the separate tables. Reverse negates the proposed exchange.}
+\label{tab:sepex}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\sephead
+Change & \multicolumn{16}{c}{Mean cosine and ratio of root mean squared lengths}\\
+\midrule
+\inputrows tables/sep_angles.tex
+\bottomrule
+\end{tabular}
+\caption{Agreement with measured exchanges of $C$ on the eligible pairs. All terms use the units of the actual intervention in the indicated model.}
+\label{tab:sepang}
+\end{table*}
+
+\paragraph{Starting from the original equation.}
+On the 918 rectangles, start from $B$.
+Let $y_B$ denote its write at $E$, or the
+expert activation in Qwen4. For a proposed
+change $a=(a_g,a_u)$ use
+\[
+ h(a)=W\big[g_B\odot a_u+u_B\odot a_g
+                   +a_g\odot a_u\big].
+\]
+Supply $y_B+h(\ell)+h(r)+C^*$ at the same
+location. This is the change from adding the
+two estimates to the gate and up values and
+then multiplying. The starting activation is
+retained to preserve ordinary rounding. Omit
+cross drops $C^*$, Reverse cross negates it.
+All three calculations use only $B$ and the
+two auxiliary tables. The measured additive
+control $y_L+y_R-y_B$ uses both single-change
+prompts. Entire uses $J$. The second part
+of Table~\ref{tab:sepfwd} instead begins
+at $J$ and replaces the true $C$ by an estimate.
+Both parts require the first digit of $J$
+with all four unmodified predictions correct.
+
+\begin{table}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+&\multicolumn{2}{c}{2.5 M20}&\multicolumn{2}{c}{3.5 M17}&
+\multicolumn{2}{c}{3.5 M19}&\multicolumn{2}{c}{4 M32}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Change & O & F & O & F & O & F & O & F\\
+\midrule
+\inputrows tables/sep_forward.tex
+\bottomrule
+\end{tabular}
+\caption{Leading-digit hits after changing both operands at one site with other modules intact. The top panel starts at B. The bottom panel retains the J prompt and changes just its measured interaction.}
+\label{tab:sepfwd}
+\end{table}
+
+\paragraph{Results.}
+In M20 of Qwen2.5, exchanging $C^*$
+changes both first digits correctly on 75
+of 413 eligible pairs. The same operation
+with the measured $C$ gives 68. Using
+additive contributions of the two left
+digits retains 71 hits in count. Replacing
+both tables by numeric trends gives none.
+In Qwen3.5 the separate construction gives
+101 of 431 at M17 and none at M19. In
+Qwen4 expert 135 it gives 143 of 431,
+with all eight equations correct. A change
+of matched size gives zero. New demonstrations
+reduce the 143 to 91, even though the mean
+cosine with the measured change is 0.88 on
+both prefixes.
+
+This cross term also matters in the forward
+calculation. Starting from $B$ in Qwen4,
+the two separate tables give 347 correct
+predictions out of 918. Omitting the cross
+term leaves 13 and reversing it leaves one.
+With fresh examples the three counts are
+323, five and one. Using a left table at two
+instead of one gives 384 and 311 correct
+predictions respectively. The reference
+choice matters, and a cross term which helps
+one particular MLP need not have the same
+effect in the next one.

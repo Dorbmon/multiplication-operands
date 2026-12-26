@@ -1,0 +1,184 @@
+\clearpage
+\subsection{What if another head gets the same attention weight?}
+\label{app:redirect}
+H7 and H8 share the value at $R$ with
+five other heads. They differ in
+where they attend and how their
+outputs enter the residual. Do
+these other maps work if they get
+the same coefficient for the right
+value? We saw the effects at $E$
+in Appendix~\ref{app:common} before
+choosing this comparison.
+
+\paragraph{Changing a multiplier.}
+Let $W_h$ be the 64 columns of the
+output projection for head $h$.
+Let $v$ be the right-value difference
+for a particular substitution. The
+ordinary two-head edit adds
+\[
+x=\alpha_7 W_7v+\alpha_8 W_8v,
+\]
+with subscripts on $\alpha$ indexing
+the heads at the current query.
+For each other head consider three
+ways of delivering the same $v$ at
+each prediction step. Use
+\begin{align*}
+y_h^{\rm own}&=\alpha_h W_hv,\\
+y_h^{\rm pool}&=(\alpha_7+\alpha_8)W_hv,\\
+y_h^{\rm equal}&=\|x\|W_hv/\|W_hv\|.
+\end{align*}
+Also negate $y_h^{\rm equal}$.
+Only the change is redirected.
+No attention probability is modified
+or renormalized. The recipient has
+its entire ordinary attention write
+on its current history. H7 and H8
+still supply the coefficient in the
+pooled condition and determine the
+length in the equal condition.
+We repeat the comparison for H7
+and H8 themselves.
+
+We anticipated that at matched norm
+H9, H11 and H12 would each outperform
+H10, and that reversing the sign
+would help H13. All contrasts reuse
+the 2,510 substitution questions,
+two demonstration sets, free generation
+and left-number resampling from
+Appendix~\ref{app:common}.
+
+\paragraph{Withholding both output maps.}
+Take the leading right singular
+vector of the matrix with five rows
+formed by flattening and normalizing
+$W_9$ through $W_{13}$. Reshape it
+as an output matrix. Orient the
+sign to give a positive inner
+product with $W_9$ and give it
+the Frobenius norm of $W_9$.
+This direction uses neither $W_7$
+nor $W_8$. It is motivated by
+effects we observed at $E$. As
+another comparison use each of
+the 21 unordered pairs to construct
+$C$ as in Appendix~\ref{app:common}
+and use it in place of $W_h$.
+
+\paragraph{Restoring an ordinary read.}
+Use the 539 test questions.
+There is no alternative equation.
+Here $v$ is the actual right value
+minus its mean on the development set.
+Remove $x$ from the ordinary write,
+which puts that read at its mean in
+both heads. Add back $y_h^{\rm pool}$,
+$y_h^{\rm equal}$ or its negative.
+Test the singular vector as well.
+These interventions leave the
+prefix in place. They measure
+whether another map can provide
+a useful correction when the
+two ordinary reads are disrupted.
+
+\paragraph{Attention and the output map both matter.}
+At its own probability H11 transfers
+zero of 2,146 products. At the pooled
+coefficient it transfers 1,979, just
+below the 2,003 from H7 and H8.
+Matching the length leaves 1,849.
+At this length H9 and H12 give
+1,075 and 725, H10 zero. Reversing
+H13 raises its count from zero to
+766. All four directional predictions
+hold again with new demonstrations
+(Table~\ref{tab:redirect}). The singular
+vector gives 1,949 and 2,007 at pooled
+strength.
+
+When the two heads receive a mean
+value, 108 of 539 ordinary answers
+are correct. A pooled correction
+through H11 raises this to 507.
+The intact model gives 508.
+With new demonstrations these counts
+are 122, 523 and 517. Several other
+maps therefore support the same
+computation under a change to their
+coefficient. This result concerns
+the capacity of those maps. It
+provides no evidence that H11
+normally delivers the multiplier
+in this operand order.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{10}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Own}&\multicolumn{4}{c}{Transfer}&\multicolumn{3}{c}{Ordinary}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-9}\cmidrule(l){10-12}
+& Map & Prob & Norm & Hits & Norm & Pool & Equal & Neg & Pool & Equal & Neg\\
+\midrule
+\inputrows tables/redirect_single.tex
+\bottomrule
+\end{tabular}
+\caption{Original (O) and new (N) demonstrations. Mean probability at $R$ and mean norm at $E$ use all 2,510 contrasts. The second norm uses pooled coefficients. Hits and the three transfer conditions count exact products among the eligible contrasts. Ordinary counts correct products on 539 questions. Axis uses the leading singular vector of five other maps. Neg reverses Equal.}
+\label{tab:redirect}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{5}{r}@{}}
+\toprule
+& First & Second & Gain & Loss & Difference & Low & High\\
+\midrule
+\inputrows tables/redirect_delta.tex
+\bottomrule
+\end{tabular}
+\caption{Pairwise comparisons of transfer counts. Difference in percentage points of eligible contrasts with central 95\% range in 10,000 left-number resamples. Native uses the head's own coefficient.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\renewcommand{\arraystretch}{.93}
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Pool}&\multicolumn{4}{c}{Equal}\\
+\cmidrule(lr){4-7}\cmidrule(l){8-11}
+& Pair & Norm & All & Both & Gain & Loss & All & Both & Gain & Loss\\
+\midrule
+\inputrows tables/redirect_pairs.tex
+\bottomrule
+\end{tabular}
+\caption{The common output matrix of each pair, applied to the change in right value with H7 and H8's combined coefficient. Norm gives the mean original size at $E$. All counts all transfers, Both requires two ordinary successes. Gain and Loss compare with changing H7 and H8 normally on that eligible subset.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\renewcommand{\arraystretch}{.91}
+\begin{tabular}{@{}lll*{7}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Transfer}&\multicolumn{5}{c}{Ordinary}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-10}
+& Map & Rule & Own & Rule & Hits & Gain M & Loss M & Gain I & Loss I\\
+\midrule
+\inputrows tables/redirect_all.tex
+\bottomrule
+\end{tabular}
+\caption{All 2,510 contrasts before filtering. Own repeats the single head at its own probability for reference. On ordinary equations M compares with both heads at their mean right value. I compares with the intact calculation.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{7}{r}@{}}
+\toprule
+& Task & Rows & Plans & Ties & Shared & Sequence & Number & Error\\
+\midrule
+\inputrows tables/redirect_check.tex
+\bottomrule
+\end{tabular}
+\caption{Ties are zero differences between the top two tokens. Shared counts common conditions with Appendix~\ref{app:common}. Sequence and Number count disagreements on these conditions in all four tokens and in the decoded product. Error is the largest absolute discrepancy with recalculated lengths at $E$.}
+\end{table*}

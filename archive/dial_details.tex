@@ -1,0 +1,151 @@
+\subsection{Does M20 locate a product within a digit interval?}
+\label{app:dial}
+The opposed donors test whether a write points to the correct
+first digit. Two products with that same digit can be near
+different boundaries. We asked whether the first write
+also carries information that affects the \emph{next} prediction.
+We test one proposed geometry, then make comparisons that
+do not require that geometry.
+
+\paragraph{A quantitative prediction.}
+At each query take the M20 write on an ordinary equation with
+product $p$ given its correct earlier digits. Set $P$ to 1,000,
+100 or 10 for the hundreds, tens or units query. Following the
+possibility of periodic features in arithmetic
+\citep{zhou2024fourier}, use least squares to predict the write
+from an intercept $\mu$ and the first one or two sine and cosine
+harmonics of $2\pi p/P$. Let $B$ contain the fitted rows apart
+from the intercept. Phase uses this angle. Bins places each
+example at the center of its current digit interval, or at
+the digit itself for the units. Fit separately on 215 ordinary
+three-digit equations with development tens and test on 398
+with other tens. Each equation occurs once. These are further
+analyses of a domain used in earlier experiments.
+
+\begin{table}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.65pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Write}&\multicolumn{2}{c}{Span}&\multicolumn{2}{c}{Logits}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Query & Fit & All & In & All & In & All & In\\
+\midrule
+\inputrows tables/dial_fits.tex
+\bottomrule
+\end{tabular}
+\caption{Held-out variance explained. In centers predictions and observations within each true digit class on the test set to measure detail inside each interval. Span projects onto the digit readout span. Logits uses centered unembedding rows with the final norm's learned scale, before division by residual length.}
+\label{tab:dialfit}
+\end{table}
+
+The two-harmonic fit at $E$ explains 63.5\% of the variation
+in the ten digit scores relative to a development mean,
+and 10.3\% within the current digit (Table~\ref{tab:dialfit}).
+It fits the tens query much less well. To test the fit
+causally, let $D_z$ rotate the fitted coordinates by $2\pi z/10$
+for the first harmonic and twice that angle for the second.
+Change just the current write $x$ to
+\[
+ x+(x-\mu)B^+(D_z-I)B,
+\]
+using the Moore--Penrose inverse. This preserves the component
+of $x-\mu$ perpendicular to the fitted rows. It needs no test
+label. Read2 fits directions to the ten unembedding rows
+instead, centering the actual write on its development mean.
+Shuffle permutes the ten bins before the fit with the seed
+indicated. No changed token is used to evaluate another query.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{.9}
+\begin{tabular}{@{}llrrrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{7}{c}{One digit step}&\multicolumn{4}{c}{Half a digit step}\\
+\cmidrule(lr){3-9}\cmidrule(l){10-13}
+Query & Fit & $N$ & Minus & Plus & Both & Rev. & Stay & Own & $N$ & Both & Rev. & Bal.\\
+\midrule
+\inputrows tables/dial_shift.tex
+\bottomrule
+\end{tabular}
+\caption{Single-query shifts at M20. Both requires the two signed shifts to give their respective predicted digits. Rev. interchanges the predictions. Stay preserves the digit both times. Own uses both adjacent digits in each fit's circular category order over all clean-correct equations. Bal. averages paired half-step accuracy equally over both halves of each interval, then over digit classes with both halves represented.}
+\label{tab:dialshift}
+\end{table*}
+
+Require the clean three-digit answer and newline (370 of 398),
+the correct ordinary replay and valid three-digit outcomes
+with the same earlier digits for both shift directions.
+The zero shift agrees with the unedited replay throughout.
+One replay differs from the original tens prediction on an
+already ineligible equation. For $z=\pm1$ the paired prediction
+is the digits of $p\pm P/10$ at the current query. At $E$ the
+two-harmonic fit gives both on 47 of 265. Consider $z=\pm0.5$.
+For 230 only the negative shift should change the first digit.
+For 270 only the positive shift should do so. Bins gives 107
+of 313 pairs and Phase 96. Neither reaches 50\% balanced
+accuracy, the upper bound for rules that use only the current
+digit on this balanced criterion (Table~\ref{tab:dialshift}).
+We therefore find limited control from this specific geometry.
+
+\paragraph{Matching the current digit.}
+For each prefix through the current digit, take a common
+development recipient with that prefix whose product is
+nearest the midpoint of the interval, breaking ties in
+lexicographic input order. Take two test sources with this
+same prefix, one in each half of the interval. The larger
+product must have a larger left input and a smaller right
+one (Up) or vice versa (Down). Require current digit $h$
+in 1 through 8. At the current query, separately supply each
+source's MLP write to this recipient. Measure the effect on
+the current and following queries using their common correct
+history. Require all three clean answers and correct local
+replays of the two positions. The hundreds test gives 4,750
+pairs (2,720 Up) from 358 source equations but only seven
+recipients. The tens test gives 416 (191 Up) from 255 sources
+and 39 recipients. Pairs reuse responses extensively.
+
+Let $k_-,k_+$ be the following digits for the lower and upper
+sources. For each edited run, take the next-query logit for
+$k_+$ minus that for $k_-$. Score a win if this margin is
+larger using the upper source, with half credit for a tie.
+This compares the same two tokens on the same recipient.
+For the current digit use $h+1,h-1$ in place of $k_+,k_-$.
+The two operand directions test whether either operand alone
+could account for a monotone preference.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrr@{}}
+\toprule
+ &\multicolumn{8}{c}{Hundreds to tens}&\multicolumn{8}{c}{Tens to units}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+ &\multicolumn{3}{c}{Current}&\multicolumn{3}{c}{Following}&&&\multicolumn{3}{c}{Current}&\multicolumn{3}{c}{Following}&&\\
+Change & Up & Down & Mean & Up & Down & Mean & Keep & Two & Up & Down & Mean & Up & Down & Mean & Keep & Two\\
+\midrule
+\inputrows tables/dial_remainder.tex
+\bottomrule
+\end{tabular}
+\caption{Preferences inside a digit interval. Up and Down are win rates. Mean is the pooled change in logit margin. Keep requires both current predictions correct. Two also requires both next argmax tokens to follow their respective sources. After B uses a complete residual. H7, H8 and B22 heads exchange whole head outputs. Other rows intervene on the indicated MLP or modify the M20 intervention.}
+\label{tab:remainder}
+\end{table*}
+
+At $E$ the M20 swap moves the next margin in the predicted
+direction on 91.1\% of comparisons, including 90.3\% among
+the 4,028 that preserve both hundreds digits. The pooled
+rate is 92.1\% on all 5,443 pairs before clean filtering.
+M21 gives 96.3\% on the eligible set. Yet only 12 and 55
+pairs, respectively, produce \emph{both} next digits while
+keeping both leading digits. The effect is much weaker from
+tens to units (Table~\ref{tab:remainder}).
+
+With the M20 exchange at $E$, restore H0,H4,H6 of block 22
+to the recipient output at the next query. The rate falls to
+57.3\%. Allowing only these heads to respond among all later
+attention outputs at that query gives 89.0\%. Restoring all
+those outputs or moving only M23 leaves every next logit
+unchanged. Thus a late pathway affecting whole products in
+Appendix~\ref{app:bounded} also passes information distinguishing
+products \emph{inside} an interval. This effect could involve
+components correlated with the next digit. It does not by
+itself identify a scalar remainder or a carry register.

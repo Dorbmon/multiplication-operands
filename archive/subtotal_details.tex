@@ -1,0 +1,182 @@
+\clearpage
+\subsection{When the expression itself specifies a subtotal}
+\label{app:subtotal}
+The decomposition $10ab+ub$ need never
+be explicitly formed to multiply $10a+u$
+by $b$. Would a transfer work better in
+an expression that names its subproblem?
+Motivated by evidence for intermediate
+results in mixed expressions
+\citep{li2025mixed}, we use a case where
+the outer addend has yet to appear.
+\citet{polyakov2025interpretability}
+find that partial sums in worked
+examples can be read out at the equals
+sign, even when the target task seems
+to make little use of those sums. Here
+we test whether a donor can supply
+the term needed by the recipient.
+
+\paragraph{Two ways to obtain the same number.}
+The following three expressions have the
+same answer
+\begin{align*}
+ (2\times8)+1&=17,\\
+ (3\times4)+5&=17,\\
+ (7+5)+5&=17.
+\end{align*}
+Inserting the inner result of either donor
+in the first expression predicts 13.
+Copying only the second inner digit
+predicts 9 and 11. Replacing both digits
+but retaining multiplication predicts 13
+and 36. Copying an answer or leaving
+the original alone predicts 17 both times.
+
+Write $p=ab$ and $q=ef=u+v$.
+Use $p+c=q+g$, with $p\ne q$ and
+nonzero digits $c,g$. Require $p+c$ and
+$q+c$ to be two digits. Inner arguments
+range from 2 to 9. Within a pair allow
+repetition but require the three sets
+$\{a,b\},\{e,f\},\{u,v\}$ to be disjoint.
+Omit inner pairs whose sum and product
+coincide. These rules admit 186 distinct
+triples $(p,q,c)$. For each choose one
+set of arguments uniformly with seed
+583289, except for the fixed example above.
+All decisions preceded generation. Many
+triples have common terms or arguments.
+
+\paragraph{Positions.}
+Use the two demonstrations
+\texttt{(6*5)+8=38} and
+\texttt{(1+8)+3=12} on separate lines.
+The first equation above is presented
+as \texttt{(2*8)+1=}. Each inner number
+is one token. The closing parenthesis
+and plus form a single token. Collect
+donor states with the input physically
+truncated after that token. For each
+of the 24 blocks, replace the residual
+entering the block at one position,
+with later computations free. Last
+uses the second inner digit. Close uses
+the combined punctuation. The remaining
+prompt keeps the original $c$ throughout.
+The donor has no access to $g$ or the
+answer. This makes copying $g$ or using
+it to reconstruct the donor answer
+unavailable to the intervention.
+
+\paragraph{Giving a difference from an isolated fact.}
+Replace the final plus in the truncated
+prefix with an equals sign, which also
+forms a single token with the parenthesis.
+Use the same demonstrations. Subtract the
+residual at that position in the isolated
+original from the donor's corresponding
+state. Add this difference to the original
+state at the closing parenthesis and plus.
+The subtraction and addition use float32,
+then cast to bfloat16. Delta therefore
+keeps the recipient's punctuation at the
+embedding layer. It tests a change of role
+from an answer to a subtotal.
+
+For every intervention take three greedy
+tokens with no vocabulary restriction and
+require the canonical integer and newline.
+With arguments reversed in the original
+product, replacing the Close state should
+preserve the answer if the product alone
+is conveyed. We score this as a control.
+At block zero all punctuation and Delta
+controls must reproduce the original,
+including its scores for every digit and
+newline. Last must reproduce literal
+replacement of the second digit.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{8}{c}{Expressions with an outer addend}&\multicolumn{3}{c}{Isolated}&\multicolumn{4}{c}{Eligibility}\\
+\cmidrule(lr){2-9}\cmidrule(lr){10-12}\cmidrule(lr){13-16}
+Qwen & Base & P$c$ & S$c$ & P$g$ & S$g$ & $af$ & $av$ & Rev. & Base & P & S & Clean & Strict & Iso & Both\\
+\midrule
+\inputrows tables/subtotal_endpoints.tex
+\bottomrule
+\end{tabular}
+\caption{Correct unedited completions out of 186 cases for Qwen2.5-0.5B and Qwen3.5-0.8B. P and S use the donor product and sum. The next letter denotes the outer addend. The $af$ and $av$ columns change just the second digit. Rev. reverses the original factors. Clean requires Base and both target expressions ending with $c$. Strict also requires both ending with $g$. Iso requires all three isolated facts. Both intersects Strict and Iso.}
+\label{tab:subend}
+\end{table*}
+
+\newcommand{\subtotalscan}[3]{
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}*{20}{r}@{}}
+\toprule
+&&\multicolumn{6}{c}{Last}&\multicolumn{6}{c}{Close}&\multicolumn{6}{c}{Delta}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}\cmidrule(lr){15-20}
+$i$ & Rev. & P & S & Pair & L & B & Old & P & S & Pair & L & B & Old & P & S & Pair & L & B & Old\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{#2. Counts out of 186. P and S score $q+c$ with the product and sum donors separately. Pair requires both. L and B require both answers predicted by transferring the last digit or both digits under the original operator. Old requires the original answer twice. Rev. counts original answers when Close comes from the reversed product.}
+\label{#3}
+\end{table*}}
+\subtotalscan{tables/subtotal_scan_q25.tex}{Qwen2.5-0.5B}{tab:sub25}
+\subtotalscan{tables/subtotal_scan_q35s.tex}{Qwen3.5-0.8B}{tab:sub35}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+&&&&\multicolumn{8}{c}{Best paired block on all 186 cases}&\multicolumn{2}{c}{Within row}\\
+\cmidrule(lr){5-12}\cmidrule(lr){13-14}
+Qwen & Edit & Panel & $N$ & $i$ & P & S & Pair & Check & L & B & Old & $i$ & Pair\\
+\midrule
+\inputrows tables/subtotal_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Selection on the evaluation panel. Check also requires the correct original answer when Close comes from the reversed product. The last two columns give the highest paired count for each row separately. Ties favor earlier blocks. Change and Keep split the full panel by whether $q+c$ and $p+c$ have different first digits.}
+\label{tab:submax}
+\end{table*}
+
+\paragraph{How many transfers survive the controls?}
+Both models solve all three isolated
+equations on all 186 requests. Requiring
+all five equations with outer addends
+reduces the panels to 37 and 95 cases
+respectively. In Qwen2.5 none of the three
+edits gives both $q+c$ answers on any
+of the 37 cases at any block. On the
+unfiltered panel five pairs already give
+the proposed answer at depth zero under
+Close or Delta, when these interventions
+make no change. Counting those errors
+would overstate the evidence.
+
+In Qwen3.5-0.8B, at most two of the
+95 cases give both predictions with
+Close, one with Last and one with Delta.
+The two Close successes at blocks 8
+and 12 both replace 14 by 16. Starting
+from $(2*7)+3$ or $(7*2)+6$, the states
+at the punctuation from $(4*4)$ and
+$(8+8)$ give 19 or 22, respectively.
+Both keep the correct answer under
+reversal at block 8. Delta also transfers
+on the former example at seven depths.
+The two successes reuse both donors
+and the same arithmetic difference.
+They offer little evidence for transfer
+to other inner products. The shared
+punctuation can be an ineffective site
+even in a task that explicitly specifies
+a subtotal.

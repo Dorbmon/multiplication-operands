@@ -1,0 +1,95 @@
+\section{A transition within one block}
+\label{sec:timing}
+We use Qwen2.5-0.5B \citep{q25card}, numbering its 24 blocks and 14 query heads from zero. The prompt gives \texttt{23*4=92} and \texttt{67*5=335} on separate lines and ends with an equation such as \texttt{34*6=}. Denote the right digit by $R$ and the equals sign by $E$. Each digit is one token. We write M16 for the MLP in block 16. We decode greedily over the whole vocabulary and require the predicted integer followed by a newline. We label tests of individual digits separately.
+
+\subsection{Holding the intervention fixed}
+For $n\times b$ with $n=10a+u$, consider a donor $c\times d$ with product $p=cd$. Two factorizations of $p$ predict the same $10p+ub$ under partial-product substitution (P) and different $nd$ under multiplier substitution (M). We require both outputs predicted by the same rule.
+
+We revisit the 160 recipients of our earlier depth scan (Appendix~\ref{sec:extension}). We retain 153 passing the original controls and clean checks for the recipient, local fact $a\times b$ and both donors. At the output of block 15, add to the recipient's $R,E$ residuals the aligned difference
+\[
+  \Delta_{15}=h_{15}(c,d)-h_{15}(a,b)
+\]
+from isolated prompts. The edit applies once, during prompt processing. To distinguish an effect of timing from a change in the difference itself, we deliver this \emph{same vector} immediately after the attention residual addition in block 16, before M16. We also recompute the difference separately at each later site.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Intervention in block 16 & M & P & Base\\
+\midrule
+\inputrows tables/boundary.tex
+\bottomrule
+\end{tabular}
+\caption{Two donors per recipient. Each count requires both outputs to follow the indicated rule on the same 153 cases. Base means both original answers. Indented rows change one aspect of the preceding intervention.}
+\label{tab:boundary}
+\end{table}
+
+Delaying $\Delta_{15}$ past attention removes all 99 paired M hits and preserves both original answers in 143 cases (Table~\ref{tab:boundary}). Recomputing the difference there gives 17 P hits. Depth thus affects both what we transfer and how the model can use it.
+
+\subsection{Interrupting and restoring a read}
+Which part of attention changes the effect? Let $v_R$ be the value at $R$ and $\alpha_{hqR}$ the recipient's attention weight from query $q$ to $R$ in head $h$. In selected heads we replace just that contribution. Before the output projection the head output becomes
+\begin{equation}
+ z'_{hq}=z_{hq}+\alpha_{hqR}(v'_R-v_R).
+ \label{eq:edge}
+\end{equation}
+Heads 7 and 8 (H7, H8) share $v_R$ with five other heads. Editing at the destination keeps keys, queries and other contributions fixed within this operation. Later activations can respond. We edit at $E$ and every generated query unless stated otherwise.
+
+During early delivery of $\Delta_{15}$, restoring the ordinary $v_R$ contribution in H7 leaves just one M hit. Restoring H8 leaves 56. Restoring the other twelve heads together leaves 95. Conversely, during delayed delivery, supplying the value from the early run in H7 and H8 yields 94 M hits, retaining 88 of the original 99 and adding six. Applying this rescue to the \emph{recomputed} difference gives zero M hits. The read explains a specific timing effect, conditional on the other information present.
+
+\section{What do the two heads transmit?}
+\label{sec:read}
+\paragraph{Natural changes.}
+In $n\times b$ take $v'_R$ from $n\times d$. Enumerate $10\le n\le99$ and distinct $b,d\in\{1,\ldots,9\}$ with three-digit products, excluding demonstrations. Reserve left tens 2, 5 and 8 for development. Of 2,510 directed test contrasts, 2,204 have two correct clean answers, spanning 57 left inputs. Equations recur across studies (Appendix~\ref{app:procedures}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Eligible} & All\\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Block 16 edit & $nd$ & $nb$ & $nd$\\
+\midrule
+\inputrows tables/value.tex
+\bottomrule
+\end{tabular}
+\caption{Exact free completions for 2,204 eligible and all 2,510 contrasts. Other left changes both left digits of the source. Same right uses this other left with $b$.}
+\label{tab:values}
+\end{table}
+
+H7 transfers 1,535 products, H8 three and the pair 2,048 (Table~\ref{tab:values}). Adding H8 gains 554 and loses 41. The gain is positive for each left tens digit. Resampling left operands gives a central 95\% range of 20.3 to 26.3 percentage points around the observed 23.3. Changing all heads at one block gives 2,079 hits at block 16 and zero at each other block.
+
+\paragraph{Tracing the signal back to the first MLP.}
+A single digit embedding and six MLPs suffice to approximate the value with attention outputs held constant (Appendix~\ref{app:early}). Every one of 5,064 subsets meeting our error criterion includes M0. In the intact model transplanting just M0's write at $R$ from $n\times d$ produces $nd$ in 2,189 cases. Restoring H7 and H8's reads leaves one. Conversely, giving just those heads the value produced by the M0 edit yields 2,049. Adding M0's change directly at block 16 without intervening responses gives four.
+
+\paragraph{What does H8 add?}
+Scaling H7's change by 1.55 gives 2,042 hits. Let $A,B$ project H7,H8 outputs into the residual. Orthogonal to the columns of $A-B$ the maps agree. This part of their joint change transfers 1,907 of 2,146 products in float32, the remainder two at matched norm. H11 transfers zero at its own attention weight but 1,979 at the sum of H7,H8 weights (Appendices~\ref{app:gain}--\ref{app:redirect}).
+
+H8 also reads the left operand. When four other reads change, supplying H8 the new left, right or both gives 250, 288 or 497 joint products out of 661. Adding its two separate changes gives 495 (Appendix~\ref{app:competition}).
+
+\paragraph{Position and operation.}
+With a common prefix, both orders yield correct ordinary answers in 174 of 200 cases. In $n\times b$, H7 and H8 give 160 transfers of $d$, H11 zero. In $b\times n$, the pair gives zero and H11 gives 148. Supplying the pair in $n\times b$ with the value from the first digit of $d\times n$ gives 146. This source has yet to see the operator or $n$ (Appendix~\ref{app:mirror}).
+
+On 2,078 contrasts eligible across three operators, H7 transfers the right digit 721 times in multiplication, five in addition and zero in subtraction. H8 gives 46, 1,580 and 1,767. The ordering survives matching answer length and, separately, edit norms (Appendix~\ref{app:switch}).
+
+Outside arithmetic, an English number word after \texttt{Item} and a newline supplies a value that transfers 325 of 479 products. Chinese numerals give 353, letters A to I give 24 (Appendix~\ref{app:symbol}).
+
+\paragraph{Holding the result fixed.}
+On 404 eligible contrasts a correct donor $m\times d$ has the same answer as $n\times b$. H7 yields $nd$ on 283, the pair on 394. For example, both $68\times3$ and $34\times6$ give 204, yet transferring the pair's value contribution to the latter gives 102.
+
+\paragraph{How much of the value matters?}
+Average each multiplier's shared 64-dimensional value over 29 development left operands. The resulting codes work as often as individual values. Projecting the change onto the span of the nine centered means (rank eight) gives 2,036 hits. The complement gives zero, five norm-matched random spaces give 21 to 75 and a magnitude direction gives one. The values also fail a simple test of arithmetic on the codes themselves (Appendix~\ref{app:steps}).
+
+\paragraph{A second role for the multiplier position.}
+In $n\times1$ with three-digit $n$, giving all heads the value of $d$ from $n\times d$ transfers only 139 of 1,064 products. Also switching the key at $R$ to that from $n\times2$ gives 325. H7's mean weight on $R$ rises from .358 to .577 at $E$. Applying just the change in weight times the new value gives 324 products. Applying just the changes at other positions gives 139 (Appendix~\ref{app:key}).
+
+\subsection{Why the prompt transplant failed}
+Copying the actual $R,E$ states of $n\times d$ before block 16 gives 2,162 exact answers. Copying them just afterwards matches the target run's first token on all 2,510 contrasts but gives only 524 exact eligible answers. Block 17 gets the correct prompt states. The block 16 keys and values still come from $n\times b$.
+
+Keeping this late transplant, change only how H7,H8 read $R$ at later queries. Exact answers rise to 2,159, gaining 1,638 and losing three. This also predicts a rescue on a separate panel. Copying the two entire heads' prompt outputs gives both multiplier answers on 5 of 59 eligible problems. Adding the later reads gives 49.
+
+In another test, 86 interventions get the requested first two digits but keep the old units digit. Changing just H7's value read when predicting the units repairs 84. H8 repairs five, both together 86 (Appendix~\ref{app:units}).
+
+On 1,265 eligible contrasts that grow or shrink by a digit, the two mean reads transfer 806 products, the M0 edit 1,264. Restoring the old reads only after two digits leaves 984 exact answers but all 1,265 lengths correct (Appendix~\ref{app:stop}).
+

@@ -1,0 +1,229 @@
+\clearpage
+\subsection{Can two edits control separate digits?}
+\label{app:columns}
+Suppose $13\times8=104$ is the only
+question the recipient sees. Changing
+the read of the 8 to a 9 should give
+117. Now take an additional signal
+from $39\times4=156$ or $49\times4=196$.
+Both donors have the \emph{same}
+multiplier and the same units in
+their inputs and answers. If the
+signal selects the tens while the read
+selects the units, the four predictions are
+\[
+\begin{array}{lcc}
+ & 8 & 9\\
+39\times4 &154&157\\
+49\times4 &194&197.
+\end{array}
+\]
+None of these answers can be obtained
+by multiplying 13, 39 or 49 by any
+digit. Copying either source gives a
+different prediction. We designed
+this experiment after looking at the
+matched donor results in
+Appendix~\ref{app:overlap} and the
+original switch results in
+Appendix~\ref{app:second}. All
+comparisons use free generation.
+
+\paragraph{Selection.}
+Use the 150 unordered pairs $(b,d)$
+with shared hundreds and different
+tens and units in $nb,nd$, $b<d$.
+The donors $me,re$ have $m<r$ with
+the same units, neither left digit
+shared in position with $n$, and
+$e\notin\{b,d\}$. All four products
+share the hundreds digit and have
+four different tens. The donor products
+end with the same nonzero digit,
+different from either recipient units
+digit. Exclude both demonstration
+sets. For $u\in\{m,r\}$, $v\in\{b,d\}$
+the separate-digit prediction is
+\[
+S(u,v) = 10\lfloor ue/10\rfloor +(nv\bmod 10).
+\]
+Reject the group if \emph{any} such
+prediction is a product of $n$, $m$ or
+$r$ and a digit. On the 147 requests
+with admissible donors, take one pair
+uniformly (seed 752901). Keep them
+fixed under the second demonstrations.
+
+\paragraph{Four runs, one prompt.}
+Start with $nb$. For the $b$ column
+make no change to the early reads.
+For $d$ supply the value at $R$ from
+$nd$ to H7 and H8 in block 16 of
+Qwen2.5 or to H9, H10, H12, H13
+in block 27 and all heads at 31 of
+Qwen4. Change only queries at and
+after $E$. For each column and each
+donor replace the M20 write at $E$
+in Qwen2.5 or the input to M32
+expert 135 at $E$ in Qwen4 with
+its value from $ue$. Preserve the
+MLP skip and, for the expert, use
+the destination routing. Full permits
+all consequences. Whole takes the
+entire M32 write instead.
+
+\paragraph{Routes to the tens decision.}
+In the remaining conditions keep the
+read setting. Omit the direct MLP
+intervention. Let $H$ denote the
+position of the generated hundreds
+digit as in Appendix~\ref{app:units}.
+At a later block, give only $H$
+the change at $E$ from Full. We
+substitute the incoming state of $E$
+in a synchronized copy and use just
+its update at $H$. In the attention
+head tests take the indicated head
+outputs at $H$ before projection.
+All other positions use their ordinary
+updates given the states entering this
+block. The resulting change at $H$
+can propagate freely in later blocks.
+
+All does this at every subsequent block.
+Core does it only through H0, H4, H6
+of block 22 in Qwen2.5 or blocks
+34, 36, 37 and 38 in Qwen4. The latter
+are the four X switches from mask 122.
+There is no intervention on V. Other
+uses the exact complement. One uses
+all of block 22 or block 37 only.
+
+\paragraph{Checks.}
+At each step feed back the greedy
+token over the entire vocabulary.
+Keep all tensor dimensions fixed by
+filling still unseen positions with
+newline. Check equality of all prior
+readout states at each step and exact
+agreement of identity controls with
+and without the early edit. $E$ writes
+must be independent of the generated
+tokens. All and Full must have equal
+tens predictions and equal digit and
+newline scores whenever their first
+predictions agree. All should have no
+effect at all on the first prediction.
+We check this for each restricted
+route. No target answer is supplied.
+
+\paragraph{Qwen2.5 keeps the read's product.}
+In Full we see $nv$ on 470 and 476 of
+588 trials and $S(u,v)$ on 15 and 11.
+The complete donor product never appears.
+Even among the 107 groups passing all
+five controls with the original examples,
+All gives just 12 of 428 requested
+combinations. Across 147 groups, neither
+demonstration set gives all four on
+any route. The preference for the
+donor's \emph{first} digit in the earlier
+opposed test does not extend to
+reliable transfer of its tens here.
+
+\paragraph{Qwen4 sometimes separates the digits.}
+Every ordinary equation and each
+unaccompanied multiplier read succeeds.
+Changing the input to expert 135 gives
+136 and 154 complete combinations. All
+four answers occur together in two and
+four groups, with just one group shared
+between demonstrations. For $63\times5$
+we obtain 355 and 358 from $89\times4$,
+395 and 398 from $99\times4$, using
+5 and 6 in each row. The ordinary
+answers are 315, 378, 356 and 396.
+The same group succeeds twice with Core.
+Across all 147 groups Core gives 130 and
+137 individual combinations, while its
+complement preserves the read's answer
+in all 588 trials in each layout.
+
+Copying the entire M32 output at $E$
+raises the number of correct two-digit
+prefixes from 271 to 489 and from 298
+to 521, yet gives 128 complete
+combinations both times. The whole
+donor product appears 280 and 323
+times. A change that helps to produce
+the requested tens can also bias
+the units toward the wrong source.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Model & Set & $nb$ & $nd$ & $me$ & $re$ & Edited & Clean & Read & Active\\
+\midrule
+\inputrows tables/columns_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Full ordinary products and the unaccompanied multiplier read out of 147 groups. O and F denote original and fresh demonstrations. Clean requires all four ordinary answers correct. Read additionally requires the edited answer correct. Active counts the 588 interventions on M20 or on a selected expert 135.}
+\label{tab:columnschecks}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll*{9}{r}@{}}
+\toprule
+Model & Set & Panel & Route & $N$ & Left & First & Two & Exact & Both $v$ & Both $u$ & Two 4 & All 4\\
+\midrule
+\inputrows tables/columns_counts.tex
+\bottomrule
+\end{tabular}
+\caption{Free answers with the donor tens and the read's units. $N$ groups use Left distinct recipient left operands. First, Two and Exact score the first token, first two tokens and all tokens through newline out of $4N$. Both $v$ counts successes for both read settings with the same donor, Both $u$ for both donors with the same read (each out of $2N$). Two 4 and All 4 require four two-token prefixes or four complete outputs in a group.}
+\label{tab:columnscounts}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{7}{r}@{}}
+\toprule
+Model & Set & Route & $S(u,v)$ & $ue$ & $nv$ & $nb$ & $ne$ & $S(u',v)$ & $S(u,v')$\\
+\midrule
+\inputrows tables/columns_other.tex
+\bottomrule
+\end{tabular}
+\caption{Competing predictions through newline on all 588 trials. Primes denote the other donor or the other read setting. Several alternatives can coincide, in particular $nv$ and $nb$ when $v=b$. None coincides with $S(u,v)$.}
+\label{tab:columnsother}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll*{10}{r}@{}}
+\toprule
+&&&&\multicolumn{5}{c}{Individual answers}&\multicolumn{5}{c}{All four}\\
+\cmidrule(lr){5-9}\cmidrule(lr){10-14}
+Model & Set & A & B & Gain & Loss & Diff. & Low & High & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/columns_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes for $S(u,v)$ in free generation. Differences in percentage points, A minus B. Intervals resample the 43 recipient left operands with replacement 10,000 times, keeping both donors and all repeated equations in the same cluster. The same small set of digits can recur across clusters.}
+\label{tab:columnspaired}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Route & Original & Fresh & Both & Both Read & Both in Read\\
+\midrule
+\inputrows tables/columns_repeat.tex
+\bottomrule
+\end{tabular}
+\caption{All four exact predictions on the same 147 requests. Both requires success with both sets of demonstrations. Both Read counts groups eligible for the Read comparison twice. The last column restricts Both to these cases.}
+\label{tab:columnsrepeat}
+\end{table*}

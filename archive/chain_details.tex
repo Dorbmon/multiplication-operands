@@ -1,0 +1,262 @@
+\clearpage
+\subsection{Computing a product from a fixed question}
+\label{app:chain}
+We can now join two earlier observations.
+The first MLP can introduce the multiplier
+(Appendix~\ref{app:first}). Four connections
+at block 16 and six later heads can transmit
+operand changes in a calculation with mean
+inputs (Appendix~\ref{app:pruned}). Can the
+same connections carry \emph{all three}
+digits from embeddings to an answer when
+the actual question is constant?
+
+\paragraph{Where the digits enter.}
+Use the NumPy implementation above.
+After the demonstrations the prompt is
+always \texttt{24*5=} (Small) or always
+\texttt{86*9=} (Large). Let $e_i$ be
+the embedding of the requested digit at
+position $i$, $c_i$ the embedding of the
+constant digit and $a_i$ its original
+attention output at block zero. With
+$F_0$ including input normalization, use
+the following block output at selected sites,
+\[
+ x_i=c_i+a_i+F_0(e_i+a_i).
+\]
+The direct path through the residual always
+uses the constant digit. Only the argument
+to the first MLP sees the requested one.
+
+Make one copy of this calculation for
+the left digits $T,U$ together and a
+separate copy for $R$ alone. Allow each
+to respond up to the key and value
+projections at block 16. In particular
+$U$ can attend to the changed $T$, but
+the branch for $R$ has no access to
+either requested left digit. Discard
+everything except the keys and values
+at the indicated positions.
+
+\paragraph{Where the branches meet.}
+At every answer query, read the left
+entries at $T,U$ through H11 and at $U$
+through H10. Read the right entry at
+$R$ through H7. Recalculate attention,
+including its normalization. No other
+inputs from the operand branches are
+available. In subsequent blocks allow
+the eight upper MLPs and six attention
+heads to respond. These heads are H12 in
+block 18, H3 in block 19 and H0,H3,H4,H6
+in block 22. The other later heads give
+their outputs for the constant question
+with the same generated tokens. The two
+branches see the same answer history even
+if their own predictions differ. The four
+output tokens are greedy decisions over
+the full vocabulary. We score through
+the first newline.
+
+\paragraph{Controls.}
+Use all 539 test questions, with no
+requirement on ordinary accuracy.
+Run both sets of demonstrations with
+each constant question. In every setting
+verify that removing the four links
+reproduces the constant answer. Without
+the single $R$ link, answers must be
+invariant to the requested multiplier.
+The analogous test for $T$ requires an
+extra intervention. Since $U$ occurs
+later, it can relay information from
+$T$. In Cut, derive $U$ with the
+original constant $T$. In Cut and no T,
+also remove the link from $T$ to H11.
+Check identical answers across changes
+in the requested tens digit in this
+last condition.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+Demos & Question & 6666 & 3666 & 6366 & 6636 & 6663 & 3333\\
+\midrule
+\inputrows tables/chain_example.tex
+\bottomrule
+\end{tabular}
+\caption{Keeping the requested left input at 34. The four digits in the header give the successive multiplier inputs, starting with the read at $E$. Entries are the resulting answers with four reads and six later heads. The requested products with constant multipliers are 204 and 102.}
+\label{tab:chainexample}
+\end{table*}
+
+\paragraph{Which paths matter?}
+In the following tables Live allows
+every subsequent attention head to
+respond. All allows all $14\times 3$
+operand connections. None later and
+Other later allow no head or the 92
+heads outside the six. Omit 22 removes
+just the four selected heads there.
+Omit M20 holds M20 at its reference
+output. M20 only holds the seven
+other upper MLPs at theirs. H8 for H7
+and Add H8 refer only to the $R$ read.
+Keys and Values change one of the two
+attention inputs at all four links.
+Six lower allows just M0,M1,M2,M7,M14,M15
+to respond below block 16 at $R$ and
+holds all earlier attention outputs there
+to their reference values.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original demonstrations}&\multicolumn{5}{c}{New demonstrations}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Plan & Small & Large & Both & Same & Errors & Small & Large & Both & Same & Errors\\
+\midrule
+\inputrows tables/chain_both.tex
+\bottomrule
+\end{tabular}
+\caption{Sensitivity to the constant question. Small and Large count exact answers, Both their intersection. Same counts identical outputs through the newline under the two constant questions. Errors counts the incorrect part of Same.}
+\label{tab:chainboth}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+Question & Plan & First & Three & Exact & Both & Gain & Loss & Same & Errors\\
+\midrule
+\inputrows tables/chain_original.tex
+\bottomrule
+\end{tabular}
+\caption{Fixed questions under the original demonstrations. First counts correct first tokens. Three is the part of Exact with a three-digit product. Both counts shared successes with ordinary generation on the requested equation, Gain and Loss the two directions of disagreement on correctness. Same counts matching sequences through the newline, including the shared errors in the last column. All 539 equations enter every row.}
+\label{tab:chainoriginal}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+Question & Plan & First & Three & Exact & Both & Gain & Loss & Same & Errors\\
+\midrule
+\inputrows tables/chain_new.tex
+\bottomrule
+\end{tabular}
+\caption{As in Table~\ref{tab:chainoriginal}, replacing the initial examples by $87\times3$, $21\times4$ and $58\times6$. We also repeat ordinary generation with these examples.}
+\label{tab:chainnew}
+\end{table*}
+
+\paragraph{Selecting connections by their writes.}
+In an initial check $34\times6$ gave 180
+with four reads and six later heads, 184
+with four reads and all later heads,
+and 204 with all reads and later heads.
+We therefore added a second selection
+rule. We keep the first result throughout.
+The second rule uses the 261 development
+equations and the original demonstrations
+only. It uses no target answers.
+
+For each background, use all 42 operand
+connections and live later heads. At every
+query in this generation recompute head $h$
+using only the entries in $S\subseteq
+\mathcal P=\{T,U,R\}$. Write $z_h(S)$
+for its output. Define
+\[
+ C_h(S)=\sum\left\|W_h\!\left(
+ z_h(S)-z_h(\mathcal P)\right)\right\|_2^2
+\]
+summing over both backgrounds, all inputs
+and all four queries. For the first $h$
+heads and $k$ reads, minimize the summed
+cost by the recurrence
+\[
+ D_{h+1,k}=\min_{S\subseteq\mathcal P}
+ \left[D_{h,k-|S|}+C_h(S)\right]
+\]
+with $D_{0,0}=0$ and infeasible costs
+infinite. We check the optimum at every
+budget with a reverse traversal. This
+criterion measures a sum of squared
+changes to individual writes. It ignores
+cancellation between heads and changes
+in later histories.
+
+Choose the smallest $k$ giving
+$1-D_{14,k}/D_{14,0}\ge .95$.
+This gives eight connections, including
+all three entries in H8. We hold this
+selection and three other thresholds
+fixed across all four settings. The
+optimal four reproduce the earlier
+choice exactly (Table~\ref{tab:choice}).
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrlll@{}}
+\toprule
+Threshold & Reads & Retained (\%) & Heads at $T$ & Heads at $U$ & Heads at $R$\\
+\midrule
+\inputrows tables/choice_edges.tex
+\bottomrule
+\end{tabular}
+\caption{Selection by projected writes. Best four and Best six fix the number of reads. Old is the earlier four-read selection. Retained measures the reduction of squared error relative to holding every input constant.}
+\label{tab:choice}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original demonstrations}&\multicolumn{5}{c}{New demonstrations}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Plan & Small & Large & Keep S & Keep L & Both & Small & Large & Keep S & Keep L & Both\\
+\midrule
+\inputrows tables/choice_answers.tex
+\bottomrule
+\end{tabular}
+\caption{Tests with the selected reads on 539 questions. Keep S and Keep L count successes shared with using all 42 reads and all later heads in the same background. Both counts joint success under both constant questions. Unmarked changes start with the eight reads and six later heads. Complement uses the other 34 reads. Omit followed by a head and position deletes one read. Old left or right reverts just those connections to the earlier four-read choice.}
+\label{tab:choiceanswers}
+\end{table*}
+
+\paragraph{How much can the selected path compute?}
+With the original examples, four reads and
+six later heads yield 156 exact products
+from the small question and 81 from the
+large one. Only 29 products are correct in
+both backgrounds. With new examples these
+counts are 151, 92 and 29. Allowing all 42
+reads and all later heads raises the shared
+count to 253 and 284. Some dependence on
+the constant question remains even with
+all these connections.
+
+With the eight reads selected by the
+95\% threshold, retain the six later heads.
+The shared count increases from 29 to
+151 under the original examples and to
+176 under the new ones. The complement
+gives zero in both. Removing the $R$ link
+to H7 leaves zero and one. Removing $T$
+from H11 leaves zero and two. Holding
+M20 fixed leaves zero in both, as does
+keeping M20 as the only responding MLP
+above the reads. The six lower MLPs at
+$R$ retain 130 and 163 shared successes.
+
+For $34\times6$ on the small background
+with original examples, six reads give
+184 and eight give 204. This example
+informed the follow-up. Its repair does
+not settle which links implement
+multiplication. The grid tests show both
+a substantial contribution of the eight
+reads and many errors when other inputs
+are fixed.

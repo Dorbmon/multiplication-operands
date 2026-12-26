@@ -1,0 +1,157 @@
+\clearpage
+\subsection{Does the other pair have to give the same product?}
+\label{app:witness}
+Suppose we want $23\times6=138$.
+The pair $(3,4)$ agrees on $12$.
+The nearby pair $(2,5)$ gives $10$.
+Substituting this high term while
+preserving $3\times6$ would give
+$118$. Does substituting the source
+of the correction in
+Appendix~\ref{app:factors} preserve
+$138$ or produce $118$?
+
+\paragraph{Changing a single source.}
+Use the same 18 held-out pairs.
+Call the current unordered pair $i$,
+the other factorization of its product
+$w$, and any of the 44 alternatives
+$j$, including $w$. Denote the left
+tens and multiplier of the recipient
+by $a,b$, and the digits in $j$ by
+$c,d$. Let $q=cd$. Use the following
+quantities at $E$.
+
+\begin{itemize}
+\item $F$ is the measured vector on
+the requested equation. $A$ is its
+additive prediction. $P_9$ is the
+entire other-nine prediction.
+\item $V_j$ averages the vectors for
+$j$ over its orders and the nine
+other units digits. Use a square
+only once. Define $Z_j$ the same
+way after subtracting the fitted
+additive response at every source.
+Estimate that response with both
+orders of $i$ excluded throughout.
+\end{itemize}
+At M20 and S20, generate as before
+using one of five replacements.
+\begin{align*}
+\text{Single} &: A+Z_j,\\
+\text{Fit} &: P_9+Z_j-Z_w,\\
+\text{Actual} &: F+Z_j-Z_w,\\
+\text{Raw} &: F+V_j-V_w,\\
+\text{Self} &: F+V_j-V_i.
+\end{align*}
+Single and Fit withhold both orders
+of $i$. The last three begin at the
+real activation. Self additionally
+uses $i$ at other units digits and
+does not need $w$. This experiment
+was designed after observing the
+original layout in
+Appendix~\ref{app:factors}. These
+differences specify interventions.
+The data cannot uniquely determine
+a change in $P$ alone.
+
+\paragraph{Preservation.}
+Compare $w$ with the nearest other
+product $q$. Break ties by smaller
+$q$, then lexicographic order.
+Also restrict the alternative to
+have no digit in common with $i$
+and to match $w$ in being a square
+or having distinct digits. This
+second comparison can require a
+larger numerical change.
+
+For Fit at M20, $w$ gives 233 of
+320 correct products and the nearest
+alternative gives 235. With new
+demonstrations the counts are
+234 and 234. Requiring the second
+restriction reduces the alternative
+to 175 and 176. At S20 the advantage
+of $w$ is clearer, 211 against 166
+and 215 against 172, even without
+the restriction. The skip intact
+at M20 can distinguish the same
+equations that a replacement of
+the entire state must distinguish
+on its own.
+
+\paragraph{Redirection.}
+For each $j\ne w$ the candidate
+answer is $10q+ub$. For the main
+control require disjoint digits
+between $j$ and $i$, $u>0$, three
+digits in the original and requested
+answers, and distinct predictions
+for both answers and $10q+uc$ and
+$10q+ud$ (one alternative if
+$c=d$). There are 4,170 such
+requests. Fit at M20 gets 139 right
+on the original layout and 125 on
+the new one. Starting at the actual
+M20 write gives 118 and 108. Of
+232 cases admitting two different
+source pairs for the same new high
+term under these controls, both
+sources give the desired change
+in five and two cases for Fit,
+and none for Actual on either
+layout. Substituting S20 can raise
+these counts. Preserving the original
+computation with a prediction is
+different from reliably controlling
+which term changes.
+
+\paragraph{Checks.}
+Each layout contains 144,000
+trajectories, including the intact
+repeats. Intact, Actual and Raw at
+$w$ reproduce every recorded token
+of the corresponding ordinary runs.
+Fit at $w$ reproduces every token of
+the other-nine prediction. Independent
+slice fits check Single on random
+vectors. One first-token tie occurred
+in Single on the new layout. We retain
+the recorded winner.
+
+\newcommand{\witnessmatch}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llll*{9}{r}@{}}
+\toprule
+& Site & Rule & Set & $n$ & Equal & Other & New & Gains & Losses & Change & Low & High\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Preservation with #2 demonstrations. Equal and Other count the original answer with $w$ and an alternative. New counts the redirected answer with the alternative. Near uses the closest different product. Like adds the square and digit restrictions. Within takes Near only when the requested and original answers have the same length and first digit but different tens. Gains, losses and resampled differences in percentage points compare Equal with Other on the original answer. Resample unordered recipient pairs.}
+\end{table*}}
+\witnessmatch{tables/witness_matchO.tex}{original}
+\witnessmatch{tables/witness_matchN.tex}{new}
+
+\newcommand{\witnesschanges}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll*{11}{r}@{}}
+\toprule
+&&&&\multicolumn{5}{c}{One source pair}&\multicolumn{6}{c}{Two sources for the same $q$}\\
+\cmidrule(lr){5-9}\cmidrule(l){10-15}
+& Site & Rule & Set & $n$ & New & Old & First & Copy & $n$ & Any & Agree & New & Old & First\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Changing the high term with #2 demonstrations. All excludes only the equal-product alternative. Strict applies the disjointness and distinctness controls. Within additionally preserves the hundreds digit. New denotes $10q+ub$, Old denotes $10ab+ub$, First is the desired leading digit and Copy counts $10q+uc$ or $10q+ud$. The final columns require both alternative pairs to give the stated result. Any counts at least one exact redirection. Agree counts two identical valid integers.}
+\end{table*}}
+\witnesschanges{tables/witness_changeO.tex}{original}
+\witnesschanges{tables/witness_changeN.tex}{new}

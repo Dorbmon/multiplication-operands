@@ -1,0 +1,228 @@
+\subsection{Why does H7 read the multiplier?}
+\label{app:switch}
+Use the mixed demonstrations from Appendix~\ref{app:operator}.
+Keep both operands fixed and change only the last arithmetic
+symbol, at position $O$. The final equation's positions are
+$T,U,O,R,E$. Use the 261 development and 539 test inputs
+from Appendix~\ref{app:calculator}. There is no correctness
+filter for the attention measurements. This is an exploratory
+follow-up on the same operands.
+
+\paragraph{Separating query and key changes.}
+At $E$ the operator can change the rotated query and just three
+rotated keys, those at $O,R,E$. In each head form all 16 mixtures
+of those four tensors. Recompute the softmax over \emph{all}
+positions for every mixture. Let $w(S)$ be the resulting weight
+on $R$ when entries in $S$ take their alternative values. For
+each variable $i$, average
+$w(S\cup\{i\})-w(S)$ over all 24 permutations with $S$ the
+variables preceding $i$. These four contributions sum to the
+observed difference. The mean contribution can be small for a
+factor with large effects in opposite directions.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Weight on $R$} & \multicolumn{4}{c}{Average marginal contribution}&
+\multicolumn{3}{c}{Single selection}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-9}\cmidrule(l){10-12}
+From & To & Head & From & To & Query & Key $O$ & Key $R$ & Key $E$ & Best & Only & Omit\\
+\midrule
+\inputrows tables/route_query.tex
+\bottomrule
+\end{tabular}
+\caption{Operator changes in block 16. Single selection minimizes normalized absolute error on development inputs. Right and Equals refer to keys. Only and Omit give test error when changing only that tensor or its complement. The last two columns pool forward and reverse changes.}
+\label{tab:qk}
+\end{table*}
+
+For an intervention with weight $w$ measure the distance to
+the target operation's weight $w_1$ in units of the original
+change from $w_0$,
+\[
+ D=\frac{\sum |w-w_1|}{\sum |w_0-w_1|}.
+\]
+Each direction counts separately. Leaving the head unchanged
+gives one and an exact match gives zero. Overshoots can give
+more than one. For H7, changing the operator from multiplication
+to addition reduces mean weight on $R$ from 0.893 to 0.104.
+The query contributes $-0.601$ and the key at $R$ contributes
+$-0.192$ (Table~\ref{tab:qk}). The key of the operator token
+itself contributes very little at this point.
+
+\paragraph{How the other two positions acquire the operation.}
+For the two comparisons involving multiplication, pool all four
+directions. Set the input to each block at $O$ to the alternative
+operator's state in selected blocks and the original state
+in all others. This controls which blocks can observe the change.
+Allow later positions to respond. Restrict the experiment to
+blocks 0 through 16, where measurement is at the input to the
+attention computation in block 16. Forcing the changed operator
+throughout but holding $R$ fixed gives $D=0.922$ and $0.976$
+for H7 and H8. Changing only M0's write at $O$ and letting
+it propagate gives $0.003$ and $0.036$. Changing only the
+attention write of that block gives $0.999$ and $0.994$.
+The best individual block for exposure to $O$ on development
+inputs is block 7 for both heads, but its individual effect
+is limited (Table~\ref{tab:operatorblocks}).
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{\qquad}rrrr@{}}
+\toprule
+&\multicolumn{3}{c}{H7, change at $O$}&\multicolumn{3}{c}{H8, change at $O$}&
+\multicolumn{2}{c}{H7, change at $R$}&\multicolumn{2}{c}{H8, change at $R$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Block & Only & Omit & Through & Only & Omit & Through & Set & From & Set & From\\
+\midrule
+\inputrows tables/route_blocks.tex
+\bottomrule
+\end{tabular}
+\caption{Normalized error in the block 16 weight from $E$ to $R$. Only, Omit and Through refer to blocks allowed to see a changed state at the operator. Set replaces the right position's state once at the input to that block. From supplies the alternative state from that point onwards.}
+\label{tab:operatorblocks}
+\end{table*}
+
+Next supply the alternative state at $R$, keeping the actual
+operator token unchanged. At each successive depth compare
+supplying it from that depth onwards with starting one block later.
+Both heads select the same boundary in development. For H7,
+starting at block 14 gives $D=0.155$ on test. Starting at
+block 15 gives $0.723$. The effect at the boundary can only
+enter $E$ by the attention read from $R$ in block 14, since
+both runs receive identical states at $R$ thereafter.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{H7 at block 16}&\multicolumn{4}{c}{H8 at block 16}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Head in block 14 & Both & Key & Value & Omit & Both & Key & Value & Omit\\
+\midrule
+\inputrows tables/route_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Resolving the effect of the block 14 read at $E$. Error is relative to the change when starting at block 14 compared to 15. Both exposes just the indicated head to the new key and value at $R$. Omit exposes every head except the indicated one.}
+\label{tab:operatorheads}
+\end{table*}
+
+Change just the key or the value of $R$ at block 14 and
+intervene before the output projection at $E$ to restrict
+which heads can respond. Normalize by the absolute change in
+the comparison above within this batch layout. The best single
+head in development is H13 for each measurement. On test, its
+value change alone gives error 0.321 in block 16 H7, compared
+with 0.998 for its key (Table~\ref{tab:operatorheads}).
+Among the other heads, H7 of block 14 also shows a substantial
+omission effect. We therefore test these two together. Their
+combination was motivated in part by the observed test profiles.
+As a numerical control, the mean absolute discrepancies of the
+two boundary references between layouts are below 0.008. The
+maximum is below 0.050. Every comparison uses references from
+the same layout.
+
+\subsection{Changing the arithmetic operation}
+\label{app:operatorswap}
+Now leave the visible operands fixed and require generation
+of the new answer through its newline. Pair each intervention
+with two comparison runs on the same history, using the
+original and alternative operator. At every step the intervention
+makes its own next-token choice over the whole vocabulary.
+The comparison runs receive this token unconditionally. The
+sources have no access to a future token. Using the alternative
+operator's input at $O$ in block 0 alone produces exactly the
+ordinary alternative trajectory. A self-intervention reproduces
+the original trajectory.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Eligible}&\multicolumn{4}{c}{Two digits, eligible}&\multicolumn{4}{c}{All inputs}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Intervention & $\times{+}$ & $+\times$ & $\times{-}$ & $-\times$ & $\times{+}$ & $+\times$ & $\times{-}$ & $-\times$ & $\times{+}$ & $+\times$ & $\times{-}$ & $-\times$\\
+\midrule
+\inputrows tables/route_switch.tex
+\bottomrule
+\end{tabular}
+\caption{Exact operator changes. Each pair of symbols reads from left to right. Both endpoints must be correct for eligibility. The middle group also requires the two answers to have two digits. Starting with Hold, every row includes the alternative M0 write at the operator. Hold restores a position's input throughout and Restore returns the named head outputs to the original branch. B7 edits act at $R$. B14 and B16 edits act at $E$ and all later queries.}
+\label{tab:operatorswap}
+\end{table*}
+
+Changing the M0 write at $O$ switches all 2,028 eligible
+continuations (Table~\ref{tab:operatorswap}). Restoring the
+two block 14 heads leaves 96. Restoring the block 16 pair
+leaves 1,598. In the converse interventions, transferring
+the two block 14 head outputs gives 1,195 changes compared
+with one for the block 16 pair. The difference favors block 14
+for every one of the 60 left operands. Resampling these operands
+10,000 times with all directions kept together gives a central
+95\% range of 55.6--62.2 percentage points around the observed
+58.9-point difference. Transferring all block 14 heads gives
+674 switches, losing 571 and gaining 50 relative to the pair.
+
+Effects depend on direction. Supplying just the block 14 pair
+turns multiplication into addition on 490 of 504 cases but
+performs the reverse change on 202. Only 73 of the 501 inputs
+eligible in all directions switch all four ways. Supplying
+just the $R$ key and value to these two heads gives 112
+switches toward addition. Their full outputs also depend on
+other positions and their own queries. The results support
+a role in selecting the arithmetic operation but leave open
+how that choice is combined with the inputs.
+
+\subsection{Changing the operation and right operand independently}
+\label{app:crossoperation}
+Can the choice of operator be composed with a separately supplied
+number? On the same 539 equations and four operator changes take
+the right digit $b$ four steps forward cyclically in the available
+multipliers for $n$, giving $d$. For operators $a,c$ write the
+four answers as $a(n,b),c(n,b),a(n,d),c(n,d)$. All are distinct.
+Test the new operation alone, the new digit alone, and both together.
+Generate each response freely, requiring the newline even when
+the answer length changes. No intervention has access to an
+activation of the joint equation $c(n,d)$.
+
+\paragraph{Two source designs.}
+A matched source supplies the operator from $c(n,b)$ and the
+digit from $a(n,d)$. For a second design, use another left
+operand $m$ and another right digit $f\notin\{b,d\}$. Supply the
+operator from $c(m,f)$ and the digit from $m\times d$. Select
+the first available $m$ in $24,86,58$ and then the first $f$
+from 1 through 9 for which $a(m,f),c(m,f),md$ all differ from
+the four answers. At $R$ read from the incomplete prompt ending
+with $d$. At $O$ the donor activation precedes even its own
+right operand. Later head outputs for the operator come from
+branches synchronized to the tokens generated so far. Also test
+adding the change from $a(m,f)$ to $c(m,f)$ in the block 14 heads.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllrrrrrrrrrr@{}}
+\toprule
+& & &\multicolumn{3}{c}{Single edits}&\multicolumn{5}{c}{Combined intervention}& &\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-11}
+Source & Op. & Digit & Op. & Digit & Both & Joint & All three & Base & Op. & Digit & Raw & Short\\
+\midrule
+\inputrows tables/route_cross.tex
+\bottomrule
+\end{tabular}
+\caption{Composing changes. Both requires both individual changes to succeed. Joint counts the combined answer and All three requires every change. Base, Op.\ and Digit count the three competing responses to the combined intervention. The main denominator is 1,936. Raw gives joint answers over all 2,156 directions. Short requires four two-digit answers (102 directions). The two pairs are H7,H13 at block 14 for the operation and H7,H8 at block 16 for the digit.}
+\label{tab:operationcross}
+\end{table*}
+
+Separately generate the four ordinary responses without
+interventions. All are correct on 1,938 of 2,156 directions.
+The original response differs in correctness between runs on four
+directions. Requiring it correct in both layouts leaves 1,936,
+including 473 inputs eligible for all four directions.
+With the foreign sources, changing both M0 writes gives the
+joint answer in 1,933 cases. In 1,926 all three predictions
+succeed (Table~\ref{tab:operationcross}). With the later pairs
+the counts are 524 and 210. With matched sources they are 777
+and 430. These early changes are particularly easy to combine.
+The later heads already respond to context. Changing their inputs
+or outputs independently does not generally preserve compatibility.

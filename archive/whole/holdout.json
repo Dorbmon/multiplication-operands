@@ -1,0 +1,128 @@
+{
+  "g41": {
+    "development": 54,
+    "drop": {
+      "winner": 34,
+      "score": 48,
+      "gap": 42,
+      "tied": [
+        34
+      ]
+    },
+    "read": {
+      "winner": 34,
+      "score": 48,
+      "gap": 44,
+      "tied": [
+        34
+      ],
+      "margins": {
+        "34": 7.247685185185185
+      }
+    },
+    "eligible": 200,
+    "tests": {
+      "sites": true,
+      "decline": true,
+      "transfer": true,
+      "suffix": true
+    },
+    "decline": {
+      "left": 50,
+      "n": 200,
+      "gain": 168,
+      "loss": 0,
+      "difference": 0.84,
+      "interval": [
+        0.775,
+        0.9
+      ]
+    },
+    "transfer": {
+      "left": 50,
+      "n": 200,
+      "gain": 164,
+      "loss": 0,
+      "difference": 0.82,
+      "interval": [
+        0.755,
+        0.88
+      ]
+    },
+    "suffix": 200,
+    "all_rows": {
+      "left": 50,
+      "n": 200,
+      "gain": 168,
+      "loss": 0,
+      "difference": 0.84,
+      "interval": [
+        0.775,
+        0.9
+      ]
+    }
+  },
+  "g42": {
+    "development": 54,
+    "drop": {
+      "winner": 34,
+      "score": 48,
+      "gap": 43,
+      "tied": [
+        34
+      ]
+    },
+    "read": {
+      "winner": 34,
+      "score": 47,
+      "gap": 47,
+      "tied": [
+        34
+      ],
+      "margins": {
+        "34": 11.062065972222221
+      }
+    },
+    "eligible": 200,
+    "tests": {
+      "sites": true,
+      "decline": true,
+      "transfer": true,
+      "suffix": true
+    },
+    "decline": {
+      "left": 50,
+      "n": 200,
+      "gain": 184,
+      "loss": 0,
+      "difference": 0.92,
+      "interval": [
+        0.88,
+        0.955
+      ]
+    },
+    "transfer": {
+      "left": 50,
+      "n": 200,
+      "gain": 185,
+      "loss": 0,
+      "difference": 0.925,
+      "interval": [
+        0.885,
+        0.96
+      ]
+    },
+    "suffix": 200,
+    "all_rows": {
+      "left": 50,
+      "n": 200,
+      "gain": 184,
+      "loss": 0,
+      "difference": 0.92,
+      "interval": [
+        0.88,
+        0.955
+      ]
+    }
+  }
+}

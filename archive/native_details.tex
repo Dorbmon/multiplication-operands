@@ -1,0 +1,219 @@
+\clearpage
+\section{Do these channels matter in ordinary multiplication?}
+\label{app:native}
+Substitutions probe how a model responds
+to a different right digit. We now start with
+an ordinary equation. We keep its digits
+unchanged throughout. At issue is how much
+of the first-digit decision depends on the
+actual right value read by the two heads,
+and whether we can predict the ensuing
+channel changes without a donor equation.
+
+\paragraph{Withholding information.}
+Run all 810 equations in each format of
+Appendix~\ref{app:transport}. Read only the
+full-vocabulary prediction at $E$. Use Live
+for the unmodified model. In Mean, replace
+the value at $R$ in the contributions of the
+two selected heads to $E$ with a single
+constant, the mean of the nine original
+multiplier codes. Preserve the attention
+weights and all other contributions to the
+read. The other heads and the rest of the
+model can still obtain operand information.
+First and Second apply this intervention
+to one selected head in order, 7 and 8 or
+0 and 3. Rest covers the other query heads
+and All heads includes every head in this
+read. Table supplies the correct multiplier
+entry from the original demonstrations to
+the two chosen heads. We check full logit
+agreement with Live and Mean in branches
+that copy their activations back at each site.
+
+\paragraph{Predicting an ordinary activation.}
+Use the same frozen tables as before. Let
+$Z_t(0)$ denote the reference activation with
+\emph{both} inputs at their means. The 0
+in this index is a label for this condition.
+Let $Z_t(b)$ use the right table entry for
+$b$. These activations come from the fixed
+$24\times5$ setting. Recompute them from
+the normalized MLP inputs and check that
+all single-input gate and up differences
+agree with the original extraction.
+Predict the change from Mean to Live with
+\begin{align*}
+ \Phi_t(n,b)&=Z_t(b)-Z_t(0)+K_t(n,b),\\
+ C_t(n,b)&=(\mathcal C \Phi_t)_{nb}=K'_t(n,b),\\
+ A_t(n,b)&=\Phi_t(n,b)-C_t(n,b).
+\end{align*}
+Here $K_t$ and $K'_t$ have the definitions
+of Appendix~\ref{app:rule}. In particular
+$\Phi_t(n,d)-\Phi_t(n,b)$ equals $P_t(n)$
+of Appendix~\ref{app:ruleedits}. No correct
+answer is provided in these forward passes.
+
+\paragraph{Restoration and removal.}
+Intervene at $E$ just before each selected
+down projection. Restore gives Mean the
+measured Live activations at those channels.
+Predict gives Mean its unmodified channel
+activations plus $\Phi$. Hold gives Live the
+measured Mean activations. In each case
+use all 128, just the first layers, just the
+final layer or the channels in Shared.
+Unspecified channels remain responsive.
+The primary panel contains the same 398
+three-digit products as before, with no
+filter on ordinary accuracy.
+
+\paragraph{Alternative predictions.}
+Add uses $A$, Mixed uses $C$, Size rescales
+$A$ to the norm of $\Phi$ in each layer.
+Other changes $n$ to $109-n$ inside $K$.
+Right omits $K$. Left gate or Left up
+keeps just the term with the stated left
+factor. Replace $C$ alone by the predicted
+interaction from the named basis or the
+compression in Appendix~\ref{app:algebra}.
+These are hypothesis tests using explicit
+functions of the inputs. In Remove,
+subtract the indicated change from the
+Live activations in a Live branch.
+
+\newcommand{\ordinaryheader}{%
+&\multicolumn{5}{c}{Original}&\multicolumn{5}{c}{Fresh}&\multicolumn{5}{c}{Multiplication sign}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+Arm & Hit & Win & Loss & Same & Err & Hit & Win & Loss & Same & Err & Hit & Win & Loss & Same & Err\\
+\midrule}
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\ordinaryheader
+\inputrows tables/native_q25.tex
+\bottomrule
+\end{tabular}
+\caption{Ordinary multiplication in Qwen2.5-0.5B. Hit counts correct leading digits on 398 held-out three-digit products. Win and Loss count corrections and regressions relative to Mean. Same counts agreement with Live, Err the subset of those agreements that reproduce an error.}
+\label{tab:ordinary25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\ordinaryheader
+\inputrows tables/native_q35s.tex
+\bottomrule
+\end{tabular}
+\caption{Ordinary multiplication in Qwen3.5-0.8B with the same scoring as Table~\ref{tab:ordinary25}.}
+\label{tab:ordinary35}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+Qwen & Fmt & Digits & $N$ & Live & Mean & Table & Hold & Restore & Predict & Add & Size & Other & Rank 4\\
+\midrule
+\inputrows tables/native_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Scoring the first digit of each product. The rows for two-digit products exclude any target demonstrated in the prompt, including $13\times6$ in the fresh examples. All includes every equation, even development left operands and demonstrations. Hold, Restore and Predict use all 128 channels.}
+\label{tab:ordinaryall}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Live vs.\ Mean}&\multicolumn{4}{c}{Predict vs.\ Add}&\multicolumn{4}{c}{Predict vs.\ Size}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+Qwen & Fmt & Win & Loss & Low & High & Win & Loss & Low & High & Win & Loss & Low & High\\
+\midrule
+\inputrows tables/native_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Paired gains in leading-digit accuracy on the 398 examples. Limits in percentage points are the 2.5 and 97.5 percentiles from 10,000 paired resamples of left inputs, preserving their multipliers.}
+\label{tab:ordinarychanges}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+&&&&&\multicolumn{2}{c}{Raw change}&\multicolumn{4}{c}{After centering}\\
+\cmidrule(lr){6-7}\cmidrule(l){8-11}
+Qwen & Fmt & Set & Size & Ratio & Add & Full & Full & Live & Product 4 & Rank 4\\
+\midrule
+\inputrows tables/native_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Fit to actual activations in ordinary multiplication. Use $F$ from Appendix~\ref{app:algebra} on the 398 equations. Raw change is Live minus Mean in selected activations. Center this change and each prediction on the full input grid using development left inputs and all nine multipliers. Live instead compares the same centered prediction to the centered Live activation itself. Ratio is the squared norm of centered Mean divided by that of centered Live.}
+\label{tab:ordinarygeometry}
+\end{table*}
+
+\paragraph{The two heads in Qwen2.5.}
+On the original prompts Mean removes 269
+correct first digits without correcting any
+errors. Removing just the right value in
+H7 costs 67 net successes. Removing it in
+H8 preserves the total while changing
+four individual predictions. With the value
+withheld in both, restoring the actual 128
+activations recovers 268 of the 269 lost
+digits. The total reaches 384, including
+three corrections to the original model
+and two regressions. The two single-head
+effects would greatly underestimate the
+joint effect here.
+
+The unadjusted prediction gives 341, 346
+and 352 correct digits, in order O, F and X.
+Supplying the earlier 83 channels alone
+gives 360, 366 and 373. A full prediction
+can recover many decisions while missing
+the size of the actual responses. On O
+its predicted change has 1.52 times the
+norm of the observed change. The fit is
+positive from M16 through M18 and negative in
+aggregate. This motivates a separate test
+of scale.
+
+\paragraph{The two heads in Qwen3.5-0.8B.}
+Mean costs 85, 90 and 110 leading digits
+across the three formats. Predict obtains
+392, 392 and 393 correct of 398. With O
+it restores 83 of the 85 lost predictions
+and introduces four new errors. The
+additive control obtains 330, 335 and
+299. Its disadvantage in O comprises 65
+losses against three wins. The central
+95\% range for this net difference over
+resampled left operands is 12.1 to 19.3
+percentage points. Multiplying the
+additive change to match the norm of
+Predict at each layer gives 320,
+320 and 294 correct. Substituting the
+wrong left digit pair inside $K$ leaves
+109, 113 and 124.
+
+Some information about the multiplier
+persists outside these two reads. Mean
+leaves 313 correct leading digits with O.
+Holding the right value at the mean in
+every head at this site leaves 258. With
+the multiplication sign these counts are
+287 and 152. In particular, the 392 correct
+decisions with Predict need to be interpreted
+relative to the accuracy retained in Mean.
+Unlike Qwen2.5, the raw activation fit
+is positive in aggregate in all three
+conditions, ranging from 0.62 to 0.69.

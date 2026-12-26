@@ -1,0 +1,190 @@
+\clearpage
+\section{A small calculation of the first digit}
+\label{app:rule}
+The direct calculation in Appendix~\ref{app:merge}
+suggests a simple approximation. It needs two
+tables of separate inputs, a fixed bias and a set
+of multiplication coefficients. It takes the
+left number and multiplier as inputs. No joint
+prompt is needed to evaluate it. It predicts
+one digit among ten. This distinction matters
+because the model can also produce non-digits.
+
+\subsection{Derivation}
+Take the mean version at the read. Let $z$
+be its reference final residual. Use $S$ at
+the chosen merger $j$ (20 or 17) and the
+cumulative correction through $j$, holding
+later writes fixed. The input to the final
+normalization, ignoring rounding, is then
+\[
+ z+S(n,b)+\sum_{i=\mathrm{read}}^j W_i K_i(n,b).
+\]
+Let $D$ now denote the ten unembedding rows
+after applying the diagonal gain in the final
+RMS normalization to their columns. Subtract
+their row mean from each row. Omitting the
+positive common divisor and subtracting the
+same scalar from each digit score both preserve
+the ordering.
+
+Index channels across the chosen layers by
+$t$. For a channel of layer $i$, let $w_t$ be
+its column of $DW_i$. Write its two products
+as
+\[
+ K_t(n,b)=\ell_{g,t}(n)r_{v,t}(b)
+          +\ell_{v,t}(n)r_{g,t}(b).
+\]
+The original additive score $D(z+S)$ is
+separable because $S$ is additive by design.
+To enforce that each mixed term has zero
+mean over either input, center each left
+factor over the 30 development left operands
+and each right factor over the nine multipliers.
+Specifically, if $x=x'+m$, $y=y'+s$ with
+$m,s$ the respective means, absorb
+$sx'+my'+ms$ into the additive score and
+keep $x'y'$ as the interaction. This centering
+of responses differs from the choice of
+reference at the read. The reference uses
+the full input domain.
+
+With centered products $K'_t$, the resulting
+ten scores for a subset $I$ of channels are
+\begin{align*}
+ f_I(n,b)&=a+p(n)+q(b)\\
+          &\quad+\sum_{t\in I}w_tK'_t(n,b).
+\end{align*}
+For the full set of channels this equals the
+uncentered calculation. We check equality
+numerically on the complete grid. We also
+compare each layer separately to applying
+its down projection before $D$, with an
+absolute tolerance of $10^{-3}$ in unscaled
+scores. Replaying the direct residual with
+native precision must match all original
+digit logits and full-vocabulary choices.
+
+\paragraph{Ordering.}
+Rank channels by
+$\mathbb{E}_{n,b}[\|w_t K'_t(n,b)\|_2^2]$
+over the development grid. The two products
+in a channel stay together. This criterion
+ignores correlations between channels. Use
+the ordering obtained on the original
+$24\times5$ background in each model. On
+the other three backgrounds the order stays
+fixed but we obtain the single-input responses
+anew. No product labels enter this calculation.
+The layer range and choice to evaluate this
+approximation were informed by the earlier
+experiments on Qwen2.5.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+Qwen & Set & Prompt & Native & Joint & Fixed & Full & Raw & Add & Scalar & 32 & 128 & Omit & Agree & Short & Win & Loss\\
+\midrule
+\inputrows tables/rule_main.tex
+\bottomrule
+\end{tabular}
+\caption{Correct leading digits on the same 398 inputs. The first three methods use the whole vocabulary, with Fixed the direct cumulative intervention. Full uses all products among ten digits. Raw uses only $D(z+S)$, Add uses $f_{\varnothing}$, Scalar adds a fitted numeric product. 32 and 128 retain the top channels, Omit all except the top 128. Agree counts identical choices between 128 and Full. Short uses 128 on the 141 two-digit answers separately. Win and Loss compare 128 with Add on the three-digit panel.}
+\label{tab:rulemain}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&&&&&&&\multicolumn{2}{c}{Read}&\multicolumn{2}{c}{$+1$}&\multicolumn{2}{c}{$+2$}&\multicolumn{2}{c}{$+3$}&\multicolumn{2}{c}{$+4$}\\
+Qwen & Set & Prompt & Channels & L & R & Last two & Use & Del & Use & Del & Use & Del & Use & Del & Use & Del\\
+\midrule
+\inputrows tables/rule_layers.tex
+\bottomrule
+\end{tabular}
+\caption{Select particular interactions, keeping the additive score unchanged. L uses the left gate with the right up term and R the other pairing. Last two uses the final two MLPs of the extraction. Each pair on the right keeps just one layer or deletes just that layer, indexed from the read (block 16 or 15). Counts are out of 398.}
+\label{tab:rulelayers}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\combinationheader
+$k$&\multicolumn{16}{c}{Keep the first $k$ channels or omit them}\\
+\midrule
+\inputrows tables/rule_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Varying the number of mixed terms. Each pair shows the selected channels and then their complement. The ordering is fixed within a checkpoint across all backgrounds and demonstrations.}
+\label{tab:rulesizes}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&&&&\multicolumn{2}{c}{Random keep}&\multicolumn{2}{c}{Random omit}&\multicolumn{5}{c}{Selected channels by block}\\
+Qwen & $k$ & Keep & Omit & Min & Max & Min & Max & Read & $+1$ & $+2$ & $+3$ & $+4$\\
+\midrule
+\inputrows tables/rule_layersizes.tex
+\bottomrule
+\end{tabular}
+\caption{Original demonstrations with the $24\times5$ background. Five uniformly random permutations of all channels. Here the random draws may include different numbers from each block.}
+\label{tab:rulerandom}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+Qwen & Method & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+\inputrows tables/rule_digits.tex
+\bottomrule
+\end{tabular}
+\caption{Correct choices by leading digit, original demonstrations and $24\times5$ background. Cases is the number of test equations in each group.}
+\label{tab:ruledigits}
+\end{table*}
+
+\paragraph{Numeric control.}
+As an alternative to all mixed terms, fit
+one ten-dimensional vector times
+$(n-\bar n_{\rm dev})(b-5)$ by least squares
+to their sum on development inputs. In
+Qwen2.5 this accounts for 13 to 17 percent
+of squared interaction scores on development
+inputs across the four backgrounds. It gives
+144 to 158 hits. The 128-channel rule gives
+298 to 310. This tests a particular linear
+relationship to the numeric product. Other
+ways of encoding a product remain possible.
+
+\paragraph{Reproduction.}
+The implementation in
+\texttt{digit\_rule/predict.py} uses only
+the Python standard library. The saved
+tables use the original $24\times5$
+background. We compare all ten scores and
+the chosen digit to the matrix calculation
+for all 810 inputs at 0, 32 and 128 channels.
+The scores are for ordering candidates and
+are not calibrated probabilities.
+
+\paragraph{What compression preserves.}
+In Qwen3.5 the top 128 channels are spread
+across M15, M16 and M17 with counts 39,
+43 and 46. The compact calculation agrees
+with the full ten-score rule 392 to 397 times
+out of 398. Its own accuracy varies from
+159 to 271. Both versions omit the effect
+of later layers. Their agreement says little
+about fidelity to the intact network, which
+is correct on all 398 leading digits in these
+runs. In Qwen2.5 the same compression gives
+373 to 382 agreements with the uncompressed
+rule and 298 to 310 correct predictions.

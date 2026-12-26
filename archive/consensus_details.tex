@@ -1,0 +1,249 @@
+\subsection{Which of the eight experts transfers the first digit?}
+\label{app:consensus}
+A large route weight need not imply a large causal
+effect \citep{engmann2026audit}. Observed groups
+can collaborate \citep{tang2026specialization}, and
+contributions to a learned feature can be much more
+concentrated than gate weights \citep{zhuo2026sae}.
+Here we ask whether the eight experts selected by
+Qwen4 differ in how strongly a change in their
+input affects a specific decision.
+
+The previous study revealed that M32 experts 63,
+86 and 135 were selected at $E$ in \emph{every}
+recipient of the opposed-donor test. This is a
+post hoc selection on the cases themselves. We
+therefore enumerate every subset of those three,
+treat the other five as a fourth group, and analyze
+the entire set of 16 possibilities. We retain both
+donors, the original route and its weights. The
+shared path remains on its original input.
+
+\paragraph{Exchanging a subset of expert inputs.}
+Let $x$ be the vector entering the mixture, $x'$ a
+donor input and $S$ the eight chosen indices.
+For an expert $i$ with route weight $\pi_i$ and
+function $F_i$, give the model the change
+\[
+ \delta_T=\sum_{i\in S\cap T}
+          \pi_i \big[F_i(x')-F_i(x)\big].
+\]
+Here $T$ is the union of the selected groups. We
+implement this by exchanging the corresponding
+unweighted outputs immediately before the original
+weighted reduction. We verify the unmodified result
+against the native MLP before any interchange. As
+a control for strength, also rescale $\delta_T$ to
+the length of $\delta_S$ for each donor before
+adding the change to the original routed output.
+A zero change stays zero. This last intervention
+uses the full donor change to set the norm.
+
+Let $f$ and $g$ denote the original and new first
+digits, and $l_i$ the logit of digit $i$. With donor A
+the multiplier rule predicts $g$ and the digit rule
+predicts $f$. Donor B reverses these predictions.
+We measure the signed difference in margins
+\[
+ M=(l_g-l_f)_{\mathrm B}-(l_g-l_f)_{\mathrm A}.
+\]
+This is positive when B favors $g$ over $f$ more
+strongly than A does. It does not require the top
+token to change. The digit pattern requires the
+two full-vocabulary argmaxes to equal $(f,g)$.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}cccc*{10}{r}@{}}
+\toprule
+\multicolumn{4}{c}{Input changed}&&&\multicolumn{4}{c}{Original scale}&\multicolumn{4}{c}{Norm matched}\\
+\cmidrule(lr){1-4}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+63 & 86 & 135 & Rest & Size & Cos & Digit & Right & Base & $M$ & Digit & Right & Base & $M$\\
+\midrule
+\inputrows tables/q4_core.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen4, changing the input to individual experts at $E$ in M32. Size and Cos are the mean ratio of norms and cosine of the change relative to changing all eight, measured on donor B. A Y marks experts using the donor input. Rest comprises all five other selected experts. Digit, Right and Base require the indicated pair of leading digits on each of the 606 contrasts. The remaining patterns are omitted.}
+\label{tab:q4core}
+\end{table*}
+
+\paragraph{Conditional contributions.}
+We compute Shapley values \citep{shapley1953value}
+for the four groups by enumerating all 24 orders.
+For each order, record the change in the indicator
+of a digit-pattern hit when adding the group to
+those preceding it. Repeat for the signed margin.
+These values sum to the difference between the
+all-expert and no-expert changes. The rule splits
+credit for interactions according to this specific
+partition and reference point
+(Table~\ref{tab:q4marginals}).
+
+\begin{table}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Digit (points)}&\multicolumn{3}{c}{Margin $M$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Group & Avg & Low & High & Avg & Low & High\\
+\midrule
+\inputrows tables/q4_marginals.tex
+\bottomrule
+\end{tabular}
+\caption{Mean marginal contribution on the original scale. Low and High give a central 95\% range across 10,000 resamples of recipient left inputs. The first three columns use percentage points.}
+\label{tab:q4marginals}
+\end{table}
+
+\paragraph{Routes with no overlap.}
+The route transplant in Table~\ref{tab:q4experts}
+usually retains most selected experts. To test how
+far the conclusion travels, take eight experts
+\emph{outside} the union of the recipient and
+both donor routes. Use the next eight by recipient
+router score, breaking ties by expert index, and five
+independent samples without replacement. Assign
+the recipient's eight original weights in order of
+decreasing router score to the new ranked indices,
+or to the random indices in draw order. Use the
+same route in both donor conditions. These routes
+are artificial. They do not represent typical
+outputs of the learned router.
+
+Let $G$ denote the original weighted sum and $H$
+the alternative, excluding the shared path. Compare
+$H(x')$ with $G(x)+H(x')-H(x)$, which changes
+the response to the donor while preserving the
+original baseline. Lastly rescale the added change
+to the length of $G(x')-G(x)$, keeping its
+direction (Table~\ref{tab:q4disjoint}).
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{Absolute}&\multicolumn{4}{c}{Difference}&\multicolumn{4}{c}{Matched difference}\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}\cmidrule(l){13-16}
+Route & Ref & Size & Cos & Digit & Right & Base & $M$ & Digit & Right & Base & $M$ & Digit & Right & Base & $M$\\
+\midrule
+\inputrows tables/q4_disjoint.tex
+\bottomrule
+\end{tabular}
+\caption{Disjoint routes at M32. Ref counts correct first digits using $H(x)$. Size and Cos compare $H(x')-H(x)$ with the original change for B. Other columns use the definitions in Table~\ref{tab:q4core}.}
+\label{tab:q4disjoint}
+\end{table*}
+
+\paragraph{Where does the response concentrate?}
+In this run experts 63, 86 and 135 again occur
+in every recipient, with mean weights of 18.6,
+14.4 and 18.8 percent. Yet the digit pattern
+occurs in 387 of 606 cases with 135 alone and
+none with all seven others. Matching the length
+of the change gives 554 and zero respectively.
+Expert 63 contributes conditionally. Adding it to
+135 at the original scale raises the count from
+387 to 461. The mean contribution of 135 over
+the different orders of addition is 72.1 percentage
+points, out of 79.5 for the full change. Each
+disjoint route preserves the original prediction
+in at least 604 cases. None transfers the digit
+pattern even once when we exchange differences,
+including after rescaling. An exchange between
+\emph{observed} routes can leave the important
+expert in place.
+
+The whole-group intervention gives 482 here and
+476 in Table~\ref{tab:q4experts}. We changed
+the batch layout for this study. The top eight
+indices as an unordered set agree in only 291 of
+606 recipients across these bfloat16 runs. All
+comparisons within Table~\ref{tab:q4core} use
+the same layout. The resampling ranges describe
+variation across the 40 recipient left inputs,
+conditional on this choice of groups, donors,
+layout and checkpoint. They omit the uncertainty
+from selecting the groups on these data.
+
+\paragraph{Free generation with one expert.}
+On the 200 original multiplier contrasts, let
+all heads in block 27 read the new value, or
+use the four selected heads in block 27 and
+all heads in block 31. Keep an unchanged
+branch on the same generation history for
+every edited branch. At M32 we can run both
+MLP inputs through the exact same selected
+experts and sum their responses with the
+same weights.
+
+Hold 135 restores only this expert's input
+in the value edit. Only 135 gives just this
+expert the new input, retaining the edited
+skip but using ordinary routing, other experts
+and shared write. Give 135 makes the same
+change in an unedited branch. Hold M32
+and Give M32 exchange the whole MLP write
+including its routing and shared expert, while
+preserving the respective residual skips and
+external injection coefficients. In every
+single-expert test, when the router does not
+choose 135 the proposed change has no effect
+at that position. We check this exactly.
+Sham must preserve the original tokens and
+ten digit logits at every step.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{8}{c}{All heads at block 27}&\multicolumn{8}{c}{Four heads at 27 and all at 31}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+& First & Exact & Kept & Raw & $E$ & 1 & 2 & 3 & First & Exact & Kept & Raw & $E$ & 1 & 2 & 3\\
+\midrule
+\inputrows tables/q4_expert_free.tex
+\bottomrule
+\end{tabular}
+\caption{Single-expert interventions in free generation. First and Exact count successful transfers of the first digit and the complete product including newline. Kept counts exact hits also successful with just the value edit. Raw uses all 200 contrasts. $E$ and 1 through 3 count selection of expert 135 at the equals sign and each subsequent query, on the actual history in each condition.}
+\label{tab:q4expertfree}
+\end{table*}
+
+\paragraph{One expert in one position.}
+All 200 rows with 50 distinct left
+operands have both original answers
+correct in this layout. At the equals
+sign the router chooses 135 on every
+trial. Restoring just its original input
+there removes every complete transfer
+for both source interventions, from 125
+and 180 to zero (Table~\ref{tab:q4expertfree}).
+Restoring it only at later queries retains
+exactly the original successes. Restoring
+63 or 86 throughout retains 166 or 178
+of the 180, with one new hit for 63.
+For the two-site edit, the loss when
+restoring 135 at $E$ is 90.0 percentage
+points (86.0 to 93.5, percentile interval
+from 10,000 resamples of left operands).
+
+Conversely, with the edited skip in
+place, changing only this expert's
+input in M32 restores 159 exact
+transfers after holding the whole MLP
+fixed. Of those, 158 coincide with the
+original 180. The gain from the all-held
+condition is 79.5 points (74.0 to 85.0).
+Putting the same expert response into
+the otherwise unedited computation gives
+51 exact transfers. We found 174 for
+the two-site intervention in the earlier
+group experiment. The change to 180
+accompanies a change of batch layout.
+The four-head and second-site selection
+preceded the free tests. The later choice
+of expert was motivated by overlapping
+data. All targets here differ in their
+first digit. Blocking the change to that
+digit alone could eliminate every exact
+transfer.

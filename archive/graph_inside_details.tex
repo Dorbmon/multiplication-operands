@@ -1,0 +1,322 @@
+\clearpage
+\section{Cutting connections in ordinary equations}
+\label{app:graphinside}
+The inputs to the reduced circuit are
+independent. In an ordinary forward pass,
+the residual before each MLP can already
+contain information about both inputs.
+We therefore ask a complementary question.
+Starting from the actual state of an equation,
+can the selected channels account for the
+effect of changing the right read?
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=.985\textwidth]{figures/through_m20.pdf}
+\caption{Qwen2.5-0.5B with the original examples.
+(a) Selected channels and paths into M20. Every MLP also sees the change
+from H7 and H8 through the residual stream. The red path carries M16's
+write directly to M20. The blue path groups all writes of M17 to M19.
+The first cut removes red, the second red and blue. M20 receives a
+modified input in these two conditions while all earlier writes remain
+available to later layers. (b) Left restores the natural read from a mean.
+Right substitutes a different multiplier in a natural prompt. With 128
+channels and in the three rows below it, all other MLP responses and all
+attention responses after the two heads through block 20 are held at
+baseline. The final row freezes just the 128 channels. Bar lengths give
+fractions of the respective panels, labels give counts.}
+\label{fig:cuts}
+\end{figure*}
+
+\paragraph{A common comparison.}
+For the ordinary task, Base replaces the
+two-head read of the multiplier at $E$ with
+its mean. Changed restores the original
+value. For substitutions, Base is an ordinary
+equation and Changed substitutes the code
+of $d$ for the same heads. Use unaltered
+queries and keys. Keep all other heads and
+queries in the initial read unchanged.
+Score at $E$ with the full vocabulary.
+To match Appendix~\ref{app:scale} append
+the same fixed tokens 1 and 2 after $E$
+in all cases. Neither can influence this
+prediction under causal attention.
+
+Use all 810 equations and 1,518 directed
+changes in each of the three formats in
+Appendix~\ref{app:transport}. Again the
+primary comparisons use 398 three-digit
+products and 1,318 directions, without
+requiring correct clean answers. Check Base
+and Changed against copies in the same
+batch and against the earlier experiment.
+The latter comparison includes token IDs,
+all ten digit logits and measured changes
+in the 128 channels. We specified the
+cuts after observing the first reduced
+circuit results in Qwen2.5.
+
+\subsection{Restricting responses}
+At $E$, from the first through the last
+selected MLP, hold all unselected gated
+activations at Base. Hold attention or
+recurrent outputs after the initial read
+within this range at Base as well. S uses
+the same 128 channels as before. All
+retains every MLP channel in the range.
+Free releases the attention restriction
+with S. Hold S holds just these 128
+activations at Base and releases everything
+else. Variance, Shared and Random replace
+S with the variance selection, its
+intersection with S or the first of the
+five layer-matched random sets.
+First head and Second head change only
+one of the two initial contributions.
+The upper layers can respond. A separate
+Direct score holds the upper writes at
+Base, passing through the change on the
+residual stream.
+
+\paragraph{Removing a connection.}
+For Cut first, measure the actual change
+$w_i$ of the first MLP write relative to
+Base. Subtract it just before the final
+MLP's input normalization. Cut all subtracts
+the sum of all earlier MLP write changes in
+the range. Preserve the residual skip at
+the receiving MLP and all other branches
+from the sending layers. In bfloat16,
+subtracting writes after residual additions
+can leave rounding differences.
+
+\paragraph{Isolating a relay.}
+Use the Base residual after the first MLP
+plus just $w_i$ at that location. The right
+input must now act via this MLP to change
+the digit. In Two relay, freeze all intervening
+responses. In its cut control give the final
+MLP the exact Base input. Check that the
+final MLP no longer changes its write.
+The earlier $w_i$ can still act via the skip.
+Two without the relay leaves direct access
+to the two-head change throughout.
+Skip allows the attention change alone to
+reach the upper layers.
+
+\paragraph{A calculation in each context.}
+Analytic runs the continuous recurrence of
+Appendix~\ref{app:coordinates236} in the original
+width and single precision. Replace its
+constant input by the observed attention
+change at $E$, and its references by the
+corresponding Base states. Only the predicted
+final displacement is added to Base after
+the last selected MLP. Fixed norm keeps the
+Base RMS denominator. Drop product excludes
+the product of gate and up changes within
+each channel. These conditional predictions
+require a base trajectory. Success cannot
+establish that the selected paths alone
+compute the leading digit from scratch.
+
+\paragraph{Qwen2.5.}
+Restoring the actual right value in the
+two heads raises the number of correct
+leading digits from 115 to 383 in the
+original prompts. S allows 338 of 398,
+while holding just those channels fixed
+leaves 113 (Figure~\ref{fig:cuts}).
+A high-variance set gives 339, its
+overlap with S alone gives 326 and
+a random set gives 107. With S, allowing
+only the change at H7 gives 291 and
+only H8 gives 281. Either head alone can
+supply useful information when the
+other reads the mean. This is a different
+task from substituting a multiplier against
+a competing, intact value.
+
+For changes between multipliers the
+two heads give 1,195 correct leading
+digits in 1,318 directions. S gives 771.
+Cutting the direct M16 write at M20 loses
+243 cases and gains 19. Cutting all four
+preceding MLP writes at M20 loses 715
+and gains four. Freezing the selected
+channels in the three intervening MLPs
+leaves 61. Even allowing just the first
+and last MLPs to respond is less effective
+than allowing the intermediate MLPs to
+contribute without the direct path from
+M16 to M20.
+
+With fresh examples S gives 773, cutting the
+direct write leaves 530 and cutting all
+four leaves 63. With a multiplication sign
+the three counts are 831, 597 and 69.
+The analytic recurrence gives 770, 772
+and 828 transfers in the three formats.
+Dropping products of changes gives
+640, 602 and 645. This loss depends on
+the direction of the edit. For restoration
+from the mean the simplified recurrence
+matches or exceeds the original.
+These are paired changes
+in a restricted computation. Outside it,
+other changes can compensate. Also, the
+effect of removing a connection can depend
+on which other responses were allowed.
+
+\paragraph{Qwen3.5-0.8B.}
+In this model the selected layers are M15,
+M16 and M17. Restoring the right read from
+its mean raises the number of correct leading
+digits from 311 to 398 on ordinary prompts.
+S gives 395. Even after we remove both
+preceding write changes from M17, 391
+remain. The same cut has a much larger
+effect when the original digit competes
+with a substitute.
+
+In the substitution task S gives 1,200
+hits out of 1,318. Removing the direct
+M15 change at M17 leaves 1,032, removing
+both M15 and M16 changes there leaves 400.
+Allowing M15 and M17 to respond with M16
+fixed gives 486. With access to the right
+read restricted to M15 as well, these two
+MLPs give just one hit. The M15 response
+alone is a poor substitute for the
+information arriving at M17.
+
+The contrast persists with fresh examples
+and with a multiplication sign. The two
+versions give 1,236 and 1,252 with S and
+409 and 408 after both incoming changes
+are removed. Variance gives 1,225 and 1,233,
+so this performance is not specific to the
+selection score. The analytical calculation
+gives 1,202, 1,234 and 1,251 across the
+three formats. Omitting the product of
+changes gives 898, 1,001 and 1,027.
+The comparison concerns a first-digit
+prediction conditional on the rest of the
+original computation.
+
+% Tables
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.15pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+ & \multicolumn{4}{c}{Original} & \multicolumn{4}{c}{Fresh} & \multicolumn{4}{c}{Sign}\\
+Condition & Hit & Same & Aux & D & Hit & Same & Aux & D & Hit & Same & Aux & D\\
+\midrule
+\inputrows tables/graph_inside_q25_native.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B. Ordinary equations. Hit counts correct
+leading digits and Same counts agreements with Changed on 398 cases.
+Aux counts correct first digits on the remaining 141 test inputs.
+D counts hits with all upper writes fixed to Base on the primary panel.}
+\label{tab:inq25_native}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.15pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+ & \multicolumn{4}{c}{Original} & \multicolumn{4}{c}{Fresh} & \multicolumn{4}{c}{Sign}\\
+Condition & Hit & Same & Aux & D & Hit & Same & Aux & D & Hit & Same & Aux & D\\
+\midrule
+\inputrows tables/graph_inside_q35s_native.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B. Ordinary equations. Hit counts correct
+leading digits and Same counts agreements with Changed on 398 cases.
+Aux counts correct first digits on the remaining 141 test inputs.
+D counts hits with all upper writes fixed to Base on the primary panel.}
+\label{tab:inq35s_native}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.15pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+ & \multicolumn{5}{c}{Original} & \multicolumn{5}{c}{Fresh} & \multicolumn{5}{c}{Sign}\\
+Condition & Hit & Same & Aux & D & Pair & Hit & Same & Aux & D & Pair & Hit & Same & Aux & D & Pair\\
+\midrule
+\inputrows tables/graph_inside_q25_transfer.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B. Directed substitutions. Hit counts
+transferred leading digits and Same counts agreements with Changed on
+1,318 directions. Aux gives transfers on the separate 200 inputs.
+D holds upper writes fixed to Base. Pair requires both directions of
+a pair to succeed among the 659 pairs in the primary panel.}
+\label{tab:inq25_transfer}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.15pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+ & \multicolumn{5}{c}{Original} & \multicolumn{5}{c}{Fresh} & \multicolumn{5}{c}{Sign}\\
+Condition & Hit & Same & Aux & D & Pair & Hit & Same & Aux & D & Pair & Hit & Same & Aux & D & Pair\\
+\midrule
+\inputrows tables/graph_inside_q35s_transfer.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B. Directed substitutions. Hit counts
+transferred leading digits and Same counts agreements with Changed on
+1,318 directions. Aux gives transfers on the separate 200 inputs.
+D holds upper writes fixed to Base. Pair requires both directions of
+a pair to succeed among the 659 pairs in the primary panel.}
+\label{tab:inq35s_transfer}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{S vs.\ Cut first}&
+\multicolumn{4}{c}{S vs.\ Two}&
+\multicolumn{4}{c}{Analytic vs.\ Drop product}\\
+Model & Set & Task & Win & Loss & Low & High & Win & Loss & Low & High & Win & Loss & Low & High\\
+\midrule
+\inputrows tables/graph_inside_contrasts.tex
+\bottomrule
+\end{tabular}
+\caption{Changing a path in the same equation, with upper layers free.
+O, F and X denote original examples, fresh examples and a multiplication
+sign. Ord and Sub refer to the 398 ordinary cases and 1,318 substitutions.
+Win counts successes exclusive to the first intervention and Loss those
+exclusive to the second. Limits in percentage points are the central
+95\% of 10,000 resamples of whole left operands.}
+\label{tab:incontrasts}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{S}&\multicolumn{2}{c}{Cut first}&\multicolumn{2}{c}{Relay}&
+\multicolumn{2}{c}{Analytic}&\multicolumn{2}{c}{Fixed norm}&\multicolumn{2}{c}{Drop product}\\
+Model & Set & Task & C & D & C & D & C & D & C & D & C & D & C & D\\
+\midrule
+\inputrows tables/graph_inside_channels.tex
+\bottomrule
+\end{tabular}
+\caption{Fidelity of changes in selected activations relative to Changed.
+C measures one minus relative squared error in channel space and D
+in the direct projection to digit scores. Panels as in Table~\ref{tab:incontrasts}.}
+\label{tab:infit}
+\end{table*}

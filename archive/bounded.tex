@@ -1,0 +1,64 @@
+\subsection{Allowing a single later source in the restricted computation}
+\label{app:bounded}
+What if we restrict both the computation producing the state at $E$ and the computation reading it? Return to all 2,510 evaluation contrasts, including those with different first digits. The intervention uses the same mean code as Eq.~\ref{eq:graph}. It needs no activations of the target equation. We process both copies of the recipient from the prompt onwards. Each new token is the full-vocabulary greedy choice of the edited branch, and both branches receive it. At the first read only H7 and H8 use the mean multiplier code. Unless indicated, all eight MLPs M16--M23 run on the resulting state at each query. Every later attention output comes from the reference branch, with the following exception.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{figures/relay.pdf}
+\caption{A restricted computation for whole products. At each step the two branches receive identical generated tokens. Only the indicated heads and MLPs can respond to the intervention. At the later read, just the block 22 key and value of the equals sign can change. Counts in (b) use the mean multiplier intervention and 2,164 eligible contrasts.}
+\label{fig:relay}
+\end{figure*}
+
+\paragraph{A single source.}
+At block 22, store the edited key and value for $E$ during prompt processing. Use the reference output at $E$ itself. During generation, restore the reference query and the key and value at every other position, including the current one. Compute the three selected heads with these inputs. Insert their results into the reference head outputs before the ordinary output projection. A change in the key at $E$ can redistribute weight over all positions within these heads. This operation constrains the source of the change, without requiring that the entire head output be attributable to that position. Under a null edit at block 16 the entire generated sequence is identical to the reference on all 2,510 inputs.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Original}&\multicolumn{2}{c}{New prefix}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Allowed to respond & Eligible & All & Eligible & All\\
+\midrule
+\inputrows tables/links_bounded.tex
+\bottomrule
+\end{tabular}
+\caption{Whole products with an edited mean multiplier. The eligible counts are 2,164 and 2,255. All uses 2,510 in each column. The last two rows allow the restricted $E$ read. The multiplier table is identical across prefixes.}
+\label{tab:bounded}
+\end{table}
+
+\paragraph{Which queries use the late read?}
+Allowing the change to $E$ increases the tally from 1,317 to 1,779, with 546 gains and 84 losses. The central range across 10,000 resamples of the 57 left operands is 17.3--25.4 percentage points for the increase. The corresponding range for the other prefix is 17.1--23.6. Allowing the query to change as well gives 1,789 on the original prefix. Restricting the changed read of $E$ to the tens query gives 1,780. Allowing it only at the units query gives 1,316. Later tokens can depend on an earlier change to the predicted tens digit in the first of these two timing controls.
+
+\paragraph{Removing one component at a time.}
+Starting from 1,779 correct answers, restoring H7 or H8 in block 16 leaves 3 or 1,246. Restoring H0, H4 or H6 in block 22 leaves 1,601, 1,576 or 1,626. Clamping one MLP at a time from M16 through M23 gives 254, 958, 367, 337, 87, 526, 1,068 and 1,466. These losses overlap. They measure dependence on a component within this restricted computation. There is no assertion that the components suffice without the reference background.
+
+\paragraph{Connecting M20 to the late read.}
+Let $\Delta_j$ be the difference in MLP $j$'s writes at $E$ between the two branches of the restricted computation. Before computing the key and value, shift the reference input to the block 22 norm by $\Delta_{21}$ alone. The result is 1,676 correct answers, compared with 1,413 for $\Delta_{20}$ alone. Subtracting just $\Delta_{21}$ or $\Delta_{20}$ from the changed input gives 1,467 or 1,691. In these four tests the residual skip stays intact.
+
+To isolate the direct contribution of M20 to the M21 change, let $r$ and $r'$ be the two inputs to M21, including its norm in $F_{21}$. In place of $\Delta_{21}$ in the first test above, supply
+\[
+ F_{21}(r+\Delta_{20})-F_{21}(r).
+\]
+This gives 1,581 correct answers. Using $F_{21}(r'-\Delta_{20})-F_{21}(r)$ gives 1,491. Both exceed the 1,317 obtained with no late read. Multiple signals into M21 can support part of the recovery. Neither count is a fraction of products uniquely mediated by one path.
+
+\paragraph{Restoring strength in the restricted computation.}
+We asked whether dependence on H8 in the deletion experiment reflects a second indispensable route for the change in multiplier. Use the gain and constant from Appendix~\ref{app:gain} with the unmodified development table. Apply them within the restriction above. Only H7 is changed at block 16 in the gain condition. Centered variants also reset the right read in H8. No target activations enter these calculations.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Original prefix}&\multicolumn{3}{c}{New prefix}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Early read and further changes & Exact & Retained & All & Exact & Retained & All\\
+\midrule
+\inputrows tables/links_scalar.tex
+\bottomrule
+\end{tabular}
+\caption{Compensating for an omitted edit. Retained counts successes in common with the two-head restricted computation. Denominators follow Table~\ref{tab:bounded}. No late read restores all later attention responses. Unrestricted allows all downstream activations to change. Centered in the last four rows includes the gain.}
+\label{tab:scalarpath}
+\end{table*}
+
+H7 with gain restores the aggregate success rate, with 128 gains and 127 losses relative to the two-head edit (Table~\ref{tab:scalarpath}). Deleting the late read costs 470 net successes. Restoring M20 leaves 90 and keeping only M20 leaves zero. This result separates a replaceable contribution at the input from a required downstream response within the tested computation.

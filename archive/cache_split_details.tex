@@ -1,0 +1,77 @@
+\subsection{When do the two prompt changes work together?}
+\label{app:timing}
+Split uses two nonoverlapping sets of
+blocks, defined by the transition previously
+selected on different first digits. Early supplies
+the changed multiplier state at $R$ in blocks
+0 through that transition. Late supplies the
+changed state at $E$ in all subsequent blocks.
+The model processes both on each forward pass,
+always restoring the original prompt at each
+block output. Their effects can reach the units
+prediction even if the predicted tens digit
+does not change. For example, with identical
+output text, the residual at the first generated
+digit can still differ.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+ & \multicolumn{6}{c}{Directed, exact} & Tens & \multicolumn{3}{c}{Reciprocal, exact} & \multicolumn{3}{c}{Common, exact}\\
+\cmidrule(lr){2-7}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Model & $N$ & Early & Late & Split & Only & Lost & Only & $N$ & Split & Only & $N$ & Split & Only\\
+\midrule
+\inputrows tables/cache_split.tex
+\bottomrule
+\end{tabular}
+\caption{Free generations with the hundreds digit fixed by the original prompt. Only counts successes of Split where both individual changes fail. Lost counts cases where Split fails despite at least one individual success. Tens applies the same Only test to just the second digit. Reciprocal requires success of the indicated test in both directions on the same two equations. Common uses the directed contrasts eligible in all six models.}
+\label{tab:cachesplit}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+ & & & \multicolumn{5}{c}{Late after two matching digits} & \multicolumn{4}{c}{Same test on common inputs}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-12}
+Model & $N$ & Split & Match & Old & New & Other & End error & Match & Old & New & Other\\
+\midrule
+\inputrows tables/cache_aligned.tex
+\bottomrule
+\end{tabular}
+\caption{Conditional comparison in the same free runs. Match requires a correct complete answer under Split and the same first two digits under Late. Among these requests count the third token under Late, partitioned by whether it returns the original units digit, the target or another token. End error counts New cases with a wrong fourth token. The last four columns start with the 244 common requests in Table~\ref{tab:cachesplit} and apply Match within each model.}
+\label{tab:cachealigned}
+\end{table*}
+
+\paragraph{Interpreting the comparison.}
+In Qwen3.5-9B-Base, 213 of 300 exact
+answers occur only when we make both
+changes. In 92 of the 150 reciprocal pairs
+this happens in both directions
+(Table~\ref{tab:cachesplit}). Only eight
+of the 300 need both changes for the tens
+digit itself. Of the 292 requests on which
+Late already produces the first two digits
+correctly, 188 return to the original units
+digit (Table~\ref{tab:cachealigned}). In
+Qwen4, Late alone gets the tens digit on all
+300 and returns the original units digit on
+just eight. All eight are also present among
+the 244 common requests. In that comparison
+the 9B model still returns 150 original
+units digits after a matching prefix.
+
+These are differences in necessity under
+one set of edits. There are other ways to
+supply the two prompt states. For example,
+changing \emph{both} positions only after
+block 19 already gives 228 products in the
+9B model. Supplying $E$ at every block and
+$R$ only at its best development site gives
+297. A count for joint success alone also
+cannot distinguish additive score changes
+that cross a decision threshold from a
+nonlinear interaction.

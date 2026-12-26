@@ -1,0 +1,253 @@
+\section{Cross-series replication}
+\label{app:recent}
+We apply the same visible prompt to all six checkpoints in Table~\ref{tab:series}. Abbreviations in the appendix give the Qwen series and size, with G4 for Gemma 4. The 9B entry is the base checkpoint, the 35B entry is Qwen4-35B-A3B and the 12B entry is instruction tuned. The collection supports within-model comparisons. It confounds size, architecture, training data, tokenizer and tuning. We draw no trend with model scale.
+
+\paragraph{Sampling.}
+For each two-digit $n$, enumerate ordered nonzero $b,d$ with three-digit $nb,nd$ and different first digits, excluding the two worked facts. Sample up to two contrasts per development multiplicand and four per test multiplicand without replacement, using seed 20261212 and separate draws for the two partitions. The test admits 200 directed substitutions. All use the same two worked examples, including the base models. We use Gemma's native beginning-of-sequence token. A preliminary implementation check without it performed poorly. The corresponding Qwen prompts have no additional token.
+
+\paragraph{Development.}
+To score one candidate answer, append its digits and use the unrestricted vocabulary argmax at each of the four queries beginning at $E$. A hit requires the three digits and a newline. Causal masking makes the test exact for that path given identical numerics. Predictions beyond a divergence are conditional on the supplied history. We never interpret them as a free continuation. Clean eligibility uses the true answer of each endpoint on its own prompt. We also check that the first prediction is unchanged under a different supplied suffix and that identity interventions preserve every token. All main one-operand and two-operand generation counts come from separate free runs. They start at $E$, append each argmax and recompute the history through the entire network. Untreated reference rows receive the treated branch's generated tokens whenever their states are used for restoration.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/series.pdf}
+\caption{Development scans. Each point or bar intervenes at the input to one block. Replace R changes that residual once and permits all consequences. The one-block condition restores the original $R$ at the block output. Value only changes a single source of values in that block. Parentheses give the number of eligible contrasts out of 54.}
+\label{fig:series}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & $N$ & Pre & Post & Value & Fixed\\
+\midrule
+\inputrows tables/series_dev.tex
+\bottomrule
+\end{tabular}
+\caption{Development selection. Pre and Post bracket the largest decrease in residual substitution. Value uses the best single value site. Fixed restores the MLP selected by the interruption test.}
+\label{tab:devseries}
+\end{table}
+
+\paragraph{What changes at a site.}
+For the residual sweep we insert the target state at $R$ immediately before block $i$, leaving all other positions in the recipient computation. In the temporary version $R$ returns to its original state before the next block. A value intervention in softmax attention changes only the value at $R$ and restores the query output at $R$. We modify the value after value normalization where present. Query and key computation, relative position, attention mask, output gate and all other value inputs stay in the recipient computation at that operation. To restrict the intervention to a set of heads we restore every other head just before the output projection.
+
+For gated delta layers \citep{yang2025delta} we change the value after convolution, at the recurrent update for $R$. This operation may affect subsequent recurrent states within the block. We keep the resulting activations from $E$ onwards and reset the residual at $R$. Its interpretation differs from Eq.~\ref{eq:edge}. Every architecture is scanned at every block, including recurrent layers. The strongest single value read in each model occurs in a softmax block. Gemma's selected attention uses a sliding window and Qwen4's uses its native indexer. In Qwen4 a residual swap includes every residual stream at that position. The underlying token IDs for auxiliary inputs remain unchanged.
+
+\paragraph{Selection rules.}
+For a residual discontinuity we maximize the decrease in exact completions, with ties to earlier blocks. For an isolated value read and for individual query heads at that read we maximize eligible exact hits, then mean logit of the desired first digit minus that of the original first digit, then prefer the lower index. For the receiver we restore one MLP output at a time from the selected block onwards. Minimize the same pair of statistics, again breaking ties by earlier depth. Thus a chosen MLP can tie with others on accuracy. The restoration takes the MLP output before any external residual scaling or mixing, including the combined expert response in Qwen4. A decrease can reflect disruption of a required computation or loss of a response to earlier changes. We test for local computation separately in Appendix~\ref{app:products}.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Base correct & Pre & Post & Pair & All heads & Clamp & Disagreements\\
+\midrule
+\inputrows tables/series_raw.tex
+\bottomrule
+\end{tabular}
+\caption{Unfiltered free completions out of 200. The last column counts changes of binary exact-match status between the candidate test and free generation over 16 conditions and 200 contrasts. We score the clean row against the original answer and the other rows against the proposed new answer.}
+\label{tab:rawseries}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & $N$ & V & Other & Same & Omit & Every\\
+\midrule
+\inputrows tables/series_ctrl.tex
+\bottomrule
+\end{tabular}
+\caption{Candidate checks. Change $R$'s value from the original source (V) or one with different left digits (Other). Same counts original \emph{first} digits when only the source left changes. Omit changes values everywhere except at the selected site, Every changes them everywhere.}
+\label{tab:otherseries}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & $N$ & $E$ & Later & Pre & Post & Rescue\\
+\midrule
+\inputrows tables/series_timing.tex
+\bottomrule
+\end{tabular}
+\caption{Free completions. The first two edits change $R$'s value for the equals query only or for subsequent queries only. Pre and Post transfer the correct $R,E$ states at the transition. Rescue adds all later value reads at that site to Post.}
+\label{tab:timeseries}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Second & Temp. & First & Gains & Losses\\
+\midrule
+\inputrows tables/series_more.tex
+\bottomrule
+\end{tabular}
+\caption{Second changes just the second-ranked head. Temp. replaces $R$ for one block only. First counts Post runs matching the target first token. Gains and losses compare Rescue to Post on the same cases as Table~\ref{tab:timeseries}.}
+\label{tab:seriesmore}
+\end{table}
+
+\paragraph{Changing the donor.}
+In Table~\ref{tab:otherseries} the alternative multiplicand has units shifted by five modulo ten and tens 2 (5 when the original ends in 8). Only the first digit is used to measure preservation in the Same condition because the supplied suffix is the new candidate. The free same-right test on a separate input panel is in Table~\ref{tab:spaces}. For the opposed-donor prediction reuse all 606 original tuples before the final eligibility filter and require all four equations to be correct in each checkpoint. The original model helped select these facts. The intervention at $E$ changes that query only. We test a head pair and the complete MLP output separately.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Pair}&\multicolumn{2}{c}{MLP}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Model & $N$ & Right & Digit & Right & Digit\\
+\midrule
+\inputrows tables/series_cross.tex
+\bottomrule
+\end{tabular}
+\caption{Opposed donors at each model's selected sites. Right requires both first digits predicted by copying the right factor. Digit requires both donor first digits.}
+\label{tab:crossseries}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & $N$ & Pre M & Post M & Post P & Delay M & Restore M & Rescue M\\
+\midrule
+\inputrows tables/series_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Original 160 paired recipients, in the two-example equation format. M and P are exact multiplier and partial-product pairs. Here Delay delivers the pre-block difference after the \emph{entire} block. Restore resets the value in Pre. Rescue supplies that value during Delay. Both act on all query heads.}
+\label{tab:pairedseries}
+\end{table*}
+
+\paragraph{Isolated donors.}
+Table~\ref{tab:pairedseries} repeats the isolated-difference experiment in every checkpoint. For each donor and the local fact we run the single-digit equation in the two-example format. Check all three and the recipient. We add the difference at $R,E$ immediately before the selected block or compute a new difference immediately after it. For Delay we deliver the original vector after the whole block. This is a coarser timing test than the attention boundary in Table~\ref{tab:boundary}. Generation in every branch is free, with up to four tokens and a required terminating newline. For a shorter number we score the tokens through the first newline.
+
+
+\paragraph{Can we add the read back independently?}
+The delayed early difference gives no
+paired multiplier hits on any checkpoint.
+Recomputing the difference after the block
+changes that conclusion in Qwen4. It now
+gives 154 paired hits out of 160. A test
+comparing two separately computed differences
+could easily obscure the timing effect.
+
+In Table~\ref{tab:pairedbg} we separate
+the two changes used in Rescue. Value supplies
+the value at $R$ from Pre at the selected block
+with every other input to that block unchanged.
+As in Rescue, restore the attention output
+at $R$ itself. Use this value for all queries
+from $E$ onward and omit the delayed difference.
+In Donor take the value directly from the
+isolated donor instead. All branches generate
+their own continuations. Thus neither Value nor
+Delay requires the other change to be present.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+& & & \multicolumn{6}{c}{Paired multiplier hits} & \multicolumn{5}{c}{Rescue versus Value}\\
+\cmidrule(lr){4-9}\cmidrule(lr){10-14}
+Model & $N$ & Left & Donor & Value & Delay & Rescue & Only & Pre & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/series_background.tex
+\bottomrule
+\end{tabular}
+\caption{Splitting Rescue into Value and Delay on the same paired recipients as Table~\ref{tab:pairedseries}. Only counts Rescue successes where neither component alone gives both multiplier answers. Pre counts the subset of Only also successful in the original early intervention. Left counts distinct recipient left operands. Diff. gives the percentage-point difference and Low and High the central 95\% range from 10,000 paired resamples of left operands.}
+\label{tab:pairedbg}
+\end{table*}
+
+In Qwen2.5 adding Delay to Value gains ten
+and loses nine. In Qwen4 Value gives just
+33 pairs, yet adding Delay gains 118 without
+losing any. All 118 also work in Pre. The
+same pattern occurs on 48 pairs in
+Qwen3.5-4B and 30 in 9B-Base. These are
+interactions in the success of an edit,
+which requires several correct tokens.
+They need not involve a multiplication
+of the two signals. In particular, the
+value can help reach a prefix at which the
+other change helps produce the suffix.
+Rescue by itself would overstate what
+the value change can accomplish alone.
+
+\input{baseline_details}
+\input{stability_details}
+\input{shift_details}
+\input{chat_details}
+\input{newline_details}
+\input{bridge_details}
+\input{level_details}
+\input{axes_details}
+\input{cross_words_details}
+\input{notation_details}
+\input{steps_details}
+\input{across_details}
+\input{two_reads_details}
+\input{identity_details}
+\input{key_details}
+\input{factor_details}
+\input{dot_details}
+\input{recur_details}
+\input{subtotal_details}
+\input{cuts_details}
+\input{channels_details}
+\input{arrival_details}
+\input{operation_details}
+\input{operator_details}
+\input{compatibility_details}
+\input{reverse_details}
+\input{q4_details}
+\clearpage
+\input{consensus_details}
+\input{overlap_details}
+\clearpage
+\input{expert_details}
+\input{path_details}
+\input{rec_details}
+\input{lag_details}
+\input{disentangle_details}
+\input{joint_details}
+\input{mixed_details}
+\input{natural_details}
+\input{tail_details}
+\input{second_details}
+\input{columns_details}
+\input{tens_details}
+\input{reset_details}
+\input{history_paths_details}
+\input{signals_details}
+\input{early_series}
+\input{entry_details}
+\clearpage
+\input{cache_details}
+\clearpage
+\input{rect_details}
+\input{inside_details}
+\clearpage
+\input{interaction_details}
+\input{separate_details}
+\input{isolated_details}
+\input{merge_details}
+\input{rule_details}
+\input{rule_edit_details}
+\input{transport_details}
+\input{algebra_details}
+\input{native_details}
+\input{scale_details}
+\input{cut_details}
+\input{compact_details}
+\input{suffix_details}
+\input{late_details}
+\input{graph_inside_details}
+\clearpage
+\input{whole_details}
+\input{forecast_details}
+\input{implementation}

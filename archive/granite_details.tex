@@ -1,0 +1,222 @@
+\clearpage
+\subsection{A strong interruption at M34 and a large interaction at M36}
+\label{app:granitemix}
+Our timing criterion identified the right
+read at block 34. Holding M34 at its original
+write had a dramatic effect. But preserving
+its additive response to the two inputs
+retained most of the products. We used these
+observations to design a second experiment,
+including the 918 additional rectangles with
+new demonstrations. We did not yet have
+results for either Granite checkpoint on
+that set.
+
+\paragraph{An additive starting point.}
+At block 34 swap left and right values
+independently. The left donor contributes
+only the value at $n$, the right only the
+value at $b$. The attention weights and the
+earlier prefix for every subsequent block
+are fixed. Consequently the two changes to
+the output at $E$ add in real arithmetic.
+We check $x_J=x_L+x_R-x_B$ just before M34.
+In Qwen2.5 the seven reads include changes
+to keys and can already interact in attention.
+
+Starting at M34 repeat Eq.~\ref{eq:sources}
+in float32. In each sublayer use the release's
+residual multiplier $c$, so the change to
+the incoming deviation $h$ is
+\[
+ c\,(\gamma_f s_f+D_f(h)).
+\]
+Here $f$ denotes the unscaled write and
+$c$ is .22 in 4.1 Base and 1 in 4.2.
+Allow the six MLP and five attention sources
+from M34 to M39 to vary separately.
+Evaluate all $2^{11}$ settings on each
+rectangle. We preserve the small rounding
+difference in the initial joint input.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+Model & Set & Total & Eligible & Lefts & Goals & Start & Write & Off & On & First & Repeat & Masks\\
+\midrule
+\inputrows tables/whole_mix_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Checks on the Granite scans. Lefts and Goals count distinct $n$ and $md$ used for scoring. Start and Write give maximum absolute discrepancies in the additive starting point and recomputed writes. Off and On compare the trajectories with the additive and joint residuals after every sublayer. All four errors are in millionths. First counts discrepancies in the joint number, Repeat in the complete joint sequence on rerunning the intervention, and Masks in number tokens under common masks with a separate intervention implementation.}
+\label{tab:gcheck}
+\end{table*}
+
+\paragraph{Scoring.}
+All possible products occupy single tokens.
+Use the full vocabulary, comparing the
+correct number with the best \emph{other}
+token. Keep the model's final normalization
+and logit scaling. Their scalar denominators
+are positive. They can change the margin,
+but given the learned normalization weights
+and a bias-free output projection they
+cannot reverse an ordering in exact arithmetic.
+Additivity at the final residual is compatible
+in principle with correct product predictions.
+We measure whether it suffices here.
+
+For every source average its change in
+the count of correct numbers and in the
+mean margin over all orders of introducing
+the eleven sources. Repeat the selection
+rule in Appendix~\ref{app:sources} on the
+same 335 development rectangles.
+Keep the smallest set that retains 95\%
+of the numbers correct with all sources
+and 95\% of the increase in mean margin.
+Use the larger margin to break ties and then
+the lower mask index, with M34 as the low
+bit and other sites following execution
+order. Also report 90\%, 99\% and the single
+site with highest mean margin.
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llll*{5}{r}@{}}
+\toprule
+Model & Set & Rule & Sources & $N$ & Number & Retained & Raw & Margin\\
+\midrule
+\inputrows tables/whole_mix_choice.tex
+\bottomrule
+\end{tabular}
+\caption{Selection without seeing the test answers. On and off include all or none of the eleven sources. The same sets win in both Granite checkpoints. $N$ includes all development inputs or test inputs with four correct ordinary answers. Number requires the new number token, Retained also requires the full intervention to succeed. Raw removes the ordinary-answer filter. Margin compares the product token to the highest scoring other token.}
+\label{tab:gchoice}
+\end{table*}
+
+\paragraph{Replay in the original model.}
+For each mask under test modify the native
+module's output at $E$. Subtract a source
+when omitted. To remove just a response,
+give $f(x_+)$ in place of the actual write.
+To remove both give $f_+$. Multiply by $c$
+as usual. Keep the residual skip and let
+later sublayers respond. Generation starts
+at the equals sign. At the next query the
+model sees only the token it just generated.
+The two donor values remain available,
+without further write changes.
+
+In three other interventions supply the
+write measured at M34 under neither change,
+only the left or only the right. For a
+further test, compute $C$ from
+Eq.~\ref{eq:cross} inside each MLP using
+the single-input branches of this same
+constant prompt. Remove it from one MLP
+or all of them. Conversely let these
+crosses be the only local interactions.
+For each attention module remove $s_f$,
+and for each MLP replace $s_f$ by $C$
+before the residual scaling. Keep $D_f$
+in both types of sublayer.
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Average change}&\multicolumn{2}{c}{Number}&\multicolumn{5}{c}{Exact free answers}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-12}
+Model & Set & Site & Hits & Margin & Only & Omit & Only & Omit & Stop & Both & No $C$\\
+\midrule
+\inputrows tables/whole_mix_sites.tex
+\bottomrule
+\end{tabular}
+\caption{Local sources in Granite. The average change over all orders of inclusion is in counts and logits. Only leaves this site as the only source. Omit removes its source alone, Stop removes its response and Both removes both terms. No $C$ removes only the local cross at the indicated MLP. The final five columns require a newline.}
+\label{tab:gsites}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{.93}
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+Model & Set & Arm & $N$ & Number & Exact & Raw & Keep & Gain & Loss & Same\\
+\midrule
+\inputrows tables/whole_mix_free.tex
+\bottomrule
+\end{tabular}
+\caption{Granite replay with a free choice of the number and terminator. Hold fixes M34 as indicated. Both M34 gives the additive write. Just all retains only the MLP crosses as local sources, minus all removes those crosses and stop all removes all responses. Keep, Gain and Loss compare exact successes with full. Same counts identical sequences, including common errors. Raw includes cases where an ordinary answer was wrong.}
+\label{tab:gfree}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+Model & Set & Contrast & $N$ & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/whole_mix_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes in exact answers. Add and base give the additive and original M34 writes. On and off retain all and no local sources. Differences in percentage points favor the first arm. The intervals resample $n$ with replacement 10,000 times. Repeated $m$, multipliers and products can also induce dependence.}
+\label{tab:gpaired}
+\end{table*}
+
+\paragraph{Where the inputs interact.}
+In Granite 4.2, 893 of 918 joint edits
+give the new number and newline. M34 is
+important. Holding it at its original
+write leaves 12. Giving it the additive
+write gives 881, with three gains and 15
+losses relative to full. Removing the local
+interaction at M36 alone leaves 82. Removing
+only its response to earlier interactions
+leaves 858. Its average contribution over all
+orders is 402.4 of the 893 net number gains,
+compared with 21.1 at M34.
+
+At M37 the response is more costly to
+remove than the local interaction, leaving
+397 and 564 products respectively.
+M36 as the sole source gives 45.
+The development rule selecting six sources
+gives 856 exact products. Removing the
+gate times up cross at M36 leaves 87,
+close to the 82 under removal of the entire
+local interaction. Keeping only such crosses
+throughout the upper network gives 395.
+In this construction a large local effect
+and the ability to reproduce the computation
+alone are separate properties.
+
+Granite 4.1 Base gives 866 joint products
+on the same 918 rectangles. Keeping M34 at
+the original write leaves 19 and giving it
+the additive write gives 847. The M36
+omissions give 110 without its local term
+and 833 without its response. Supplying
+M36 as the sole local source yields 64.
+The same six sources selected on development
+inputs now give 833. These two checkpoints
+share a training history. The agreement
+helps characterize the phenomenon within
+this family.
+
+\paragraph{An example and an exception.}
+Start with $61\times9$. Supply 34 from
+$34\times9$ and 7 from $61\times7$. Both
+models give 238. With M34 held at its
+original output, 4.1 Base gives 323 and
+4.2 gives 303. With its additive output
+both give 238. Removing M36's local term
+instead produces 358 and 319. For
+$45\times8$ with the two operands changed
+to 93 and 3, removing the same term
+preserves 279 in both models. The large
+aggregate loss does not make the term
+indispensable on every input.

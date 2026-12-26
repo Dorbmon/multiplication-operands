@@ -1,0 +1,262 @@
+\clearpage
+\section{Reducing the later MLPs}
+\label{app:late384}
+For Qwen3.5, allowing only MLPs above
+the 128 channels to respond recovered much
+of the performance of the full upper layers.
+Can we use the weights of a small set of
+those later channels to predict the leading
+digit without any calls to the model?
+We designed this study after seeing the
+Qwen2.5 and initial Qwen3.5 results of
+Appendix~\ref{app:suffix}. We fixed the
+channel budget and selection rule before
+computing the rankings.
+
+\paragraph{Reference.}
+Return to the coordinates in
+Appendix~\ref{app:coordinates236}. Start
+with the same 128 channels and freeze all
+subsequent attention. All upper uses every
+later MLP channel. It takes differences in
+double precision around the reference in
+each MLP. No upper ends with the original
+digit projection. All methods here use
+the ten-digit choice. We separately check
+agreement with the native full-vocabulary
+MLP-only condition in
+Appendix~\ref{app:suffix}.
+
+\paragraph{Selecting upper channels.}
+Use the original $24\times5$ background,
+and the 270 combinations of 30 development
+left inputs and nine multipliers. Let
+$\delta t_{ik}(n,b)$ be the activation
+displacement of channel $k$ in upper layer
+$i$ and $W_{ik}$ its down-projection column.
+Let $J_i(n,b)$ be the derivative of the ten
+centered scores with respect to the residual
+\emph{after} this MLP. Rank all upper
+channels together by
+\[
+ I_{ik}=\sum_{n,b}\|\delta t_{ik}(n,b)
+                 J_i(n,b)W_{ik}\|_2^2.
+\]
+This is a sum of squared derivatives with
+respect to a multiplier on the change in
+one channel. We use all later MLPs and
+residual additions in the derivative. Neither
+the correct product nor the correct leading
+digit enters it.
+
+\paragraph{Checking the derivative.}
+Start at the last layer with digit map $D$.
+For residual $y$, normalization denominator
+$r$ and width $d$, propagate the derivative
+through the MLP with the Jacobian
+\[
+ \frac{\partial(y/r)}{\partial y}
+ =\frac1r\left(I-\frac{yy^\top}{dr^2}\right),
+\]
+including the gain in the projection rows
+and adding the derivative of the skip.
+Compare the full derivative to central
+differences along one random unit vector
+per development example, step $10^{-5}$.
+Also check the derivative at zero in every
+background. Relative errors in these directional
+checks are below $10^{-7}$.
+
+\paragraph{Evaluating a fixed choice.}
+Select 256 upper channels, S in this section,
+and reuse their identities in all four
+backgrounds. From this point on, recompute
+the responses layer by layer without any
+derivatives. The recurrence in
+Appendix~\ref{app:coordinates236} now uses
+$108+128+256=492$ coordinates. Excluded
+channels keep their reference activations.
+The standalone \texttt{late.py} calculation
+and the uncontracted double-precision
+implementation agree on the winning digit
+on all eight grids of 810 inputs. Maximum
+errors in the channel changes and digit
+scores are below $10^{-12}$.
+
+\paragraph{Controls.}
+Rank by activation variance either globally
+or within each layer matching the selected
+counts (Matched). Direct ranks by replacing
+each $J_i$ with $D$. Use five random sets
+matched by layer. Remove S holds only
+the selected upper channels fixed, Remove
+random holds only the first random set
+fixed, allowing the rest to respond.
+All tangent linearizes the entire upper
+calculation at zero displacement and
+folds it into a single replacement digit
+map. S tangent does this with just S.
+
+Add below replaces the change going into
+the upper MLPs by the sum of changes
+from varying each input separately. Add
+above sums these single-input responses
+only after computing the entire circuit,
+subtracting the reference scores once.
+Mixed and Skip use only the interaction
+or initial reads, respectively, as inputs
+to the upper layers. Cut first, Relay, Two,
+First head and Second head restrict the
+lower calculation as before. Fix holds
+RMS denominators at their reference. Drop
+excludes the product of gate and up
+changes in the indicated layers. Gate
+tangent applies a first-order approximation
+only to the upper gate nonlinearities.
+Omit freezes one selected upper layer.
+
+\paragraph{The later calculation in Qwen3.5.}
+S gives 367 to 384 correct leading digits
+out of 398 in the four settings. The count
+is 167 to 252 for No upper and 378 to 389
+for All upper. S agrees with All upper on
+385 to 392 choices. Removing S from All
+upper leaves 180 to 258 correct, removing
+a matched random set leaves 376 to 389.
+The improvement depends on the earlier
+interaction. Add below gives 127 to 165.
+The later layers also contribute through
+their own nonlinearities. All tangent
+gives 239 to 308. Dropping the product
+of changes only in the selected upper
+layers gives 273 to 353.
+
+Variance and Direct sometimes perform
+as well as or better than the derivative
+ranking. S overlaps Matched on 162
+channels. In all four settings S accounts
+for 95\% of the squared score displacement
+of All upper, compared to 88 to 89\% for
+Matched. Multiple sets can support a
+similar prediction.
+
+\paragraph{A contrast in Qwen2.5.}
+The same procedure gives 212 to 235 correct
+first digits in Qwen2.5. All upper gives
+217 to 240. Even though the sets give
+similar counts they agree in only 346 to
+362 choices. The score fit is 0.93 to 0.95.
+The reduction preserves much of a restricted
+computation that itself misses many correct
+answers.
+
+\begin{table}[tp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & MLP & Selected & Overlap\\
+\midrule
+\inputrows tables/late_counts.tex
+\bottomrule
+\end{tabular}
+\caption{The 256 additional channels and their overlap
+with the layer-matched variance control.}
+\label{tab:latecounts}
+\end{table}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+Model & Set & Base & 8 & 16 & 32 & 64 & 128 & 256 & 512 & 1024 & 2048 & All\\
+\midrule
+\inputrows tables/late_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Correct first digits of 398 with different numbers of upper
+channels, always using the original 128 earlier channels. O and F denote the
+original and fresh examples with the two fixed backgrounds 24 and 86.}
+\label{tab:latesizes}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.15pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Check, $10^{-13}$}& & \multicolumn{4}{c}{Score fit} & \multicolumn{3}{c}{Selected}\\
+Model & Set & Base & Fold & Score & Units & Verify & Lower & S & Tangent & Matched & Live & Joint & Pair\\
+\midrule
+\inputrows tables/late_fit.tex
+\bottomrule
+\end{tabular}
+\caption{The three numerical checks give maximum absolute errors on
+all 810 inputs for the folded linear map, selected scores and activation changes.
+Verify counts agreement of All upper with the native MLP-only continuation
+out of 398. Fit measures one minus relative squared error of digit scores
+with respect to the displacement of All upper from the fixed background.
+Lower uses the original 128 channels alone and Tangent uses All tangent.
+Live and Joint count agreement with the original live continuation of the 128
+and with the unrestricted joint read, respectively. Pair requires two correct
+leading digits out of each of the 185 pairs of equal products.}
+\label{tab:latefit}
+\end{table*}
+% Tables
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.05pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{O, 24}&\multicolumn{4}{c}{O, 86}&
+\multicolumn{4}{c}{F, 24}&\multicolumn{4}{c}{F, 86}\\
+Setting & H & C & M & T & H & C & M & T & H & C & M & T & H & C & M & T\\
+\midrule
+\inputrows tables/late_q25.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B. On the 398 three-digit test products H gives correct first
+digits, C agreement with All upper and M agreement with the native MLP-only
+continuation of the original 128 channels. T gives correct first digits on the
+other 141 test products. All interventions from Add below onwards apply to
+the calculation with the 256 extra channels.}
+\label{tab:lateq25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.05pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{O, 24}&\multicolumn{4}{c}{O, 86}&
+\multicolumn{4}{c}{F, 24}&\multicolumn{4}{c}{F, 86}\\
+Setting & H & C & M & T & H & C & M & T & H & C & M & T & H & C & M & T\\
+\midrule
+\inputrows tables/late_q35s.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B. On the 398 three-digit test products H gives correct first
+digits, C agreement with All upper and M agreement with the native MLP-only
+continuation of the original 128 channels. T gives correct first digits on the
+other 141 test products. All interventions from Add below onwards apply to
+the calculation with the 256 extra channels.}
+\label{tab:lateq35s}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.15pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{S vs.\ No upper}&\multicolumn{4}{c}{S vs.\ Add below}&
+\multicolumn{4}{c}{S vs.\ Matched}\\
+Model & Set & Base & Win & Loss & Low & High & Win & Loss & Low & High & Win & Loss & Low & High\\
+\midrule
+\inputrows tables/late_gains.tex
+\bottomrule
+\end{tabular}
+\caption{Correct leading digits exclusive to S (Win) or its comparator (Loss).
+The central 95\% limits in percentage points are from 10,000 resamples of
+left operands on the 398 three-digit products.}
+\label{tab:lategains}
+\end{table*}

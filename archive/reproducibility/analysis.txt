@@ -1,0 +1,3 @@
+# Offline analysis, original Python 3.13.12
+numpy==2.5.3
+matplotlib==3.10.6

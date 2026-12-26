@@ -1,0 +1,199 @@
+\clearpage
+\section{Holding the formula fixed across prompts}
+\label{app:transport}
+The preceding test uses single-input responses
+from the same prefix as the receiving equation.
+It also uses the new joint prompt to provide
+later reads. We now freeze all tables at
+the original demonstrations with the
+$24\times5$ background and give the model
+only the alternative multiplier index $d$.
+For the two-head read, use the mean value
+at $R$ over the 29 development left operands
+other than 23 with multiplier $d$. The
+recipient still supplies the attention weights.
+Thus the value depends on $d$ alone. The
+prediction $P$ also uses the recipient's left
+operand and original multiplier. The new
+equation is used only to check eligibility and
+to compute a reference intervention.
+
+\paragraph{Three formats.}
+Use the two original examples (O), three
+fresh demonstrations (F), and the latter
+with the multiplication sign $\times$ in
+place of the asterisk throughout (X).
+The arms use exactly the same equations.
+All $200+1{,}318$ contrasts require a
+different predicted first digit. No target
+equation is demonstrated. The sets share
+equations but have no unordered contrast
+in common. The new outcome on the larger
+panel is free generation of the complete
+alternative answer including the newline.
+For each arm, keep the ordinary values of
+unselected heads and positions for its own
+generated history as in Appendix~\ref{app:ruleedits}.
+
+\paragraph{Conditions.}
+Natural gives the true alternative value
+in both heads for each query beginning at
+$E$. Read does the same with the frozen
+value indexed by $d$. Later uses the frozen
+value only after $E$ and Initial only at $E$.
+Sham restores every head and Identity
+copies the Read response on the union of
+the two sets of channels into a second Read
+branch. We verify exact agreement with the
+corresponding controls on all tokens and
+first-step digit logits. Later must agree
+with the ordinary run on the first step, and
+Initial with Read.
+
+\paragraph{Which channels?}
+Let S be the 128 channels from the mixed
+score, V the 128 chosen by variance and
+Shared their intersection. S only and V only
+are the two disjoint differences. They have
+the same number of channels in each layer.
+The overlap was apparent from the first
+study, which motivated this comparison.
+Hold in Read keeps the ordinary activation
+of the specified channels. Give in Later
+forces these channels to their measured
+Read activations. Predict in Later gives
+them their ordinary values plus $P$ from
+Appendix~\ref{app:ruleedits}, with the frozen
+tables. Other channels respond freely.
+
+\paragraph{Controls.}
+Add uses $Q$, Mixed uses $P-Q$ and Other
+uses $109-n$ in the full predictor. Size
+matches the length of $P$ within the same
+channels of each layer. Remove takes the
+specified change away from the measured
+Read activation, using the frozen formula.
+Twice removes $2(P-Q)$. These subtractions
+can create inconsistent or exaggerated
+responses. Predict at E only omits later
+changes. Last restricts the prediction
+to M20 or M17, Earlier to preceding layers.
+
+\newcommand{\transporthead}{%
+&\multicolumn{6}{c}{Original}&\multicolumn{6}{c}{Fresh}&\multicolumn{6}{c}{Multiplication sign}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}\cmidrule(l){14-19}
+&\multicolumn{3}{c}{200}&\multicolumn{3}{c}{1,318}&\multicolumn{3}{c}{200}&\multicolumn{3}{c}{1,318}&\multicolumn{3}{c}{200}&\multicolumn{3}{c}{1,318}\\
+Arm & E & C & All & E & C & All & E & C & All & E & C & All & E & C & All & E & C & All\\
+\midrule}
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l*{18}{r}@{}}
+\toprule
+\transporthead
+\inputrows tables/transport_q25.tex
+\bottomrule
+\end{tabular}
+\caption{Frozen changes in Qwen2.5-0.5B. The first three rows give the denominators for each group of three columns. E counts exact transfers among cases with both ordinary answers right in the current format. C restricts to contrasts meeting the same criterion in all three. All counts transfers on the unfiltered panel. The alternative prompt itself is shown as a reference.}
+\label{tab:transport25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l*{18}{r}@{}}
+\toprule
+\transporthead
+\inputrows tables/transport_q35s.tex
+\bottomrule
+\end{tabular}
+\caption{Frozen changes in Qwen3.5-0.8B. The columns and scoring are the same as in Table~\ref{tab:transport25}.}
+\label{tab:transport35}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{15}{r}@{}}
+\toprule
+&&&&&\multicolumn{4}{c}{Predict S vs.\ Add S}&\multicolumn{4}{c}{Predict S vs.\ Predict V}&\multicolumn{4}{c}{Read vs.\ Hold shared}\\
+\cmidrule(lr){6-9}\cmidrule(lr){10-13}\cmidrule(l){14-17}
+Qwen & Fmt & All & E & Left & Win & Loss & Low & High & Win & Loss & Low & High & Win & Loss & Low & High\\
+\midrule
+\inputrows tables/transport_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Paired outcomes on eligible contrasts. Each comparison gives gains and losses of the first condition relative to the second. Limits in percentage points cover the central 95\% of 10,000 paired resamples of entire left operands, with each contrast counted once per occurrence of its left operand. These limits describe sensitivity to the sampled inputs within a format.}
+\label{tab:transportchanges}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&&\multicolumn{3}{c}{Full prediction}&\multicolumn{3}{c}{Additive part}&\multicolumn{3}{c}{Mixed part}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Qwen & Fmt & Set & Size & Cos & Error & Scale & Cos & Error & Scale & Cos & Error & Scale\\
+\midrule
+\inputrows tables/transport_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Agreement between the measured change in Read and the frozen prediction at $E$. Stack all 1,518 changes in the given channels, without filtering. Cos is their cosine with the estimate, Error the norm of the discrepancy divided by the measured norm, and Scale the ratio of predicted to measured norms. Each of the three estimates is compared to the full measured change.}
+\label{tab:transportgeometry}
+\end{table*}
+
+\paragraph{Qwen2.5.}
+Among 1,032 directions with both endpoints
+correct in all three formats, Read produces
+944, 924 and 961 complete products in the
+original, fresh and multiplication-sign
+settings. Supplying the predicted changes
+to S at $E$ with later reads gives 652,
+659 and 674. The additive control gives
+59, 52 and 59, and its length adjustment
+134, 134 and 140. Supplying only predictions
+before M20 with that MLP free increases
+the counts to 817, 791 and 821. The frozen
+calculation has a measurable effect across
+prompts even when the prediction for M20
+itself is omitted.
+
+The intersection with the variance selection
+matters. On the 1,118 eligible original
+directions, holding Shared leaves six of
+1,002 transfers, while holding S only or
+V only leaves 972 or 997. Predicting the
+changes of Shared gives 705, compared to
+696 for S and 706 for V. On the 1,114 and
+1,258 eligible directions in the two other
+formats, Shared gives 718 and 816, S gives
+709 and 808, and V gives 717 and 815.
+The effect of S cannot be credited
+specifically to its ranking by the interaction.
+
+\paragraph{Qwen3.5-0.8B.}
+Of the 1,306 directions eligible in every
+format, Read transfers 1,152, 1,188 and
+1,217 products. Predicting S yields 862,
+841 and 845. Add gives three, five and
+11, rising to 23, 27 and 26 with length
+matching. Restricting the prediction to
+the MLPs before M17 reduces the counts
+to 725, 766 and 723. Here the prediction
+at the last selected layer improves the
+aggregate results in each format.
+
+Holding just Shared at the original
+response eliminates exact substitutions
+in all three formats. In the original
+format, predicting V gives 912 products
+on all 1,318 directions. Compared to S
+this gains 65 and loses 20. With fresh
+demonstrations the gains and losses
+are 43 and 12. With the multiplication
+sign they are 45 and 26 on the 1,306
+eligible directions. Distinguishing
+the additive and mixed responses on a
+given set of channels is easier here
+than identifying a unique set of channels.

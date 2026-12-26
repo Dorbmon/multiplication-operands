@@ -1,0 +1,205 @@
+\clearpage
+\subsection{Separating the three terms of the first block}
+\label{app:entry}
+Confronted with the difference between the
+4B and 9B models, we asked whether the
+input embedding, carried directly by the
+residual connection, explains the apparent
+failure to transplant the two writes.
+We knew the earlier results and selected
+the four dense Qwen checkpoints for this
+comparison. The inputs are the same 200
+test directions, first in the original
+prompt and then with three other examples,
+$29\times3$, $51\times6$ and $82\times9$.
+Keep the choices of block and heads made
+on the original development data.
+
+\paragraph{Recombining the sum.}
+Take two ordinary prompts for $nb$ and $nd$.
+For $j\in\{b,d\}$ let $I_j,A_j,M_j$
+be the input to block zero, the output of
+its token mixer and the output of its MLP,
+all at $R$. Replace just its output at $R$
+in the original run by
+\[
+ (I_i+A_j)+M_k,\quad i,j,k\in\{b,d\}.
+\]
+For instance, AM uses $i=b$ and $j=k=d$.
+The MLP output is always taken from an
+ordinary run. It does not adjust to the
+other choices of terms. Match the two
+additions to the network in order and
+precision. Check that both endpoints
+reconstruct each ordinary block output
+exactly, at every generation step. Generate
+four tokens from scratch, including newline.
+
+\paragraph{Interruption and supply.}
+First use the sum directly. To interrupt,
+retain that sum and restore the original
+$R$ value at the selected block, either
+for all heads (Stop) or the selected pair
+(Restore). For the converse, supply the
+value induced by the new sum to all heads
+(Supply) or the selected pair alone (Pair)
+in an otherwise ordinary recipient. In
+every case preserve the output at $R$
+of the receiving attention and change
+only queries at or after $E$. Obtain the
+unchanged outputs of the other heads
+from a parallel run following the
+recipient's generated IDs. All five
+unmodified conditions must match the
+original generation for each request.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+Model & Set & Scope & Size & None & I & A & M & IA & IM & AM & IAM\\
+\midrule
+\inputrows tables/entry_choices.tex
+\bottomrule
+\end{tabular}
+\caption{Exact new products by the source of the terms at $R$. I is the input embedding, A the mixer output, M the MLP output. Listed terms come from $nd$, all others from $nb$. Clean requires both ordinary products correct. Both requires this in the same model under both sets of demonstrations. Joint requires it in all four models and both sets.}
+\label{tab:entrychoices}
+\end{table*}
+
+\paragraph{Value geometry.}
+Let $v_S$ be the value at $R$ produced
+by combination $S$ in the selected block.
+With $\delta_S=v_S-v_\varnothing$ and
+$D=\delta_{IAM}$ use
+\[
+ p_S=\frac{\delta_S^\top D}{D^\top D},
+ \quad e_S=\frac{\|\delta_S-p_SD\|}{\|D\|}.
+\]
+Compute both for the concatenated value
+groups and again for just the groups
+read by the pair, counting a shared group
+once. The second measure distinguishes
+a short change from a large one with
+the same projection.
+
+\paragraph{Allocation.}
+For each of the six orders of the three
+terms, start with the recipient and
+switch terms to the donor one by one.
+Average the increment from each term over
+the orders, then over the eligible cases.
+These are Shapley values for the specified
+experiment. A contributor's share depends
+on what is switched, the other terms
+available and the quantity scored.
+
+\paragraph{Two smaller checkpoints.}
+In Qwen2.5 the distinction is exact
+on the 172 cases that pass the ordinary
+controls twice. Under both prompts
+every sum containing the alternative
+M gives the new product, and every
+sum without it fails. Restoring the
+pair's original reads leaves zero
+transfers with any sum. Supplying
+just the effect of M on the pair
+gives 162 and 160. Its contribution
+to the projected change for the pair
+is 99.9\% in each case.
+
+In Qwen3.5-0.8B A gives 191 and 194
+of 200 alone. Every combination without
+it gives zero. Switching A accounts for
+98.4 and 98.8 percentage points of
+the change in complete answers but
+91.1\% and 91.5\% of the projection in
+the groups read by the pair. Adding
+M to A raises exact transfers to 200
+in each layout. All these comparisons
+use the same eight sums. Earlier single
+write results can differ because a
+changed mixer could also alter the MLP
+output in those experiments.
+
+\paragraph{Similar reads with different inputs.}
+The 4B and 9B-Base checkpoints both select
+H15 and H11 at block 19 and M23. Yet their
+results at block zero differ sharply.
+In 4B each of I and M gives zero transfers
+alone. Combining them gives 153 and 148 of
+200 under the two sets of examples. A gives
+36 and 33 alone, but 200 in each layout when
+combined with either I or M. The two successful
+sums also differ. Transferring only their
+effects on the selected pair gives 166 and
+175 with IA, against 117 and 126 with AM.
+
+In 9B-Base, I alone gives 200 and 199, while
+all four combinations without I give zero.
+Restoring the pair's original read leaves
+eight and three of these transfers. Supplying
+just its changed value to that pair gives
+140 and 150. At the groups used by the pair,
+I alone accounts for .880 and .868 of the
+full change by projection. AM gives .122
+and .131. These changes are induced by
+running all intervening layers, so the two
+projections need not sum to one.
+
+The contrast persists if we require both
+ordinary answers in all four models and
+both layouts. On those same 172 requests
+the AM intervention gives every answer in
+4B and none in 9B-Base. Giving I alone
+reverses that order with zero against
+172 and 171. Neither the recipient heads
+nor similarity of their value projections
+specifies how the operand reaches them.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\renewcommand{\arraystretch}{.94}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{Exact target products}&\multicolumn{2}{c}{All groups}&\multicolumn{2}{c}{Pair groups}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Model & Set & Terms & Sum & Supply & Stop & Pair & Restore & $p$ & $e$ & $p$ & $e$\\
+\midrule
+\inputrows tables/entry_roles.tex
+\bottomrule
+\end{tabular}
+\caption{Carrying the change through the multiplier read. Denominators are Both from Table~\ref{tab:entrychoices}. The final columns are means of the projection and relative orthogonal error.}
+\label{tab:entryroles}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{16}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Sum}&\multicolumn{3}{c}{Supply}&\multicolumn{3}{c}{Pair}&\multicolumn{3}{c}{All groups $p$}&\multicolumn{3}{c}{Pair groups $p$}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(lr){13-15}\cmidrule(lr){16-18}
+Model & Set & Size & I & A & M & I & A & M & I & A & M & I & A & M & I & A & M\\
+\midrule
+\inputrows tables/entry_effect.tex
+\bottomrule
+\end{tabular}
+\caption{Change attributed to each of the three terms, averaged over all orders. Units are percentage points for the three exact-transfer measures and 100 times the projection for the last two groups of columns. The three contributions to each quantity sum to its overall change up to rounding.}
+\label{tab:entryeffect}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll*{6}{r}@{}}
+\toprule
+Model & Set & First & Second & Size & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/entry_tests.tex
+\bottomrule
+\end{tabular}
+\caption{Head-to-head changes of exact answers. Win and Loss favor the first and second conditions respectively. Differences in percentage points favor the first. The central 95\% intervals resample left numbers 10,000 times. The last two comparisons for each model and set use IAM.}
+\label{tab:entrytests}
+\end{table*}

@@ -1,0 +1,108 @@
+\subsection{A group of heads in Qwen4}
+\label{app:q4}
+The small effect of the top pair in Table~\ref{tab:series}
+could arise if the information is distributed across query
+heads. In Qwen4 block 27 there are two groups of eight heads
+sharing key and value projections. We test all nonempty
+subsets within each group, all cross-group pairs, all
+single-head omissions and each prefix of the original
+individual ranking. Removing duplicates gives 601 subsets.
+This covers all pairs and 112 triples. It omits many triples
+and larger subsets that cross the two groups.
+
+On the 54 development contrasts, all heads together give 38
+candidate hits. The best pair H12,H13 gives two and the
+best tested triple H10,H12,H13 gives 17. Choose the fewest
+heads retaining at least 90\% of the 38 successes, breaking
+ties by total hits then first-digit margin. H9,H10,H12,H13
+retain 36. We also add a second block to the full change at
+block 27, screening all other 39 blocks and selecting the
+best additional softmax block, 31. We retain these choices
+for the free generation test.
+
+\begin{table}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Changed heads & First & Exact & Base & Raw\\
+\midrule
+\inputrows tables/q4_groups.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen4 read subsets. All 200 directions qualify. Exact and Raw coincide. Omission rows start with the selected four at block 27. Second site changes only the full value read at block 31.}
+\label{tab:qfour}
+\end{table}
+
+In the test layout the selected four retain 113 of 130
+full successes. Removing H13 from those four leaves one.
+The same 113 successes occur with the four changed only
+at $E$, and none with later changes alone. The effect is
+concentrated both in a group of heads and in one query.
+Giving block 31 the changed value in addition to all heads
+at block 27 gains 52 and loses none. Block 31 alone gives
+zero. Restricting block 27 to the selected four retains
+174 of the 182 two-block successes (Table~\ref{tab:qfour}).
+The counts for all heads and for the original pair in
+Table~\ref{tab:series} differ slightly under that table's
+batch layout. We compare conditions within layout.
+
+\paragraph{Separating routing and expert responses.}
+Block 32 has a mixture of experts. The route selects eight
+of 256 experts per token and assigns their weights. A shared
+expert has a separate scalar gate. At each query from $E$
+onwards we can change three inputs independently. The first
+choice supplies the route, the second supplies the input vector
+processed by the selected experts, and the third supplies the
+input to the shared expert and its gate. We require the three
+choices together from one reference to reproduce its MLP write
+exactly. Other components are free to respond.
+
+Test all eight subsets of changes in two ways. First take an
+ordinary recipient and a second copy with the block 27 value
+edit on all heads. Use the original residual skip or the edited
+skip, letting the corresponding earlier computation run normally.
+Take each of the three MLP inputs from either trajectory. Both
+trajectories see the tokens chosen by the evaluated branch.
+At each step measure the effect on free generation. Second,
+with an ordinary recipient use the two opposed sources of
+Section~\ref{sec:path}. This test stops at the first digit.
+It asks whether a specific component can individually convey
+the effect of the MLP transplant.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}cccrrrrrrrrr@{}}
+\toprule
+\multicolumn{3}{c}{Changed}&\multicolumn{3}{c}{Original skip}&\multicolumn{3}{c}{Edited skip}&\multicolumn{3}{c}{Opposed donors}\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Route & Input & Shared & First & Exact & Kept & First & Exact & Kept & Digit & Right & Base\\
+\midrule
+\inputrows tables/q4_experts.tex
+\bottomrule
+\end{tabular}
+\caption{Which component of Qwen4 M32 carries the intervention? A Y marks an input supplied by the edited run or by each opposed donor. All 200 free-generation contrasts and all 606 opposed contrasts qualify. Kept counts original block 27 edit successes retained. In the last three columns we require both opposed transplants to give the indicated pair of first tokens. Other patterns are omitted.}
+\label{tab:q4experts}
+\end{table*}
+
+In the free test the block 27 value edit gives 123 exact
+answers. Using the original inputs to all three components
+of M32 eliminates all 123. Giving M32 the edited route and
+leaving the other two inputs at their original values also
+gives zero (Table~\ref{tab:q4experts}). This could happen if
+the route hardly ever changes. In fact at $E$ the two routes
+share 6.09 experts of eight on average. Only two of 200 sets
+are identical. Giving the experts just the edited input,
+retaining the original route and original shared path, gives
+124 hits. This loses three successes and gains four.
+With the original skip instead of the edited one, the
+same intervention gives 49.
+
+In the opposed test the route by itself leaves both recipient
+digits untouched on all 606 contrasts. Giving only the
+input to the selected experts produces the donor digit
+pattern 476 times, the multiplier pattern zero times.
+The complete donor MLP gives 487 digit matches. The results
+localize much of the change to the vector processed by the
+selected experts. These comparisons leave many experts in common. We therefore test individual contributions and disjoint routes next.

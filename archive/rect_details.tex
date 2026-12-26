@@ -1,0 +1,230 @@
+\section{Can two inputs be read separately?}
+\label{app:rect}
+\paragraph{Constructing the test.}
+Enumerate unordered pairs $n,m$ of two-digit integers with evaluation tens, both digits changed, and unordered pairs $b,d$ of multipliers from 2 to 9. Exclude any rectangle containing a worked example. All four products must have three digits. In each decimal column require that all four digits differ. No multiplier 1 can satisfy the length constraint. There are 1,118 rectangles. Sample 200 without replacement (seed 2037) and cycle through the four orientations of the starting corner. They involve 144 distinct target equations. In the 918 remaining rectangles we shuffle with seed 7192026 and cycle through the orientations, giving 278 distinct targets. A rectangle is the four equations grouped together. The additional set can contain facts from the first set in new combinations.
+
+\paragraph{Computations.}
+Let B, L, R, J denote baseline, the change to the left input, the change to the right input, and both. Here R labels a condition and $R$ denotes a position. All four intervention branches start with $n\times b$. L substitutes the values at the two left positions from $m\times b$. R changes the right value using $n\times d$. J makes both changes. Every query at a position before $E$ is restored before the edited attention output can propagate. Thus the two value changes can meet at $E$ or during generation. They cannot meet at the multiplier token itself. We leave the keys unchanged unless specified. Eligibility is determined on four independently decoded equations, and requires all four correct integers and newlines. The clean target $m\times d$ supplies no input to these interventions.
+
+For the head pair condition, retain the entire left substitution and allow only the two selected heads to use the changed right value. To clamp the MLP, use its output from B. For the reverse test, pass only the J output of this MLP to B. For an additive replacement, substitute the sum of the L and R outputs minus B. The size control rescales this change from B to the norm of the actual J change, separately at each position. In all comparisons the donor branches at the MLP see exactly the evaluated branch's generated history. We apply these edits at $E$ and every later query, leaving the residual skip untouched.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{All 200} & Singles &\multicolumn{3}{c}{J equals} & \multicolumn{2}{c}{Sum versus J}\\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}\cmidrule(l){9-10}
+Model & J & Sum & Size & Both & $nb$ & $mb$ & $nd$ & Losses & Gains\\
+\midrule
+\inputrows tables/series_rect_raw.tex
+\bottomrule
+\end{tabular}
+\caption{Free generations supplementing Table~\ref{tab:joint}. The last six columns use the same eligible cases as that table. Both requires $mb$ in L and $nd$ in R. The three alternatives shown for J need not exhaust the errors.}
+\label{tab:jointraw}
+\end{table*}
+
+\subsection{Separating position and context}
+Even when $R$'s value alone changes an operand, its source prompt contains the other operand. To remove this dependence, truncate inputs at the desired position. The tens value is indexed by the tens digit. For each units digit average values over prefixes with left tens 2, 5 and 8. For each multiplier average over the 29 development left numbers excluding 23. None of these lookups requires an equation with both target inputs.
+
+Concatenate key--value groups at the selected attention site and center the nine right prototypes. For the right-only test project the difference between $n\times d$ and $n\times b$ at $R$ onto their rank-eight span or its orthogonal complement. Each of three random orthonormal bases has the same dimension. Rescale the random projection of each difference to the norm of its projection on the prototype span. The references include a different left with the original multiplier, $m\times b$. We check that a self-swap reproduces the entire original generation. This experiment uses all query heads unless restricted explicitly. The earlier case study in Table~\ref{tab:values} uses the single value group read by H7 and H8.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & $N$ & Same & Full & Mean & Span & Complement & Random 1 & Random 2 & Random 3\\
+\midrule
+\inputrows tables/series_space.tex
+\bottomrule
+\end{tabular}
+\caption{Right-only free generations on the rectangles. Same counts preserved $nb$ under a change of source left. Other columns count $nd$ under the natural value substitution, prototype replacement, or indicated projection.}
+\label{tab:spaces}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Left only}&\multicolumn{6}{c}{Both inputs}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-10}
+Model & $N$ & Full & Table & Full & Left table & Right table & Both tables & Pair & Left keys\\
+\midrule
+\inputrows tables/series_independent.tex
+\bottomrule
+\end{tabular}
+\caption{Independent value tables. Left only scores $mb$. Joint edits score $md$. Pair uses both tables with the right change confined to the selected heads. Left keys adds the two left keys to the two natural value substitutions.}
+\label{tab:independent}
+\end{table*}
+
+The effects of averaging can differ substantially by input. In Qwen3.5-0.8B replacing the right value with its mean preserves 184 joint hits, versus 183 with both natural sources. Replacing the two left values with separate digit entries gives eight. The units position has access to the left tens in an ordinary run. Its value may represent the number jointly or be sensitive to the precise prefix.
+
+\subsection{A second read of the left input}
+The one-block joint edit in Qwen3.5-4B often recovered the right factor but missed the left. We generated all 335 analogous rectangles with both left numbers in the development set and drew 64 using seed 705. We held the original right-value site fixed and tested adding a read of both left positions at each other block. We supply the two left values in the same way at each site and return the entire residual prefix before $E$ to its original state after that block. This isolates the read from rewriting the operand positions themselves. We choose the additional block with most exact joint hits on eligible development cases, breaking ties by earlier depth. Ties can produce a weak choice. We do not require an improvement for selection.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Development, joint}& \multicolumn{4}{c}{Test, left only}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-10}
+Model & Site & Extra & $N$ & Site & Both & $N$ & Site & Both & With keys\\
+\midrule
+\inputrows tables/series_route_dev.tex
+\bottomrule
+\end{tabular}
+\caption{Selecting the extra left read. With keys uses the left keys and values at the primary site only. The right operand stays fixed throughout the last four columns.}
+\label{tab:routechoice}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Model & $N$ & Site & Extra & Both & T & U & K & KV & Star & Both+K & Softmax & All L & All LR\\
+\midrule
+\inputrows tables/series_route.tex
+\bottomrule
+\end{tabular}
+\caption{Joint candidate checks after selecting an extra left read. The right read is at the primary site except for All LR. T and U add one of the two extra left positions. K and KV change the primary left keys alone or with the values. Star adds the multiplication sign to the primary values. Both+K adds primary left keys to Both. The last three conditions use left values at all softmax sites, left values everywhere, or both inputs everywhere.}
+\label{tab:routetest}
+\end{table*}
+
+\paragraph{A prediction from the 4B model.}
+In 4B, adding the left read at block 23
+increases joint successes from 24 to
+51 on the 64 development rectangles.
+We predicted that 23 would also win in
+9B-Base. The development counts there
+are 39 and 60, and 23 wins the scan.
+We use the resulting choice on
+the 200 test rectangles.
+
+For 4B the joint count rises from
+73 to 171 and for 9B-Base from 115
+to 184. The added read gains 99 and
+70 successes respectively, losing
+one in each checkpoint. At 23 giving
+only the value at $U$ yields 165
+and 181, only $T$ gives 85 and 118.
+At this position $U$ can already
+depend on the two digits of the left
+operand. Keeping the right operand
+fixed and changing the two left
+positions at both blocks gives 200
+in both models. These counts use
+the target prefixes. Differences
+of one or two answers from the
+free runs may also reflect a change
+in batch layout.
+
+\paragraph{Repeating both reads.}
+The Qwen3.5-4B results motivated a free-decoding follow-up at 19 and 23. We recorded the same prediction for Qwen3.5-9B-Base before its additional left-site scan. The first 200 rectangles use the original prefix. For the 918 other rectangles we use the three new examples in Appendix~\ref{app:mod}. This changes the prompt as well as the set of equations. The new runs use the two independent source equations, restoring the pre-$E$ queries at each site, with the same visible input $n\times b$ in all treatment arms. When only particular queries at the second site receive a change, we use a synchronized reference that received the full first change.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Model & Draw & $N$ & 19 & 23 & T & U & R & TU & UR & TR & All & $E$ & Later\\
+\midrule
+\inputrows tables/series_repeat.tex
+\bottomrule
+\end{tabular}
+\caption{Free joint answers $md$. The first two treatment columns use a single block. The remaining columns give all three values at 19 and the indicated subset of tens, units and right values at 23. The last two restrict the second change to the indicated queries.}
+\label{tab:repeat}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Left}&\multicolumn{2}{c}{Right}&\multicolumn{2}{c}{All three}&\multicolumn{2}{c}{Unfiltered}&\multicolumn{2}{c}{Joint}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Model & $N$ & One & Two & One & Two & One & Two & One & Two & Gains & Losses\\
+\midrule
+\inputrows tables/series_repeat_events.tex
+\bottomrule
+\end{tabular}
+\caption{Single versus repeated reads. All three requires exact integers on the two separate substitutions and the joint substitution for the same rectangle. Unfiltered counts joint substitutions on the entire draw. Gains and losses compare joint results on eligible cases.}
+\label{tab:repeatmore}
+\end{table*}
+
+\paragraph{Repeating after the first prediction.}
+The 918 additional rectangles cover 278 distinct joint equations $m\times d$ with 224 distinct products. We test one orientation per rectangle. In Qwen3.5-9B-Base, block 19 alone yields 513 joint answers and block 23 alone yields zero. Adding block 23 only at $E$ gives 590. Adding it only after $E$ gives 904, with 391 gains and no losses over block 19. Repeating all reads gives all three answers on every rectangle. The second change can omit the tens value and retain all 918 joint answers. Omitting the units value instead leaves 728. Both the query and the position read matter at the second block.
+
+\paragraph{The single joint miss in Qwen3.5-4B.}
+In the Qwen3.5-4B transfer from $38\times6$ toward $79\times9$, the two individual changes give 474 and 342. Changing both at block 19 gives 708. Reading both again at block 23 gives 714, sharing its final digit with the left-only answer. The ordinary target gives 711. This is the only joint error in the 918 additional cases with both reads. The 917 exact outcomes include 595 gains and no losses against the single read at block 19. They also include 917 successful triples. A matching last digit alone does not tell us where the error originated. On the same request 9B-Base gives 714 with block 19 alone. Repeating the read only at $E$ leaves 714. Repeating only after $E$ gives 711.
+
+\subsection{No test equation in the edited batch}
+\label{app:fixed}
+The value at the multiplier can depend on the left operand. Even the units value can depend on the tens digit. Can we run a whole multiplication with the actual tokens held fixed? We index a left table by $n$ and a right table by $b$. To make the left table, truncate the input after the two digits of $n$, with no multiplication sign. Store the values at these two positions. To make the right table, truncate each of the 29 development prompts for that multiplier immediately after $b$ and average the right values. We create a table at each selected layer. The worked examples remain fixed. A digit index or a table of values is sufficient to execute the intervention. There is no need to process a test equation containing both operands.
+
+We run \texttt{24*5=} on every row, and separately \texttt{86*9=}. Each row receives the specified left and right values at block 16 in Qwen2.5, blocks 15 and 19 in the smaller Qwen3.5 or blocks 19 and 23 in the other two dense checkpoints. All heads may read the new values. Every query before $E$ is restored. We check that the input tokens are identical across rows, all earlier values agree at the second intervention, and all untreated responses remain identical in each background. We run the clean model on the test equations only after completing both intervention panels.
+
+The grid includes all 539 two-digit multiplicands times nonzero digits with held-out left tens, excluding the worked example. We include every grid point, with 141 two-digit products and 398 three-digit products. We allow up to four tokens and require the canonical answer through newline. Many rows share a source table entry. Unchanged outputs can sometimes be correct by coincidence.
+
+\paragraph{Breaking the dependence on the whole left operand.}
+As a comparison replace the units value by its mean over the three development tens. In another version estimate the units value $w(a,u)$ by
+\[
+  \widehat w(a,u)
+  =\bar w(a,-u)+\bar w(D,u)-\bar w(D,-u),
+\]
+where $D$ denotes development tens and $-u$ excludes the requested units digit. This version has access to both digits separately, and the estimate omits the requested left cell. The query's tens value is determined by the first digit alone. The calculation does not train an input embedding.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+Model & Fixed & Native & Left & Right & Pair & Long & First & Second & Mean & Add & Stable\\
+\midrule
+\inputrows tables/series_fixed.tex
+\bottomrule
+\end{tabular}
+\caption{Free generation with fixed prompt tokens. Native is an independent run of the ordinary equations. Left and Right change just one operand and target the corresponding product with the other input kept at its fixed value. Pair supplies the two tables. Long restricts Pair to 398 three-digit products. First and Second supply both tables at only one of the two layers. Mean and Add change the units table. Stable requires Pair to work on the same input for both fixed prompts. Unless specified the denominator is 539.}
+\label{tab:fixed}
+\end{table*}
+
+In 9B-Base every ordinary answer is correct. The tables alone yield 536 and 526 answers, with 523 correct in both settings. Supplying both operands at block 19 alone succeeds on 144 inputs across both settings, and block 23 alone on none. With the additive estimate for the units, 429 inputs still succeed on both. The direct mean works on 39. The choice of background matters most for that mean, with 45 hits from one prompt and 319 from the other.
+
+\subsection{Can the same right input take two values?}
+\label{app:divide}
+A model may read a multiplier in different places and at different times. Do those reads separately supply the high and low terms of the multiplication? For $n=10a+u$ and two multipliers $b,d$, require the four numbers
+\[
+  nb,\quad 10ad+ub,\quad 10ab+ud,\quad nd
+\]
+to have three digits and four distinct tens digits. Also require different last digits for $nb$ and $nd$. Every hybrid has a tens digit absent from both unmodified answers, ruling out any splice of those two answers at a digit boundary. The two ordinary equations must be clean-correct. Of 586 development and 1,048 evaluation contrasts before filtering, 98 and 118 have a common hundreds digit across all four numbers. The grid includes reciprocal directions.
+
+Use two sources for the intervention. In Qwen2.5 these are H7 and H8. In Qwen3.5 use all heads at each of the two softmax sites of Table~\ref{tab:fixed}. Independently at each source, choose which multiplier to read at $E$ and at the query predicting the tens digit. At the query predicting units, use $b$ for the high change and $d$ for the low change. Make no edit at the newline query. A parallel copy supplies the alternate read given the very same input at that layer. Every intervention starts with the same recipient tokens, and every changed value comes from $n\times d$ at $R$.
+
+For the high change, encode the choices as four bits in source order, first $E$ then the tens query within each source. One selects $d$ and zero selects $b$. For the low change, complement the four bits. Choose one of the 16 rules by development paired hits for the two hybrids, then the sum of individual hits, then the smaller mask integer with first bit least significant. Selection uses the causal candidate test. Test uses free generation. We count both outcomes on the \emph{same} case. The full change reads $d$ at both sources on all three digits.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}llrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Development} & \multicolumn{6}{c}{Test} & \multicolumn{2}{c}{Shared} &\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-10}\cmidrule(lr){11-12}
+Model & Rule & $N$ & Both & $N$ & Full & High & Low & Both & Prefix & $N$ & Both & 1111\\
+\midrule
+\inputrows tables/series_divide.tex
+\bottomrule
+\end{tabular}
+\caption{Different multipliers for the two terms. Full targets $nd$. Both requires the high and low interventions each to give its own hybrid. Prefix relaxes this to the first two digits. Shared restricts the eligible set to a common hundreds digit. The last column uses the fixed 1111 rule on the full test split.}
+\label{tab:divide}
+\end{table*}
+
+In Qwen2.5 the selected 1010 rule changes both reads at $E$ together, leaving later queries on the original multiplier for a high substitution. Its complement supplies the new multiplier later for a low substitution. Full changes succeed in 800 of 878 cases. Only 23 yield both hybrids. These tests put a limit on a specific partition by heads and time. They cannot exclude separation inside either head's output or at another location.
+
+Qwen3.5-4B and 9B-Base both select 1000. For the high change this gives $d$ only to block 19 at $E$. The full edit succeeds on 1,048 and 1,044 of 1,048 cases, respectively. Only four and three give both hybrids. In 9B-Base two of these are reciprocal changes between $73\times6$ and $73\times7$. The only success shared by both models starts at $62\times5=310$ and requests 4. The two edits give $60\times4+2\times5=250$ and $60\times5+2\times4=308$. The common answer under a full change is 248.
+
+\clearpage
+\input{factor_split_details}
+\input{channel_routes_details}
+\input{channel_fit_details}
+\input{channel_splits_details}
+\input{agreement_details}
+\input{factorizations_details}
+\input{witness_details}
+\input{balance_details}
+\clearpage

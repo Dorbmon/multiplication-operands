@@ -1,0 +1,144 @@
+\clearpage
+\section{Asking Qwen4 for an impossible digit}
+\label{app:joint}
+In $30\times5$ the correct answer is 150.
+Changing the multiplier to any digit from
+1 through 9 gives a number starting with
+1, 2, 3, 6 or 9. No such product starts with
+7. Can the two sites in the last study make
+the model start its answer with 7 anyway?
+
+\paragraph{Independent assignments.}
+Use the same 213 development equations
+as in Appendix~\ref{app:disentangle}. Group
+them by the hundreds digit, with counts
+71, 43, 27, 32, 16, 12, 11 and one for
+digits 1 through 8. Obtain two means
+per group using only the original demonstrations.
+At $E$ store the 512 activations before
+the down projection of M32 expert 135.
+At $R$ store the 4,096 values in A38 before
+convolution. Use the recipient's routing weights.
+The second intervention changes just the
+contribution of the stored value to the
+convolution at $E$. In particular, the state
+at $R$ stays intact. We supply the desired
+digit to select the two means. This experiment
+tests the effect of a known digit code. It
+cannot measure accuracy in computing a
+product from its operands.
+
+Use all 398 three-digit products on the
+six test tens. They involve 58 distinct left
+inputs. Independently supply any of the
+eight means or leave each site unaltered,
+for $81\times398$ predictions per prefix.
+We reuse the means with the fresh examples.
+All 398 unedited first tokens are correct
+on both prompts, and all responses in the
+grid are digits. Assigning both sites the
+true digit preserves 395 and 394 correct
+predictions. Now ask for any of the seven
+other digits, giving 2,786 requests.
+
+For $30\times5$ either change alone leaves
+the first token at 1 for all eight assignments.
+Changing both sites to the same digit gives
+every requested digit, including 7, on both
+prompts. This example was chosen after the
+first analysis. Across the panel we test
+two restrictions. The first requires that
+no $d\in\{1,\ldots,9\}$ has
+$\lfloor nd/100\rfloor$ equal to the request.
+After the original run we added the stricter
+requirement that no such product even
+\emph{starts} with the requested digit.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ll*{15}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{One requested digit}&\multicolumn{2}{c}{Means}&
+\multicolumn{4}{c}{Two conflicting digits}&\multicolumn{3}{c}{Agreement gain}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}\cmidrule(lr){11-14}\cmidrule(lr){15-17}
+& Panel & $N$ & X & V & Both & Old & New & X & V & X & V & Old & Other & Diff & Low & High\\
+\midrule
+\inputrows tables/assign_outcomes.tex
+\bottomrule
+\end{tabular}
+\caption{Assigning a digit to the expert (X) and lagged value (V) in Qwen4. Both asks for the same new digit at both sites. Old counts retention of the original digit, New successes that neither individual edit achieves. Means assigns the original class mean to the other site. For conflict supply each of six other new digits to V, giving $6N$ trials. Agreement gain in percentage points measures the increase in the frequency of X's digit when V agrees instead. Intervals use 10,000 resamples over left operands. Possible and Impossible concern the hundreds digit. Neither also rules out two-digit results. No 8 and 1--7 exclude changes to and from class 8. O and F denote original and fresh demonstrations.}
+\label{tab:assigngrid}
+\end{table*}
+
+\paragraph{Two changes.}
+In 1,188 assignments no such hundreds
+digit is possible. Changing both sites gives
+the requested digit 922 and 929 times.
+Even the stricter test leaves 818 requests
+across 48 left inputs. Of these, 601 and
+600 succeed, against 189 and 101 for
+the expert alone and zero for the lag
+alone (Table~\ref{tab:assigngrid}). Removing
+the class with just one example and any
+equation originally in that class gives
+461 and 473 successes among 545.
+No change of the multiplier to a valid
+digit can account for these successes with
+the left operand held fixed.
+
+\paragraph{Are the logits additive?}
+Let $\ell_0,\ell_X,\ell_V,\ell_J$ be the
+ten digit logits before either assignment,
+with just one assignment, or with both.
+Write $g$ for the request and $f$ for the
+original leading digit. For $m(\ell)=
+\ell_g-\ell_f$ consider
+\begin{align*}
+ \ell_+ &= \ell_X+\ell_V-\ell_0,\\
+ I &=m(\ell_J)-m(\ell_+).
+\end{align*}
+The two edits could jointly change more
+winners than either edit alone even with
+$I=0$. On all 2,786 requests, additive
+logits predict 772 and 723 successful
+assignments. The observed counts are
+1,985 and 2,044. The interaction is
+positive in 2,753 and 2,755 cases. Its
+mean is 2.97 and 3.05 logit units, and
+remains above 2.4 using the means for $f$
+as baseline (Table~\ref{tab:jointmargin}).
+Thus the gain extends to the scores
+before the final choice. Difficulty varies
+sharply across requests
+(Table~\ref{tab:jointbydigit}).
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lll*{13}{r}@{}}
+\toprule
+&&&&\multicolumn{3}{c}{Digit winners}&&\multicolumn{5}{c}{Mean margin}&
+\multicolumn{3}{c}{Interaction}\\
+\cmidrule(lr){5-7}\cmidrule(lr){9-13}\cmidrule(lr){14-16}
+& Panel & Base & $N$ & J & Add & Same & Fit & Base & X & V & Add & J & $I$ & Low & High\\
+\midrule
+\inputrows tables/assign_interaction.tex
+\bottomrule
+\end{tabular}
+\caption{Responses predicted by adding the two separate effects on the ten logits. Same counts identical winners with the observed joint assignment, including shared errors. Fit is one minus the squared discrepancy divided by the squared joint change, centering the scores over the ten digits for each request. Live uses the untouched recipient, Means sets both sites to the means for $f$. Intervals resample whole left operands.}
+\label{tab:jointmargin}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+& $g$ & $N$ & X & V & J & Old & New & Add & Same & $I$ & Low & High\\
+\midrule
+\inputrows tables/assign_digits.tex
+\bottomrule
+\end{tabular}
+\caption{All requests by assigned digit in Qwen4. Live baseline. Definitions as in Tables~\ref{tab:assigngrid} and~\ref{tab:jointmargin}.}
+\label{tab:jointbydigit}
+\end{table*}

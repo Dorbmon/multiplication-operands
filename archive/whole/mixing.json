@@ -1,0 +1,3746 @@
+{
+  "g41": {
+    "dev": {
+      "checks": {
+        "function": 0.00030517578125,
+        "start": 1.33514404296875e-05,
+        "linear": 9.1552734375e-05,
+        "joint": 0.00018310546875,
+        "winner": 0
+      },
+      "size": 335,
+      "eligible": 335,
+      "chosen": {
+        "p90": 1364,
+        "p95": 1492,
+        "p99": 2005,
+        "single": 16
+      },
+      "den": 335,
+      "selected": {
+        "p90": "M35,M36,M37,M38,M39",
+        "p95": "M35,M36,M37,A38,M38,M39",
+        "p99": "M34,M35,M36,M37,A38,M38,A39,M39",
+        "single": "M36"
+      },
+      "all_left": 25,
+      "all_goals": 123,
+      "hits_phi": {
+        "M34": 6.3119408369408365,
+        "A35": -0.3237734487734488,
+        "M35": 19.713131313131314,
+        "A36": 0.049639249639249636,
+        "M36": 136.0924963924964,
+        "A37": 0.02781385281385281,
+        "M37": 49.175432900432895,
+        "A38": 5.342496392496392,
+        "M38": 27.86987734487735,
+        "A39": 6.098845598845599,
+        "M39": 22.642099567099567
+      },
+      "margin_phi": {
+        "M34": 0.4142349895972217,
+        "A35": -0.010167676340496179,
+        "M35": 1.3008319908786807,
+        "A36": 0.005946907875228832,
+        "M36": 7.36446322324585,
+        "A37": 0.008462029447366692,
+        "M37": 2.886376653533886,
+        "A38": 0.30021126110511487,
+        "M38": 1.6462447013090085,
+        "A39": 0.9489385493580477,
+        "M39": 0.6680348648248772
+      },
+      "scan": {
+        "on": {
+          "total": 274,
+          "raw": 274,
+          "kept": 274,
+          "margin": 4.106982575601606
+        },
+        "off": {
+          "total": 1,
+          "raw": 1,
+          "kept": 1,
+          "margin": -11.42659491923318
+        },
+        "p90": {
+          "total": 260,
+          "raw": 260,
+          "kept": 257,
+          "margin": 3.2670136522890916
+        },
+        "p95": {
+          "total": 268,
+          "raw": 268,
+          "kept": 263,
+          "margin": 3.968845652110541
+        },
+        "p99": {
+          "total": 276,
+          "raw": 276,
+          "kept": 274,
+          "margin": 4.108174076365001
+        },
+        "single": {
+          "total": 29,
+          "raw": 29,
+          "kept": 29,
+          "margin": -5.671816145484128
+        }
+      },
+      "only": {
+        "M34": 1,
+        "A35": 1,
+        "M35": 1,
+        "A36": 1,
+        "M36": 29,
+        "A37": 1,
+        "M37": 2,
+        "A38": 1,
+        "M38": 1,
+        "A39": 1,
+        "M39": 0
+      },
+      "omit": {
+        "M34": 266,
+        "A35": 275,
+        "M35": 256,
+        "A36": 274,
+        "M36": 14,
+        "A37": 274,
+        "M37": 193,
+        "A38": 269,
+        "M38": 227,
+        "A39": 273,
+        "M39": 242
+      }
+    },
+    "original": {
+      "checks": {
+        "function": 0.000244140625,
+        "start": 9.5367431640625e-06,
+        "linear": 0.0001220703125,
+        "joint": 0.0001373291015625,
+        "winner": 0,
+        "same": 0,
+        "matched": 0
+      },
+      "size": 200,
+      "eligible": 200,
+      "chosen": {
+        "p90": 1364,
+        "p95": 1492,
+        "p99": 2005,
+        "single": 16
+      },
+      "den": 200,
+      "selected": {
+        "p90": "M35,M36,M37,M38,M39",
+        "p95": "M35,M36,M37,A38,M38,M39",
+        "p99": "M34,M35,M36,M37,A38,M38,A39,M39",
+        "single": "M36"
+      },
+      "all_left": 43,
+      "all_goals": 133,
+      "hits_phi": {
+        "M34": 3.7951298701298697,
+        "A35": 0.10266955266955267,
+        "M35": 13.268145743145741,
+        "A36": -0.08344155844155844,
+        "M36": 83.24989177489178,
+        "A37": -0.013600288600288595,
+        "M37": 33.317748917748915,
+        "A38": 1.528860028860029,
+        "M38": 15.893542568542568,
+        "A39": 3.9264790764790765,
+        "M39": 18.01457431457432
+      },
+      "margin_phi": {
+        "M34": 0.43957821636901795,
+        "A35": -0.005842224555528033,
+        "M35": 1.3254285400404044,
+        "A36": -0.0012728060939783037,
+        "M36": 6.971315254237745,
+        "A37": 0.0007472982906331873,
+        "M37": 2.776805743602361,
+        "A38": 0.17653087873857942,
+        "M38": 1.587504271836336,
+        "A39": 0.9237707535367335,
+        "M39": 1.2984399219286047
+      },
+      "scan": {
+        "on": {
+          "total": 174,
+          "raw": 174,
+          "kept": 174,
+          "margin": 4.31200231552124
+        },
+        "off": {
+          "total": 1,
+          "raw": 1,
+          "kept": 1,
+          "margin": -11.181003532409669
+        },
+        "p90": {
+          "total": 165,
+          "raw": 165,
+          "kept": 162,
+          "margin": 3.6958699321746824
+        },
+        "p95": {
+          "total": 167,
+          "raw": 167,
+          "kept": 166,
+          "margin": 4.116964631080627
+        },
+        "p99": {
+          "total": 173,
+          "raw": 173,
+          "kept": 173,
+          "margin": 4.3401148223876955
+        },
+        "single": {
+          "total": 16,
+          "raw": 16,
+          "kept": 16,
+          "margin": -5.842631740570068
+        }
+      },
+      "only": {
+        "M34": 1,
+        "A35": 1,
+        "M35": 1,
+        "A36": 1,
+        "M36": 16,
+        "A37": 1,
+        "M37": 2,
+        "A38": 1,
+        "M38": 1,
+        "A39": 1,
+        "M39": 1
+      },
+      "omit": {
+        "M34": 171,
+        "A35": 173,
+        "M35": 156,
+        "A36": 175,
+        "M36": 15,
+        "A37": 174,
+        "M37": 113,
+        "A38": 173,
+        "M38": 149,
+        "A39": 171,
+        "M39": 151
+      },
+      "disagreements": {},
+      "replay": {
+        "full": {
+          "raw": 174,
+          "number": 174,
+          "hits": 174,
+          "kept": 174,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "off": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "p90": {
+          "raw": 165,
+          "number": 165,
+          "hits": 165,
+          "kept": 162,
+          "same": 178,
+          "gain": 3,
+          "loss": 12
+        },
+        "p95": {
+          "raw": 167,
+          "number": 167,
+          "hits": 167,
+          "kept": 166,
+          "same": 185,
+          "gain": 1,
+          "loss": 8
+        },
+        "p99": {
+          "raw": 173,
+          "number": 173,
+          "hits": 173,
+          "kept": 173,
+          "same": 198,
+          "gain": 0,
+          "loss": 1
+        },
+        "single": {
+          "raw": 16,
+          "number": 16,
+          "hits": 16,
+          "kept": 16,
+          "same": 28,
+          "gain": 0,
+          "loss": 158
+        },
+        "only_M34": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_M34": {
+          "raw": 171,
+          "number": 171,
+          "hits": 171,
+          "kept": 168,
+          "same": 186,
+          "gain": 3,
+          "loss": 6
+        },
+        "stop_M34": {
+          "raw": 174,
+          "number": 174,
+          "hits": 174,
+          "kept": 174,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_M34": {
+          "raw": 171,
+          "number": 171,
+          "hits": 171,
+          "kept": 168,
+          "same": 186,
+          "gain": 3,
+          "loss": 6
+        },
+        "only_A35": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_A35": {
+          "raw": 173,
+          "number": 173,
+          "hits": 173,
+          "kept": 173,
+          "same": 198,
+          "gain": 0,
+          "loss": 1
+        },
+        "stop_A35": {
+          "raw": 174,
+          "number": 174,
+          "hits": 174,
+          "kept": 174,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_A35": {
+          "raw": 173,
+          "number": 173,
+          "hits": 173,
+          "kept": 173,
+          "same": 198,
+          "gain": 0,
+          "loss": 1
+        },
+        "only_M35": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_M35": {
+          "raw": 156,
+          "number": 156,
+          "hits": 156,
+          "kept": 155,
+          "same": 171,
+          "gain": 1,
+          "loss": 19
+        },
+        "stop_M35": {
+          "raw": 174,
+          "number": 174,
+          "hits": 174,
+          "kept": 173,
+          "same": 197,
+          "gain": 1,
+          "loss": 1
+        },
+        "both_M35": {
+          "raw": 157,
+          "number": 157,
+          "hits": 157,
+          "kept": 156,
+          "same": 172,
+          "gain": 1,
+          "loss": 18
+        },
+        "only_A36": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_A36": {
+          "raw": 175,
+          "number": 175,
+          "hits": 175,
+          "kept": 174,
+          "same": 199,
+          "gain": 1,
+          "loss": 0
+        },
+        "stop_A36": {
+          "raw": 174,
+          "number": 174,
+          "hits": 174,
+          "kept": 173,
+          "same": 198,
+          "gain": 1,
+          "loss": 1
+        },
+        "both_A36": {
+          "raw": 173,
+          "number": 173,
+          "hits": 173,
+          "kept": 172,
+          "same": 197,
+          "gain": 1,
+          "loss": 2
+        },
+        "only_M36": {
+          "raw": 16,
+          "number": 16,
+          "hits": 16,
+          "kept": 16,
+          "same": 28,
+          "gain": 0,
+          "loss": 158
+        },
+        "omit_M36": {
+          "raw": 15,
+          "number": 15,
+          "hits": 15,
+          "kept": 15,
+          "same": 27,
+          "gain": 0,
+          "loss": 159
+        },
+        "stop_M36": {
+          "raw": 164,
+          "number": 164,
+          "hits": 164,
+          "kept": 164,
+          "same": 186,
+          "gain": 0,
+          "loss": 10
+        },
+        "both_M36": {
+          "raw": 12,
+          "number": 12,
+          "hits": 12,
+          "kept": 12,
+          "same": 25,
+          "gain": 0,
+          "loss": 162
+        },
+        "only_A37": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_A37": {
+          "raw": 174,
+          "number": 174,
+          "hits": 174,
+          "kept": 174,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "stop_A37": {
+          "raw": 172,
+          "number": 172,
+          "hits": 172,
+          "kept": 172,
+          "same": 198,
+          "gain": 0,
+          "loss": 2
+        },
+        "both_A37": {
+          "raw": 172,
+          "number": 172,
+          "hits": 172,
+          "kept": 172,
+          "same": 198,
+          "gain": 0,
+          "loss": 2
+        },
+        "only_M37": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 15,
+          "gain": 0,
+          "loss": 172
+        },
+        "omit_M37": {
+          "raw": 113,
+          "number": 113,
+          "hits": 113,
+          "kept": 112,
+          "same": 125,
+          "gain": 1,
+          "loss": 62
+        },
+        "stop_M37": {
+          "raw": 58,
+          "number": 58,
+          "hits": 58,
+          "kept": 58,
+          "same": 73,
+          "gain": 0,
+          "loss": 116
+        },
+        "both_M37": {
+          "raw": 8,
+          "number": 8,
+          "hits": 8,
+          "kept": 8,
+          "same": 21,
+          "gain": 0,
+          "loss": 166
+        },
+        "only_A38": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_A38": {
+          "raw": 173,
+          "number": 173,
+          "hits": 173,
+          "kept": 170,
+          "same": 189,
+          "gain": 3,
+          "loss": 4
+        },
+        "stop_A38": {
+          "raw": 174,
+          "number": 174,
+          "hits": 174,
+          "kept": 169,
+          "same": 185,
+          "gain": 5,
+          "loss": 5
+        },
+        "both_A38": {
+          "raw": 172,
+          "number": 172,
+          "hits": 172,
+          "kept": 170,
+          "same": 183,
+          "gain": 2,
+          "loss": 4
+        },
+        "only_M38": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 12,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_M38": {
+          "raw": 149,
+          "number": 149,
+          "hits": 149,
+          "kept": 147,
+          "same": 163,
+          "gain": 2,
+          "loss": 27
+        },
+        "stop_M38": {
+          "raw": 108,
+          "number": 108,
+          "hits": 108,
+          "kept": 107,
+          "same": 121,
+          "gain": 1,
+          "loss": 67
+        },
+        "both_M38": {
+          "raw": 76,
+          "number": 76,
+          "hits": 76,
+          "kept": 76,
+          "same": 90,
+          "gain": 0,
+          "loss": 98
+        },
+        "only_A39": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_A39": {
+          "raw": 171,
+          "number": 171,
+          "hits": 171,
+          "kept": 170,
+          "same": 189,
+          "gain": 1,
+          "loss": 4
+        },
+        "stop_A39": {
+          "raw": 167,
+          "number": 167,
+          "hits": 167,
+          "kept": 166,
+          "same": 186,
+          "gain": 1,
+          "loss": 8
+        },
+        "both_A39": {
+          "raw": 168,
+          "number": 168,
+          "hits": 168,
+          "kept": 166,
+          "same": 183,
+          "gain": 2,
+          "loss": 8
+        },
+        "only_M39": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "omit_M39": {
+          "raw": 151,
+          "number": 151,
+          "hits": 151,
+          "kept": 151,
+          "same": 168,
+          "gain": 0,
+          "loss": 23
+        },
+        "stop_M39": {
+          "raw": 100,
+          "number": 100,
+          "hits": 100,
+          "kept": 100,
+          "same": 114,
+          "gain": 0,
+          "loss": 74
+        },
+        "both_M39": {
+          "raw": 53,
+          "number": 53,
+          "hits": 53,
+          "kept": 53,
+          "same": 68,
+          "gain": 0,
+          "loss": 121
+        },
+        "hold_base": {
+          "raw": 5,
+          "number": 5,
+          "hits": 5,
+          "kept": 5,
+          "same": 16,
+          "gain": 0,
+          "loss": 169
+        },
+        "hold_left": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 14,
+          "gain": 0,
+          "loss": 173
+        },
+        "hold_right": {
+          "raw": 107,
+          "number": 107,
+          "hits": 107,
+          "kept": 107,
+          "same": 113,
+          "gain": 0,
+          "loss": 67
+        },
+        "just_all": {
+          "raw": 90,
+          "number": 90,
+          "hits": 90,
+          "kept": 89,
+          "same": 103,
+          "gain": 1,
+          "loss": 85
+        },
+        "minus_all": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 13,
+          "gain": 0,
+          "loss": 173
+        },
+        "stop_all": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 15,
+          "gain": 0,
+          "loss": 172
+        },
+        "minus_M34": {
+          "raw": 170,
+          "number": 170,
+          "hits": 170,
+          "kept": 168,
+          "same": 188,
+          "gain": 2,
+          "loss": 6
+        },
+        "minus_M35": {
+          "raw": 158,
+          "number": 158,
+          "hits": 158,
+          "kept": 158,
+          "same": 175,
+          "gain": 0,
+          "loss": 16
+        },
+        "minus_M36": {
+          "raw": 16,
+          "number": 16,
+          "hits": 16,
+          "kept": 16,
+          "same": 29,
+          "gain": 0,
+          "loss": 158
+        },
+        "minus_M37": {
+          "raw": 113,
+          "number": 113,
+          "hits": 113,
+          "kept": 111,
+          "same": 122,
+          "gain": 2,
+          "loss": 63
+        },
+        "minus_M38": {
+          "raw": 137,
+          "number": 137,
+          "hits": 137,
+          "kept": 135,
+          "same": 148,
+          "gain": 2,
+          "loss": 39
+        },
+        "minus_M39": {
+          "raw": 106,
+          "number": 106,
+          "hits": 106,
+          "kept": 106,
+          "same": 118,
+          "gain": 0,
+          "loss": 68
+        }
+      },
+      "comparison": {
+        "add-base": {
+          "left": 43,
+          "n": 200,
+          "gain": 166,
+          "loss": 0,
+          "difference": 0.83,
+          "interval": [
+            0.7749931318681319,
+            0.8784543295296122
+          ]
+        },
+        "on-add": {
+          "left": 43,
+          "n": 200,
+          "gain": 6,
+          "loss": 3,
+          "difference": 0.015,
+          "interval": [
+            -0.017392568250758342,
+            0.048484848484848485
+          ]
+        },
+        "on-off": {
+          "left": 43,
+          "n": 200,
+          "gain": 173,
+          "loss": 0,
+          "difference": 0.865,
+          "interval": [
+            0.8104244974669064,
+            0.9130434782608695
+          ]
+        },
+        "M34": {
+          "left": 43,
+          "n": 200,
+          "gain": 3,
+          "loss": 6,
+          "difference": -0.015,
+          "interval": [
+            -0.048484848484848485,
+            0.017392568250758324
+          ]
+        },
+        "A35": {
+          "left": 43,
+          "n": 200,
+          "gain": 0,
+          "loss": 1,
+          "difference": -0.005,
+          "interval": [
+            -0.017241379310344827,
+            0.0
+          ]
+        },
+        "M35": {
+          "left": 43,
+          "n": 200,
+          "gain": 1,
+          "loss": 19,
+          "difference": -0.09,
+          "interval": [
+            -0.1401883405516298,
+            -0.044444444444444446
+          ]
+        },
+        "A36": {
+          "left": 43,
+          "n": 200,
+          "gain": 1,
+          "loss": 0,
+          "difference": 0.005,
+          "interval": [
+            0.0,
+            0.016574585635359115
+          ]
+        },
+        "M36": {
+          "left": 43,
+          "n": 200,
+          "gain": 0,
+          "loss": 149,
+          "difference": -0.745,
+          "interval": [
+            -0.8089887640449438,
+            -0.6737939769209119
+          ]
+        },
+        "A37": {
+          "left": 43,
+          "n": 200,
+          "gain": 2,
+          "loss": 0,
+          "difference": 0.01,
+          "interval": [
+            0.0,
+            0.026041666666666668
+          ]
+        },
+        "M37": {
+          "left": 43,
+          "n": 200,
+          "gain": 69,
+          "loss": 14,
+          "difference": 0.275,
+          "interval": [
+            0.2054776008885598,
+            0.3532608695652174
+          ]
+        },
+        "A38": {
+          "left": 43,
+          "n": 200,
+          "gain": 4,
+          "loss": 5,
+          "difference": -0.005,
+          "interval": [
+            -0.03409090909090909,
+            0.025478519433250996
+          ]
+        },
+        "M38": {
+          "left": 43,
+          "n": 200,
+          "gain": 50,
+          "loss": 9,
+          "difference": 0.205,
+          "interval": [
+            0.14351851851851852,
+            0.2670838886513943
+          ]
+        },
+        "A39": {
+          "left": 43,
+          "n": 200,
+          "gain": 6,
+          "loss": 2,
+          "difference": 0.02,
+          "interval": [
+            -0.005525629220380601,
+            0.04824561403508772
+          ]
+        },
+        "M39": {
+          "left": 43,
+          "n": 200,
+          "gain": 56,
+          "loss": 5,
+          "difference": 0.255,
+          "interval": [
+            0.1935483870967742,
+            0.3224043715846995
+          ]
+        }
+      },
+      "bf16": {
+        "base": 0,
+        "X": 0,
+        "Y": 0,
+        "goal": 0,
+        "left": 0,
+        "right": 0,
+        "joint": 1,
+        "sham": 0
+      },
+      "both_n": 200,
+      "both_success": 174,
+      "illustration": {
+        "row": 0,
+        "inputs": [
+          43,
+          6,
+          95,
+          7
+        ],
+        "source": "M36",
+        "outputs": {
+          "full": [
+            23467,
+            198
+          ],
+          "hold_base": [
+            20224,
+            198
+          ],
+          "both_M34": [
+            23467,
+            198
+          ],
+          "off": [
+            18712,
+            198
+          ],
+          "omit_M36": [
+            20943,
+            198
+          ],
+          "stop_M36": [
+            23467,
+            198
+          ]
+        }
+      }
+    },
+    "extra": {
+      "checks": {
+        "function": 0.00030517578125,
+        "start": 7.62939453125e-06,
+        "linear": 0.0001220703125,
+        "joint": 0.00016021728515625,
+        "winner": 0,
+        "same": 0,
+        "matched": 0
+      },
+      "size": 918,
+      "eligible": 918,
+      "chosen": {
+        "p90": 1364,
+        "p95": 1492,
+        "p99": 2005,
+        "single": 16
+      },
+      "den": 918,
+      "selected": {
+        "p90": "M35,M36,M37,M38,M39",
+        "p95": "M35,M36,M37,A38,M38,M39",
+        "p99": "M34,M35,M36,M37,A38,M38,A39,M39",
+        "single": "M36"
+      },
+      "all_left": 44,
+      "all_goals": 224,
+      "hits_phi": {
+        "M34": 24.392821067821068,
+        "A35": -0.0690836940836941,
+        "M35": 77.10512265512266,
+        "A36": -0.14249639249639248,
+        "M36": 400.8297258297258,
+        "A37": 0.3805194805194805,
+        "M37": 162.28686868686867,
+        "A38": 8.842424242424242,
+        "M38": 86.98528138528138,
+        "A39": 17.382900432900435,
+        "M39": 87.0059163059163
+      },
+      "margin_phi": {
+        "M34": 0.5467310428691903,
+        "A35": -0.0004964440865859022,
+        "M35": 1.4856355983672458,
+        "A36": -0.0006160705146579389,
+        "M36": 6.282127226270957,
+        "A37": 0.009091761135583812,
+        "M37": 2.7876682222947284,
+        "A38": 0.16346915674505222,
+        "M38": 1.719724641248395,
+        "A39": 0.7344711893211289,
+        "M39": 1.1077044585159874
+      },
+      "scan": {
+        "on": {
+          "total": 866,
+          "raw": 866,
+          "kept": 866,
+          "margin": 4.393130047908276
+        },
+        "off": {
+          "total": 1,
+          "raw": 1,
+          "kept": 1,
+          "margin": -10.442380734258748
+        },
+        "p90": {
+          "total": 800,
+          "raw": 800,
+          "kept": 796,
+          "margin": 3.772908253347692
+        },
+        "p95": {
+          "total": 833,
+          "raw": 833,
+          "kept": 829,
+          "margin": 4.129117662350856
+        },
+        "p99": {
+          "total": 866,
+          "raw": 866,
+          "kept": 865,
+          "margin": 4.3874878696366855
+        },
+        "single": {
+          "total": 64,
+          "raw": 64,
+          "kept": 64,
+          "margin": -5.403094354018666
+        }
+      },
+      "only": {
+        "M34": 2,
+        "A35": 1,
+        "M35": 2,
+        "A36": 1,
+        "M36": 64,
+        "A37": 1,
+        "M37": 4,
+        "A38": 1,
+        "M38": 1,
+        "A39": 1,
+        "M39": 0
+      },
+      "omit": {
+        "M34": 847,
+        "A35": 865,
+        "M35": 774,
+        "A36": 867,
+        "M36": 110,
+        "A37": 865,
+        "M37": 579,
+        "A38": 855,
+        "M38": 739,
+        "A39": 857,
+        "M39": 742
+      },
+      "disagreements": {},
+      "replay": {
+        "full": {
+          "raw": 866,
+          "number": 866,
+          "hits": 866,
+          "kept": 866,
+          "same": 918,
+          "gain": 0,
+          "loss": 0
+        },
+        "off": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 35,
+          "gain": 0,
+          "loss": 865
+        },
+        "p90": {
+          "raw": 800,
+          "number": 800,
+          "hits": 800,
+          "kept": 796,
+          "same": 838,
+          "gain": 4,
+          "loss": 70
+        },
+        "p95": {
+          "raw": 833,
+          "number": 833,
+          "hits": 833,
+          "kept": 829,
+          "same": 873,
+          "gain": 4,
+          "loss": 37
+        },
+        "p99": {
+          "raw": 866,
+          "number": 866,
+          "hits": 866,
+          "kept": 865,
+          "same": 916,
+          "gain": 1,
+          "loss": 1
+        },
+        "single": {
+          "raw": 64,
+          "number": 64,
+          "hits": 64,
+          "kept": 64,
+          "same": 99,
+          "gain": 0,
+          "loss": 802
+        },
+        "only_M34": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 36,
+          "gain": 0,
+          "loss": 864
+        },
+        "omit_M34": {
+          "raw": 847,
+          "number": 847,
+          "hits": 847,
+          "kept": 843,
+          "same": 889,
+          "gain": 4,
+          "loss": 23
+        },
+        "stop_M34": {
+          "raw": 866,
+          "number": 866,
+          "hits": 866,
+          "kept": 866,
+          "same": 918,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_M34": {
+          "raw": 847,
+          "number": 847,
+          "hits": 847,
+          "kept": 843,
+          "same": 889,
+          "gain": 4,
+          "loss": 23
+        },
+        "only_A35": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 35,
+          "gain": 0,
+          "loss": 865
+        },
+        "omit_A35": {
+          "raw": 865,
+          "number": 865,
+          "hits": 865,
+          "kept": 865,
+          "same": 917,
+          "gain": 0,
+          "loss": 1
+        },
+        "stop_A35": {
+          "raw": 866,
+          "number": 866,
+          "hits": 866,
+          "kept": 865,
+          "same": 916,
+          "gain": 1,
+          "loss": 1
+        },
+        "both_A35": {
+          "raw": 866,
+          "number": 866,
+          "hits": 866,
+          "kept": 865,
+          "same": 916,
+          "gain": 1,
+          "loss": 1
+        },
+        "only_M35": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 36,
+          "gain": 0,
+          "loss": 864
+        },
+        "omit_M35": {
+          "raw": 774,
+          "number": 774,
+          "hits": 774,
+          "kept": 772,
+          "same": 814,
+          "gain": 2,
+          "loss": 94
+        },
+        "stop_M35": {
+          "raw": 866,
+          "number": 866,
+          "hits": 866,
+          "kept": 863,
+          "same": 912,
+          "gain": 3,
+          "loss": 3
+        },
+        "both_M35": {
+          "raw": 760,
+          "number": 760,
+          "hits": 760,
+          "kept": 758,
+          "same": 801,
+          "gain": 2,
+          "loss": 108
+        },
+        "only_A36": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 35,
+          "gain": 0,
+          "loss": 865
+        },
+        "omit_A36": {
+          "raw": 867,
+          "number": 867,
+          "hits": 867,
+          "kept": 866,
+          "same": 917,
+          "gain": 1,
+          "loss": 0
+        },
+        "stop_A36": {
+          "raw": 868,
+          "number": 868,
+          "hits": 868,
+          "kept": 866,
+          "same": 916,
+          "gain": 2,
+          "loss": 0
+        },
+        "both_A36": {
+          "raw": 868,
+          "number": 868,
+          "hits": 868,
+          "kept": 866,
+          "same": 916,
+          "gain": 2,
+          "loss": 0
+        },
+        "only_M36": {
+          "raw": 64,
+          "number": 64,
+          "hits": 64,
+          "kept": 64,
+          "same": 99,
+          "gain": 0,
+          "loss": 802
+        },
+        "omit_M36": {
+          "raw": 110,
+          "number": 110,
+          "hits": 110,
+          "kept": 110,
+          "same": 150,
+          "gain": 0,
+          "loss": 756
+        },
+        "stop_M36": {
+          "raw": 833,
+          "number": 833,
+          "hits": 833,
+          "kept": 828,
+          "same": 873,
+          "gain": 5,
+          "loss": 38
+        },
+        "both_M36": {
+          "raw": 79,
+          "number": 79,
+          "hits": 79,
+          "kept": 79,
+          "same": 117,
+          "gain": 0,
+          "loss": 787
+        },
+        "only_A37": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 35,
+          "gain": 0,
+          "loss": 865
+        },
+        "omit_A37": {
+          "raw": 865,
+          "number": 865,
+          "hits": 865,
+          "kept": 865,
+          "same": 917,
+          "gain": 0,
+          "loss": 1
+        },
+        "stop_A37": {
+          "raw": 864,
+          "number": 864,
+          "hits": 864,
+          "kept": 864,
+          "same": 916,
+          "gain": 0,
+          "loss": 2
+        },
+        "both_A37": {
+          "raw": 864,
+          "number": 864,
+          "hits": 864,
+          "kept": 864,
+          "same": 916,
+          "gain": 0,
+          "loss": 2
+        },
+        "only_M37": {
+          "raw": 4,
+          "number": 4,
+          "hits": 4,
+          "kept": 4,
+          "same": 38,
+          "gain": 0,
+          "loss": 862
+        },
+        "omit_M37": {
+          "raw": 579,
+          "number": 579,
+          "hits": 579,
+          "kept": 579,
+          "same": 619,
+          "gain": 0,
+          "loss": 287
+        },
+        "stop_M37": {
+          "raw": 402,
+          "number": 402,
+          "hits": 402,
+          "kept": 402,
+          "same": 440,
+          "gain": 0,
+          "loss": 464
+        },
+        "both_M37": {
+          "raw": 109,
+          "number": 109,
+          "hits": 109,
+          "kept": 109,
+          "same": 148,
+          "gain": 0,
+          "loss": 757
+        },
+        "only_A38": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 35,
+          "gain": 0,
+          "loss": 865
+        },
+        "omit_A38": {
+          "raw": 855,
+          "number": 855,
+          "hits": 855,
+          "kept": 852,
+          "same": 899,
+          "gain": 3,
+          "loss": 14
+        },
+        "stop_A38": {
+          "raw": 867,
+          "number": 867,
+          "hits": 867,
+          "kept": 857,
+          "same": 898,
+          "gain": 10,
+          "loss": 9
+        },
+        "both_A38": {
+          "raw": 856,
+          "number": 856,
+          "hits": 856,
+          "kept": 848,
+          "same": 889,
+          "gain": 8,
+          "loss": 18
+        },
+        "only_M38": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 36,
+          "gain": 0,
+          "loss": 865
+        },
+        "omit_M38": {
+          "raw": 739,
+          "number": 739,
+          "hits": 739,
+          "kept": 737,
+          "same": 778,
+          "gain": 2,
+          "loss": 129
+        },
+        "stop_M38": {
+          "raw": 543,
+          "number": 543,
+          "hits": 543,
+          "kept": 539,
+          "same": 578,
+          "gain": 4,
+          "loss": 327
+        },
+        "both_M38": {
+          "raw": 325,
+          "number": 325,
+          "hits": 325,
+          "kept": 325,
+          "same": 362,
+          "gain": 0,
+          "loss": 541
+        },
+        "only_A39": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 35,
+          "gain": 0,
+          "loss": 865
+        },
+        "omit_A39": {
+          "raw": 857,
+          "number": 857,
+          "hits": 857,
+          "kept": 854,
+          "same": 901,
+          "gain": 3,
+          "loss": 12
+        },
+        "stop_A39": {
+          "raw": 843,
+          "number": 843,
+          "hits": 843,
+          "kept": 840,
+          "same": 889,
+          "gain": 3,
+          "loss": 26
+        },
+        "both_A39": {
+          "raw": 831,
+          "number": 831,
+          "hits": 831,
+          "kept": 829,
+          "same": 876,
+          "gain": 2,
+          "loss": 37
+        },
+        "only_M39": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 35,
+          "gain": 0,
+          "loss": 866
+        },
+        "omit_M39": {
+          "raw": 742,
+          "number": 742,
+          "hits": 742,
+          "kept": 741,
+          "same": 786,
+          "gain": 1,
+          "loss": 125
+        },
+        "stop_M39": {
+          "raw": 498,
+          "number": 498,
+          "hits": 498,
+          "kept": 497,
+          "same": 536,
+          "gain": 1,
+          "loss": 369
+        },
+        "both_M39": {
+          "raw": 275,
+          "number": 275,
+          "hits": 275,
+          "kept": 275,
+          "same": 312,
+          "gain": 0,
+          "loss": 591
+        },
+        "hold_base": {
+          "raw": 19,
+          "number": 19,
+          "hits": 19,
+          "kept": 19,
+          "same": 49,
+          "gain": 0,
+          "loss": 847
+        },
+        "hold_left": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 36,
+          "gain": 0,
+          "loss": 864
+        },
+        "hold_right": {
+          "raw": 462,
+          "number": 462,
+          "hits": 462,
+          "kept": 458,
+          "same": 480,
+          "gain": 4,
+          "loss": 408
+        },
+        "just_all": {
+          "raw": 464,
+          "number": 464,
+          "hits": 464,
+          "kept": 463,
+          "same": 505,
+          "gain": 1,
+          "loss": 403
+        },
+        "minus_all": {
+          "raw": 3,
+          "number": 3,
+          "hits": 3,
+          "kept": 3,
+          "same": 37,
+          "gain": 0,
+          "loss": 863
+        },
+        "stop_all": {
+          "raw": 16,
+          "number": 16,
+          "hits": 16,
+          "kept": 16,
+          "same": 52,
+          "gain": 0,
+          "loss": 850
+        },
+        "minus_M34": {
+          "raw": 854,
+          "number": 854,
+          "hits": 854,
+          "kept": 849,
+          "same": 895,
+          "gain": 5,
+          "loss": 17
+        },
+        "minus_M35": {
+          "raw": 796,
+          "number": 796,
+          "hits": 796,
+          "kept": 794,
+          "same": 837,
+          "gain": 2,
+          "loss": 72
+        },
+        "minus_M36": {
+          "raw": 111,
+          "number": 111,
+          "hits": 111,
+          "kept": 111,
+          "same": 151,
+          "gain": 0,
+          "loss": 755
+        },
+        "minus_M37": {
+          "raw": 590,
+          "number": 590,
+          "hits": 590,
+          "kept": 587,
+          "same": 624,
+          "gain": 3,
+          "loss": 279
+        },
+        "minus_M38": {
+          "raw": 715,
+          "number": 715,
+          "hits": 715,
+          "kept": 711,
+          "same": 748,
+          "gain": 4,
+          "loss": 155
+        },
+        "minus_M39": {
+          "raw": 573,
+          "number": 573,
+          "hits": 573,
+          "kept": 571,
+          "same": 608,
+          "gain": 2,
+          "loss": 295
+        }
+      },
+      "comparison": {
+        "add-base": {
+          "left": 44,
+          "n": 918,
+          "gain": 828,
+          "loss": 0,
+          "difference": 0.9019607843137255,
+          "interval": [
+            0.8798225399292691,
+            0.9233226837060703
+          ]
+        },
+        "on-add": {
+          "left": 44,
+          "n": 918,
+          "gain": 23,
+          "loss": 4,
+          "difference": 0.020697167755991286,
+          "interval": [
+            0.007812065005567929,
+            0.03468911727370374
+          ]
+        },
+        "on-off": {
+          "left": 44,
+          "n": 918,
+          "gain": 865,
+          "loss": 0,
+          "difference": 0.9422657952069716,
+          "interval": [
+            0.9261672095548317,
+            0.9576838565692365
+          ]
+        },
+        "M34": {
+          "left": 44,
+          "n": 918,
+          "gain": 4,
+          "loss": 23,
+          "difference": -0.020697167755991286,
+          "interval": [
+            -0.03468911727370374,
+            -0.007812065005567935
+          ]
+        },
+        "A35": {
+          "left": 44,
+          "n": 918,
+          "gain": 1,
+          "loss": 2,
+          "difference": -0.0010893246187363835,
+          "interval": [
+            -0.004860267314702308,
+            0.002328424547280967
+          ]
+        },
+        "M35": {
+          "left": 44,
+          "n": 918,
+          "gain": 1,
+          "loss": 93,
+          "difference": -0.10021786492374728,
+          "interval": [
+            -0.1180480751319674,
+            -0.0835906205312341
+          ]
+        },
+        "A36": {
+          "left": 44,
+          "n": 918,
+          "gain": 0,
+          "loss": 1,
+          "difference": -0.0010893246187363835,
+          "interval": [
+            -0.0035212302014200362,
+            0.0
+          ]
+        },
+        "M36": {
+          "left": 44,
+          "n": 918,
+          "gain": 0,
+          "loss": 723,
+          "difference": -0.7875816993464052,
+          "interval": [
+            -0.8225446428571429,
+            -0.7545998326826547
+          ]
+        },
+        "A37": {
+          "left": 44,
+          "n": 918,
+          "gain": 1,
+          "loss": 0,
+          "difference": 0.0010893246187363835,
+          "interval": [
+            0.0,
+            0.003432494279176201
+          ]
+        },
+        "M37": {
+          "left": 44,
+          "n": 918,
+          "gain": 270,
+          "loss": 93,
+          "difference": 0.19281045751633988,
+          "interval": [
+            0.15209988649262202,
+            0.23566231411435742
+          ]
+        },
+        "A38": {
+          "left": 44,
+          "n": 918,
+          "gain": 9,
+          "loss": 21,
+          "difference": -0.013071895424836602,
+          "interval": [
+            -0.025331386035335423,
+            -0.0011198208286674132
+          ]
+        },
+        "M38": {
+          "left": 44,
+          "n": 918,
+          "gain": 251,
+          "loss": 55,
+          "difference": 0.21350762527233116,
+          "interval": [
+            0.17660280276449736,
+            0.2508289140597572
+          ]
+        },
+        "A39": {
+          "left": 44,
+          "n": 918,
+          "gain": 19,
+          "loss": 5,
+          "difference": 0.015250544662309368,
+          "interval": [
+            0.00600591587986546,
+            0.024875621890547265
+          ]
+        },
+        "M39": {
+          "left": 44,
+          "n": 918,
+          "gain": 280,
+          "loss": 36,
+          "difference": 0.2657952069716776,
+          "interval": [
+            0.22018323747736274,
+            0.31210855949895616
+          ]
+        }
+      },
+      "illustration": {
+        "row": 3,
+        "inputs": [
+          61,
+          9,
+          34,
+          7
+        ],
+        "source": "M36",
+        "outputs": {
+          "full": [
+            13895,
+            198
+          ],
+          "hold_base": [
+            15726,
+            198
+          ],
+          "both_M34": [
+            13895,
+            198
+          ],
+          "off": [
+            20465,
+            198
+          ],
+          "omit_M36": [
+            17112,
+            198
+          ],
+          "stop_M36": [
+            13895,
+            198
+          ]
+        }
+      }
+    }
+  },
+  "g42": {
+    "dev": {
+      "checks": {
+        "function": 5.340576171875e-05,
+        "start": 7.62939453125e-06,
+        "linear": 0.0001220703125,
+        "joint": 0.00014495849609375,
+        "winner": 0
+      },
+      "size": 335,
+      "eligible": 335,
+      "chosen": {
+        "p90": 1364,
+        "p95": 1492,
+        "p99": 2005,
+        "single": 16
+      },
+      "den": 335,
+      "selected": {
+        "p90": "M35,M36,M37,M38,M39",
+        "p95": "M35,M36,M37,A38,M38,M39",
+        "p99": "M34,M35,M36,M37,A38,M38,A39,M39",
+        "single": "M36"
+      },
+      "all_left": 25,
+      "all_goals": 123,
+      "hits_phi": {
+        "M34": 6.554148629148629,
+        "A35": -0.1494227994227994,
+        "M35": 24.83272005772006,
+        "A36": 0.3743867243867244,
+        "M36": 152.25256132756135,
+        "A37": 0.09740259740259741,
+        "M37": 58.1005772005772,
+        "A38": 9.253354978354979,
+        "M38": 28.256132756132757,
+        "A39": 6.462878787878788,
+        "M39": 22.96525974025974
+      },
+      "margin_phi": {
+        "M34": 0.5834598504889263,
+        "A35": 0.0016999023312043718,
+        "M35": 1.93194157118364,
+        "A36": 0.01886601052158228,
+        "M36": 9.087437115192813,
+        "A37": 0.014844432215423392,
+        "M37": 4.016172904878401,
+        "A38": 0.6416792560058131,
+        "M38": 2.176408258423712,
+        "A39": 0.8520772926797289,
+        "M39": 1.1993847786546565
+      },
+      "scan": {
+        "on": {
+          "total": 309,
+          "raw": 309,
+          "kept": 309,
+          "margin": 6.304354232104856
+        },
+        "off": {
+          "total": 0,
+          "raw": 0,
+          "kept": 0,
+          "margin": -14.219617140471046
+        },
+        "p90": {
+          "total": 289,
+          "raw": 289,
+          "kept": 288,
+          "margin": 4.446008260926204
+        },
+        "p95": {
+          "total": 302,
+          "raw": 302,
+          "kept": 300,
+          "margin": 5.628874758820036
+        },
+        "p99": {
+          "total": 309,
+          "raw": 309,
+          "kept": 308,
+          "margin": 6.3266336298700585
+        },
+        "single": {
+          "total": 20,
+          "raw": 20,
+          "kept": 20,
+          "margin": -7.15944076509618
+        }
+      },
+      "only": {
+        "M34": 0,
+        "A35": 0,
+        "M35": 0,
+        "A36": 0,
+        "M36": 20,
+        "A37": 0,
+        "M37": 0,
+        "A38": 0,
+        "M38": 0,
+        "A39": 0,
+        "M39": 0
+      },
+      "omit": {
+        "M34": 306,
+        "A35": 310,
+        "M35": 287,
+        "A36": 309,
+        "M36": 24,
+        "A37": 310,
+        "M37": 224,
+        "A38": 301,
+        "M38": 275,
+        "A39": 305,
+        "M39": 285
+      }
+    },
+    "original": {
+      "checks": {
+        "function": 5.340576171875e-05,
+        "start": 1.1444091796875e-05,
+        "linear": 9.918212890625e-05,
+        "joint": 0.00011444091796875,
+        "winner": 0,
+        "same": 0,
+        "matched": 0
+      },
+      "size": 200,
+      "eligible": 200,
+      "chosen": {
+        "p90": 1364,
+        "p95": 1492,
+        "p99": 2005,
+        "single": 16
+      },
+      "den": 200,
+      "selected": {
+        "p90": "M35,M36,M37,M38,M39",
+        "p95": "M35,M36,M37,A38,M38,M39",
+        "p99": "M34,M35,M36,M37,A38,M38,A39,M39",
+        "single": "M36"
+      },
+      "all_left": 43,
+      "all_goals": 133,
+      "hits_phi": {
+        "M34": 4.531637806637807,
+        "A35": -0.26717171717171717,
+        "M35": 15.77608225108225,
+        "A36": 0.08957431457431456,
+        "M36": 90.08679653679654,
+        "A37": 0.019733044733044727,
+        "M37": 35.42409812409812,
+        "A38": 4.029256854256855,
+        "M38": 16.906637806637807,
+        "A39": 3.9796536796536794,
+        "M39": 17.423701298701296
+      },
+      "margin_phi": {
+        "M34": 0.5951994168421235,
+        "A35": -0.013550824402472657,
+        "M35": 1.8082760028350575,
+        "A36": 0.007618552648229955,
+        "M36": 8.505580946173332,
+        "A37": 0.0033260225969304483,
+        "M37": 3.8183171728228418,
+        "A38": 0.5325351040868187,
+        "M38": 2.0386829231876833,
+        "A39": 0.7891643997282864,
+        "M39": 1.892451222755004
+      },
+      "scan": {
+        "on": {
+          "total": 188,
+          "raw": 188,
+          "kept": 188,
+          "margin": 6.470962038040161
+        },
+        "off": {
+          "total": 0,
+          "raw": 0,
+          "kept": 0,
+          "margin": -13.506638901233673
+        },
+        "p90": {
+          "total": 177,
+          "raw": 177,
+          "kept": 177,
+          "margin": 4.9765052270889285
+        },
+        "p95": {
+          "total": 183,
+          "raw": 183,
+          "kept": 181,
+          "margin": 5.918248271942138
+        },
+        "p99": {
+          "total": 189,
+          "raw": 189,
+          "kept": 188,
+          "margin": 6.537243137359619
+        },
+        "single": {
+          "total": 13,
+          "raw": 13,
+          "kept": 13,
+          "margin": -7.040941441059113
+        }
+      },
+      "only": {
+        "M34": 0,
+        "A35": 0,
+        "M35": 1,
+        "A36": 0,
+        "M36": 13,
+        "A37": 0,
+        "M37": 2,
+        "A38": 0,
+        "M38": 2,
+        "A39": 0,
+        "M39": 2
+      },
+      "omit": {
+        "M34": 187,
+        "A35": 189,
+        "M35": 170,
+        "A36": 188,
+        "M36": 23,
+        "A37": 188,
+        "M37": 140,
+        "A38": 185,
+        "M38": 169,
+        "A39": 185,
+        "M39": 171
+      },
+      "disagreements": {},
+      "replay": {
+        "full": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "off": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "p90": {
+          "raw": 177,
+          "number": 177,
+          "hits": 177,
+          "kept": 177,
+          "same": 186,
+          "gain": 0,
+          "loss": 11
+        },
+        "p95": {
+          "raw": 183,
+          "number": 183,
+          "hits": 183,
+          "kept": 181,
+          "same": 189,
+          "gain": 2,
+          "loss": 7
+        },
+        "p99": {
+          "raw": 189,
+          "number": 189,
+          "hits": 189,
+          "kept": 188,
+          "same": 199,
+          "gain": 1,
+          "loss": 0
+        },
+        "single": {
+          "raw": 13,
+          "number": 13,
+          "hits": 13,
+          "kept": 13,
+          "same": 22,
+          "gain": 0,
+          "loss": 175
+        },
+        "only_M34": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "omit_M34": {
+          "raw": 187,
+          "number": 187,
+          "hits": 187,
+          "kept": 186,
+          "same": 196,
+          "gain": 1,
+          "loss": 2
+        },
+        "stop_M34": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_M34": {
+          "raw": 187,
+          "number": 187,
+          "hits": 187,
+          "kept": 186,
+          "same": 196,
+          "gain": 1,
+          "loss": 2
+        },
+        "only_A35": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "omit_A35": {
+          "raw": 189,
+          "number": 189,
+          "hits": 189,
+          "kept": 188,
+          "same": 199,
+          "gain": 1,
+          "loss": 0
+        },
+        "stop_A35": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_A35": {
+          "raw": 189,
+          "number": 189,
+          "hits": 189,
+          "kept": 188,
+          "same": 199,
+          "gain": 1,
+          "loss": 0
+        },
+        "only_M35": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 10,
+          "gain": 0,
+          "loss": 187
+        },
+        "omit_M35": {
+          "raw": 170,
+          "number": 170,
+          "hits": 170,
+          "kept": 170,
+          "same": 179,
+          "gain": 0,
+          "loss": 18
+        },
+        "stop_M35": {
+          "raw": 189,
+          "number": 189,
+          "hits": 189,
+          "kept": 188,
+          "same": 199,
+          "gain": 1,
+          "loss": 0
+        },
+        "both_M35": {
+          "raw": 172,
+          "number": 172,
+          "hits": 172,
+          "kept": 172,
+          "same": 180,
+          "gain": 0,
+          "loss": 16
+        },
+        "only_A36": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "omit_A36": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "stop_A36": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_A36": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "only_M36": {
+          "raw": 13,
+          "number": 13,
+          "hits": 13,
+          "kept": 13,
+          "same": 22,
+          "gain": 0,
+          "loss": 175
+        },
+        "omit_M36": {
+          "raw": 23,
+          "number": 23,
+          "hits": 23,
+          "kept": 23,
+          "same": 32,
+          "gain": 0,
+          "loss": 165
+        },
+        "stop_M36": {
+          "raw": 183,
+          "number": 183,
+          "hits": 183,
+          "kept": 183,
+          "same": 193,
+          "gain": 0,
+          "loss": 5
+        },
+        "both_M36": {
+          "raw": 13,
+          "number": 13,
+          "hits": 13,
+          "kept": 13,
+          "same": 21,
+          "gain": 0,
+          "loss": 175
+        },
+        "only_A37": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "omit_A37": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "stop_A37": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_A37": {
+          "raw": 188,
+          "number": 188,
+          "hits": 188,
+          "kept": 188,
+          "same": 200,
+          "gain": 0,
+          "loss": 0
+        },
+        "only_M37": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 10,
+          "gain": 0,
+          "loss": 186
+        },
+        "omit_M37": {
+          "raw": 140,
+          "number": 140,
+          "hits": 140,
+          "kept": 140,
+          "same": 148,
+          "gain": 0,
+          "loss": 48
+        },
+        "stop_M37": {
+          "raw": 83,
+          "number": 83,
+          "hits": 83,
+          "kept": 83,
+          "same": 92,
+          "gain": 0,
+          "loss": 105
+        },
+        "both_M37": {
+          "raw": 15,
+          "number": 15,
+          "hits": 15,
+          "kept": 15,
+          "same": 23,
+          "gain": 0,
+          "loss": 173
+        },
+        "only_A38": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "omit_A38": {
+          "raw": 185,
+          "number": 185,
+          "hits": 185,
+          "kept": 185,
+          "same": 196,
+          "gain": 0,
+          "loss": 3
+        },
+        "stop_A38": {
+          "raw": 187,
+          "number": 187,
+          "hits": 187,
+          "kept": 186,
+          "same": 196,
+          "gain": 1,
+          "loss": 2
+        },
+        "both_A38": {
+          "raw": 185,
+          "number": 185,
+          "hits": 185,
+          "kept": 185,
+          "same": 196,
+          "gain": 0,
+          "loss": 3
+        },
+        "only_M38": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 10,
+          "gain": 0,
+          "loss": 186
+        },
+        "omit_M38": {
+          "raw": 169,
+          "number": 169,
+          "hits": 169,
+          "kept": 169,
+          "same": 179,
+          "gain": 0,
+          "loss": 19
+        },
+        "stop_M38": {
+          "raw": 128,
+          "number": 128,
+          "hits": 128,
+          "kept": 128,
+          "same": 136,
+          "gain": 0,
+          "loss": 60
+        },
+        "both_M38": {
+          "raw": 94,
+          "number": 94,
+          "hits": 94,
+          "kept": 94,
+          "same": 102,
+          "gain": 0,
+          "loss": 94
+        },
+        "only_A39": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "omit_A39": {
+          "raw": 185,
+          "number": 185,
+          "hits": 185,
+          "kept": 184,
+          "same": 194,
+          "gain": 1,
+          "loss": 4
+        },
+        "stop_A39": {
+          "raw": 185,
+          "number": 185,
+          "hits": 185,
+          "kept": 185,
+          "same": 197,
+          "gain": 0,
+          "loss": 3
+        },
+        "both_A39": {
+          "raw": 183,
+          "number": 183,
+          "hits": 183,
+          "kept": 183,
+          "same": 194,
+          "gain": 0,
+          "loss": 5
+        },
+        "only_M39": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 10,
+          "gain": 0,
+          "loss": 186
+        },
+        "omit_M39": {
+          "raw": 171,
+          "number": 171,
+          "hits": 171,
+          "kept": 170,
+          "same": 178,
+          "gain": 1,
+          "loss": 18
+        },
+        "stop_M39": {
+          "raw": 117,
+          "number": 117,
+          "hits": 117,
+          "kept": 117,
+          "same": 124,
+          "gain": 0,
+          "loss": 71
+        },
+        "both_M39": {
+          "raw": 78,
+          "number": 78,
+          "hits": 78,
+          "kept": 78,
+          "same": 86,
+          "gain": 0,
+          "loss": 110
+        },
+        "hold_base": {
+          "raw": 3,
+          "number": 3,
+          "hits": 3,
+          "kept": 3,
+          "same": 11,
+          "gain": 0,
+          "loss": 185
+        },
+        "hold_left": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 8,
+          "gain": 0,
+          "loss": 188
+        },
+        "hold_right": {
+          "raw": 129,
+          "number": 129,
+          "hits": 129,
+          "kept": 129,
+          "same": 133,
+          "gain": 0,
+          "loss": 59
+        },
+        "just_all": {
+          "raw": 94,
+          "number": 94,
+          "hits": 94,
+          "kept": 94,
+          "same": 102,
+          "gain": 0,
+          "loss": 94
+        },
+        "minus_all": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 9,
+          "gain": 0,
+          "loss": 188
+        },
+        "stop_all": {
+          "raw": 2,
+          "number": 2,
+          "hits": 2,
+          "kept": 2,
+          "same": 10,
+          "gain": 0,
+          "loss": 186
+        },
+        "minus_M34": {
+          "raw": 185,
+          "number": 185,
+          "hits": 185,
+          "kept": 185,
+          "same": 196,
+          "gain": 0,
+          "loss": 3
+        },
+        "minus_M35": {
+          "raw": 176,
+          "number": 176,
+          "hits": 176,
+          "kept": 176,
+          "same": 185,
+          "gain": 0,
+          "loss": 12
+        },
+        "minus_M36": {
+          "raw": 28,
+          "number": 28,
+          "hits": 28,
+          "kept": 28,
+          "same": 37,
+          "gain": 0,
+          "loss": 160
+        },
+        "minus_M37": {
+          "raw": 140,
+          "number": 140,
+          "hits": 140,
+          "kept": 140,
+          "same": 147,
+          "gain": 0,
+          "loss": 48
+        },
+        "minus_M38": {
+          "raw": 159,
+          "number": 159,
+          "hits": 159,
+          "kept": 159,
+          "same": 167,
+          "gain": 0,
+          "loss": 29
+        },
+        "minus_M39": {
+          "raw": 134,
+          "number": 134,
+          "hits": 134,
+          "kept": 134,
+          "same": 143,
+          "gain": 0,
+          "loss": 54
+        }
+      },
+      "comparison": {
+        "add-base": {
+          "left": 43,
+          "n": 200,
+          "gain": 184,
+          "loss": 0,
+          "difference": 0.92,
+          "interval": [
+            0.8666666666666667,
+            0.9629629629629629
+          ]
+        },
+        "on-add": {
+          "left": 43,
+          "n": 200,
+          "gain": 2,
+          "loss": 1,
+          "difference": 0.005,
+          "interval": [
+            -0.009951492537313431,
+            0.024390243902439025
+          ]
+        },
+        "on-off": {
+          "left": 43,
+          "n": 200,
+          "gain": 188,
+          "loss": 0,
+          "difference": 0.94,
+          "interval": [
+            0.9042537265893744,
+            0.9704433497536946
+          ]
+        },
+        "M34": {
+          "left": 43,
+          "n": 200,
+          "gain": 1,
+          "loss": 2,
+          "difference": -0.005,
+          "interval": [
+            -0.024390243902439025,
+            0.009951492537313415
+          ]
+        },
+        "A35": {
+          "left": 43,
+          "n": 200,
+          "gain": 1,
+          "loss": 0,
+          "difference": 0.005,
+          "interval": [
+            0.0,
+            0.01687942501609094
+          ]
+        },
+        "M35": {
+          "left": 43,
+          "n": 200,
+          "gain": 0,
+          "loss": 19,
+          "difference": -0.095,
+          "interval": [
+            -0.14358974358974358,
+            -0.05357142857142857
+          ]
+        },
+        "A36": {
+          "left": 43,
+          "n": 200,
+          "gain": 0,
+          "loss": 0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "M36": {
+          "left": 43,
+          "n": 200,
+          "gain": 0,
+          "loss": 160,
+          "difference": -0.8,
+          "interval": [
+            -0.8571428571428571,
+            -0.7438423645320197
+          ]
+        },
+        "A37": {
+          "left": 43,
+          "n": 200,
+          "gain": 0,
+          "loss": 0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "M37": {
+          "left": 43,
+          "n": 200,
+          "gain": 72,
+          "loss": 15,
+          "difference": 0.285,
+          "interval": [
+            0.20487657948868646,
+            0.36745121625233884
+          ]
+        },
+        "A38": {
+          "left": 43,
+          "n": 200,
+          "gain": 2,
+          "loss": 4,
+          "difference": -0.01,
+          "interval": [
+            -0.035897435897435895,
+            0.013761467889908258
+          ]
+        },
+        "M38": {
+          "left": 43,
+          "n": 200,
+          "gain": 50,
+          "loss": 9,
+          "difference": 0.205,
+          "interval": [
+            0.13333333333333333,
+            0.28323940269749515
+          ]
+        },
+        "A39": {
+          "left": 43,
+          "n": 200,
+          "gain": 3,
+          "loss": 3,
+          "difference": 0.0,
+          "interval": [
+            -0.023148148148148147,
+            0.025252525252525252
+          ]
+        },
+        "M39": {
+          "left": 43,
+          "n": 200,
+          "gain": 59,
+          "loss": 5,
+          "difference": 0.27,
+          "interval": [
+            0.2067300977653631,
+            0.33678756476683935
+          ]
+        }
+      },
+      "bf16": {
+        "base": 0,
+        "X": 0,
+        "Y": 0,
+        "goal": 0,
+        "left": 0,
+        "right": 1,
+        "joint": 0,
+        "sham": 0
+      },
+      "both_n": 200,
+      "both_success": 188,
+      "illustration": {
+        "row": 0,
+        "inputs": [
+          43,
+          6,
+          95,
+          7
+        ],
+        "source": "M36",
+        "outputs": {
+          "full": [
+            23467,
+            198
+          ],
+          "hold_base": [
+            20224,
+            198
+          ],
+          "both_M34": [
+            23467,
+            198
+          ],
+          "off": [
+            18712,
+            198
+          ],
+          "omit_M36": [
+            20943,
+            198
+          ],
+          "stop_M36": [
+            23467,
+            198
+          ]
+        }
+      }
+    },
+    "extra": {
+      "checks": {
+        "function": 4.57763671875e-05,
+        "start": 1.33514404296875e-05,
+        "linear": 0.0001068115234375,
+        "joint": 0.000152587890625,
+        "winner": 0,
+        "same": 0,
+        "matched": 0
+      },
+      "size": 918,
+      "eligible": 918,
+      "chosen": {
+        "p90": 1364,
+        "p95": 1492,
+        "p99": 2005,
+        "single": 16
+      },
+      "den": 918,
+      "selected": {
+        "p90": "M35,M36,M37,M38,M39",
+        "p95": "M35,M36,M37,A38,M38,M39",
+        "p99": "M34,M35,M36,M37,A38,M38,A39,M39",
+        "single": "M36"
+      },
+      "all_left": 44,
+      "all_goals": 224,
+      "hits_phi": {
+        "M34": 21.08618326118326,
+        "A35": 0.7520562770562772,
+        "M35": 80.20840548340549,
+        "A36": 0.3984848484848485,
+        "M36": 402.36554834054834,
+        "A37": -0.08207070707070704,
+        "M37": 184.3508658008658,
+        "A38": 21.030627705627705,
+        "M38": 90.19888167388169,
+        "A39": 17.85324675324675,
+        "M39": 74.83777056277056
+      },
+      "margin_phi": {
+        "M34": 0.7268896336563343,
+        "A35": 0.018911893113422527,
+        "M35": 2.270997535253294,
+        "A36": 0.009042379247480394,
+        "M36": 9.237499152870857,
+        "A37": 0.01115453840053492,
+        "M37": 4.47776021820809,
+        "A38": 0.5638009462758373,
+        "M38": 2.4409585983538045,
+        "A39": 0.87462093406102,
+        "M39": 1.9189019359749908
+      },
+      "scan": {
+        "on": {
+          "total": 893,
+          "raw": 893,
+          "kept": 893,
+          "margin": 7.246044697065499
+        },
+        "off": {
+          "total": 0,
+          "raw": 0,
+          "kept": 0,
+          "margin": -15.304493068350167
+        },
+        "p90": {
+          "total": 833,
+          "raw": 833,
+          "kept": 829,
+          "margin": 5.1592609336952755
+        },
+        "p95": {
+          "total": 857,
+          "raw": 857,
+          "kept": 854,
+          "margin": 6.297733760866984
+        },
+        "p99": {
+          "total": 890,
+          "raw": 890,
+          "kept": 888,
+          "margin": 7.220635794346629
+        },
+        "single": {
+          "total": 45,
+          "raw": 45,
+          "kept": 45,
+          "margin": -8.339397320820096
+        }
+      },
+      "only": {
+        "M34": 0,
+        "A35": 0,
+        "M35": 1,
+        "A36": 0,
+        "M36": 45,
+        "A37": 0,
+        "M37": 1,
+        "A38": 0,
+        "M38": 4,
+        "A39": 0,
+        "M39": 0
+      },
+      "omit": {
+        "M34": 882,
+        "A35": 889,
+        "M35": 801,
+        "A36": 892,
+        "M36": 82,
+        "A37": 893,
+        "M37": 564,
+        "A38": 875,
+        "M38": 769,
+        "A39": 883,
+        "M39": 816
+      },
+      "disagreements": {},
+      "replay": {
+        "full": {
+          "raw": 893,
+          "number": 893,
+          "hits": 893,
+          "kept": 893,
+          "same": 918,
+          "gain": 0,
+          "loss": 0
+        },
+        "off": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 17,
+          "gain": 0,
+          "loss": 893
+        },
+        "p90": {
+          "raw": 832,
+          "number": 833,
+          "hits": 832,
+          "kept": 828,
+          "same": 845,
+          "gain": 4,
+          "loss": 65
+        },
+        "p95": {
+          "raw": 856,
+          "number": 857,
+          "hits": 856,
+          "kept": 853,
+          "same": 871,
+          "gain": 3,
+          "loss": 40
+        },
+        "p99": {
+          "raw": 890,
+          "number": 890,
+          "hits": 890,
+          "kept": 888,
+          "same": 911,
+          "gain": 2,
+          "loss": 5
+        },
+        "single": {
+          "raw": 45,
+          "number": 45,
+          "hits": 45,
+          "kept": 45,
+          "same": 63,
+          "gain": 0,
+          "loss": 848
+        },
+        "only_M34": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 17,
+          "gain": 0,
+          "loss": 893
+        },
+        "omit_M34": {
+          "raw": 881,
+          "number": 882,
+          "hits": 881,
+          "kept": 878,
+          "same": 898,
+          "gain": 3,
+          "loss": 15
+        },
+        "stop_M34": {
+          "raw": 893,
+          "number": 893,
+          "hits": 893,
+          "kept": 893,
+          "same": 918,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_M34": {
+          "raw": 881,
+          "number": 882,
+          "hits": 881,
+          "kept": 878,
+          "same": 898,
+          "gain": 3,
+          "loss": 15
+        },
+        "only_A35": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 17,
+          "gain": 0,
+          "loss": 893
+        },
+        "omit_A35": {
+          "raw": 889,
+          "number": 889,
+          "hits": 889,
+          "kept": 887,
+          "same": 910,
+          "gain": 2,
+          "loss": 6
+        },
+        "stop_A35": {
+          "raw": 890,
+          "number": 890,
+          "hits": 890,
+          "kept": 889,
+          "same": 913,
+          "gain": 1,
+          "loss": 4
+        },
+        "both_A35": {
+          "raw": 889,
+          "number": 889,
+          "hits": 889,
+          "kept": 886,
+          "same": 907,
+          "gain": 3,
+          "loss": 7
+        },
+        "only_M35": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 18,
+          "gain": 0,
+          "loss": 892
+        },
+        "omit_M35": {
+          "raw": 801,
+          "number": 801,
+          "hits": 801,
+          "kept": 801,
+          "same": 823,
+          "gain": 0,
+          "loss": 92
+        },
+        "stop_M35": {
+          "raw": 892,
+          "number": 892,
+          "hits": 892,
+          "kept": 890,
+          "same": 912,
+          "gain": 2,
+          "loss": 3
+        },
+        "both_M35": {
+          "raw": 793,
+          "number": 793,
+          "hits": 793,
+          "kept": 793,
+          "same": 815,
+          "gain": 0,
+          "loss": 100
+        },
+        "only_A36": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 17,
+          "gain": 0,
+          "loss": 893
+        },
+        "omit_A36": {
+          "raw": 892,
+          "number": 892,
+          "hits": 892,
+          "kept": 892,
+          "same": 917,
+          "gain": 0,
+          "loss": 1
+        },
+        "stop_A36": {
+          "raw": 893,
+          "number": 893,
+          "hits": 893,
+          "kept": 893,
+          "same": 918,
+          "gain": 0,
+          "loss": 0
+        },
+        "both_A36": {
+          "raw": 893,
+          "number": 893,
+          "hits": 893,
+          "kept": 893,
+          "same": 918,
+          "gain": 0,
+          "loss": 0
+        },
+        "only_M36": {
+          "raw": 45,
+          "number": 45,
+          "hits": 45,
+          "kept": 45,
+          "same": 63,
+          "gain": 0,
+          "loss": 848
+        },
+        "omit_M36": {
+          "raw": 82,
+          "number": 82,
+          "hits": 82,
+          "kept": 82,
+          "same": 98,
+          "gain": 0,
+          "loss": 811
+        },
+        "stop_M36": {
+          "raw": 858,
+          "number": 858,
+          "hits": 858,
+          "kept": 856,
+          "same": 877,
+          "gain": 2,
+          "loss": 37
+        },
+        "both_M36": {
+          "raw": 53,
+          "number": 53,
+          "hits": 53,
+          "kept": 53,
+          "same": 68,
+          "gain": 0,
+          "loss": 840
+        },
+        "only_A37": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 17,
+          "gain": 0,
+          "loss": 893
+        },
+        "omit_A37": {
+          "raw": 893,
+          "number": 893,
+          "hits": 893,
+          "kept": 893,
+          "same": 918,
+          "gain": 0,
+          "loss": 0
+        },
+        "stop_A37": {
+          "raw": 891,
+          "number": 891,
+          "hits": 891,
+          "kept": 891,
+          "same": 916,
+          "gain": 0,
+          "loss": 2
+        },
+        "both_A37": {
+          "raw": 890,
+          "number": 890,
+          "hits": 890,
+          "kept": 890,
+          "same": 915,
+          "gain": 0,
+          "loss": 3
+        },
+        "only_M37": {
+          "raw": 1,
+          "number": 1,
+          "hits": 1,
+          "kept": 1,
+          "same": 17,
+          "gain": 0,
+          "loss": 892
+        },
+        "omit_M37": {
+          "raw": 564,
+          "number": 564,
+          "hits": 564,
+          "kept": 564,
+          "same": 584,
+          "gain": 0,
+          "loss": 329
+        },
+        "stop_M37": {
+          "raw": 397,
+          "number": 397,
+          "hits": 397,
+          "kept": 397,
+          "same": 416,
+          "gain": 0,
+          "loss": 496
+        },
+        "both_M37": {
+          "raw": 79,
+          "number": 79,
+          "hits": 79,
+          "kept": 79,
+          "same": 97,
+          "gain": 0,
+          "loss": 814
+        },
+        "only_A38": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 17,
+          "gain": 0,
+          "loss": 893
+        },
+        "omit_A38": {
+          "raw": 875,
+          "number": 875,
+          "hits": 875,
+          "kept": 871,
+          "same": 888,
+          "gain": 4,
+          "loss": 22
+        },
+        "stop_A38": {
+          "raw": 881,
+          "number": 881,
+          "hits": 881,
+          "kept": 876,
+          "same": 895,
+          "gain": 5,
+          "loss": 17
+        },
+        "both_A38": {
+          "raw": 869,
+          "number": 869,
+          "hits": 869,
+          "kept": 866,
+          "same": 886,
+          "gain": 3,
+          "loss": 27
+        },
+        "only_M38": {
+          "raw": 4,
+          "number": 4,
+          "hits": 4,
+          "kept": 4,
+          "same": 22,
+          "gain": 0,
+          "loss": 889
+        },
+        "omit_M38": {
+          "raw": 769,
+          "number": 769,
+          "hits": 769,
+          "kept": 769,
+          "same": 788,
+          "gain": 0,
+          "loss": 124
+        },
+        "stop_M38": {
+          "raw": 548,
+          "number": 548,
+          "hits": 548,
+          "kept": 548,
+          "same": 566,
+          "gain": 0,
+          "loss": 345
+        },
+        "both_M38": {
+          "raw": 371,
+          "number": 371,
+          "hits": 371,
+          "kept": 371,
+          "same": 389,
+          "gain": 0,
+          "loss": 522
+        },
+        "only_A39": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 17,
+          "gain": 0,
+          "loss": 893
+        },
+        "omit_A39": {
+          "raw": 883,
+          "number": 883,
+          "hits": 883,
+          "kept": 881,
+          "same": 902,
+          "gain": 2,
+          "loss": 12
+        },
+        "stop_A39": {
+          "raw": 875,
+          "number": 875,
+          "hits": 875,
+          "kept": 875,
+          "same": 896,
+          "gain": 0,
+          "loss": 18
+        },
+        "both_A39": {
+          "raw": 857,
+          "number": 857,
+          "hits": 857,
+          "kept": 856,
+          "same": 876,
+          "gain": 1,
+          "loss": 37
+        },
+        "only_M39": {
+          "raw": 0,
+          "number": 0,
+          "hits": 0,
+          "kept": 0,
+          "same": 18,
+          "gain": 0,
+          "loss": 893
+        },
+        "omit_M39": {
+          "raw": 816,
+          "number": 816,
+          "hits": 816,
+          "kept": 815,
+          "same": 834,
+          "gain": 1,
+          "loss": 78
+        },
+        "stop_M39": {
+          "raw": 426,
+          "number": 426,
+          "hits": 426,
+          "kept": 425,
+          "same": 443,
+          "gain": 1,
+          "loss": 468
+        },
+        "both_M39": {
+          "raw": 256,
+          "number": 256,
+          "hits": 256,
+          "kept": 256,
+          "same": 275,
+          "gain": 0,
+          "loss": 637
+        },
+        "hold_base": {
+          "raw": 12,
+          "number": 12,
+          "hits": 12,
+          "kept": 12,
+          "same": 27,
+          "gain": 0,
+          "loss": 881
+        },
+        "hold_left": {
+          "raw": 4,
+          "number": 4,
+          "hits": 4,
+          "kept": 4,
+          "same": 21,
+          "gain": 0,
+          "loss": 889
+        },
+        "hold_right": {
+          "raw": 583,
+          "number": 583,
+          "hits": 583,
+          "kept": 581,
+          "same": 589,
+          "gain": 2,
+          "loss": 312
+        },
+        "just_all": {
+          "raw": 395,
+          "number": 395,
+          "hits": 395,
+          "kept": 395,
+          "same": 412,
+          "gain": 0,
+          "loss": 498
+        },
+        "minus_all": {
+          "raw": 3,
+          "number": 3,
+          "hits": 3,
+          "kept": 3,
+          "same": 20,
+          "gain": 0,
+          "loss": 890
+        },
+        "stop_all": {
+          "raw": 5,
+          "number": 5,
+          "hits": 5,
+          "kept": 5,
+          "same": 21,
+          "gain": 0,
+          "loss": 888
+        },
+        "minus_M34": {
+          "raw": 880,
+          "number": 881,
+          "hits": 880,
+          "kept": 876,
+          "same": 895,
+          "gain": 4,
+          "loss": 17
+        },
+        "minus_M35": {
+          "raw": 814,
+          "number": 814,
+          "hits": 814,
+          "kept": 814,
+          "same": 837,
+          "gain": 0,
+          "loss": 79
+        },
+        "minus_M36": {
+          "raw": 87,
+          "number": 87,
+          "hits": 87,
+          "kept": 87,
+          "same": 105,
+          "gain": 0,
+          "loss": 806
+        },
+        "minus_M37": {
+          "raw": 561,
+          "number": 561,
+          "hits": 561,
+          "kept": 558,
+          "same": 573,
+          "gain": 3,
+          "loss": 335
+        },
+        "minus_M38": {
+          "raw": 723,
+          "number": 723,
+          "hits": 723,
+          "kept": 721,
+          "same": 737,
+          "gain": 2,
+          "loss": 172
+        },
+        "minus_M39": {
+          "raw": 651,
+          "number": 651,
+          "hits": 651,
+          "kept": 647,
+          "same": 660,
+          "gain": 4,
+          "loss": 246
+        }
+      },
+      "comparison": {
+        "add-base": {
+          "left": 44,
+          "n": 918,
+          "gain": 869,
+          "loss": 0,
+          "difference": 0.9466230936819172,
+          "interval": [
+            0.9280973451327433,
+            0.9631236442516269
+          ]
+        },
+        "on-add": {
+          "left": 44,
+          "n": 918,
+          "gain": 15,
+          "loss": 3,
+          "difference": 0.013071895424836602,
+          "interval": [
+            0.0042687161232174385,
+            0.023379383634431455
+          ]
+        },
+        "on-off": {
+          "left": 44,
+          "n": 918,
+          "gain": 893,
+          "loss": 0,
+          "difference": 0.9727668845315904,
+          "interval": [
+            0.9606297172697972,
+            0.9836959288940051
+          ]
+        },
+        "M34": {
+          "left": 44,
+          "n": 918,
+          "gain": 3,
+          "loss": 15,
+          "difference": -0.013071895424836602,
+          "interval": [
+            -0.023379383634431455,
+            -0.004268716123217441
+          ]
+        },
+        "A35": {
+          "left": 44,
+          "n": 918,
+          "gain": 3,
+          "loss": 4,
+          "difference": -0.0010893246187363835,
+          "interval": [
+            -0.006889030108376415,
+            0.0044004400440044
+          ]
+        },
+        "M35": {
+          "left": 44,
+          "n": 918,
+          "gain": 1,
+          "loss": 92,
+          "difference": -0.09912854030501089,
+          "interval": [
+            -0.11952237028895911,
+            -0.07940154931177369
+          ]
+        },
+        "A36": {
+          "left": 44,
+          "n": 918,
+          "gain": 0,
+          "loss": 1,
+          "difference": -0.0010893246187363835,
+          "interval": [
+            -0.0035212302014200362,
+            0.0
+          ]
+        },
+        "M36": {
+          "left": 44,
+          "n": 918,
+          "gain": 0,
+          "loss": 776,
+          "difference": -0.8453159041394336,
+          "interval": [
+            -0.8662210965714553,
+            -0.8235294117647058
+          ]
+        },
+        "A37": {
+          "left": 44,
+          "n": 918,
+          "gain": 2,
+          "loss": 0,
+          "difference": 0.002178649237472767,
+          "interval": [
+            0.0,
+            0.005688282138794084
+          ]
+        },
+        "M37": {
+          "left": 44,
+          "n": 918,
+          "gain": 263,
+          "loss": 96,
+          "difference": 0.18191721132897604,
+          "interval": [
+            0.143645533729661,
+            0.22108886268075068
+          ]
+        },
+        "A38": {
+          "left": 44,
+          "n": 918,
+          "gain": 10,
+          "loss": 16,
+          "difference": -0.006535947712418301,
+          "interval": [
+            -0.016538072554151906,
+            0.003215434083601286
+          ]
+        },
+        "M38": {
+          "left": 44,
+          "n": 918,
+          "gain": 272,
+          "loss": 51,
+          "difference": 0.24074074074074073,
+          "interval": [
+            0.20088288104913457,
+            0.281390687500291
+          ]
+        },
+        "A39": {
+          "left": 44,
+          "n": 918,
+          "gain": 16,
+          "loss": 8,
+          "difference": 0.008714596949891068,
+          "interval": [
+            -0.002096491054399546,
+            0.020247469066366704
+          ]
+        },
+        "M39": {
+          "left": 44,
+          "n": 918,
+          "gain": 401,
+          "loss": 11,
+          "difference": 0.42483660130718953,
+          "interval": [
+            0.383402861895509,
+            0.4644498223601367
+          ]
+        }
+      },
+      "illustration": {
+        "row": 0,
+        "inputs": [
+          78,
+          6,
+          97,
+          8
+        ],
+        "source": "M36",
+        "outputs": {
+          "full": [
+            23823,
+            198
+          ],
+          "hold_base": [
+            23670,
+            198
+          ],
+          "both_M34": [
+            23823,
+            198
+          ],
+          "off": [
+            23670,
+            198
+          ],
+          "omit_M36": [
+            21379,
+            198
+          ],
+          "stop_M36": [
+            23823,
+            198
+          ]
+        }
+      }
+    }
+  }
+}

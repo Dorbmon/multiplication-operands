@@ -1,0 +1,267 @@
+\clearpage
+\section{Activation error and answer accuracy}
+\label{app:scale}
+In the ordinary Qwen2.5 test a predictor with
+large activation errors produced many correct
+digits. We now ask whether reducing the errors
+improves the behavior. We set up this analysis
+after seeing the three Qwen2.5 tests above
+and the original Qwen3.5 first-digit substitutions.
+
+\paragraph{Fitting a small number of scales.}
+Use only the 270 ordinary development inputs
+with the original examples. For the measured
+change $Y$ from Mean to Live and the frozen
+prediction $\Phi$, choose a single coefficient
+by least squares through the origin,
+\[
+ \lambda=\frac{\langle Y,\Phi\rangle}
+                  {\langle\Phi,\Phi\rangle}.
+\]
+The inner products sum over all 128 channels
+and 270 inputs. Repeat separately for each
+layer or channel. Also allow two coefficients
+per layer, one for $A$ and the other for $C$
+of Appendix~\ref{app:native}. These terms
+are orthogonal on the development grid.
+We verify the independent fits against a joint
+two-column regression. No fit uses answer
+labels. Hold all coefficients fixed in new
+formats and in substitutions. The latter
+difference the predictions at $d$ and $b$
+for the same left operand.
+
+\paragraph{Controls.}
+One, Layer, Channel and Two use the four
+fits. Fit add uses just the scaled $A$ from
+Two. Digit is an empirical mean of $Y$ at
+each multiplier, with a separate table for every
+channel. Centered removes the mean of $\Phi$
+over nine multipliers for each left input. Its
+substitution prediction must equal Full.
+Layer size uses $A$ with the norm of the
+layer-scaled predictor in each MLP. Layer
+other retains this layer scale but replaces only
+the centered part by its estimate at $109-n$.
+The unscaled comparisons are as in
+Appendix~\ref{app:native}.
+
+\paragraph{Scoring in the network.}
+Use the unfiltered set of 398 ordinary inputs
+and 1,318 substitution directions for the main
+comparisons here. The outcome is the
+first predicted token. In ordinary equations
+use Mean and add the prediction to its 128
+activations. Remove instead subtracts the
+prediction from Live. For substitutions,
+Read changes the two heads to use the frozen
+code for $d$. The predicted change enters
+the ordinary branch without that read.
+With gives Read the ordinary activation plus
+the specified prediction. In either experiment,
+Restore copies the 128 measured activations
+from the changed condition to the starting
+one and Hold reverses that intervention.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+&&&&&&&\multicolumn{3}{c}{Channel}\\
+\cmidrule(l){8-10}
+Qwen & Block & Count & One & Layer & Two add & Two mixed & Min & Median & Max\\
+\midrule
+\inputrows tables/scale_gains.tex
+\bottomrule
+\end{tabular}
+\caption{Multiplicative coefficients for the original 128-channel prediction, trained on changes in the selected activations. Count gives the number of channels in each MLP.}
+\label{tab:scalegains}
+\end{table*}
+
+\newcommand{\scaleord}{%
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}&\multicolumn{4}{c}{Multiplication sign}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Arm & Hit & Same & Test & All & Hit & Same & Test & All & Hit & Same & Test & All\\
+\midrule}
+\newcommand{\scalesub}{%
+&\multicolumn{5}{c}{Original}&\multicolumn{5}{c}{Fresh}&\multicolumn{5}{c}{Multiplication sign}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+Arm & Hit & Same & Pair & E & Init & Hit & Same & Pair & E & Init & Hit & Same & Pair & E & Init\\
+\midrule}
+\newcommand{\scalegeo}{%
+&&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}&\multicolumn{4}{c}{Multiplication sign}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+Task & Fit & C & R & D & Size & C & R & D & Size & C & R & D & Size\\
+\midrule}
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+\scaleord
+\inputrows tables/scale_q25_native.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B. Ordinary equations. Hit and Same count correct leading digits and agreements with Live on 398 examples. Test and All count correct leading digits on 539 and 810 equations.}
+\label{tab:scaleq25native}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+\scaleord
+\inputrows tables/scale_q35s_native.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B. Columns as in Table~\ref{tab:scaleq25native}.}
+\label{tab:scaleq35snative}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\scalesub
+\inputrows tables/scale_q25_transfer.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B. Substitutions. Hit and Same count successful leading-digit transfers and agreements with Read on 1,318 directions. Pair counts successes in both directions of a pair. E counts hits with correct first digits at both endpoints. Init counts hits on the separate unfiltered 200.}
+\label{tab:scaleq25transfer}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\scalesub
+\inputrows tables/scale_q35s_transfer.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B. Columns as in Table~\ref{tab:scaleq25transfer}.}
+\label{tab:scaleq35stransfer}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+\scalegeo
+\inputrows tables/scale_q25_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B. Prediction of activation changes. C, R and D give $F$ in channel, residual and digit coordinates. Size is the channel norm ratio. Ord uses 398 ordinary inputs and Sub uses 1,318 substitutions.}
+\label{tab:scaleq25geometry}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+\scalegeo
+\inputrows tables/scale_q35s_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-0.8B. Columns as in Table~\ref{tab:scaleq25geometry}.}
+\label{tab:scaleq35sgeometry}
+\end{table*}
+\paragraph{Measuring changes.}
+Use the measured channel changes in Live
+relative to Mean for ordinary predictions.
+For substitution use the change in Read
+relative to the original prompt. Compare
+to the predictions in three spaces. First
+take the 128 channel coordinates directly.
+Next sum their down projections through
+the residual skip, ignoring further
+responses. For this second calculation we
+save a Gram matrix of those columns in
+double precision. Finally apply the direct
+digit map from Appendix~\ref{app:rule}. We
+report $F$ in each space and the predicted
+to observed norm ratio in channel space.
+Neither projection includes feedback.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Layer vs.\ Full}&\multicolumn{4}{c}{Layer vs.\ Layer size}&\multicolumn{4}{c}{Layer vs.\ Digit}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(l){12-15}
+Qwen & Fmt & Task & Win & Loss & Low & High & Win & Loss & Low & High & Win & Loss & Low & High\\
+\midrule
+\inputrows tables/scale_contrasts.tex
+\bottomrule
+\end{tabular}
+\caption{Changes in the number of correct first tokens when using Layer. Ord and Sub denote the 398 and 1,318 primary inputs, respectively. Limits in percentage points resample whole left operands as in Table~\ref{tab:ordinarychanges}.}
+\label{tab:scalecontrasts}
+\end{table*}
+\paragraph{Numerical sensitivity.}
+The ordinary experiment in
+Appendix~\ref{app:native} scored prompts ending
+in the equals sign. To repeat the earlier grid
+of ordinary activations we now use three
+examples per batch with 30 arms, giving
+90 rows. Append the fixed digits 1 and 2 to
+each prompt as in that grid. The query at
+$E$ cannot attend to those tokens, and
+neither token is chosen using the true answer.
+We retain both studies. Changes in layout
+can affect rounding in a forward pass,
+especially when alternatives have similar
+scores. Each pairwise comparison uses
+the same batch layout on both sides.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Live}&\multicolumn{3}{c}{Mean}&\multicolumn{3}{c}{Full}&\multicolumn{3}{c}{Add}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(l){13-15}
+Qwen & Fmt & Grid & All & Long & $\Delta$ & All & Long & $\Delta$ & All & Long & $\Delta$ & All & Long & $\Delta$\\
+\midrule
+\inputrows tables/scale_sensitivity.tex
+\bottomrule
+\end{tabular}
+\caption{Repetition with a different numerical layout. Grid counts disagreements with the earlier 90-row ordinary run out of 810. The remaining columns compare to Appendix~\ref{app:native}. All and Long count token disagreements on 810 and 398 examples. $\Delta$ is the change in total correct on those 398.}
+\label{tab:scalesensitivity}
+\end{table*}
+
+\paragraph{Results in Qwen2.5.}
+The layer scales range from 0.37 at M19
+to 0.74 at M17. On the 398 original ordinary
+inputs this calibration raises channel fit
+from $-0.18$ to 0.52 and fit after the
+digit projection from 0.12 to 0.57. The
+number of correct digits drops from 342
+to 272. With fresh examples and with the
+multiplication sign, Layer gives 288 and 308
+against 346 and 352 without the correction.
+On the original substitutions, Layer raises
+channel fit from 0.38 to 0.69 and reduces
+transfers from 937 to 400. These fits
+reward closeness to the measured change.
+Crossing the model's decision boundary can
+instead favor a larger displacement.
+
+\paragraph{Results in Qwen3.5-0.8B.}
+For ordinary equations the same calibration
+improves channel fit from 0.69 to 0.82
+and leaves the hit count at 392 of 398.
+With fresh examples the count stays at 392.
+With the multiplication sign it drops from
+393 to 390. For substitutions in the original
+prompt, channel fit increases from 0.79 to
+0.85, while correct first digits fall from
+1,073 to 672 of 1,318. The two other formats
+give drops from 1,051 to 623 and from 977
+to 528. Improving the fit and improving
+transfer are distinct objectives in both
+checkpoints.

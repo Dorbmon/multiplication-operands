@@ -1,0 +1,5 @@
+-r gpu-common.txt
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface_hub==2.7.0
+kernels==0.19.1

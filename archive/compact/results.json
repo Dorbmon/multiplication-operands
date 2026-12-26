@@ -1,0 +1,6930 @@
+{
+  "q25_original_small": {
+    "errors": {
+      "channels": 9.592326932761353e-14,
+      "scores": 4.796163466380676e-14,
+      "residual": 1.354472090042691e-14
+    },
+    "drift": 5.600676584727182e-06,
+    "outcomes": {
+      "full": {
+        "all": 419,
+        "hit": 198,
+        "short": 51,
+        "match": 398,
+        "agree": 204,
+        "both": 71,
+        "tied": 94,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 169,
+        "hit": 93,
+        "short": 17,
+        "match": 153,
+        "agree": 87,
+        "both": 39,
+        "tied": 99,
+        "win": 29,
+        "loss": 134,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 184,
+        "hit": 103,
+        "short": 12,
+        "match": 176,
+        "agree": 94,
+        "both": 53,
+        "tied": 104,
+        "win": 20,
+        "loss": 115,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 344,
+        "hit": 169,
+        "short": 40,
+        "match": 296,
+        "agree": 173,
+        "both": 68,
+        "tied": 106,
+        "win": 18,
+        "loss": 47,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 391,
+        "hit": 198,
+        "short": 43,
+        "match": 292,
+        "agree": 184,
+        "both": 70,
+        "tied": 91,
+        "win": 33,
+        "loss": 33,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 167,
+        "agree": 96,
+        "both": 77,
+        "tied": 185,
+        "win": 28,
+        "loss": 116,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 168,
+        "hit": 94,
+        "short": 10,
+        "match": 162,
+        "agree": 88,
+        "both": 55,
+        "tied": 142,
+        "win": 24,
+        "loss": 128,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 422,
+        "hit": 206,
+        "short": 46,
+        "match": 298,
+        "agree": 188,
+        "both": 72,
+        "tied": 98,
+        "win": 30,
+        "loss": 22,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 361,
+        "hit": 161,
+        "short": 46,
+        "match": 304,
+        "agree": 161,
+        "both": 60,
+        "tied": 91,
+        "win": 9,
+        "loss": 46,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 224,
+        "hit": 112,
+        "short": 30,
+        "match": 219,
+        "agree": 116,
+        "both": 35,
+        "tied": 87,
+        "win": 13,
+        "loss": 99,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 100,
+        "hit": 50,
+        "short": 11,
+        "match": 109,
+        "agree": 52,
+        "both": 13,
+        "tied": 79,
+        "win": 15,
+        "loss": 163,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 158,
+        "hit": 88,
+        "short": 10,
+        "match": 166,
+        "agree": 80,
+        "both": 54,
+        "tied": 139,
+        "win": 24,
+        "loss": 134,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 88,
+        "hit": 50,
+        "short": 12,
+        "match": 141,
+        "agree": 60,
+        "both": 9,
+        "tied": 75,
+        "win": 18,
+        "loss": 166,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 94,
+        "hit": 49,
+        "short": 11,
+        "match": 118,
+        "agree": 52,
+        "both": 10,
+        "tied": 73,
+        "win": 18,
+        "loss": 167,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 367,
+        "hit": 196,
+        "short": 31,
+        "match": 294,
+        "agree": 187,
+        "both": 71,
+        "tied": 93,
+        "win": 35,
+        "loss": 37,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 148,
+        "hit": 83,
+        "short": 14,
+        "match": 151,
+        "agree": 74,
+        "both": 38,
+        "tied": 117,
+        "win": 24,
+        "loss": 139,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 156,
+        "hit": 88,
+        "short": 16,
+        "match": 159,
+        "agree": 85,
+        "both": 53,
+        "tied": 121,
+        "win": 19,
+        "loss": 129,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 276,
+        "hit": 125,
+        "short": 34,
+        "match": 228,
+        "agree": 114,
+        "both": 67,
+        "tied": 139,
+        "win": 20,
+        "loss": 93,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 378,
+        "hit": 183,
+        "short": 42,
+        "match": 295,
+        "agree": 174,
+        "both": 64,
+        "tied": 84,
+        "win": 26,
+        "loss": 41,
+        "nondigit": 0
+      },
+      "omit18": {
+        "all": 238,
+        "hit": 138,
+        "short": 12,
+        "match": 226,
+        "agree": 152,
+        "both": 59,
+        "tied": 99,
+        "win": 29,
+        "loss": 89,
+        "nondigit": 0
+      },
+      "omit19": {
+        "all": 212,
+        "hit": 104,
+        "short": 39,
+        "match": 200,
+        "agree": 115,
+        "both": 28,
+        "tied": 63,
+        "win": 25,
+        "loss": 119,
+        "nondigit": 0
+      },
+      "omit20": {
+        "all": 230,
+        "hit": 108,
+        "short": 37,
+        "match": 201,
+        "agree": 111,
+        "both": 35,
+        "tied": 84,
+        "win": 13,
+        "loss": 103,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 410,
+        "hit": 194,
+        "short": 44,
+        "match": 331,
+        "agree": 194,
+        "both": 76,
+        "tied": 100,
+        "win": 16,
+        "loss": 20,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 166,
+        "hit": 94,
+        "short": 10,
+        "match": 168,
+        "agree": 88,
+        "both": 56,
+        "tied": 142,
+        "win": 22,
+        "loss": 126,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 189,
+        "hit": 70,
+        "short": 13,
+        "match": 115,
+        "agree": 80,
+        "both": 6,
+        "tied": 44,
+        "win": 22,
+        "loss": 150,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 186,
+        "hit": 70,
+        "short": 13,
+        "match": 114,
+        "agree": 78,
+        "both": 6,
+        "tied": 46,
+        "win": 21,
+        "loss": 149,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 345,
+        "hit": 168,
+        "short": 52,
+        "match": 213,
+        "agree": 171,
+        "both": 36,
+        "tied": 70,
+        "win": 47,
+        "loss": 77,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 227,
+        "hit": 109,
+        "short": 19,
+        "match": 173,
+        "agree": 102,
+        "both": 25,
+        "tied": 56,
+        "win": 23,
+        "loss": 112,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 503,
+        "hit": 247,
+        "short": 71,
+        "match": 272,
+        "agree": 247,
+        "both": 72,
+        "tied": 108,
+        "win": 70,
+        "loss": 21,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 176,
+        "hit": 71,
+        "short": 9,
+        "match": 117,
+        "agree": 78,
+        "both": 7,
+        "tied": 52,
+        "win": 22,
+        "loss": 149,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 292,
+        "hit": 121,
+        "short": 44,
+        "match": 217,
+        "agree": 140,
+        "both": 29,
+        "tied": 65,
+        "win": 21,
+        "loss": 98,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 190,
+        "hit": 93,
+        "short": 16,
+        "match": 181,
+        "agree": 98,
+        "both": 15,
+        "tied": 54,
+        "win": 20,
+        "loss": 125,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 419,
+        "hit": 198,
+        "short": 51,
+        "match": 398,
+        "agree": 204,
+        "both": 71,
+        "tied": 94,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 174,
+        "hit": 90,
+        "short": 12,
+        "match": 160,
+        "agree": 90,
+        "both": 38,
+        "tied": 79,
+        "win": 23,
+        "loss": 131,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 694,
+        "hit": 337,
+        "short": 113,
+        "match": 204,
+        "agree": 398,
+        "both": 140,
+        "tied": 150,
+        "win": 155,
+        "loss": 16,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 419,
+        "hit": 198,
+        "short": 48,
+        "match": 378,
+        "agree": 204,
+        "both": 78,
+        "tied": 100,
+        "win": 6,
+        "loss": 6,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 489,
+        "hit": 224,
+        "short": 78,
+        "match": 263,
+        "agree": 244,
+        "both": 87,
+        "tied": 106,
+        "win": 47,
+        "loss": 21,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 419,
+        "hit": 199,
+        "short": 48,
+        "match": 379,
+        "agree": 205,
+        "both": 77,
+        "tied": 100,
+        "win": 7,
+        "loss": 6,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 489,
+        "hit": 225,
+        "short": 76,
+        "match": 262,
+        "agree": 239,
+        "both": 89,
+        "tied": 106,
+        "win": 48,
+        "loss": 21,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 186,
+        "hit": 105,
+        "short": 10,
+        "match": 161,
+        "agree": 98,
+        "both": 72,
+        "tied": 150,
+        "win": 26,
+        "loss": 119,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 198,
+        "hit": 109,
+        "short": 12,
+        "match": 186,
+        "agree": 97,
+        "both": 69,
+        "tied": 159,
+        "win": 27,
+        "loss": 116,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 419,
+        "hit": 198,
+        "short": 51,
+        "match": 398,
+        "agree": 204,
+        "both": 71,
+        "tied": 94,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 477,
+        "hit": 221,
+        "short": 77,
+        "match": 288,
+        "agree": 230,
+        "both": 77,
+        "tied": 104,
+        "win": 40,
+        "loss": 17,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 486,
+        "hit": 226,
+        "short": 75,
+        "match": 244,
+        "agree": 245,
+        "both": 77,
+        "tied": 106,
+        "win": 61,
+        "loss": 33,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 675,
+        "hit": 321,
+        "short": 123,
+        "match": 227,
+        "agree": 336,
+        "both": 122,
+        "tied": 134,
+        "win": 134,
+        "loss": 11,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 412,
+        "hit": 192,
+        "short": 56,
+        "match": 290,
+        "agree": 191,
+        "both": 72,
+        "tied": 92,
+        "win": 29,
+        "loss": 35,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 410,
+        "hit": 194,
+        "short": 44,
+        "match": 331,
+        "agree": 194,
+        "both": 76,
+        "tied": 100,
+        "win": 16,
+        "loss": 20,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 166,
+        "hit": 94,
+        "short": 10,
+        "match": 168,
+        "agree": 88,
+        "both": 56,
+        "tied": 142,
+        "win": 22,
+        "loss": 126,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 167,
+        "hit": 91,
+        "short": 10,
+        "match": 156,
+        "agree": 86,
+        "both": 57,
+        "tied": 139,
+        "win": 22,
+        "loss": 129,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 168,
+        "hit": 94,
+        "short": 10,
+        "match": 164,
+        "agree": 88,
+        "both": 55,
+        "tied": 135,
+        "win": 24,
+        "loss": 128,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 168,
+        "hit": 94,
+        "short": 10,
+        "match": 160,
+        "agree": 88,
+        "both": 55,
+        "tied": 140,
+        "win": 24,
+        "loss": 128,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 169,
+        "hit": 94,
+        "short": 10,
+        "match": 160,
+        "agree": 88,
+        "both": 55,
+        "tied": 144,
+        "win": 24,
+        "loss": 128,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 168,
+        "hit": 95,
+        "short": 10,
+        "match": 162,
+        "agree": 89,
+        "both": 58,
+        "tied": 146,
+        "win": 24,
+        "loss": 127,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 167,
+        "hit": 95,
+        "short": 10,
+        "match": 160,
+        "agree": 89,
+        "both": 58,
+        "tied": 144,
+        "win": 24,
+        "loss": 127,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.7445864839279666,
+            "score": 0.5196415034088613,
+            "cosine": 0.8713243277134894,
+            "ratio": 0.7504127892343266
+          },
+          "mixed": {
+            "fit": 0.584360234511235,
+            "score": 0.5877474508010891,
+            "cosine": 0.7836409647910633,
+            "ratio": 0.6112085803981256
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999852361600817,
+            "score": 0.9999847087956998,
+            "cosine": 0.9999926223843867,
+            "ratio": 1.0000856982695803
+          },
+          "mixed": {
+            "fit": 0.9998449715467597,
+            "score": 0.9998346279443444,
+            "cosine": 0.9999224839144982,
+            "ratio": 0.9999703481019552
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9210696598345842,
+            "score": 0.9246033306580507,
+            "cosine": 0.9642969680040032,
+            "ratio": 0.8704940753666798
+          },
+          "mixed": {
+            "fit": 0.7336504289017624,
+            "score": 0.6920543640419416,
+            "cosine": 0.8586992926478877,
+            "ratio": 0.9196422683893178
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.8408703578455666,
+            "score": 0.8444018696811162,
+            "cosine": 0.917816351813383,
+            "ratio": 0.8788741149687836
+          },
+          "mixed": {
+            "fit": 0.691774965098326,
+            "score": 0.7068043361551781,
+            "cosine": 0.8317368517496184,
+            "ratio": 0.828386409981614
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6749774013844202,
+            "score": 0.6828769069950176,
+            "cosine": 0.8338440300682682,
+            "ratio": 0.6913011765256554
+          },
+          "mixed": {
+            "fit": 0.5444630374647386,
+            "score": 0.5795323435664332,
+            "cosine": 0.7555439642770384,
+            "ratio": 0.5931135345825864
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6065795045231415,
+            "score": 0.5541256500330891,
+            "cosine": 0.8248975501802036,
+            "ratio": 0.5530952989567084
+          },
+          "mixed": {
+            "fit": 0.5603325174937765,
+            "score": 0.5856839409962062,
+            "cosine": 0.7936875851684242,
+            "ratio": 0.5298553177015579
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.7441727983191937,
+            "score": 0.5194258255829942,
+            "cosine": 0.8710993643479763,
+            "ratio": 0.7500981071303147
+          },
+          "mixed": {
+            "fit": 0.584376756217482,
+            "score": 0.5878000788740959,
+            "cosine": 0.7836423549694594,
+            "ratio": 0.6112515655269882
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999899707829718,
+            "score": 0.9999897284271593,
+            "cosine": 0.9999949864566277,
+            "ratio": 0.999948559968242
+          },
+          "mixed": {
+            "fit": 0.9998645266633195,
+            "score": 0.9998508314657529,
+            "cosine": 0.99993226233508,
+            "ratio": 0.9999832057590012
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9208099899470072,
+            "score": 0.9244359178351441,
+            "cosine": 0.9641756580657274,
+            "ratio": 0.8702357322648676
+          },
+          "mixed": {
+            "fit": 0.7338834415914565,
+            "score": 0.6921961929159366,
+            "cosine": 0.8587373790206646,
+            "ratio": 0.9182894111927413
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.8407246388058734,
+            "score": 0.8438237170785059,
+            "cosine": 0.9177283970341367,
+            "ratio": 0.8789885994485461
+          },
+          "mixed": {
+            "fit": 0.6917643476761197,
+            "score": 0.7071513358054955,
+            "cosine": 0.8317312065201111,
+            "ratio": 0.8282024357312415
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6744978916835098,
+            "score": 0.6836963066793907,
+            "cosine": 0.8337050153628831,
+            "ratio": 0.6902959467594113
+          },
+          "mixed": {
+            "fit": 0.54431650567336,
+            "score": 0.5789748269876189,
+            "cosine": 0.7554016115172542,
+            "ratio": 0.5931823493764562
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6058817654014477,
+            "score": 0.5536832485520458,
+            "cosine": 0.8243572084515022,
+            "ratio": 0.552911004343753
+          },
+          "mixed": {
+            "fit": 0.5604424779173167,
+            "score": 0.5857711968234939,
+            "cosine": 0.7937085919264553,
+            "ratio": 0.53002155966935
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.9999503912050272,
+            "score": 0.9998798424753628,
+            "cosine": 0.9999752939662641,
+            "ratio": 1.0004195212613132
+          },
+          "mixed": {
+            "fit": 0.9998336565620358,
+            "score": 0.9998873053230197,
+            "cosine": 0.9999168249045557,
+            "ratio": 0.9999296768609083
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999842752145894,
+            "score": 0.9999837904272094,
+            "cosine": 0.9999921480885724,
+            "ratio": 1.0001371453560997
+          },
+          "mixed": {
+            "fit": 0.9998326475826179,
+            "score": 0.9998205401751422,
+            "cosine": 0.9999163227980606,
+            "ratio": 0.9999871421270157
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999746729493123,
+            "score": 0.9999786552469231,
+            "cosine": 0.9999873842844379,
+            "ratio": 1.0002968656563203
+          },
+          "mixed": {
+            "fit": 0.9996038897064786,
+            "score": 0.9996821587702345,
+            "cosine": 0.9998033198220369,
+            "ratio": 1.0014732361933907
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.9999607219406464,
+            "score": 0.9999652886487513,
+            "cosine": 0.9999803668951662,
+            "ratio": 0.9998697543064446
+          },
+          "mixed": {
+            "fit": 0.9998050801068477,
+            "score": 0.9998440265842214,
+            "cosine": 0.9999025863649603,
+            "ratio": 1.0002221368139421
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.999921549261435,
+            "score": 0.9999269115015521,
+            "cosine": 0.9999618904301388,
+            "ratio": 1.001456230144423
+          },
+          "mixed": {
+            "fit": 0.9998477726538736,
+            "score": 0.9998669188867881,
+            "cosine": 0.9999238842258864,
+            "ratio": 0.9998839904896999
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.9999136019367337,
+            "score": 0.9999053133085006,
+            "cosine": 0.9999568708941258,
+            "ratio": 1.0003333169560882
+          },
+          "mixed": {
+            "fit": 0.9998564572868215,
+            "score": 0.9998818542131601,
+            "cosine": 0.9999282553291778,
+            "ratio": 0.9996863486687299
+          }
+        }
+      }
+    }
+  },
+  "q25_original_large": {
+    "errors": {
+      "channels": 1.2434497875801753e-13,
+      "scores": 4.973799150320701e-14,
+      "residual": 1.2878587085651816e-14
+    },
+    "drift": 6.784940458803845e-06,
+    "outcomes": {
+      "full": {
+        "all": 439,
+        "hit": 242,
+        "short": 59,
+        "match": 398,
+        "agree": 256,
+        "both": 82,
+        "tied": 115,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 141,
+        "hit": 72,
+        "short": 23,
+        "match": 121,
+        "agree": 67,
+        "both": 15,
+        "tied": 37,
+        "win": 8,
+        "loss": 178,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 148,
+        "hit": 85,
+        "short": 15,
+        "match": 93,
+        "agree": 83,
+        "both": 13,
+        "tied": 82,
+        "win": 27,
+        "loss": 184,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 365,
+        "hit": 197,
+        "short": 41,
+        "match": 330,
+        "agree": 216,
+        "both": 63,
+        "tied": 99,
+        "win": 5,
+        "loss": 50,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 375,
+        "hit": 205,
+        "short": 51,
+        "match": 273,
+        "agree": 199,
+        "both": 70,
+        "tied": 81,
+        "win": 25,
+        "loss": 62,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 147,
+        "hit": 89,
+        "short": 5,
+        "match": 79,
+        "agree": 92,
+        "both": 56,
+        "tied": 185,
+        "win": 37,
+        "loss": 190,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 98,
+        "hit": 46,
+        "short": 23,
+        "match": 103,
+        "agree": 60,
+        "both": 6,
+        "tied": 56,
+        "win": 13,
+        "loss": 209,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 475,
+        "hit": 251,
+        "short": 39,
+        "match": 287,
+        "agree": 253,
+        "both": 81,
+        "tied": 101,
+        "win": 42,
+        "loss": 33,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 378,
+        "hit": 169,
+        "short": 65,
+        "match": 287,
+        "agree": 177,
+        "both": 50,
+        "tied": 92,
+        "win": 5,
+        "loss": 78,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 202,
+        "hit": 84,
+        "short": 44,
+        "match": 170,
+        "agree": 100,
+        "both": 23,
+        "tied": 63,
+        "win": 4,
+        "loss": 162,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 100,
+        "hit": 36,
+        "short": 41,
+        "match": 80,
+        "agree": 38,
+        "both": 4,
+        "tied": 44,
+        "win": 8,
+        "loss": 214,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 111,
+        "hit": 58,
+        "short": 20,
+        "match": 135,
+        "agree": 70,
+        "both": 9,
+        "tied": 63,
+        "win": 8,
+        "loss": 192,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 118,
+        "hit": 54,
+        "short": 32,
+        "match": 112,
+        "agree": 65,
+        "both": 8,
+        "tied": 50,
+        "win": 10,
+        "loss": 198,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 94,
+        "hit": 37,
+        "short": 34,
+        "match": 87,
+        "agree": 44,
+        "both": 4,
+        "tied": 46,
+        "win": 8,
+        "loss": 213,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 380,
+        "hit": 220,
+        "short": 38,
+        "match": 308,
+        "agree": 217,
+        "both": 78,
+        "tied": 97,
+        "win": 18,
+        "loss": 40,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 134,
+        "hit": 76,
+        "short": 31,
+        "match": 104,
+        "agree": 72,
+        "both": 13,
+        "tied": 54,
+        "win": 21,
+        "loss": 187,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 105,
+        "hit": 38,
+        "short": 41,
+        "match": 78,
+        "agree": 38,
+        "both": 4,
+        "tied": 33,
+        "win": 8,
+        "loss": 212,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 350,
+        "hit": 167,
+        "short": 44,
+        "match": 247,
+        "agree": 177,
+        "both": 47,
+        "tied": 97,
+        "win": 15,
+        "loss": 90,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 387,
+        "hit": 206,
+        "short": 47,
+        "match": 305,
+        "agree": 215,
+        "both": 71,
+        "tied": 95,
+        "win": 10,
+        "loss": 46,
+        "nondigit": 0
+      },
+      "omit18": {
+        "all": 205,
+        "hit": 119,
+        "short": 22,
+        "match": 194,
+        "agree": 139,
+        "both": 21,
+        "tied": 56,
+        "win": 14,
+        "loss": 137,
+        "nondigit": 0
+      },
+      "omit19": {
+        "all": 262,
+        "hit": 126,
+        "short": 44,
+        "match": 186,
+        "agree": 135,
+        "both": 29,
+        "tied": 76,
+        "win": 27,
+        "loss": 143,
+        "nondigit": 0
+      },
+      "omit20": {
+        "all": 182,
+        "hit": 67,
+        "short": 45,
+        "match": 151,
+        "agree": 83,
+        "both": 15,
+        "tied": 53,
+        "win": 3,
+        "loss": 178,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 413,
+        "hit": 224,
+        "short": 54,
+        "match": 335,
+        "agree": 237,
+        "both": 80,
+        "tied": 123,
+        "win": 13,
+        "loss": 31,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 78,
+        "hit": 34,
+        "short": 21,
+        "match": 96,
+        "agree": 44,
+        "both": 4,
+        "tied": 47,
+        "win": 6,
+        "loss": 214,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 235,
+        "hit": 120,
+        "short": 25,
+        "match": 142,
+        "agree": 117,
+        "both": 20,
+        "tied": 46,
+        "win": 24,
+        "loss": 146,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 237,
+        "hit": 122,
+        "short": 23,
+        "match": 144,
+        "agree": 118,
+        "both": 20,
+        "tied": 43,
+        "win": 24,
+        "loss": 144,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 390,
+        "hit": 201,
+        "short": 65,
+        "match": 251,
+        "agree": 213,
+        "both": 50,
+        "tied": 73,
+        "win": 33,
+        "loss": 74,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 226,
+        "hit": 117,
+        "short": 23,
+        "match": 158,
+        "agree": 111,
+        "both": 23,
+        "tied": 49,
+        "win": 19,
+        "loss": 144,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 506,
+        "hit": 270,
+        "short": 71,
+        "match": 291,
+        "agree": 275,
+        "both": 80,
+        "tied": 119,
+        "win": 64,
+        "loss": 36,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 231,
+        "hit": 113,
+        "short": 24,
+        "match": 149,
+        "agree": 109,
+        "both": 16,
+        "tied": 39,
+        "win": 29,
+        "loss": 158,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 313,
+        "hit": 157,
+        "short": 55,
+        "match": 243,
+        "agree": 177,
+        "both": 34,
+        "tied": 64,
+        "win": 12,
+        "loss": 97,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 212,
+        "hit": 110,
+        "short": 26,
+        "match": 175,
+        "agree": 115,
+        "both": 21,
+        "tied": 46,
+        "win": 12,
+        "loss": 144,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 439,
+        "hit": 242,
+        "short": 59,
+        "match": 398,
+        "agree": 256,
+        "both": 82,
+        "tied": 115,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 144,
+        "hit": 76,
+        "short": 14,
+        "match": 108,
+        "agree": 68,
+        "both": 14,
+        "tied": 46,
+        "win": 19,
+        "loss": 185,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 720,
+        "hit": 353,
+        "short": 116,
+        "match": 256,
+        "agree": 398,
+        "both": 148,
+        "tied": 155,
+        "win": 122,
+        "loss": 11,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 444,
+        "hit": 244,
+        "short": 58,
+        "match": 382,
+        "agree": 255,
+        "both": 86,
+        "tied": 120,
+        "win": 7,
+        "loss": 5,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 488,
+        "hit": 230,
+        "short": 78,
+        "match": 316,
+        "agree": 255,
+        "both": 84,
+        "tied": 113,
+        "win": 21,
+        "loss": 33,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 443,
+        "hit": 245,
+        "short": 57,
+        "match": 382,
+        "agree": 257,
+        "both": 88,
+        "tied": 121,
+        "win": 7,
+        "loss": 4,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 487,
+        "hit": 231,
+        "short": 77,
+        "match": 319,
+        "agree": 258,
+        "both": 84,
+        "tied": 114,
+        "win": 20,
+        "loss": 31,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 169,
+        "hit": 90,
+        "short": 18,
+        "match": 157,
+        "agree": 98,
+        "both": 14,
+        "tied": 65,
+        "win": 12,
+        "loss": 164,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 192,
+        "hit": 100,
+        "short": 10,
+        "match": 139,
+        "agree": 110,
+        "both": 20,
+        "tied": 77,
+        "win": 20,
+        "loss": 162,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 439,
+        "hit": 242,
+        "short": 59,
+        "match": 398,
+        "agree": 256,
+        "both": 82,
+        "tied": 115,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 482,
+        "hit": 244,
+        "short": 81,
+        "match": 337,
+        "agree": 253,
+        "both": 79,
+        "tied": 115,
+        "win": 23,
+        "loss": 21,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 487,
+        "hit": 238,
+        "short": 79,
+        "match": 280,
+        "agree": 256,
+        "both": 74,
+        "tied": 107,
+        "win": 46,
+        "loss": 50,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 689,
+        "hit": 333,
+        "short": 124,
+        "match": 267,
+        "agree": 346,
+        "both": 140,
+        "tied": 156,
+        "win": 107,
+        "loss": 16,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 400,
+        "hit": 208,
+        "short": 61,
+        "match": 286,
+        "agree": 220,
+        "both": 65,
+        "tied": 91,
+        "win": 25,
+        "loss": 59,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 413,
+        "hit": 224,
+        "short": 54,
+        "match": 335,
+        "agree": 237,
+        "both": 80,
+        "tied": 123,
+        "win": 13,
+        "loss": 31,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 78,
+        "hit": 34,
+        "short": 21,
+        "match": 96,
+        "agree": 44,
+        "both": 4,
+        "tied": 47,
+        "win": 6,
+        "loss": 214,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 98,
+        "hit": 48,
+        "short": 22,
+        "match": 99,
+        "agree": 54,
+        "both": 6,
+        "tied": 46,
+        "win": 10,
+        "loss": 204,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 100,
+        "hit": 49,
+        "short": 22,
+        "match": 95,
+        "agree": 62,
+        "both": 6,
+        "tied": 51,
+        "win": 16,
+        "loss": 209,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 93,
+        "hit": 44,
+        "short": 21,
+        "match": 101,
+        "agree": 59,
+        "both": 6,
+        "tied": 57,
+        "win": 11,
+        "loss": 209,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 95,
+        "hit": 43,
+        "short": 23,
+        "match": 103,
+        "agree": 59,
+        "both": 6,
+        "tied": 59,
+        "win": 11,
+        "loss": 210,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 100,
+        "hit": 47,
+        "short": 23,
+        "match": 103,
+        "agree": 61,
+        "both": 6,
+        "tied": 54,
+        "win": 14,
+        "loss": 209,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 105,
+        "hit": 53,
+        "short": 21,
+        "match": 107,
+        "agree": 66,
+        "both": 7,
+        "tied": 54,
+        "win": 15,
+        "loss": 204,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.7453135360507455,
+            "score": 0.5243214479055608,
+            "cosine": 0.8764844461885251,
+            "ratio": 0.7251191649657174
+          },
+          "mixed": {
+            "fit": 0.6350941874544075,
+            "score": 0.6082788546496771,
+            "cosine": 0.8228792618571001,
+            "ratio": 0.6178522096418417
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999817340978472,
+            "score": 0.9999844907343431,
+            "cosine": 0.9999910048341202,
+            "ratio": 1.00051602988698
+          },
+          "mixed": {
+            "fit": 0.9999023759832678,
+            "score": 0.9999008631276447,
+            "cosine": 0.9999515323105482,
+            "ratio": 1.0007827885558678
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9432600975042814,
+            "score": 0.950988516970687,
+            "cosine": 0.9761616144937413,
+            "ratio": 0.8780219175982138
+          },
+          "mixed": {
+            "fit": 0.8519195277836356,
+            "score": 0.7962077269990666,
+            "cosine": 0.9242400592637067,
+            "ratio": 0.9722000359541183
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.8470621390583695,
+            "score": 0.8451006740070861,
+            "cosine": 0.920462004532191,
+            "ratio": 0.9067447624970726
+          },
+          "mixed": {
+            "fit": 0.751971469903947,
+            "score": 0.7721278348291014,
+            "cosine": 0.8672169544948485,
+            "ratio": 0.8575331401960935
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6869515691381729,
+            "score": 0.7083546122055631,
+            "cosine": 0.8578623320468789,
+            "ratio": 0.6365566348614329
+          },
+          "mixed": {
+            "fit": 0.5951108800407949,
+            "score": 0.6034393417783179,
+            "cosine": 0.804127810032832,
+            "ratio": 0.5771682214990947
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6167335522663562,
+            "score": 0.5656006414361148,
+            "cosine": 0.8508208893360807,
+            "ratio": 0.5234638465459749
+          },
+          "mixed": {
+            "fit": 0.6011027023930957,
+            "score": 0.6238695859083025,
+            "cosine": 0.8297107022056944,
+            "ratio": 0.534215952740377
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.7457334227141141,
+            "score": 0.5247622823753515,
+            "cosine": 0.8767643552582928,
+            "ratio": 0.7251651734089978
+          },
+          "mixed": {
+            "fit": 0.6356189812178181,
+            "score": 0.6091099690127442,
+            "cosine": 0.8232116725429346,
+            "ratio": 0.6181300385697347
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.999988139684581,
+            "score": 0.999988670977825,
+            "cosine": 0.9999940852497485,
+            "ratio": 1.0001697266468508
+          },
+          "mixed": {
+            "fit": 0.9999097416743007,
+            "score": 0.9999091019477715,
+            "cosine": 0.999955228606007,
+            "ratio": 1.0008023072273609
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9427047106646331,
+            "score": 0.9507239952938837,
+            "cosine": 0.9759059372589377,
+            "ratio": 0.8774798852573847
+          },
+          "mixed": {
+            "fit": 0.8526504590598332,
+            "score": 0.7973431576785497,
+            "cosine": 0.9246096782315673,
+            "ratio": 0.9720712207649583
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.8474830525502299,
+            "score": 0.8445409443531187,
+            "cosine": 0.9207051501212905,
+            "ratio": 0.9060449690297092
+          },
+          "mixed": {
+            "fit": 0.752170215333804,
+            "score": 0.7722474706762466,
+            "cosine": 0.8673430495871355,
+            "ratio": 0.8566776694575653
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6871010964263589,
+            "score": 0.7073327890571576,
+            "cosine": 0.8580528399691459,
+            "ratio": 0.6363467738528628
+          },
+          "mixed": {
+            "fit": 0.5950887223587247,
+            "score": 0.6035327634798451,
+            "cosine": 0.8041756532011605,
+            "ratio": 0.576997839929731
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6176628815279798,
+            "score": 0.5663860493333495,
+            "cosine": 0.8509252747793457,
+            "ratio": 0.5247183745912516
+          },
+          "mixed": {
+            "fit": 0.6019988849314395,
+            "score": 0.6248588569713425,
+            "cosine": 0.8300622783135523,
+            "ratio": 0.5350970245163542
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.9999532732570694,
+            "score": 0.999888889939268,
+            "cosine": 0.9999766371589323,
+            "ratio": 0.9999365545327223
+          },
+          "mixed": {
+            "fit": 0.9998546915309583,
+            "score": 0.9998987601313063,
+            "cosine": 0.9999274141507504,
+            "ratio": 0.9995505332040879
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999838196282324,
+            "score": 0.9999861472763851,
+            "cosine": 0.9999919725361986,
+            "ratio": 1.0003462444732156
+          },
+          "mixed": {
+            "fit": 0.9999039446756287,
+            "score": 0.9999032373482719,
+            "cosine": 0.999951971591299,
+            "ratio": 0.9999804969759242
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999698215616847,
+            "score": 0.9999765087916255,
+            "cosine": 0.9999851107639516,
+            "ratio": 1.0006177148330528
+          },
+          "mixed": {
+            "fit": 0.999617632363298,
+            "score": 0.9996803615476982,
+            "cosine": 0.9998088502923551,
+            "ratio": 1.0001325162049943
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.999957575688667,
+            "score": 0.9999734121523319,
+            "cosine": 0.9999791022554039,
+            "ratio": 1.0007723606347185
+          },
+          "mixed": {
+            "fit": 0.9998123267898893,
+            "score": 0.9998569709244699,
+            "cosine": 0.9999067551006176,
+            "ratio": 1.0009985911493058
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.9999449599485715,
+            "score": 0.9999378030721322,
+            "cosine": 0.9999725434100325,
+            "ratio": 1.0003297903237562
+          },
+          "mixed": {
+            "fit": 0.9998542265702677,
+            "score": 0.9998637697699121,
+            "cosine": 0.9999271783866418,
+            "ratio": 1.0002952897871933
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.9999115896454315,
+            "score": 0.9998985094798309,
+            "cosine": 0.9999585538359377,
+            "ratio": 0.9976091402435563
+          },
+          "mixed": {
+            "fit": 0.9998755122705525,
+            "score": 0.9998988610737878,
+            "cosine": 0.9999390113008093,
+            "ratio": 0.9983534354787835
+          }
+        }
+      }
+    }
+  },
+  "q25_fresh_small": {
+    "errors": {
+      "channels": 1.1368683772161603e-13,
+      "scores": 5.684341886080802e-14,
+      "residual": 1.2212453270876722e-14
+    },
+    "drift": 6.685768032532735e-06,
+    "outcomes": {
+      "full": {
+        "all": 471,
+        "hit": 229,
+        "short": 63,
+        "match": 398,
+        "agree": 236,
+        "both": 88,
+        "tied": 118,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 175,
+        "hit": 94,
+        "short": 17,
+        "match": 140,
+        "agree": 93,
+        "both": 41,
+        "tied": 104,
+        "win": 11,
+        "loss": 146,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 192,
+        "hit": 113,
+        "short": 10,
+        "match": 154,
+        "agree": 103,
+        "both": 63,
+        "tied": 138,
+        "win": 14,
+        "loss": 130,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 363,
+        "hit": 190,
+        "short": 35,
+        "match": 297,
+        "agree": 197,
+        "both": 73,
+        "tied": 100,
+        "win": 13,
+        "loss": 52,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 433,
+        "hit": 223,
+        "short": 46,
+        "match": 311,
+        "agree": 218,
+        "both": 87,
+        "tied": 120,
+        "win": 23,
+        "loss": 29,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 136,
+        "agree": 101,
+        "both": 77,
+        "tied": 185,
+        "win": 14,
+        "loss": 133,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 122,
+        "hit": 61,
+        "short": 13,
+        "match": 122,
+        "agree": 65,
+        "both": 12,
+        "tied": 90,
+        "win": 9,
+        "loss": 177,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 476,
+        "hit": 250,
+        "short": 49,
+        "match": 319,
+        "agree": 245,
+        "both": 99,
+        "tied": 130,
+        "win": 31,
+        "loss": 10,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 403,
+        "hit": 200,
+        "short": 52,
+        "match": 305,
+        "agree": 198,
+        "both": 84,
+        "tied": 110,
+        "win": 17,
+        "loss": 46,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 223,
+        "hit": 118,
+        "short": 33,
+        "match": 186,
+        "agree": 124,
+        "both": 47,
+        "tied": 93,
+        "win": 12,
+        "loss": 123,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 83,
+        "hit": 38,
+        "short": 21,
+        "match": 109,
+        "agree": 45,
+        "both": 4,
+        "tied": 64,
+        "win": 9,
+        "loss": 200,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 141,
+        "hit": 75,
+        "short": 13,
+        "match": 127,
+        "agree": 77,
+        "both": 15,
+        "tied": 102,
+        "win": 14,
+        "loss": 168,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 104,
+        "hit": 60,
+        "short": 19,
+        "match": 146,
+        "agree": 77,
+        "both": 10,
+        "tied": 84,
+        "win": 7,
+        "loss": 176,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 81,
+        "hit": 43,
+        "short": 19,
+        "match": 114,
+        "agree": 51,
+        "both": 4,
+        "tied": 65,
+        "win": 8,
+        "loss": 194,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 392,
+        "hit": 212,
+        "short": 34,
+        "match": 296,
+        "agree": 212,
+        "both": 83,
+        "tied": 112,
+        "win": 22,
+        "loss": 39,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 168,
+        "hit": 92,
+        "short": 24,
+        "match": 153,
+        "agree": 88,
+        "both": 21,
+        "tied": 78,
+        "win": 15,
+        "loss": 152,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 146,
+        "hit": 67,
+        "short": 29,
+        "match": 121,
+        "agree": 63,
+        "both": 17,
+        "tied": 69,
+        "win": 12,
+        "loss": 174,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 345,
+        "hit": 179,
+        "short": 43,
+        "match": 266,
+        "agree": 179,
+        "both": 93,
+        "tied": 130,
+        "win": 17,
+        "loss": 67,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 439,
+        "hit": 217,
+        "short": 46,
+        "match": 322,
+        "agree": 212,
+        "both": 85,
+        "tied": 113,
+        "win": 14,
+        "loss": 26,
+        "nondigit": 0
+      },
+      "omit18": {
+        "all": 219,
+        "hit": 123,
+        "short": 15,
+        "match": 209,
+        "agree": 130,
+        "both": 42,
+        "tied": 77,
+        "win": 16,
+        "loss": 122,
+        "nondigit": 0
+      },
+      "omit19": {
+        "all": 248,
+        "hit": 121,
+        "short": 49,
+        "match": 229,
+        "agree": 135,
+        "both": 37,
+        "tied": 83,
+        "win": 7,
+        "loss": 115,
+        "nondigit": 0
+      },
+      "omit20": {
+        "all": 196,
+        "hit": 95,
+        "short": 36,
+        "match": 168,
+        "agree": 101,
+        "both": 32,
+        "tied": 83,
+        "win": 7,
+        "loss": 141,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 451,
+        "hit": 213,
+        "short": 56,
+        "match": 343,
+        "agree": 213,
+        "both": 84,
+        "tied": 119,
+        "win": 7,
+        "loss": 23,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 115,
+        "hit": 60,
+        "short": 17,
+        "match": 120,
+        "agree": 61,
+        "both": 11,
+        "tied": 85,
+        "win": 9,
+        "loss": 178,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 251,
+        "hit": 120,
+        "short": 15,
+        "match": 153,
+        "agree": 120,
+        "both": 23,
+        "tied": 66,
+        "win": 21,
+        "loss": 130,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 249,
+        "hit": 120,
+        "short": 16,
+        "match": 151,
+        "agree": 120,
+        "both": 23,
+        "tied": 65,
+        "win": 22,
+        "loss": 131,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 432,
+        "hit": 211,
+        "short": 66,
+        "match": 232,
+        "agree": 222,
+        "both": 62,
+        "tied": 82,
+        "win": 45,
+        "loss": 63,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 241,
+        "hit": 124,
+        "short": 16,
+        "match": 177,
+        "agree": 117,
+        "both": 29,
+        "tied": 68,
+        "win": 11,
+        "loss": 116,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 549,
+        "hit": 281,
+        "short": 73,
+        "match": 292,
+        "agree": 286,
+        "both": 99,
+        "tied": 130,
+        "win": 66,
+        "loss": 14,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 231,
+        "hit": 104,
+        "short": 21,
+        "match": 160,
+        "agree": 107,
+        "both": 22,
+        "tied": 70,
+        "win": 16,
+        "loss": 141,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 359,
+        "hit": 162,
+        "short": 57,
+        "match": 258,
+        "agree": 180,
+        "both": 50,
+        "tied": 75,
+        "win": 9,
+        "loss": 76,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 205,
+        "hit": 101,
+        "short": 18,
+        "match": 165,
+        "agree": 100,
+        "both": 22,
+        "tied": 64,
+        "win": 12,
+        "loss": 140,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 471,
+        "hit": 229,
+        "short": 63,
+        "match": 398,
+        "agree": 236,
+        "both": 88,
+        "tied": 118,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 193,
+        "hit": 111,
+        "short": 11,
+        "match": 161,
+        "agree": 104,
+        "both": 45,
+        "tied": 73,
+        "win": 16,
+        "loss": 134,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 733,
+        "hit": 352,
+        "short": 128,
+        "match": 236,
+        "agree": 398,
+        "both": 151,
+        "tied": 156,
+        "win": 137,
+        "loss": 14,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 472,
+        "hit": 232,
+        "short": 60,
+        "match": 380,
+        "agree": 235,
+        "both": 92,
+        "tied": 122,
+        "win": 7,
+        "loss": 4,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 519,
+        "hit": 234,
+        "short": 80,
+        "match": 306,
+        "agree": 254,
+        "both": 83,
+        "tied": 110,
+        "win": 29,
+        "loss": 24,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 475,
+        "hit": 233,
+        "short": 61,
+        "match": 382,
+        "agree": 236,
+        "both": 91,
+        "tied": 119,
+        "win": 7,
+        "loss": 3,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 519,
+        "hit": 235,
+        "short": 79,
+        "match": 308,
+        "agree": 250,
+        "both": 81,
+        "tied": 108,
+        "win": 29,
+        "loss": 23,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 171,
+        "hit": 92,
+        "short": 10,
+        "match": 157,
+        "agree": 93,
+        "both": 23,
+        "tied": 82,
+        "win": 13,
+        "loss": 150,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 210,
+        "hit": 116,
+        "short": 11,
+        "match": 192,
+        "agree": 118,
+        "both": 36,
+        "tied": 98,
+        "win": 16,
+        "loss": 129,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 471,
+        "hit": 229,
+        "short": 63,
+        "match": 398,
+        "agree": 236,
+        "both": 88,
+        "tied": 118,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 494,
+        "hit": 233,
+        "short": 72,
+        "match": 337,
+        "agree": 243,
+        "both": 79,
+        "tied": 108,
+        "win": 23,
+        "loss": 19,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 501,
+        "hit": 232,
+        "short": 75,
+        "match": 271,
+        "agree": 252,
+        "both": 77,
+        "tied": 105,
+        "win": 46,
+        "loss": 43,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 692,
+        "hit": 336,
+        "short": 116,
+        "match": 255,
+        "agree": 354,
+        "both": 139,
+        "tied": 151,
+        "win": 116,
+        "loss": 9,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 456,
+        "hit": 215,
+        "short": 63,
+        "match": 325,
+        "agree": 226,
+        "both": 81,
+        "tied": 106,
+        "win": 13,
+        "loss": 27,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 451,
+        "hit": 213,
+        "short": 56,
+        "match": 343,
+        "agree": 213,
+        "both": 84,
+        "tied": 119,
+        "win": 7,
+        "loss": 23,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 115,
+        "hit": 60,
+        "short": 17,
+        "match": 120,
+        "agree": 61,
+        "both": 11,
+        "tied": 85,
+        "win": 9,
+        "loss": 178,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 115,
+        "hit": 56,
+        "short": 13,
+        "match": 115,
+        "agree": 61,
+        "both": 9,
+        "tied": 89,
+        "win": 11,
+        "loss": 184,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 125,
+        "hit": 64,
+        "short": 13,
+        "match": 128,
+        "agree": 70,
+        "both": 12,
+        "tied": 89,
+        "win": 9,
+        "loss": 174,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 123,
+        "hit": 63,
+        "short": 13,
+        "match": 123,
+        "agree": 68,
+        "both": 13,
+        "tied": 90,
+        "win": 10,
+        "loss": 176,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 122,
+        "hit": 62,
+        "short": 14,
+        "match": 123,
+        "agree": 67,
+        "both": 13,
+        "tied": 91,
+        "win": 10,
+        "loss": 177,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 121,
+        "hit": 60,
+        "short": 13,
+        "match": 120,
+        "agree": 64,
+        "both": 12,
+        "tied": 94,
+        "win": 9,
+        "loss": 178,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 125,
+        "hit": 62,
+        "short": 14,
+        "match": 120,
+        "agree": 66,
+        "both": 13,
+        "tied": 90,
+        "win": 10,
+        "loss": 177,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.7396471652109577,
+            "score": 0.5124143542123156,
+            "cosine": 0.8696798389271496,
+            "ratio": 0.7404673897382471
+          },
+          "mixed": {
+            "fit": 0.6106363003832274,
+            "score": 0.5925816121623553,
+            "cosine": 0.8012915835919754,
+            "ratio": 0.6240011395401078
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999861323714677,
+            "score": 0.9999866533502723,
+            "cosine": 0.9999930872884976,
+            "ratio": 1.000198643394235
+          },
+          "mixed": {
+            "fit": 0.9998899494411608,
+            "score": 0.9998813284195696,
+            "cosine": 0.999945916298889,
+            "ratio": 0.9985725694147861
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9280330443530367,
+            "score": 0.9309740890417156,
+            "cosine": 0.9678580280185045,
+            "ratio": 0.8744978756684167
+          },
+          "mixed": {
+            "fit": 0.7753150742732823,
+            "score": 0.7275962740568459,
+            "cosine": 0.8839896587155552,
+            "ratio": 0.9622369745977097
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.8395372164088373,
+            "score": 0.8439947137218478,
+            "cosine": 0.9171214511147638,
+            "ratio": 0.8774409812837138
+          },
+          "mixed": {
+            "fit": 0.7324486817253986,
+            "score": 0.7488300477478077,
+            "cosine": 0.8559270951964779,
+            "ratio": 0.8686750584095684
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6448252320350636,
+            "score": 0.6473291100472686,
+            "cosine": 0.8214391000848141,
+            "ratio": 0.6484160868377739
+          },
+          "mixed": {
+            "fit": 0.5665044544627629,
+            "score": 0.5981226559549455,
+            "cosine": 0.7755928204695963,
+            "ratio": 0.588403694980906
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6074839880238795,
+            "score": 0.5587770878918485,
+            "cosine": 0.8281518160068337,
+            "ratio": 0.548238539559401
+          },
+          "mixed": {
+            "fit": 0.5761604521283159,
+            "score": 0.5983121993971147,
+            "cosine": 0.8078202509451452,
+            "ratio": 0.5313910453449382
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.7396621594131088,
+            "score": 0.5128977443603358,
+            "cosine": 0.8697411638025709,
+            "ratio": 0.7401744528018621
+          },
+          "mixed": {
+            "fit": 0.6105241164187145,
+            "score": 0.5922550398395665,
+            "cosine": 0.8012411280765787,
+            "ratio": 0.6238623556636611
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999871275868399,
+            "score": 0.999987242980915,
+            "cosine": 0.9999936466347347,
+            "ratio": 1.000400737526728
+          },
+          "mixed": {
+            "fit": 0.9998860258261985,
+            "score": 0.9998785882626285,
+            "cosine": 0.9999430334063109,
+            "ratio": 0.9997327202680283
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9278534984471106,
+            "score": 0.930863503629664,
+            "cosine": 0.9677620163664971,
+            "ratio": 0.8744355899126902
+          },
+          "mixed": {
+            "fit": 0.7747550465578198,
+            "score": 0.7275512731775651,
+            "cosine": 0.8837801035793086,
+            "ratio": 0.9632296153766395
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.8395337100983711,
+            "score": 0.8445471201614609,
+            "cosine": 0.9171667031936431,
+            "ratio": 0.8764107054911587
+          },
+          "mixed": {
+            "fit": 0.7327361821222674,
+            "score": 0.74960393728703,
+            "cosine": 0.856087202129812,
+            "ratio": 0.8682984890473635
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6449925649202151,
+            "score": 0.648550043091054,
+            "cosine": 0.8215677147414394,
+            "ratio": 0.6484176498114607
+          },
+          "mixed": {
+            "fit": 0.566365898934621,
+            "score": 0.5981096917734683,
+            "cosine": 0.7755134883976669,
+            "ratio": 0.5882829573614671
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6074637497301221,
+            "score": 0.5591547751734691,
+            "cosine": 0.8283527895106234,
+            "ratio": 0.5478093986422785
+          },
+          "mixed": {
+            "fit": 0.5759972733867005,
+            "score": 0.5980174577438068,
+            "cosine": 0.8078508281908883,
+            "ratio": 0.5310373761658762
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.9999578733177498,
+            "score": 0.9999194859781637,
+            "cosine": 0.9999790232767057,
+            "ratio": 1.00039576742385
+          },
+          "mixed": {
+            "fit": 0.9998606352749129,
+            "score": 0.9999022690269642,
+            "cosine": 0.9999303578740152,
+            "ratio": 1.0002224591293043
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.999986604016682,
+            "score": 0.9999872728790913,
+            "cosine": 0.99999332106377,
+            "ratio": 0.9997979868217685
+          },
+          "mixed": {
+            "fit": 0.9998969747433067,
+            "score": 0.9998892312320165,
+            "cosine": 0.9999491016409823,
+            "ratio": 0.9988395389790472
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999781422147972,
+            "score": 0.9999806685089566,
+            "cosine": 0.9999890744224564,
+            "ratio": 1.0000712296668217
+          },
+          "mixed": {
+            "fit": 0.9997052390869848,
+            "score": 0.9997675301888244,
+            "cosine": 0.9998529990540999,
+            "ratio": 0.9989694660929402
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.9999601123334219,
+            "score": 0.9999621861670274,
+            "cosine": 0.999980769746988,
+            "ratio": 1.0011755627653791
+          },
+          "mixed": {
+            "fit": 0.9998376482305997,
+            "score": 0.9998777284562996,
+            "cosine": 0.9999189533061644,
+            "ratio": 1.0004336865340144
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.9999415933109463,
+            "score": 0.9999430123595768,
+            "cosine": 0.999970796587985,
+            "ratio": 0.9999975895571515
+          },
+          "mixed": {
+            "fit": 0.9998636984978042,
+            "score": 0.9998824044781995,
+            "cosine": 0.9999318842899674,
+            "ratio": 1.000205237323176
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.9999205449223301,
+            "score": 0.99992735029364,
+            "cosine": 0.9999606101574741,
+            "ratio": 1.0007833763315968
+          },
+          "mixed": {
+            "fit": 0.9998741217919266,
+            "score": 0.9999000098383861,
+            "cosine": 0.9999373244135525,
+            "ratio": 1.0006659967733638
+          }
+        }
+      }
+    }
+  },
+  "q25_fresh_large": {
+    "errors": {
+      "channels": 1.2079226507921703e-13,
+      "scores": 5.684341886080802e-14,
+      "residual": 1.2434497875801753e-14
+    },
+    "drift": 6.844961328411614e-06,
+    "outcomes": {
+      "full": {
+        "all": 429,
+        "hit": 233,
+        "short": 51,
+        "match": 398,
+        "agree": 244,
+        "both": 85,
+        "tied": 125,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 161,
+        "hit": 96,
+        "short": 13,
+        "match": 145,
+        "agree": 88,
+        "both": 18,
+        "tied": 49,
+        "win": 19,
+        "loss": 156,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 148,
+        "hit": 90,
+        "short": 15,
+        "match": 97,
+        "agree": 87,
+        "both": 12,
+        "tied": 64,
+        "win": 36,
+        "loss": 179,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 350,
+        "hit": 193,
+        "short": 35,
+        "match": 332,
+        "agree": 206,
+        "both": 68,
+        "tied": 114,
+        "win": 7,
+        "loss": 47,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 367,
+        "hit": 221,
+        "short": 37,
+        "match": 295,
+        "agree": 218,
+        "both": 82,
+        "tied": 103,
+        "win": 37,
+        "loss": 49,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 119,
+        "hit": 71,
+        "short": 19,
+        "match": 114,
+        "agree": 71,
+        "both": 32,
+        "tied": 185,
+        "win": 10,
+        "loss": 172,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 167,
+        "hit": 86,
+        "short": 29,
+        "match": 141,
+        "agree": 93,
+        "both": 26,
+        "tied": 96,
+        "win": 11,
+        "loss": 158,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 454,
+        "hit": 253,
+        "short": 25,
+        "match": 327,
+        "agree": 253,
+        "both": 93,
+        "tied": 116,
+        "win": 39,
+        "loss": 19,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 363,
+        "hit": 169,
+        "short": 51,
+        "match": 284,
+        "agree": 176,
+        "both": 52,
+        "tied": 106,
+        "win": 10,
+        "loss": 74,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 183,
+        "hit": 85,
+        "short": 35,
+        "match": 178,
+        "agree": 95,
+        "both": 20,
+        "tied": 67,
+        "win": 6,
+        "loss": 154,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 111,
+        "hit": 47,
+        "short": 40,
+        "match": 109,
+        "agree": 61,
+        "both": 4,
+        "tied": 47,
+        "win": 12,
+        "loss": 198,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 166,
+        "hit": 93,
+        "short": 21,
+        "match": 185,
+        "agree": 100,
+        "both": 32,
+        "tied": 115,
+        "win": 9,
+        "loss": 149,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 140,
+        "hit": 71,
+        "short": 28,
+        "match": 171,
+        "agree": 83,
+        "both": 13,
+        "tied": 75,
+        "win": 5,
+        "loss": 167,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 114,
+        "hit": 43,
+        "short": 39,
+        "match": 121,
+        "agree": 59,
+        "both": 6,
+        "tied": 57,
+        "win": 7,
+        "loss": 197,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 361,
+        "hit": 218,
+        "short": 25,
+        "match": 310,
+        "agree": 214,
+        "both": 87,
+        "tied": 111,
+        "win": 25,
+        "loss": 40,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 147,
+        "hit": 77,
+        "short": 20,
+        "match": 144,
+        "agree": 73,
+        "both": 12,
+        "tied": 89,
+        "win": 14,
+        "loss": 170,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 114,
+        "hit": 42,
+        "short": 33,
+        "match": 101,
+        "agree": 52,
+        "both": 4,
+        "tied": 40,
+        "win": 9,
+        "loss": 200,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 332,
+        "hit": 166,
+        "short": 41,
+        "match": 250,
+        "agree": 177,
+        "both": 49,
+        "tied": 106,
+        "win": 9,
+        "loss": 76,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 394,
+        "hit": 221,
+        "short": 35,
+        "match": 325,
+        "agree": 229,
+        "both": 85,
+        "tied": 118,
+        "win": 19,
+        "loss": 31,
+        "nondigit": 0
+      },
+      "omit18": {
+        "all": 218,
+        "hit": 123,
+        "short": 24,
+        "match": 225,
+        "agree": 134,
+        "both": 23,
+        "tied": 67,
+        "win": 10,
+        "loss": 120,
+        "nondigit": 0
+      },
+      "omit19": {
+        "all": 261,
+        "hit": 117,
+        "short": 41,
+        "match": 193,
+        "agree": 127,
+        "both": 29,
+        "tied": 77,
+        "win": 23,
+        "loss": 139,
+        "nondigit": 0
+      },
+      "omit20": {
+        "all": 148,
+        "hit": 66,
+        "short": 36,
+        "match": 111,
+        "agree": 74,
+        "both": 11,
+        "tied": 53,
+        "win": 7,
+        "loss": 174,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 407,
+        "hit": 219,
+        "short": 44,
+        "match": 326,
+        "agree": 231,
+        "both": 80,
+        "tied": 121,
+        "win": 18,
+        "loss": 32,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 160,
+        "hit": 83,
+        "short": 26,
+        "match": 152,
+        "agree": 87,
+        "both": 20,
+        "tied": 81,
+        "win": 11,
+        "loss": 161,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 260,
+        "hit": 142,
+        "short": 19,
+        "match": 171,
+        "agree": 135,
+        "both": 28,
+        "tied": 58,
+        "win": 26,
+        "loss": 117,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 262,
+        "hit": 142,
+        "short": 19,
+        "match": 170,
+        "agree": 134,
+        "both": 28,
+        "tied": 56,
+        "win": 26,
+        "loss": 117,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 423,
+        "hit": 233,
+        "short": 59,
+        "match": 222,
+        "agree": 234,
+        "both": 63,
+        "tied": 84,
+        "win": 62,
+        "loss": 62,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 225,
+        "hit": 129,
+        "short": 9,
+        "match": 168,
+        "agree": 121,
+        "both": 23,
+        "tied": 47,
+        "win": 19,
+        "loss": 123,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 503,
+        "hit": 283,
+        "short": 50,
+        "match": 317,
+        "agree": 287,
+        "both": 102,
+        "tied": 137,
+        "win": 59,
+        "loss": 9,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 266,
+        "hit": 139,
+        "short": 20,
+        "match": 179,
+        "agree": 136,
+        "both": 25,
+        "tied": 49,
+        "win": 25,
+        "loss": 119,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 348,
+        "hit": 179,
+        "short": 52,
+        "match": 242,
+        "agree": 201,
+        "both": 48,
+        "tied": 73,
+        "win": 24,
+        "loss": 78,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 211,
+        "hit": 118,
+        "short": 13,
+        "match": 182,
+        "agree": 110,
+        "both": 16,
+        "tied": 39,
+        "win": 19,
+        "loss": 134,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 429,
+        "hit": 233,
+        "short": 51,
+        "match": 398,
+        "agree": 244,
+        "both": 85,
+        "tied": 125,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 143,
+        "hit": 79,
+        "short": 10,
+        "match": 100,
+        "agree": 70,
+        "both": 20,
+        "tied": 59,
+        "win": 27,
+        "loss": 181,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 725,
+        "hit": 359,
+        "short": 117,
+        "match": 244,
+        "agree": 398,
+        "both": 151,
+        "tied": 155,
+        "win": 135,
+        "loss": 9,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 445,
+        "hit": 239,
+        "short": 55,
+        "match": 382,
+        "agree": 250,
+        "both": 86,
+        "tied": 122,
+        "win": 9,
+        "loss": 3,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 511,
+        "hit": 252,
+        "short": 70,
+        "match": 334,
+        "agree": 268,
+        "both": 93,
+        "tied": 125,
+        "win": 31,
+        "loss": 12,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 446,
+        "hit": 241,
+        "short": 54,
+        "match": 384,
+        "agree": 252,
+        "both": 88,
+        "tied": 125,
+        "win": 9,
+        "loss": 1,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 508,
+        "hit": 250,
+        "short": 69,
+        "match": 334,
+        "agree": 266,
+        "both": 92,
+        "tied": 123,
+        "win": 31,
+        "loss": 14,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 180,
+        "hit": 102,
+        "short": 20,
+        "match": 152,
+        "agree": 103,
+        "both": 35,
+        "tied": 122,
+        "win": 11,
+        "loss": 142,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 208,
+        "hit": 106,
+        "short": 16,
+        "match": 160,
+        "agree": 113,
+        "both": 41,
+        "tied": 132,
+        "win": 10,
+        "loss": 137,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 429,
+        "hit": 233,
+        "short": 51,
+        "match": 398,
+        "agree": 244,
+        "both": 85,
+        "tied": 125,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 465,
+        "hit": 241,
+        "short": 69,
+        "match": 335,
+        "agree": 252,
+        "both": 80,
+        "tied": 120,
+        "win": 22,
+        "loss": 14,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 450,
+        "hit": 220,
+        "short": 69,
+        "match": 264,
+        "agree": 238,
+        "both": 65,
+        "tied": 98,
+        "win": 43,
+        "loss": 56,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 711,
+        "hit": 354,
+        "short": 117,
+        "match": 254,
+        "agree": 363,
+        "both": 145,
+        "tied": 155,
+        "win": 130,
+        "loss": 9,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 395,
+        "hit": 214,
+        "short": 54,
+        "match": 274,
+        "agree": 222,
+        "both": 72,
+        "tied": 95,
+        "win": 34,
+        "loss": 53,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 407,
+        "hit": 219,
+        "short": 44,
+        "match": 326,
+        "agree": 231,
+        "both": 80,
+        "tied": 121,
+        "win": 18,
+        "loss": 32,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 160,
+        "hit": 83,
+        "short": 26,
+        "match": 152,
+        "agree": 87,
+        "both": 20,
+        "tied": 81,
+        "win": 11,
+        "loss": 161,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 158,
+        "hit": 79,
+        "short": 29,
+        "match": 129,
+        "agree": 84,
+        "both": 19,
+        "tied": 87,
+        "win": 10,
+        "loss": 164,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 163,
+        "hit": 85,
+        "short": 29,
+        "match": 133,
+        "agree": 90,
+        "both": 24,
+        "tied": 90,
+        "win": 11,
+        "loss": 159,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 162,
+        "hit": 81,
+        "short": 29,
+        "match": 137,
+        "agree": 88,
+        "both": 24,
+        "tied": 89,
+        "win": 8,
+        "loss": 160,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 166,
+        "hit": 85,
+        "short": 29,
+        "match": 140,
+        "agree": 92,
+        "both": 24,
+        "tied": 90,
+        "win": 11,
+        "loss": 159,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 167,
+        "hit": 86,
+        "short": 29,
+        "match": 140,
+        "agree": 92,
+        "both": 26,
+        "tied": 98,
+        "win": 11,
+        "loss": 158,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 165,
+        "hit": 86,
+        "short": 29,
+        "match": 143,
+        "agree": 93,
+        "both": 26,
+        "tied": 96,
+        "win": 11,
+        "loss": 158,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.7400635445878516,
+            "score": 0.5225756623376635,
+            "cosine": 0.8709122362682841,
+            "ratio": 0.7351750685728737
+          },
+          "mixed": {
+            "fit": 0.6347698789436538,
+            "score": 0.5982127376881388,
+            "cosine": 0.8164917709548222,
+            "ratio": 0.6379170440383624
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999836369830527,
+            "score": 0.9999851067455316,
+            "cosine": 0.9999920322491083,
+            "ratio": 0.9993381372660671
+          },
+          "mixed": {
+            "fit": 0.9999266020901793,
+            "score": 0.9999250031877839,
+            "cosine": 0.999963338517284,
+            "ratio": 1.000239542160549
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9489806594327658,
+            "score": 0.9526960179020646,
+            "cosine": 0.9766497214192924,
+            "ratio": 0.9069072027121536
+          },
+          "mixed": {
+            "fit": 0.8451984386031007,
+            "score": 0.7912936447620966,
+            "cosine": 0.9223056726321545,
+            "ratio": 0.9961251495088571
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.8247438082296632,
+            "score": 0.809564549378669,
+            "cosine": 0.9081544639547037,
+            "ratio": 0.9073046573934734
+          },
+          "mixed": {
+            "fit": 0.760746722040248,
+            "score": 0.7743827877387377,
+            "cosine": 0.8722487782786711,
+            "ratio": 0.8806873307840808
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6562272542513652,
+            "score": 0.6955149786538724,
+            "cosine": 0.8399865676748755,
+            "ratio": 0.6178375644746528
+          },
+          "mixed": {
+            "fit": 0.578901651391563,
+            "score": 0.5870030823357384,
+            "cosine": 0.7911371461288046,
+            "ratio": 0.5743507706499328
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6170004131977105,
+            "score": 0.5684224713496916,
+            "cosine": 0.8404815053892316,
+            "ratio": 0.5414685496437682
+          },
+          "mixed": {
+            "fit": 0.5924016085498385,
+            "score": 0.6180595510637417,
+            "cosine": 0.816744450413136,
+            "ratio": 0.5434865342774509
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.7403598252990817,
+            "score": 0.5235126221128452,
+            "cosine": 0.8710974903554911,
+            "ratio": 0.7352629866218909
+          },
+          "mixed": {
+            "fit": 0.6349442656632465,
+            "score": 0.5985893087379506,
+            "cosine": 0.8166327953846743,
+            "ratio": 0.6379015534750934
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999874107617385,
+            "score": 0.9999877551651412,
+            "cosine": 0.9999939719626575,
+            "ratio": 0.9992637665714622
+          },
+          "mixed": {
+            "fit": 0.9999250757377571,
+            "score": 0.9999228160485671,
+            "cosine": 0.9999625438392999,
+            "ratio": 1.0000780592364815
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9491597050073532,
+            "score": 0.9527567844363126,
+            "cosine": 0.9768107226301996,
+            "ratio": 0.9061037014938269
+          },
+          "mixed": {
+            "fit": 0.8437610853833446,
+            "score": 0.7896317462242736,
+            "cosine": 0.9215607757095828,
+            "ratio": 0.9958115531001469
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.824588603122056,
+            "score": 0.8090239633563288,
+            "cosine": 0.9080689117215074,
+            "ratio": 0.9073304585905714
+          },
+          "mixed": {
+            "fit": 0.7605704821674919,
+            "score": 0.7743266347858682,
+            "cosine": 0.872134984704527,
+            "ratio": 0.8791313679182832
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.6570220758646517,
+            "score": 0.6964772912685613,
+            "cosine": 0.8403970486809342,
+            "ratio": 0.6184846254888727
+          },
+          "mixed": {
+            "fit": 0.5789538580619429,
+            "score": 0.5867235813247839,
+            "cosine": 0.7911596274100634,
+            "ratio": 0.5744116216944688
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.6173194586265962,
+            "score": 0.5688622738525386,
+            "cosine": 0.8406602324995733,
+            "ratio": 0.5416783469619368
+          },
+          "mixed": {
+            "fit": 0.5927665267354403,
+            "score": 0.618610587268607,
+            "cosine": 0.8168659406491816,
+            "ratio": 0.5439127610428026
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.9999606352458872,
+            "score": 0.9999246196718232,
+            "cosine": 0.9999803224189484,
+            "ratio": 0.9998804263908059
+          },
+          "mixed": {
+            "fit": 0.9998658180512211,
+            "score": 0.9998964448926513,
+            "cosine": 0.9999329109496231,
+            "ratio": 1.0000242836268145
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.999983765302901,
+            "score": 0.9999854761175736,
+            "cosine": 0.999991886024914,
+            "ratio": 1.000074425489138
+          },
+          "mixed": {
+            "fit": 0.9999257933319545,
+            "score": 0.999924106791999,
+            "cosine": 0.9999629156903246,
+            "ratio": 1.0001614703198176
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999737585923815,
+            "score": 0.9999783877298293,
+            "cosine": 0.9999872837487681,
+            "ratio": 1.0008867651870335
+          },
+          "mixed": {
+            "fit": 0.999681233953975,
+            "score": 0.9997392585156475,
+            "cosine": 0.999840716723606,
+            "ratio": 1.0003149154152047
+          }
+        },
+        "18": {
+          "raw": {
+            "fit": 0.9999666616069268,
+            "score": 0.9999762569500891,
+            "cosine": 0.9999833307337639,
+            "ratio": 0.9999715636162617
+          },
+          "mixed": {
+            "fit": 0.9998385621835312,
+            "score": 0.9998797039429352,
+            "cosine": 0.999920987184857,
+            "ratio": 1.0017698866433147
+          }
+        },
+        "19": {
+          "raw": {
+            "fit": 0.9999397109642812,
+            "score": 0.9999534551101351,
+            "cosine": 0.9999703717562353,
+            "ratio": 0.9989537961211106
+          },
+          "mixed": {
+            "fit": 0.9998679875370452,
+            "score": 0.9998872758108583,
+            "cosine": 0.9999339923871705,
+            "ratio": 0.999894063695375
+          }
+        },
+        "20": {
+          "raw": {
+            "fit": 0.9999343474222366,
+            "score": 0.999929289736417,
+            "cosine": 0.9999672360257413,
+            "ratio": 0.999612690225952
+          },
+          "mixed": {
+            "fit": 0.999871026593071,
+            "score": 0.9998920052185193,
+            "cosine": 0.9999357700025112,
+            "ratio": 0.9992163692491153
+          }
+        }
+      }
+    }
+  },
+  "q35s_original_small": {
+    "errors": {
+      "channels": 2.842170943040401e-14,
+      "scores": 7.549516567451064e-15,
+      "residual": 1.4432899320127035e-15
+    },
+    "drift": 1.3646651606524784e-06,
+    "outcomes": {
+      "full": {
+        "all": 283,
+        "hit": 167,
+        "short": 19,
+        "match": 398,
+        "agree": 167,
+        "both": 95,
+        "tied": 129,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 247,
+        "hit": 142,
+        "short": 21,
+        "match": 345,
+        "agree": 142,
+        "both": 89,
+        "tied": 137,
+        "win": 5,
+        "loss": 30,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 195,
+        "hit": 113,
+        "short": 10,
+        "match": 314,
+        "agree": 113,
+        "both": 77,
+        "tied": 169,
+        "win": 0,
+        "loss": 54,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 243,
+        "hit": 139,
+        "short": 19,
+        "match": 336,
+        "agree": 140,
+        "both": 80,
+        "tied": 138,
+        "win": 5,
+        "loss": 33,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 207,
+        "hit": 121,
+        "short": 10,
+        "match": 329,
+        "agree": 121,
+        "both": 77,
+        "tied": 150,
+        "win": 0,
+        "loss": 46,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 195,
+        "hit": 113,
+        "short": 10,
+        "match": 315,
+        "agree": 113,
+        "both": 77,
+        "tied": 173,
+        "win": 0,
+        "loss": 54,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 210,
+        "hit": 120,
+        "short": 10,
+        "match": 331,
+        "agree": 120,
+        "both": 78,
+        "tied": 156,
+        "win": 0,
+        "loss": 47,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 313,
+        "agree": 110,
+        "both": 77,
+        "tied": 182,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 193,
+        "hit": 110,
+        "short": 11,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 195,
+        "hit": 111,
+        "short": 10,
+        "match": 310,
+        "agree": 111,
+        "both": 77,
+        "tied": 174,
+        "win": 0,
+        "loss": 56,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "omit15": {
+        "all": 210,
+        "hit": 125,
+        "short": 10,
+        "match": 332,
+        "agree": 125,
+        "both": 78,
+        "tied": 145,
+        "win": 0,
+        "loss": 42,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 210,
+        "hit": 120,
+        "short": 10,
+        "match": 331,
+        "agree": 120,
+        "both": 78,
+        "tied": 156,
+        "win": 0,
+        "loss": 47,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 191,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 76,
+        "tied": 183,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 282,
+        "hit": 169,
+        "short": 14,
+        "match": 381,
+        "agree": 169,
+        "both": 93,
+        "tied": 126,
+        "win": 4,
+        "loss": 2,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 208,
+        "hit": 119,
+        "short": 9,
+        "match": 299,
+        "agree": 119,
+        "both": 66,
+        "tied": 123,
+        "win": 5,
+        "loss": 53,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 208,
+        "hit": 119,
+        "short": 9,
+        "match": 299,
+        "agree": 119,
+        "both": 66,
+        "tied": 123,
+        "win": 5,
+        "loss": 53,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 395,
+        "hit": 206,
+        "short": 47,
+        "match": 318,
+        "agree": 207,
+        "both": 103,
+        "tied": 120,
+        "win": 45,
+        "loss": 6,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 210,
+        "hit": 117,
+        "short": 9,
+        "match": 267,
+        "agree": 117,
+        "both": 49,
+        "tied": 101,
+        "win": 7,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 422,
+        "hit": 242,
+        "short": 39,
+        "match": 279,
+        "agree": 243,
+        "both": 116,
+        "tied": 126,
+        "win": 77,
+        "loss": 2,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 202,
+        "hit": 117,
+        "short": 10,
+        "match": 310,
+        "agree": 117,
+        "both": 74,
+        "tied": 151,
+        "win": 2,
+        "loss": 52,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 274,
+        "hit": 150,
+        "short": 24,
+        "match": 362,
+        "agree": 150,
+        "both": 88,
+        "tied": 132,
+        "win": 2,
+        "loss": 19,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 197,
+        "hit": 113,
+        "short": 10,
+        "match": 295,
+        "agree": 113,
+        "both": 65,
+        "tied": 133,
+        "win": 1,
+        "loss": 55,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 283,
+        "hit": 167,
+        "short": 19,
+        "match": 398,
+        "agree": 167,
+        "both": 95,
+        "tied": 129,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 200,
+        "hit": 116,
+        "short": 10,
+        "match": 327,
+        "agree": 116,
+        "both": 76,
+        "tied": 152,
+        "win": 0,
+        "loss": 51,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 798,
+        "hit": 392,
+        "short": 139,
+        "match": 167,
+        "agree": 398,
+        "both": 181,
+        "tied": 181,
+        "win": 225,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 278,
+        "hit": 164,
+        "short": 19,
+        "match": 390,
+        "agree": 164,
+        "both": 92,
+        "tied": 128,
+        "win": 0,
+        "loss": 3,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 747,
+        "hit": 376,
+        "short": 112,
+        "match": 161,
+        "agree": 378,
+        "both": 173,
+        "tied": 173,
+        "win": 215,
+        "loss": 6,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 278,
+        "hit": 163,
+        "short": 20,
+        "match": 389,
+        "agree": 163,
+        "both": 93,
+        "tied": 130,
+        "win": 0,
+        "loss": 4,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 748,
+        "hit": 377,
+        "short": 112,
+        "match": 161,
+        "agree": 379,
+        "both": 173,
+        "tied": 173,
+        "win": 216,
+        "loss": 6,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 195,
+        "hit": 112,
+        "short": 10,
+        "match": 316,
+        "agree": 112,
+        "both": 77,
+        "tied": 171,
+        "win": 0,
+        "loss": 55,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 283,
+        "hit": 167,
+        "short": 19,
+        "match": 398,
+        "agree": 167,
+        "both": 95,
+        "tied": 129,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 292,
+        "hit": 165,
+        "short": 31,
+        "match": 363,
+        "agree": 166,
+        "both": 92,
+        "tied": 129,
+        "win": 6,
+        "loss": 8,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 298,
+        "hit": 169,
+        "short": 28,
+        "match": 365,
+        "agree": 169,
+        "both": 94,
+        "tied": 129,
+        "win": 9,
+        "loss": 7,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 237,
+        "hit": 132,
+        "short": 19,
+        "match": 337,
+        "agree": 132,
+        "both": 78,
+        "tied": 147,
+        "win": 3,
+        "loss": 38,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 269,
+        "hit": 161,
+        "short": 17,
+        "match": 377,
+        "agree": 162,
+        "both": 90,
+        "tied": 128,
+        "win": 2,
+        "loss": 8,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 282,
+        "hit": 169,
+        "short": 14,
+        "match": 381,
+        "agree": 169,
+        "both": 93,
+        "tied": 126,
+        "win": 4,
+        "loss": 2,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 310,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 57,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.9194900195123231,
+            "score": 0.8271484982708738,
+            "cosine": 0.9609940367704469,
+            "ratio": 1.0243937149718032
+          },
+          "mixed": {
+            "fit": 0.8502667496211908,
+            "score": 0.7975317099974316,
+            "cosine": 0.9297820636027119,
+            "ratio": 1.0490629764770107
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999806841106592,
+            "score": 0.9999793860918896,
+            "cosine": 0.9999904071867749,
+            "ratio": 0.9996293602198195
+          },
+          "mixed": {
+            "fit": 0.9998040098494264,
+            "score": 0.999829175286051,
+            "cosine": 0.9999020515841,
+            "ratio": 0.9995812515441346
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8740060351014157,
+            "score": 0.8770174632202835,
+            "cosine": 0.9475195519035859,
+            "ratio": 1.1017507619038869
+          },
+          "mixed": {
+            "fit": 0.7013787140601303,
+            "score": 0.760838145877873,
+            "cosine": 0.8760634571912621,
+            "ratio": 1.133179125647651
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.899358131869672,
+            "score": 0.8420149339772129,
+            "cosine": 0.9505215567502814,
+            "ratio": 1.014810731401277
+          },
+          "mixed": {
+            "fit": 0.8414542756863033,
+            "score": 0.7898575426574828,
+            "cosine": 0.9255509844397898,
+            "ratio": 1.0488001187619422
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.9193292459762832,
+            "score": 0.8278969421576898,
+            "cosine": 0.9609321310863675,
+            "ratio": 1.0246605751118145
+          },
+          "mixed": {
+            "fit": 0.8504856269303666,
+            "score": 0.7979796958034904,
+            "cosine": 0.9298775664216176,
+            "ratio": 1.04898533948376
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999795802991011,
+            "score": 0.9999773422378673,
+            "cosine": 0.9999898937860184,
+            "ratio": 0.9995345092547315
+          },
+          "mixed": {
+            "fit": 0.9997814411103625,
+            "score": 0.999804908609979,
+            "cosine": 0.9998909520266491,
+            "ratio": 0.999201869741145
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8736246520005388,
+            "score": 0.8768312757098197,
+            "cosine": 0.9473111352763486,
+            "ratio": 1.101498472687778
+          },
+          "mixed": {
+            "fit": 0.7018591329720021,
+            "score": 0.7615695838026008,
+            "cosine": 0.8762232248204223,
+            "ratio": 1.1329487723272846
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.8991881425081181,
+            "score": 0.8424345208223392,
+            "cosine": 0.9504719481464806,
+            "ratio": 1.015347072078911
+          },
+          "mixed": {
+            "fit": 0.8416857120879156,
+            "score": 0.7903356128473851,
+            "cosine": 0.9256583731130482,
+            "ratio": 1.0487750317193458
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.9999653154736395,
+            "score": 0.9999292304549735,
+            "cosine": 0.9999826871417722,
+            "ratio": 0.9997395624009618
+          },
+          "mixed": {
+            "fit": 0.9998672251898072,
+            "score": 0.9999267924118257,
+            "cosine": 0.9999336202466218,
+            "ratio": 1.0000740115141065
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999832558391069,
+            "score": 0.9999813162572813,
+            "cosine": 0.9999916332160642,
+            "ratio": 1.0000948951378965
+          },
+          "mixed": {
+            "fit": 0.9998269185109199,
+            "score": 0.999852678525726,
+            "cosine": 0.9999135641541295,
+            "ratio": 1.0003796848409499
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999601774361093,
+            "score": 0.9999552800470421,
+            "cosine": 0.9999801195015977,
+            "ratio": 1.000229041821087
+          },
+          "mixed": {
+            "fit": 0.9996671046810143,
+            "score": 0.9996787241043298,
+            "cosine": 0.9998336068417853,
+            "ratio": 1.0002033219206314
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999600769566037,
+            "score": 0.9999325336982198,
+            "cosine": 0.9999801675176058,
+            "ratio": 0.9994717661651048
+          },
+          "mixed": {
+            "fit": 0.9998906998927374,
+            "score": 0.9999247025369029,
+            "cosine": 0.9999453515396688,
+            "ratio": 1.0000239203278471
+          }
+        }
+      }
+    }
+  },
+  "q35s_original_large": {
+    "errors": {
+      "channels": 3.197442310920451e-14,
+      "scores": 7.882583474838611e-15,
+      "residual": 1.6514567491299204e-15
+    },
+    "drift": 6.96304841327211e-07,
+    "outcomes": {
+      "full": {
+        "all": 456,
+        "hit": 251,
+        "short": 43,
+        "match": 398,
+        "agree": 251,
+        "both": 80,
+        "tied": 106,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 136,
+        "hit": 68,
+        "short": 14,
+        "match": 140,
+        "agree": 68,
+        "both": 5,
+        "tied": 54,
+        "win": 4,
+        "loss": 187,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 147,
+        "hit": 102,
+        "short": 0,
+        "match": 133,
+        "agree": 102,
+        "both": 7,
+        "tied": 24,
+        "win": 16,
+        "loss": 165,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 404,
+        "hit": 208,
+        "short": 47,
+        "match": 328,
+        "agree": 208,
+        "both": 57,
+        "tied": 98,
+        "win": 6,
+        "loss": 49,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 183,
+        "hit": 96,
+        "short": 14,
+        "match": 175,
+        "agree": 96,
+        "both": 7,
+        "tied": 43,
+        "win": 6,
+        "loss": 161,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 75,
+        "hit": 37,
+        "short": 7,
+        "match": 81,
+        "agree": 37,
+        "both": 9,
+        "tied": 185,
+        "win": 6,
+        "loss": 220,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 93,
+        "hit": 46,
+        "short": 19,
+        "match": 106,
+        "agree": 46,
+        "both": 7,
+        "tied": 128,
+        "win": 4,
+        "loss": 209,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 472,
+        "hit": 264,
+        "short": 39,
+        "match": 312,
+        "agree": 264,
+        "both": 91,
+        "tied": 123,
+        "win": 40,
+        "loss": 27,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 339,
+        "hit": 177,
+        "short": 34,
+        "match": 297,
+        "agree": 177,
+        "both": 37,
+        "tied": 71,
+        "win": 6,
+        "loss": 80,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 170,
+        "hit": 71,
+        "short": 23,
+        "match": 160,
+        "agree": 71,
+        "both": 7,
+        "tied": 106,
+        "win": 3,
+        "loss": 183,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 85,
+        "hit": 40,
+        "short": 18,
+        "match": 106,
+        "agree": 40,
+        "both": 5,
+        "tied": 97,
+        "win": 4,
+        "loss": 215,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 210,
+        "hit": 103,
+        "short": 20,
+        "match": 178,
+        "agree": 103,
+        "both": 19,
+        "tied": 82,
+        "win": 9,
+        "loss": 157,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 326,
+        "hit": 174,
+        "short": 35,
+        "match": 268,
+        "agree": 174,
+        "both": 36,
+        "tied": 72,
+        "win": 9,
+        "loss": 86,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 175,
+        "hit": 73,
+        "short": 23,
+        "match": 160,
+        "agree": 73,
+        "both": 7,
+        "tied": 75,
+        "win": 6,
+        "loss": 184,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 201,
+        "hit": 97,
+        "short": 24,
+        "match": 181,
+        "agree": 97,
+        "both": 9,
+        "tied": 67,
+        "win": 4,
+        "loss": 158,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 194,
+        "hit": 99,
+        "short": 14,
+        "match": 176,
+        "agree": 99,
+        "both": 10,
+        "tied": 54,
+        "win": 9,
+        "loss": 161,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 127,
+        "hit": 47,
+        "short": 14,
+        "match": 117,
+        "agree": 47,
+        "both": 3,
+        "tied": 84,
+        "win": 2,
+        "loss": 206,
+        "nondigit": 0
+      },
+      "omit15": {
+        "all": 372,
+        "hit": 196,
+        "short": 33,
+        "match": 312,
+        "agree": 196,
+        "both": 55,
+        "tied": 86,
+        "win": 9,
+        "loss": 64,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 326,
+        "hit": 174,
+        "short": 35,
+        "match": 268,
+        "agree": 174,
+        "both": 36,
+        "tied": 72,
+        "win": 9,
+        "loss": 86,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 89,
+        "hit": 38,
+        "short": 22,
+        "match": 106,
+        "agree": 38,
+        "both": 5,
+        "tied": 108,
+        "win": 3,
+        "loss": 216,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 433,
+        "hit": 233,
+        "short": 42,
+        "match": 364,
+        "agree": 233,
+        "both": 64,
+        "tied": 91,
+        "win": 5,
+        "loss": 23,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 92,
+        "hit": 46,
+        "short": 19,
+        "match": 105,
+        "agree": 46,
+        "both": 7,
+        "tied": 125,
+        "win": 5,
+        "loss": 210,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 163,
+        "hit": 78,
+        "short": 7,
+        "match": 165,
+        "agree": 78,
+        "both": 9,
+        "tied": 55,
+        "win": 3,
+        "loss": 176,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 163,
+        "hit": 78,
+        "short": 6,
+        "match": 164,
+        "agree": 78,
+        "both": 9,
+        "tied": 56,
+        "win": 3,
+        "loss": 176,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 468,
+        "hit": 248,
+        "short": 46,
+        "match": 321,
+        "agree": 248,
+        "both": 71,
+        "tied": 99,
+        "win": 27,
+        "loss": 30,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 163,
+        "hit": 90,
+        "short": 6,
+        "match": 169,
+        "agree": 90,
+        "both": 11,
+        "tied": 50,
+        "win": 8,
+        "loss": 169,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 513,
+        "hit": 274,
+        "short": 53,
+        "match": 350,
+        "agree": 274,
+        "both": 88,
+        "tied": 113,
+        "win": 31,
+        "loss": 8,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 160,
+        "hit": 76,
+        "short": 9,
+        "match": 159,
+        "agree": 76,
+        "both": 7,
+        "tied": 56,
+        "win": 4,
+        "loss": 179,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 426,
+        "hit": 228,
+        "short": 39,
+        "match": 348,
+        "agree": 228,
+        "both": 66,
+        "tied": 103,
+        "win": 11,
+        "loss": 34,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 151,
+        "hit": 77,
+        "short": 7,
+        "match": 154,
+        "agree": 77,
+        "both": 5,
+        "tied": 45,
+        "win": 4,
+        "loss": 178,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 456,
+        "hit": 251,
+        "short": 43,
+        "match": 398,
+        "agree": 251,
+        "both": 80,
+        "tied": 106,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 136,
+        "hit": 80,
+        "short": 3,
+        "match": 157,
+        "agree": 80,
+        "both": 6,
+        "tied": 45,
+        "win": 3,
+        "loss": 174,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 809,
+        "hit": 398,
+        "short": 141,
+        "match": 251,
+        "agree": 398,
+        "both": 185,
+        "tied": 185,
+        "win": 147,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 468,
+        "hit": 256,
+        "short": 45,
+        "match": 384,
+        "agree": 256,
+        "both": 84,
+        "tied": 110,
+        "win": 8,
+        "loss": 3,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 748,
+        "hit": 389,
+        "short": 114,
+        "match": 257,
+        "agree": 389,
+        "both": 181,
+        "tied": 181,
+        "win": 138,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 467,
+        "hit": 258,
+        "short": 43,
+        "match": 383,
+        "agree": 258,
+        "both": 84,
+        "tied": 109,
+        "win": 9,
+        "loss": 2,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 747,
+        "hit": 389,
+        "short": 113,
+        "match": 257,
+        "agree": 389,
+        "both": 181,
+        "tied": 181,
+        "win": 138,
+        "loss": 0,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 195,
+        "hit": 99,
+        "short": 19,
+        "match": 176,
+        "agree": 99,
+        "both": 17,
+        "tied": 72,
+        "win": 7,
+        "loss": 159,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 233,
+        "hit": 107,
+        "short": 26,
+        "match": 195,
+        "agree": 107,
+        "both": 17,
+        "tied": 86,
+        "win": 5,
+        "loss": 149,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 456,
+        "hit": 251,
+        "short": 43,
+        "match": 398,
+        "agree": 251,
+        "both": 80,
+        "tied": 106,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 475,
+        "hit": 247,
+        "short": 57,
+        "match": 356,
+        "agree": 247,
+        "both": 81,
+        "tied": 110,
+        "win": 12,
+        "loss": 16,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 481,
+        "hit": 247,
+        "short": 61,
+        "match": 347,
+        "agree": 247,
+        "both": 89,
+        "tied": 121,
+        "win": 15,
+        "loss": 19,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 505,
+        "hit": 264,
+        "short": 60,
+        "match": 333,
+        "agree": 264,
+        "both": 108,
+        "tied": 134,
+        "win": 33,
+        "loss": 20,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 441,
+        "hit": 231,
+        "short": 52,
+        "match": 348,
+        "agree": 231,
+        "both": 72,
+        "tied": 98,
+        "win": 8,
+        "loss": 28,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 433,
+        "hit": 233,
+        "short": 42,
+        "match": 364,
+        "agree": 233,
+        "both": 64,
+        "tied": 91,
+        "win": 5,
+        "loss": 23,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 92,
+        "hit": 46,
+        "short": 19,
+        "match": 105,
+        "agree": 46,
+        "both": 7,
+        "tied": 125,
+        "win": 5,
+        "loss": 210,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 98,
+        "hit": 49,
+        "short": 21,
+        "match": 103,
+        "agree": 49,
+        "both": 7,
+        "tied": 136,
+        "win": 4,
+        "loss": 206,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 92,
+        "hit": 45,
+        "short": 19,
+        "match": 107,
+        "agree": 45,
+        "both": 7,
+        "tied": 126,
+        "win": 4,
+        "loss": 210,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 92,
+        "hit": 45,
+        "short": 19,
+        "match": 105,
+        "agree": 45,
+        "both": 7,
+        "tied": 130,
+        "win": 4,
+        "loss": 210,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 92,
+        "hit": 45,
+        "short": 19,
+        "match": 103,
+        "agree": 45,
+        "both": 7,
+        "tied": 132,
+        "win": 4,
+        "loss": 210,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 94,
+        "hit": 48,
+        "short": 19,
+        "match": 107,
+        "agree": 48,
+        "both": 7,
+        "tied": 125,
+        "win": 4,
+        "loss": 207,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 91,
+        "hit": 46,
+        "short": 19,
+        "match": 102,
+        "agree": 46,
+        "both": 7,
+        "tied": 119,
+        "win": 4,
+        "loss": 209,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.9117249221889283,
+            "score": 0.8490442585594271,
+            "cosine": 0.9549433922536018,
+            "ratio": 0.941088421308568
+          },
+          "mixed": {
+            "fit": 0.8444808382287159,
+            "score": 0.8448575149145667,
+            "cosine": 0.9195648840421998,
+            "ratio": 0.9530124210939587
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999764896186564,
+            "score": 0.9999773453399159,
+            "cosine": 0.9999882461635593,
+            "ratio": 1.0000415998418568
+          },
+          "mixed": {
+            "fit": 0.9998038677187048,
+            "score": 0.9998234095488646,
+            "cosine": 0.9999033713589774,
+            "ratio": 1.0016017047609278
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8261620858132503,
+            "score": 0.8380458585029031,
+            "cosine": 0.919687874820618,
+            "ratio": 1.0599151948364207
+          },
+          "mixed": {
+            "fit": 0.7213544191228826,
+            "score": 0.7616363053535784,
+            "cosine": 0.8919295861114725,
+            "ratio": 1.1642969253026851
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.8930226185464953,
+            "score": 0.8531480407453663,
+            "cosine": 0.9458665768857274,
+            "ratio": 0.9053577787916318
+          },
+          "mixed": {
+            "fit": 0.8354871981020502,
+            "score": 0.8406515905214438,
+            "cosine": 0.9142559162408427,
+            "ratio": 0.9336642206318043
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.9113987547260927,
+            "score": 0.8469521968531739,
+            "cosine": 0.9547529813921095,
+            "ratio": 0.9423231482866796
+          },
+          "mixed": {
+            "fit": 0.8443183042039942,
+            "score": 0.8440109837038972,
+            "cosine": 0.9195134654223129,
+            "ratio": 0.9539621067446724
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999811010585927,
+            "score": 0.999979158195801,
+            "cosine": 0.9999905779876377,
+            "ratio": 0.999756045565792
+          },
+          "mixed": {
+            "fit": 0.9997942000893787,
+            "score": 0.9998058965204799,
+            "cosine": 0.9998975567462834,
+            "ratio": 1.0008587527761683
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8256997715210923,
+            "score": 0.8375358822823439,
+            "cosine": 0.9195742537714174,
+            "ratio": 1.0607019855542499
+          },
+          "mixed": {
+            "fit": 0.7205629497719364,
+            "score": 0.76041803211389,
+            "cosine": 0.8918750857524517,
+            "ratio": 1.1655139331663518
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.8926042709894105,
+            "score": 0.8509632942078986,
+            "cosine": 0.9455552714703143,
+            "ratio": 0.9072081670699942
+          },
+          "mixed": {
+            "fit": 0.8353459342499565,
+            "score": 0.8397813197198414,
+            "cosine": 0.9142043253363589,
+            "ratio": 0.9347862157682564
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.9999621411806204,
+            "score": 0.9999295409509446,
+            "cosine": 0.999981905325215,
+            "ratio": 0.9986896989845185
+          },
+          "mixed": {
+            "fit": 0.9998876496790666,
+            "score": 0.9999394671305314,
+            "cosine": 0.9999442648814776,
+            "ratio": 0.9990044828363734
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999811815313121,
+            "score": 0.9999781801177554,
+            "cosine": 0.9999906342312659,
+            "ratio": 1.000285623955295
+          },
+          "mixed": {
+            "fit": 0.9998294225891526,
+            "score": 0.9998502540521422,
+            "cosine": 0.9999150498697148,
+            "ratio": 1.0007423145201046
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999500006101321,
+            "score": 0.9999305664634853,
+            "cosine": 0.999975257058674,
+            "ratio": 0.9992582358395246
+          },
+          "mixed": {
+            "fit": 0.9997825852305022,
+            "score": 0.999815381092967,
+            "cosine": 0.999891724713523,
+            "ratio": 0.9989558186916218
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999565442539748,
+            "score": 0.9999346203441493,
+            "cosine": 0.9999803120590792,
+            "ratio": 0.9979603487429587
+          },
+          "mixed": {
+            "fit": 0.9999043428000238,
+            "score": 0.9999370453302787,
+            "cosine": 0.999952835112567,
+            "ratio": 0.9987997307646114
+          }
+        }
+      }
+    }
+  },
+  "q35s_fresh_small": {
+    "errors": {
+      "channels": 3.4638958368304884e-14,
+      "scores": 1.021405182655144e-14,
+      "residual": 1.6653345369377348e-15
+    },
+    "drift": 1.0883112342430223e-06,
+    "outcomes": {
+      "full": {
+        "all": 299,
+        "hit": 171,
+        "short": 22,
+        "match": 398,
+        "agree": 171,
+        "both": 96,
+        "tied": 129,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 255,
+        "hit": 147,
+        "short": 23,
+        "match": 337,
+        "agree": 147,
+        "both": 92,
+        "tied": 141,
+        "win": 5,
+        "loss": 29,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 198,
+        "hit": 115,
+        "short": 10,
+        "match": 314,
+        "agree": 115,
+        "both": 77,
+        "tied": 171,
+        "win": 0,
+        "loss": 56,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 273,
+        "hit": 158,
+        "short": 19,
+        "match": 334,
+        "agree": 158,
+        "both": 85,
+        "tied": 132,
+        "win": 16,
+        "loss": 29,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 206,
+        "hit": 122,
+        "short": 10,
+        "match": 322,
+        "agree": 122,
+        "both": 77,
+        "tied": 153,
+        "win": 0,
+        "loss": 49,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 194,
+        "hit": 112,
+        "short": 10,
+        "match": 308,
+        "agree": 112,
+        "both": 77,
+        "tied": 175,
+        "win": 0,
+        "loss": 59,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 223,
+        "hit": 131,
+        "short": 10,
+        "match": 331,
+        "agree": 131,
+        "both": 78,
+        "tied": 151,
+        "win": 2,
+        "loss": 42,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 307,
+        "agree": 110,
+        "both": 77,
+        "tied": 184,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 196,
+        "hit": 113,
+        "short": 11,
+        "match": 310,
+        "agree": 113,
+        "both": 77,
+        "tied": 183,
+        "win": 0,
+        "loss": 58,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 196,
+        "hit": 112,
+        "short": 10,
+        "match": 304,
+        "agree": 112,
+        "both": 77,
+        "tied": 179,
+        "win": 1,
+        "loss": 60,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "omit15": {
+        "all": 209,
+        "hit": 125,
+        "short": 10,
+        "match": 329,
+        "agree": 125,
+        "both": 78,
+        "tied": 151,
+        "win": 0,
+        "loss": 46,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 223,
+        "hit": 131,
+        "short": 10,
+        "match": 331,
+        "agree": 131,
+        "both": 78,
+        "tied": 151,
+        "win": 2,
+        "loss": 42,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 191,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 76,
+        "tied": 183,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 296,
+        "hit": 174,
+        "short": 18,
+        "match": 381,
+        "agree": 174,
+        "both": 98,
+        "tied": 126,
+        "win": 7,
+        "loss": 4,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 207,
+        "hit": 118,
+        "short": 10,
+        "match": 295,
+        "agree": 118,
+        "both": 56,
+        "tied": 121,
+        "win": 4,
+        "loss": 57,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 205,
+        "hit": 116,
+        "short": 10,
+        "match": 295,
+        "agree": 116,
+        "both": 56,
+        "tied": 124,
+        "win": 3,
+        "loss": 58,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 445,
+        "hit": 226,
+        "short": 47,
+        "match": 291,
+        "agree": 227,
+        "both": 111,
+        "tied": 128,
+        "win": 62,
+        "loss": 7,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 199,
+        "hit": 111,
+        "short": 10,
+        "match": 277,
+        "agree": 111,
+        "both": 42,
+        "tied": 98,
+        "win": 5,
+        "loss": 65,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 476,
+        "hit": 271,
+        "short": 46,
+        "match": 254,
+        "agree": 272,
+        "both": 126,
+        "tied": 135,
+        "win": 103,
+        "loss": 3,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 196,
+        "hit": 112,
+        "short": 10,
+        "match": 300,
+        "agree": 112,
+        "both": 63,
+        "tied": 143,
+        "win": 0,
+        "loss": 59,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 307,
+        "hit": 160,
+        "short": 29,
+        "match": 368,
+        "agree": 160,
+        "both": 92,
+        "tied": 133,
+        "win": 4,
+        "loss": 15,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 193,
+        "hit": 110,
+        "short": 10,
+        "match": 296,
+        "agree": 110,
+        "both": 56,
+        "tied": 131,
+        "win": 2,
+        "loss": 63,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 299,
+        "hit": 171,
+        "short": 22,
+        "match": 398,
+        "agree": 171,
+        "both": 96,
+        "tied": 129,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 203,
+        "hit": 118,
+        "short": 10,
+        "match": 324,
+        "agree": 118,
+        "both": 69,
+        "tied": 142,
+        "win": 1,
+        "loss": 54,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 803,
+        "hit": 396,
+        "short": 139,
+        "match": 171,
+        "agree": 398,
+        "both": 185,
+        "tied": 185,
+        "win": 225,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 292,
+        "hit": 167,
+        "short": 22,
+        "match": 391,
+        "agree": 167,
+        "both": 95,
+        "tied": 129,
+        "win": 0,
+        "loss": 4,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 762,
+        "hit": 393,
+        "short": 112,
+        "match": 171,
+        "agree": 395,
+        "both": 183,
+        "tied": 183,
+        "win": 222,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 292,
+        "hit": 167,
+        "short": 21,
+        "match": 392,
+        "agree": 167,
+        "both": 95,
+        "tied": 129,
+        "win": 0,
+        "loss": 4,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 762,
+        "hit": 393,
+        "short": 112,
+        "match": 171,
+        "agree": 395,
+        "both": 183,
+        "tied": 183,
+        "win": 222,
+        "loss": 0,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 181,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 205,
+        "hit": 117,
+        "short": 10,
+        "match": 320,
+        "agree": 117,
+        "both": 80,
+        "tied": 165,
+        "win": 0,
+        "loss": 54,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 299,
+        "hit": 171,
+        "short": 22,
+        "match": 398,
+        "agree": 171,
+        "both": 96,
+        "tied": 129,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 301,
+        "hit": 165,
+        "short": 34,
+        "match": 369,
+        "agree": 165,
+        "both": 93,
+        "tied": 131,
+        "win": 5,
+        "loss": 11,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 308,
+        "hit": 166,
+        "short": 36,
+        "match": 363,
+        "agree": 166,
+        "both": 91,
+        "tied": 129,
+        "win": 6,
+        "loss": 11,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 245,
+        "hit": 131,
+        "short": 28,
+        "match": 324,
+        "agree": 131,
+        "both": 78,
+        "tied": 152,
+        "win": 3,
+        "loss": 43,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 277,
+        "hit": 158,
+        "short": 21,
+        "match": 368,
+        "agree": 158,
+        "both": 91,
+        "tied": 133,
+        "win": 3,
+        "loss": 16,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 296,
+        "hit": 174,
+        "short": 18,
+        "match": 381,
+        "agree": 174,
+        "both": 98,
+        "tied": 126,
+        "win": 7,
+        "loss": 4,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 192,
+        "hit": 110,
+        "short": 10,
+        "match": 306,
+        "agree": 110,
+        "both": 77,
+        "tied": 185,
+        "win": 0,
+        "loss": 61,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.9193310386261425,
+            "score": 0.8206258467087084,
+            "cosine": 0.9604665774723208,
+            "ratio": 1.0167249796470283
+          },
+          "mixed": {
+            "fit": 0.8614121151661669,
+            "score": 0.8165603205965031,
+            "cosine": 0.933593112164411,
+            "ratio": 1.0345088389599082
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999792954185341,
+            "score": 0.9999806958663461,
+            "cosine": 0.9999896573677955,
+            "ratio": 0.9998502872592842
+          },
+          "mixed": {
+            "fit": 0.999811374185514,
+            "score": 0.9998417835785377,
+            "cosine": 0.999906061526381,
+            "ratio": 1.0007765163985902
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8440205790768439,
+            "score": 0.8502527748501145,
+            "cosine": 0.9369060211564966,
+            "ratio": 1.120678471220303
+          },
+          "mixed": {
+            "fit": 0.6991297139079558,
+            "score": 0.7595896337814104,
+            "cosine": 0.8844675588730491,
+            "ratio": 1.172830435802266
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9049642882445879,
+            "score": 0.8287881453121028,
+            "cosine": 0.952535976336901,
+            "ratio": 1.0011209325631325
+          },
+          "mixed": {
+            "fit": 0.8560435627443562,
+            "score": 0.8113918282128125,
+            "cosine": 0.9303519101810942,
+            "ratio": 1.0278768507514675
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.9193662085459334,
+            "score": 0.8205829095076578,
+            "cosine": 0.9604957506162789,
+            "ratio": 1.0169393366646127
+          },
+          "mixed": {
+            "fit": 0.861387378221399,
+            "score": 0.8164951248381191,
+            "cosine": 0.933625941735481,
+            "ratio": 1.0349670531368516
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999786804116332,
+            "score": 0.9999775687711774,
+            "cosine": 0.9999893665938202,
+            "ratio": 0.9997593903409261
+          },
+          "mixed": {
+            "fit": 0.9997762137607048,
+            "score": 0.999812193090364,
+            "cosine": 0.9998883902272235,
+            "ratio": 1.0006494095985514
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8439020234228274,
+            "score": 0.8500250480087989,
+            "cosine": 0.9368852620001938,
+            "ratio": 1.1208743125720806
+          },
+          "mixed": {
+            "fit": 0.6989061843133948,
+            "score": 0.7591842591140073,
+            "cosine": 0.8844038938630515,
+            "ratio": 1.1729590240665069
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9050427362979043,
+            "score": 0.8289568084387186,
+            "cosine": 0.9525911652531793,
+            "ratio": 1.0014500622987053
+          },
+          "mixed": {
+            "fit": 0.8560345675639335,
+            "score": 0.8114001370943081,
+            "cosine": 0.9304004631738301,
+            "ratio": 1.0284333877968568
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.999967155625796,
+            "score": 0.9999524307088953,
+            "cosine": 0.9999835965707381,
+            "ratio": 0.9997892135648057
+          },
+          "mixed": {
+            "fit": 0.9998772548392928,
+            "score": 0.9999320377846183,
+            "cosine": 0.9999386982856492,
+            "ratio": 0.9995572668950623
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.999981662795069,
+            "score": 0.9999828116409027,
+            "cosine": 0.9999908363637948,
+            "ratio": 1.0000909187942981
+          },
+          "mixed": {
+            "fit": 0.9998380124667902,
+            "score": 0.9998611063594441,
+            "cosine": 0.9999190245868287,
+            "ratio": 1.0001270243092333
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999538141170429,
+            "score": 0.9999533883305516,
+            "cosine": 0.9999769182895205,
+            "ratio": 0.9998252780444864
+          },
+          "mixed": {
+            "fit": 0.9997032597320646,
+            "score": 0.9997323444940822,
+            "cosine": 0.9998516196085653,
+            "ratio": 0.999890372756761
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999652133990983,
+            "score": 0.9999549579064958,
+            "cosine": 0.9999826550055142,
+            "ratio": 0.9996713468319954
+          },
+          "mixed": {
+            "fit": 0.9998983130818017,
+            "score": 0.9999292513707287,
+            "cosine": 0.9999492755131575,
+            "ratio": 0.9994588496911972
+          }
+        }
+      }
+    }
+  },
+  "q35s_fresh_large": {
+    "errors": {
+      "channels": 3.375077994860476e-14,
+      "scores": 6.8833827526759706e-15,
+      "residual": 1.3877787807814457e-15
+    },
+    "drift": 8.15728441461161e-07,
+    "outcomes": {
+      "full": {
+        "all": 459,
+        "hit": 252,
+        "short": 46,
+        "match": 398,
+        "agree": 252,
+        "both": 69,
+        "tied": 100,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "left": {
+        "all": 151,
+        "hit": 81,
+        "short": 11,
+        "match": 141,
+        "agree": 81,
+        "both": 10,
+        "tied": 44,
+        "win": 8,
+        "loss": 179,
+        "nondigit": 0
+      },
+      "right": {
+        "all": 147,
+        "hit": 89,
+        "short": 5,
+        "match": 122,
+        "agree": 89,
+        "both": 9,
+        "tied": 50,
+        "win": 19,
+        "loss": 182,
+        "nondigit": 0
+      },
+      "h0": {
+        "all": 404,
+        "hit": 207,
+        "short": 52,
+        "match": 323,
+        "agree": 207,
+        "both": 54,
+        "tied": 96,
+        "win": 5,
+        "loss": 50,
+        "nondigit": 0
+      },
+      "h1": {
+        "all": 242,
+        "hit": 125,
+        "short": 20,
+        "match": 194,
+        "agree": 125,
+        "both": 21,
+        "tied": 45,
+        "win": 7,
+        "loss": 134,
+        "nondigit": 0
+      },
+      "bias": {
+        "all": 75,
+        "hit": 37,
+        "short": 7,
+        "match": 78,
+        "agree": 37,
+        "both": 9,
+        "tied": 185,
+        "win": 4,
+        "loss": 219,
+        "nondigit": 0
+      },
+      "skip": {
+        "all": 79,
+        "hit": 37,
+        "short": 18,
+        "match": 100,
+        "agree": 37,
+        "both": 3,
+        "tied": 92,
+        "win": 1,
+        "loss": 216,
+        "nondigit": 0
+      },
+      "noskip": {
+        "all": 486,
+        "hit": 267,
+        "short": 45,
+        "match": 315,
+        "agree": 267,
+        "both": 82,
+        "tied": 104,
+        "win": 39,
+        "loss": 24,
+        "nondigit": 0
+      },
+      "cut": {
+        "all": 357,
+        "hit": 185,
+        "short": 42,
+        "match": 308,
+        "agree": 185,
+        "both": 41,
+        "tied": 81,
+        "win": 4,
+        "loss": 71,
+        "nondigit": 0
+      },
+      "cut_all": {
+        "all": 193,
+        "hit": 90,
+        "short": 20,
+        "match": 184,
+        "agree": 90,
+        "both": 10,
+        "tied": 65,
+        "win": 0,
+        "loss": 162,
+        "nondigit": 0
+      },
+      "first": {
+        "all": 83,
+        "hit": 33,
+        "short": 20,
+        "match": 93,
+        "agree": 33,
+        "both": 4,
+        "tied": 83,
+        "win": 0,
+        "loss": 219,
+        "nondigit": 0
+      },
+      "last": {
+        "all": 221,
+        "hit": 111,
+        "short": 16,
+        "match": 199,
+        "agree": 111,
+        "both": 16,
+        "tied": 58,
+        "win": 4,
+        "loss": 145,
+        "nondigit": 0
+      },
+      "both": {
+        "all": 327,
+        "hit": 167,
+        "short": 29,
+        "match": 258,
+        "agree": 167,
+        "both": 34,
+        "tied": 66,
+        "win": 8,
+        "loss": 93,
+        "nondigit": 0
+      },
+      "both_cut": {
+        "all": 203,
+        "hit": 98,
+        "short": 19,
+        "match": 191,
+        "agree": 98,
+        "both": 11,
+        "tied": 54,
+        "win": 2,
+        "loss": 156,
+        "nondigit": 0
+      },
+      "relay": {
+        "all": 228,
+        "hit": 116,
+        "short": 29,
+        "match": 183,
+        "agree": 116,
+        "both": 20,
+        "tied": 55,
+        "win": 10,
+        "loss": 146,
+        "nondigit": 0
+      },
+      "strict": {
+        "all": 203,
+        "hit": 103,
+        "short": 14,
+        "match": 167,
+        "agree": 103,
+        "both": 12,
+        "tied": 40,
+        "win": 11,
+        "loss": 160,
+        "nondigit": 0
+      },
+      "strict_cut": {
+        "all": 135,
+        "hit": 60,
+        "short": 14,
+        "match": 125,
+        "agree": 60,
+        "both": 7,
+        "tied": 45,
+        "win": 2,
+        "loss": 194,
+        "nondigit": 0
+      },
+      "omit15": {
+        "all": 377,
+        "hit": 200,
+        "short": 36,
+        "match": 314,
+        "agree": 200,
+        "both": 48,
+        "tied": 88,
+        "win": 9,
+        "loss": 61,
+        "nondigit": 0
+      },
+      "omit16": {
+        "all": 327,
+        "hit": 167,
+        "short": 29,
+        "match": 258,
+        "agree": 167,
+        "both": 34,
+        "tied": 66,
+        "win": 8,
+        "loss": 93,
+        "nondigit": 0
+      },
+      "omit17": {
+        "all": 81,
+        "hit": 35,
+        "short": 22,
+        "match": 102,
+        "agree": 35,
+        "both": 4,
+        "tied": 91,
+        "win": 0,
+        "loss": 217,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 439,
+        "hit": 236,
+        "short": 47,
+        "match": 371,
+        "agree": 236,
+        "both": 63,
+        "tied": 98,
+        "win": 2,
+        "loss": 18,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 82,
+        "hit": 37,
+        "short": 19,
+        "match": 102,
+        "agree": 37,
+        "both": 2,
+        "tied": 100,
+        "win": 1,
+        "loss": 216,
+        "nondigit": 0
+      },
+      "tangent": {
+        "all": 173,
+        "hit": 93,
+        "short": 6,
+        "match": 169,
+        "agree": 93,
+        "both": 19,
+        "tied": 57,
+        "win": 6,
+        "loss": 165,
+        "nondigit": 0
+      },
+      "factor000": {
+        "all": 173,
+        "hit": 93,
+        "short": 6,
+        "match": 170,
+        "agree": 93,
+        "both": 19,
+        "tied": 58,
+        "win": 6,
+        "loss": 165,
+        "nondigit": 0
+      },
+      "factor001": {
+        "all": 480,
+        "hit": 261,
+        "short": 46,
+        "match": 303,
+        "agree": 261,
+        "both": 74,
+        "tied": 103,
+        "win": 40,
+        "loss": 31,
+        "nondigit": 0
+      },
+      "factor010": {
+        "all": 163,
+        "hit": 88,
+        "short": 6,
+        "match": 162,
+        "agree": 88,
+        "both": 19,
+        "tied": 59,
+        "win": 7,
+        "loss": 171,
+        "nondigit": 0
+      },
+      "factor011": {
+        "all": 524,
+        "hit": 279,
+        "short": 61,
+        "match": 341,
+        "agree": 279,
+        "both": 89,
+        "tied": 119,
+        "win": 35,
+        "loss": 8,
+        "nondigit": 0
+      },
+      "factor100": {
+        "all": 169,
+        "hit": 86,
+        "short": 6,
+        "match": 165,
+        "agree": 86,
+        "both": 14,
+        "tied": 54,
+        "win": 4,
+        "loss": 170,
+        "nondigit": 0
+      },
+      "factor101": {
+        "all": 436,
+        "hit": 242,
+        "short": 42,
+        "match": 332,
+        "agree": 242,
+        "both": 72,
+        "tied": 102,
+        "win": 20,
+        "loss": 30,
+        "nondigit": 0
+      },
+      "factor110": {
+        "all": 154,
+        "hit": 83,
+        "short": 7,
+        "match": 172,
+        "agree": 83,
+        "both": 12,
+        "tied": 55,
+        "win": 2,
+        "loss": 171,
+        "nondigit": 0
+      },
+      "factor111": {
+        "all": 459,
+        "hit": 252,
+        "short": 46,
+        "match": 398,
+        "agree": 252,
+        "both": 69,
+        "tied": 100,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "add": {
+        "all": 138,
+        "hit": 78,
+        "short": 4,
+        "match": 144,
+        "agree": 78,
+        "both": 2,
+        "tied": 25,
+        "win": 2,
+        "loss": 176,
+        "nondigit": 0
+      },
+      "joint": {
+        "all": 808,
+        "hit": 398,
+        "short": 141,
+        "match": 252,
+        "agree": 398,
+        "both": 185,
+        "tied": 185,
+        "win": 146,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "module_read": {
+        "all": 463,
+        "hit": 252,
+        "short": 49,
+        "match": 392,
+        "agree": 252,
+        "both": 68,
+        "tied": 100,
+        "win": 2,
+        "loss": 2,
+        "nondigit": 0
+      },
+      "module_live": {
+        "all": 768,
+        "hit": 389,
+        "short": 131,
+        "match": 255,
+        "agree": 389,
+        "both": 178,
+        "tied": 178,
+        "win": 139,
+        "loss": 2,
+        "nondigit": 0
+      },
+      "reduced_read": {
+        "all": 468,
+        "hit": 253,
+        "short": 50,
+        "match": 391,
+        "agree": 253,
+        "both": 69,
+        "tied": 101,
+        "win": 3,
+        "loss": 2,
+        "nondigit": 0
+      },
+      "reduced_live": {
+        "all": 767,
+        "hit": 388,
+        "short": 131,
+        "match": 254,
+        "agree": 388,
+        "both": 177,
+        "tied": 177,
+        "win": 139,
+        "loss": 3,
+        "nondigit": 0
+      }
+    },
+    "sizes": {
+      "8": {
+        "all": 208,
+        "hit": 103,
+        "short": 13,
+        "match": 191,
+        "agree": 103,
+        "both": 14,
+        "tied": 58,
+        "win": 2,
+        "loss": 151,
+        "nondigit": 0
+      },
+      "32": {
+        "all": 253,
+        "hit": 122,
+        "short": 22,
+        "match": 223,
+        "agree": 122,
+        "both": 22,
+        "tied": 75,
+        "win": 1,
+        "loss": 131,
+        "nondigit": 0
+      },
+      "128": {
+        "all": 459,
+        "hit": 252,
+        "short": 46,
+        "match": 398,
+        "agree": 252,
+        "both": 69,
+        "tied": 100,
+        "win": 0,
+        "loss": 0,
+        "nondigit": 0
+      },
+      "512": {
+        "all": 483,
+        "hit": 251,
+        "short": 65,
+        "match": 349,
+        "agree": 251,
+        "both": 78,
+        "tied": 121,
+        "win": 15,
+        "loss": 16,
+        "nondigit": 0
+      },
+      "2048": {
+        "all": 490,
+        "hit": 249,
+        "short": 65,
+        "match": 347,
+        "agree": 249,
+        "both": 79,
+        "tied": 122,
+        "win": 15,
+        "loss": 18,
+        "nondigit": 0
+      },
+      "all": {
+        "all": 506,
+        "hit": 260,
+        "short": 65,
+        "match": 328,
+        "agree": 260,
+        "both": 93,
+        "tied": 134,
+        "win": 29,
+        "loss": 21,
+        "nondigit": 0
+      },
+      "variance": {
+        "all": 453,
+        "hit": 239,
+        "short": 54,
+        "match": 355,
+        "agree": 239,
+        "both": 65,
+        "tied": 95,
+        "win": 9,
+        "loss": 22,
+        "nondigit": 0
+      },
+      "shared": {
+        "all": 439,
+        "hit": 236,
+        "short": 47,
+        "match": 371,
+        "agree": 236,
+        "both": 63,
+        "tied": 98,
+        "win": 2,
+        "loss": 18,
+        "nondigit": 0
+      },
+      "selected_only": {
+        "all": 82,
+        "hit": 37,
+        "short": 19,
+        "match": 102,
+        "agree": 37,
+        "both": 2,
+        "tied": 100,
+        "win": 1,
+        "loss": 216,
+        "nondigit": 0
+      },
+      "variance_only": {
+        "all": 82,
+        "hit": 41,
+        "short": 17,
+        "match": 97,
+        "agree": 41,
+        "both": 4,
+        "tied": 110,
+        "win": 1,
+        "loss": 212,
+        "nondigit": 0
+      },
+      "random0": {
+        "all": 84,
+        "hit": 40,
+        "short": 18,
+        "match": 102,
+        "agree": 40,
+        "both": 3,
+        "tied": 96,
+        "win": 1,
+        "loss": 213,
+        "nondigit": 0
+      },
+      "random1": {
+        "all": 81,
+        "hit": 37,
+        "short": 18,
+        "match": 101,
+        "agree": 37,
+        "both": 3,
+        "tied": 94,
+        "win": 1,
+        "loss": 216,
+        "nondigit": 0
+      },
+      "random2": {
+        "all": 81,
+        "hit": 37,
+        "short": 18,
+        "match": 98,
+        "agree": 37,
+        "both": 3,
+        "tied": 100,
+        "win": 1,
+        "loss": 216,
+        "nondigit": 0
+      },
+      "random3": {
+        "all": 81,
+        "hit": 38,
+        "short": 18,
+        "match": 103,
+        "agree": 38,
+        "both": 2,
+        "tied": 92,
+        "win": 1,
+        "loss": 215,
+        "nondigit": 0
+      },
+      "random4": {
+        "all": 87,
+        "hit": 41,
+        "short": 17,
+        "match": 102,
+        "agree": 41,
+        "both": 4,
+        "tied": 82,
+        "win": 1,
+        "loss": 212,
+        "nondigit": 0
+      }
+    },
+    "channels": {
+      "continuous": {
+        "all": {
+          "raw": {
+            "fit": 0.9152402985523233,
+            "score": 0.8639827704572348,
+            "cosine": 0.957061301958575,
+            "ratio": 0.9301162253337205
+          },
+          "mixed": {
+            "fit": 0.8526340068340925,
+            "score": 0.853631071948032,
+            "cosine": 0.9233990389512859,
+            "ratio": 0.9290362636288915
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999783454128983,
+            "score": 0.9999780668193019,
+            "cosine": 0.999989173032816,
+            "ratio": 0.9999614249402297
+          },
+          "mixed": {
+            "fit": 0.9998128421658573,
+            "score": 0.9998320340314041,
+            "cosine": 0.999906417216123,
+            "ratio": 0.9998744152504769
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8247317173231231,
+            "score": 0.8290107464543865,
+            "cosine": 0.9170200739219322,
+            "ratio": 1.0442761097420972
+          },
+          "mixed": {
+            "fit": 0.7198303196325533,
+            "score": 0.7654340694165949,
+            "cosine": 0.8903654820717539,
+            "ratio": 1.1604032054222395
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9015526937040723,
+            "score": 0.8683826349052366,
+            "cosine": 0.9511596703889635,
+            "ratio": 0.8950167735063692
+          },
+          "mixed": {
+            "fit": 0.8459426681264056,
+            "score": 0.8503401936510131,
+            "cosine": 0.9198328255249449,
+            "ratio": 0.9075952282608571
+          }
+        }
+      },
+      "module": {
+        "all": {
+          "raw": {
+            "fit": 0.9150573600519747,
+            "score": 0.8626559606280285,
+            "cosine": 0.9569472846871743,
+            "ratio": 0.9306652448466093
+          },
+          "mixed": {
+            "fit": 0.8526006988523095,
+            "score": 0.853142983371499,
+            "cosine": 0.9233820136526919,
+            "ratio": 0.9291823830366978
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999793754554369,
+            "score": 0.9999763456011586,
+            "cosine": 0.9999896919591679,
+            "ratio": 0.9998971222326479
+          },
+          "mixed": {
+            "fit": 0.9997860430638972,
+            "score": 0.9998070425262113,
+            "cosine": 0.9998930802338238,
+            "ratio": 0.9995341434888908
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.8236741522316681,
+            "score": 0.8274213967504526,
+            "cosine": 0.9166683006144907,
+            "ratio": 1.0455349802480955
+          },
+          "mixed": {
+            "fit": 0.7186591602803329,
+            "score": 0.7647912312339471,
+            "cosine": 0.8900345738511996,
+            "ratio": 1.1611478018024637
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9014176696741676,
+            "score": 0.866904889927527,
+            "cosine": 0.9510437905339398,
+            "ratio": 0.8956667028622614
+          },
+          "mixed": {
+            "fit": 0.8459709449512226,
+            "score": 0.8498432380331193,
+            "cosine": 0.9198463191234153,
+            "ratio": 0.9077506234562229
+          }
+        }
+      },
+      "rounding": {
+        "all": {
+          "raw": {
+            "fit": 0.9999666891198506,
+            "score": 0.9999418697183835,
+            "cosine": 0.9999835088351674,
+            "ratio": 0.999410078418713
+          },
+          "mixed": {
+            "fit": 0.999880149169056,
+            "score": 0.9999345556421034,
+            "cosine": 0.9999400775260741,
+            "ratio": 0.9998427441044149
+          }
+        },
+        "15": {
+          "raw": {
+            "fit": 0.9999820925606792,
+            "score": 0.9999805026487902,
+            "cosine": 0.9999910489238216,
+            "ratio": 1.0000643093235813
+          },
+          "mixed": {
+            "fit": 0.9998282694125706,
+            "score": 0.9998461003421146,
+            "cosine": 0.9999142218541825,
+            "ratio": 1.0003404303532828
+          }
+        },
+        "16": {
+          "raw": {
+            "fit": 0.9999484634203429,
+            "score": 0.9999265283481619,
+            "cosine": 0.9999749263818446,
+            "ratio": 0.998795955630581
+          },
+          "mixed": {
+            "fit": 0.999760761777513,
+            "score": 0.9998025330604772,
+            "cosine": 0.9998805098711444,
+            "ratio": 0.9993587410844095
+          }
+        },
+        "17": {
+          "raw": {
+            "fit": 0.9999640840286277,
+            "score": 0.9999428274132299,
+            "cosine": 0.9999822924399417,
+            "ratio": 0.9992743624901816
+          },
+          "mixed": {
+            "fit": 0.9998967903169612,
+            "score": 0.9999324077698388,
+            "cosine": 0.9999484009779052,
+            "ratio": 0.9998288129015278
+          }
+        }
+      }
+    }
+  }
+}

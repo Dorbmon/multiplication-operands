@@ -1,0 +1,256 @@
+\subsection{Choosing between a digit and a newline}
+\label{app:stop}
+A model can give a wrong answer because it stops
+too early or too late. In a three-digit product,
+the query after two digits must supply the units
+digit. In a two-digit product it must supply a
+newline. We test this decision directly. This is
+a follow-up to Table~\ref{tab:coverage}, with sites
+chosen anew on development inputs.
+
+\paragraph{Two panels.}
+Use the same demonstration exclusions and left
+tens partition as in Appendix~\ref{app:sparse}.
+Within each partition construct the following pairs,
+in both directions.
+
+\begin{itemize}
+\item \emph{Matched.} The first two digits of
+the answers coincide. For example, $12\times1=12$
+and $14\times9=126$. The two equations can differ
+in both operands. There are 190 development and
+972 test directions.
+\item \emph{Same left.} Change only the right
+digit, requiring a length change. There are 690
+development and 1,334 test directions. We repeat
+the test with the mean H7,H8 intervention at every
+query starting at $E$.
+\end{itemize}
+
+First supply the two desired digits to both branches.
+On eligible matched cases both ordinary runs
+produce that history freely. In a same-left
+comparison the history can be improbable for the
+recipient. We therefore also test free generation
+separately below. In each layout require both
+ordinary equations to have correct greedy answers,
+including the newline. In the new batch layout the
+counts can differ slightly from those of
+Table~\ref{tab:coverage}. The two directions may
+also fall into batches of different sizes.
+
+\paragraph{One intervention at one query.}
+At the query processing the second answer digit,
+interchange a key and value at one earlier position
+in one block. Denote the first generated token by
+$F$, the operator by $O$ and the earlier positions
+by $T,U,R,E$ as before. The current token keeps
+its own embedding. The model recomputes all 24
+blocks of this query. We test the six positions
+at every block and restrict to $R,E,F$ for the
+same-left panel because the other positions cannot
+have changed. A self-swap always reproduces the
+unmodified logits on all digits and newline and the
+full-vocabulary argmax. Changing all possible sites
+in the baseline run reproduces the donor on the
+same measures.
+
+A length hit requires the full-vocabulary argmax
+to be any decimal digit for a longer target or
+newline for a shorter one. We also require the
+exact digit in a separate score. Rank by length
+hits, then the mean of
+\[
+ \left(\max_{0\le i\le 9} l_i-l_{\rm newline}\right)
+ \times \begin{cases}1&\text{longer target},\\
+                      -1&\text{shorter target}.\end{cases}
+\]
+Break remaining ties by block and then position.
+At the chosen site keep the changes to one query
+head at a time, restoring all others before the
+output projection. Choose the best two singles by
+the same rule, breaking ties by head index.
+Use only the original development prompt for
+all selections.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Panel & Change & $N$ & Length & More & Digit & Stop & Margin & Raw\\
+\midrule
+\inputrows tables/stop_dev.tex
+\bottomrule
+\end{tabular}
+\caption{Development decisions after two supplied digits. More counts a digit for longer targets, Digit requires the right one and Stop counts newlines for shorter targets. Length is More plus Stop. Raw counts length hits regardless of ordinary accuracy. Pair changes the multiplier in H7,H8. The site row gives the block and position selected before testing individual heads.}
+\label{tab:stopdev}
+\end{table*}
+
+\paragraph{Single-site effects.}
+In the matched development panel all 144 sites
+give zero length changes. The margin selects block
+16 at $U$. It switches one of 904 eligible test
+cases. For same-left changes both screens select
+block 19 at $F$ and H3,H4
+(Tables~\ref{tab:stopdev} and \ref{tab:stopsites}).
+Given the desired first two digits and the H7,H8
+change, the additional site improves length hits
+from 1,037 to 1,172 out of 1,265. There are 135
+gains and no losses. With different demonstrations
+there are 101 gains and no losses out of 1,283.
+Most of this effect is available through the value
+alone.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original}&\multicolumn{6}{c}{Alternate}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Change & Length & More & Digit & Stop & Margin & Raw & Length & More & Digit & Stop & Margin & Raw\\
+\midrule
+\inputrows tables/stop_sites.tex
+\bottomrule
+\end{tabular}
+\caption{Single-site tests. The first group uses the matched equations with 452 longer and 452 shorter targets on the original prompt and 459 and 458 on the alternate prompt. The next two groups use the same-left equations with 632 and 633 or 642 and 641. The first row in each group changes no additional cache entry. Top two and Others split the query heads at the chosen site. All sites changes every allowed position at all blocks. Other columns as in Table~\ref{tab:stopdev}.}
+\label{tab:stopsites}
+\end{table*}
+
+\paragraph{Combinations under matched digits.}
+The null single-site screen motivated a separate
+search. On development we also assessed all 64
+subsets of positions across the full depth and
+the 24 individual MLP outputs at this query.
+Changing all entries of $E$ gives no length changes.
+Changing all of $F$ gives 33. Together they yield
+169, but only 116 decisions match the exact next
+token. We then sought a smaller set of cache
+entries. Add the best available block at all six
+positions in each round, scoring as before. Stop
+once 90\% of eligible decisions transfer, or
+after six blocks. If successful, delete the least
+harmful entry one at a time while retaining at
+least 90\%. This search finds six blocks, then
+reduces 36 entries to 11. Its trajectory is in
+Table~\ref{tab:stopseq}. The selected entries are
+\[
+\begin{array}{c|rrrrrr}
+ \text{Block} &10&14&15&16&18&19\\\hline
+ \text{Entries}&R&RE&EF&UOR&F&EF
+\end{array}
+\]
+
+\begin{table}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{.95}
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+Step & $N$ & Len. & More & Digit & Stop & Margin & Raw\\
+\midrule
+\inputrows tables/stop_seq.tex
+\bottomrule
+\end{tabular}
+\caption{Development search on matched equations. Each add uses all positions in another block. Each cut removes one entry. The number after add or cut is a step index, followed by the block and, for cuts, position.}
+\label{tab:stopseq}
+\end{table}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original ($N=904$)}&\multicolumn{6}{c}{Alternate ($N=917$)}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Change & Length & More & Digit & Stop & Margin & Raw & Length & More & Digit & Stop & Margin & Raw\\
+\midrule
+\inputrows tables/stop_sets.tex
+\bottomrule
+\end{tabular}
+\caption{Matched first two digits. The selected 11 entries are held fixed across prompts. Complement changes the other 133 entries. Keys, values, omissions and position restrictions apply to the 11. M20 is the single MLP output selected on development. The last four rows use fixed sources conditioned on the shared history. Columns as in Table~\ref{tab:stopdev}.}
+\label{tab:stopsets}
+\end{table*}
+
+The selected entries yield 853 of 904 changes in
+length, 827 of which supply the correct token.
+Removing the block 16 entries leaves 285 and
+removing the block 19 entries leaves 318. On
+the second prefix the selected set is less
+effective (706 of 917). Most failures occur when
+the model should continue. The six full blocks
+give 896 and 875 on the two prompts. The best
+individual MLP by our development criterion, M20,
+gives two on each test (Table~\ref{tab:stopsets}).
+Since the token history is identical, taking the
+complement of a set largely reproduces the
+opposite direction of the same experiment.
+The complement is a check on this symmetry.
+
+\paragraph{Does the set convey length alone?}
+Hold the donor fixed regardless of the target
+and make the donor process the same two answer
+digits. Exclude accidental matches of these digits
+to the start of the donor's true answer for the
+following comparison. The source $83\times4=332$
+makes the model continue on 350 of 444 eligible
+original-prompt tests with longer targets, of which
+only 33 supply the desired digit. The donor
+$56\times5=280$ gives 283 of 439, with 75 correct
+digits. The two short sources produce correct
+stops on 178 of 446 and 111 of 452 cases. A correct
+length can be obtained with unrelated information
+about the desired product. The stronger exact
+results with matched donors are consistent with
+additional information passing through the same
+sites.
+
+\paragraph{Generating freely.}
+Finally take the same-left pairs, with no supplied
+answer digit. Run the mean H7,H8 change until two
+tokens have been emitted. Process those tokens in
+the donor as well. Change only the chosen cached
+entries for the recipient's next decision, then
+restore the entries. The state written at the current
+token remains available to later queries. Thus an
+earlier wrong digit cannot be corrected. For the
+matched set omit positions before $R$, where the
+two inputs agree. The donor here runs the alternate
+equation, a stronger resource than the single
+development code (Table~\ref{tab:stopfree}).
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{.96}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+&\multicolumn{7}{c}{Original ($N=1265$)}&\multicolumn{7}{c}{Alternate ($N=1283$)}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-15}
+Change & Hit & Grow & Shrink & Two & Err. & Other & Raw & Hit & Grow & Shrink & Two & Err. & Other & Raw\\
+\midrule
+\inputrows tables/stop_free.tex
+\bottomrule
+\end{tabular}
+\caption{Length changes with free generation. Hit requires an exact answer with newline. Grow and Shrink partition Hit. Two requires just the first two digits to be right. Err.\ counts well-formed outputs of the old length. Other lacks either valid format. Raw counts exact answers on all 1,334. Mean and Donor distinguish the development code and the actual right value. Revert restores the original value read after changing M0, either every time or only after two digits. Rows starting at Site add one intervention to Mean pair at this last decision only.}
+\label{tab:stopfree}
+\end{table*}
+
+The site at block 19 raises exact answers from 806
+to 884 on the original prefix and from 865 to 924
+on the alternate. There are no losses. Resampling
+the 58 eligible left inputs 10,000 times gives
+central 95\% intervals of 4.7 to 7.7 and 3.5 to
+5.8 percentage points. The matched set reaches
+969 and 1,003, compared with upper bounds of 969
+and 1,004 from the two digits already generated.
+By contrast, changing M0 at $R$ from the start
+of the run gives 1,264 and 1,283. Restoring the
+old H7,H8 contribution throughout these M0 runs
+leaves only 70 and 58. Restoring it just after
+two digits leaves 984 and 1,021 exact products,
+with \emph{every} eligible answer still of the
+correct length. These particular late reads
+affect which digit appears even when the stopping
+decision is preserved.

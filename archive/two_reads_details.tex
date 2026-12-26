@@ -1,0 +1,172 @@
+\clearpage
+\subsection{What prevents a transfer from multiplication by one?}
+\label{app:tworeads}
+In the long equations, giving Qwen4
+the new right value at two sites
+produced 491 answers when the original
+multiplier exceeded one and none when
+it was one. Here we hold a target
+$n\times d$ fixed. In every head at
+blocks 27 and 31 give the value of $d$
+from this very equation. Vary which
+other information indicates a 1, 2 or
+3 in the original question.
+
+\paragraph{Controlling the amount of change.}
+Take the 74 three-digit numbers $n$
+through 333 outside the original
+extension and the preceding 1,207
+requests. Thus $n,2n,3n$ all have
+three digits. These numbers are new
+to this test in Qwen4. Some of our
+other tests use them in smaller models.
+Assign one $d$ per $n$ from 4 to 9,
+shuffling blocks of six in order of $n$
+with seed 275031. Of 74 targets, 57
+have four digits. On these identical
+targets compare a change from 1 to 2
+with one from 2 to 3. Both increase
+the original multiplier by one. Their
+products also differ by the same amount
+$n$. The comparisons do not equate
+the individual representations of
+the three digits.
+
+\paragraph{Five places to change the starting digit.}
+Choose each of the following inputs
+from either the lower or higher of
+the two adjacent digits. Repeat at
+each query on the model's own
+generated history.
+\begin{enumerate}
+\item Tokens and computation through
+block 26, including the n-gram lookup.
+\item The key at $R$ at block 27.
+\item The input at $R$ to each
+block from 28 through 30.
+\item The key at $R$ at block 31.
+\item The input at $R$ to each
+block from 32 through 39.
+\end{enumerate}
+
+We reinsert the chosen original state
+at $R$ before each block from 27
+onward. This stage has no more direct
+token lookups. At blocks 27 and 31
+we additionally override the value
+at $R$. The original state at $R$
+can affect a later position through
+its key, because attention sees the
+entire causal prefix at this length
+and each subsequent block has its
+own independent input at $R$.
+An activation computed at $E$ or at a
+generated digit can continue to affect
+the output through all later blocks.
+
+\paragraph{Controls.}
+Generate five tokens with whole-vocabulary
+greedy decoding. Score through newline.
+Require all five winners and all ten digit
+and newline logits at every step to match
+between a sham and each original prompt.
+Use an independent implementation of
+the endpoints that changes just the two
+values and restores all attention outputs
+through $R$. Apply the same checks to
+this intervention, including the two
+ways to obtain the middle endpoint.
+
+\paragraph{Copying and substitution.}
+All four ordinary prompts per left
+number give the correct answer.
+Providing the target value at both
+reads yields 0, 42 and 66 target
+products out of 74 for starting
+digits 1, 2 and 3. In all 16
+conditions with the early computation
+from 1, the model produces $n$ in
+all 74 cases. Switching that early
+computation to 2 eliminates copying
+$n$ in every condition. The early
+choice includes many components
+and does not localize the origin
+of the copying behavior.
+
+In the comparison between 1 and 2
+changing just the two keys to those
+of 2 gives no target products.
+Changing all three other inputs to
+those of 2 gives none either.
+Together they give 42. The same
+interaction is five products in the
+comparison between 2 and 3. Their
+difference of 37 products is 50.0
+percentage points, with a paired
+resampling range from 36.5 to 63.5.
+The key in block 27 accounts for
+22.8 additional products on average
+over all orders in the first comparison,
+against 4.2 in the second.
+Changing just the early computation
+and this key from 1 to 2 gives 54
+target products. Including the key
+in block 31 raises this to 63.
+Switching every input to 2 therefore
+does worse than some mixtures.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+Input & Change & Goal & $n$ & $2n$ & $3n$ & Invalid & Lead & Same & Clean & Long\\
+\midrule
+\inputrows tables/two_reads_controls.tex
+\bottomrule
+\end{tabular}
+\caption{From the stated multiplier, change the right value at block 27, 31, both or neither. Goal counts exact $nd$ answers. Invalid counts outputs outside the required format. Lead checks the first token against $nd$. Same checks agreement with the target model output including its errors. Clean and Long count $nd$ on the subsets with all four ordinary answers correct or with $nd\ge1000$ respectively.}
+\label{tab:tworeadscontrols}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}r*{15}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Take higher multiplier}
+&\multicolumn{5}{c}{1 or 2}&\multicolumn{5}{c}{2 or 3}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+Index & Early & K27 & Mid & K31 & Late & Goal & $n$ & $2n$ & $3n$ & Inv. & Goal & $n$ & $2n$ & $3n$ & Inv.\\
+\midrule
+\inputrows tables/two_reads_switches.tex
+\bottomrule
+\end{tabular}
+\caption{All 32 choices of starting multiplier at the five sites, with a third, fixed multiplier as the source of the two changed values. Goal and Inv.\ follow Table~\ref{tab:tworeadscontrols}.}
+\label{tab:tworeads}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+Measure & Step & Switch & Positive & Negative & Net & Points & Low & High\\
+\midrule
+\inputrows tables/two_reads_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Change in producing the goal or copying $n$ when switching to the higher starting digit. Keys switches both keys. Rest switches the three remaining inputs. Last switches the indicated group after the other. Interaction is All minus Keys minus Rest. Diff.\ subtracts the effect for 2 to 3 from that for 1 to 2. Positive and negative count requests. Net counts signed change in answers. Points and the 95\% intervals use 10,000 paired resamples over the 74 left operands.}
+\label{tab:tworeadseffects}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+Measure & Step & Source & First & Last & Average & Points & Low & High\\
+\midrule
+\inputrows tables/two_reads_attribution.tex
+\bottomrule
+\end{tabular}
+\caption{Marginal contributions of the five groups to the number of successes, switching first, last and averaged over all 120 orders. Points and intervals on the order averages follow Table~\ref{tab:tworeadseffects}.}
+\label{tab:tworeadsallocation}
+\end{table*}

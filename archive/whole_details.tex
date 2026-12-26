@@ -1,0 +1,141 @@
+\section{When a number occupies one token}
+\label{app:whole}
+If a complete number is one token, a late replacement of the states at $R,E$ with those of the target should give the target number immediately. Both prefixes are identical before $R$ and there is no second digit to generate. The model must still generate a newline. The same reasoning need not apply to a change at $R$ alone. This is a boundary condition on the timing explanation.
+
+\paragraph{Three additional checkpoints.}
+We use SmolLM2-1.7B \citep{sm2card}, SmolLM3-3B \citep{sm3card} and OLMo-2-0425-1B \citep{olmo0425}, without chat templates or additional special tokens. We verified the tokenization of all integers from 100 through 999. In SmolLM2 each occupies three tokens. In the other two checkpoints every such integer occupies one token and every two-digit left operand also occupies one. The same examples, 54 development changes, 200 test changes and 200 rectangles appear in Appendix~\ref{app:recent}. All three checkpoints decode all tokens through the newline, two or four in total for a correct answer. At development time the margin tie break compares the two possible first tokens, including whole integers when appropriate. No model is required to share a particular block index or number of heads. These checkpoints differ in many respects. The comparison cannot estimate the effect of changing only the tokenizer.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Model & Depth & Drop & Read & Heads & MLP & $N$ & Pre & Post & Best & Pair & Rest & All & Clamp\\
+\midrule
+\inputrows tables/whole_main.tex
+\bottomrule
+\end{tabular}
+\caption{One-operand substitution, following Table~\ref{tab:series}. Every count from Pre onwards requires a correct answer and newline in free generation. $N$ counts eligible contrasts out of 200.}
+\label{tab:whole}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Value} & \multicolumn{4}{c}{Suffix} & \multicolumn{3}{c}{All 200}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}\cmidrule(l){9-11}
+Model & $N$ & $E$ & Later & Pre & Post & Rescue & Number & Pre & Post & Value\\
+\midrule
+\inputrows tables/whole_timing.tex
+\bottomrule
+\end{tabular}
+\caption{Value edits use only the query at $E$ or only later queries. Suffix changes the residuals of $R$ and $E$ before or after the drop, with Rescue also supplying the value from $R$ in the drop block. Number ignores the newline in Post. The final columns have no eligibility filter and correspond to Pre, Post and All in Table~\ref{tab:whole}.}
+\label{tab:wholetime}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{7}{c}{Independent sources} & \multicolumn{5}{c}{Equal-product sources}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-13}
+Model & $N$ & Left & Right & Both & All three & Sum & Size & $N$ & Direct & Equal & Pair & Same\\
+\midrule
+\inputrows tables/whole_more.tex
+\bottomrule
+\end{tabular}
+\caption{The first test repeats Table~\ref{tab:joint}, changing the entire one- or two-token left input at the block selected for its right read. The second test measures $nd$ after an ordinary value change, a change from a different left input with the same product, and the latter restricted to two heads. Same counts original answers after a change preserving $b$.}
+\label{tab:wholejoint}
+\end{table*}
+
+\paragraph{Can the head be copying an answer token?}
+Enumerate test $n$ and ordered $b,d$ as in Section~\ref{sec:read}. Require a two-digit $m$ with $md=nb$ and exclude demonstrations as sources. Keep cases where the original, the new $nd$ and the equal-product source are correct. Compare taking the right value from $n\times d$, $m\times d$, and $m\times b$. The first two have the proposed right digit, the latter two the changed left input. Each edited prompt still ends in $n\times b$ and the equals sign.
+
+In OLMo 2, the residual substitution drops from 181 to 11 while the late two-position transplant gives all 183 eligible products (Tables~\ref{tab:whole} and \ref{tab:wholetime}). On the equal-answer control the right read gives $nd$ on 311 of 441, close to the 313 from the direct source. The joint test gives only one $md$ on 157 eligible rectangles (Table~\ref{tab:wholejoint}). The block was selected for the right input. Failure to change the left input there does not imply an absence of left-operand information elsewhere.
+
+In SmolLM2 a late two-position transplant gives only 50 of 187 exact answers. Repairing the missed read raises this to 182. All four one-token models give every eligible answer after the late transplant, even with the newline requirement. In SmolLM3, all 200 multiplications are clean-correct at both endpoints. The selected pair transfers the right operand 161 times. Independent donors at the same block change the right operand successfully in 165 of the 200 rectangles but the left in only one. Agreement on the block for the right operand predicts neither how many heads suffice nor where to supply the other operand.
+
+\subsection{Predicting the transition in Granite}
+\label{app:granite}
+After the preceding nine scans we wrote down
+three predictions for IBM Granite 4.1-3B-Base
+and Granite 4.2-3B \citep{granite41,granite42}.
+The latter builds on the former. This adds
+one family. The arithmetic items are unchanged.
+We fixed the checkpoints, prompts, selection
+rule, eligibility and thresholds before loading
+the two models for inference. The plan is in
+the archive. It was not registered externally.
+
+\begin{enumerate}
+\item The block maximizing the drop will
+also maximize transfer by a value edit.
+Both maxima must be positive.
+\item On the 200 test changes the drop
+will be at least 50 percentage points.
+The selected value read will transfer at
+least half of the eligible answers.
+\item Replacing both $R$ and $E$ after
+the drop will give every eligible target
+number, since each occupies a single token.
+This is a check of the intervention.
+\end{enumerate}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Development}&\multicolumn{6}{c}{Free generation on test contrasts}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-12}
+Model & $N$ & Loss & Gap & Hits & Gap & $N$ & Drop & 95\% interval & Read & 95\% interval & Suffix\\
+\midrule
+\inputrows tables/whole_holdout.tex
+\bottomrule
+\end{tabular}
+\caption{Testing the timing prediction in a new family. Loss and Hits give the winning drop and value counts. Each Gap is the lead over the runner-up. Test Drop is the loss in percentage points and Read the percentage transferred. Both require the newline. Suffix counts number tokens only. Intervals resample the 50 test left operands with replacement 10,000 times, retaining all four changes per operand.}
+\label{tab:granite}
+\end{table*}
+
+We use the same raw two demonstrations and
+no added special tokens for either model.
+All two- and three-digit numerals occupy one
+token and newline is separate. We include
+the native logit scaling when breaking ties.
+We check the full vocabulary against the
+native output on both queries of three
+examples, 602,112 scores per checkpoint.
+
+Both searches select block 34 in both
+models. The leads range from 42 to 47
+of 54 inputs. No ties require the logit
+criterion. All three predictions hold
+(Table~\ref{tab:granite}). Even with a source
+whose answer equals the recipient's,
+the new product appears in 338 and 389 of
+459 cases. A source with a new left operand
+but the same right operand preserves all 459
+original answers in each model.
+
+\paragraph{A dependence on a pair.}
+The best head is H12. The runner-up H1
+gives zero exact transfers alone on test.
+Together they give 144 and 163 against
+30 and 21 for H12 alone. The other 38
+heads together give zero. Holding M34
+at the original output removes every
+transfer by the full read in both models.
+This strong dependence can coexist with
+a small effect of removing the interaction
+at that MLP. In Granite 4.2, joint edits
+give 188 of 200 products. Holding M34 at
+the original write leaves four. Adding
+its responses to the two operands separately
+gives 188. Three sequences differ from
+joint generation despite the equal counts.
+
+\input{granite_details}
+\input{role_details}
+\input{same_width_details}

@@ -1,0 +1,274 @@
+\clearpage
+\subsection{Separating the operation from its two arguments}
+\label{app:operation}
+In the previous comparison changing
+the inner expression after block 14
+still works in both directions in 76
+of 186 trials with the product donor
+and only three with the sum donor.
+What if the earlier block reads the
+\emph{operation} and later blocks
+read the arguments?
+
+\paragraph{Four ordinary expressions.}
+Use $(3\times4)+5$ and $(7+5)+5$.
+Both give 17. Change just the operation.
+The two predictions in order are 12
+and 40. Change both arguments and
+keep the operation. Now they are 40
+and 12. Taking the whole evaluated
+inner term predicts 17 either way.
+No individual successful switch
+establishes how the arithmetic was
+done. The two orders of predictions
+distinguish what the edit controls.
+
+Enumerate $e,f,u,v$ in 2 through 9,
+and $g$ in 1 through 9. Require
+$ef=u+v$, $e\ne u$, $f\ne v$ and
+\[
+ 10\le e+f+g < ef+g < uv+g <100.
+\]
+Use $(e\times f)+g$ and $(u+v)+g$
+with the demonstrations and format
+of Appendix~\ref{app:subtotal}.
+Decode freely. Every hit requires
+two digits and a newline in each
+direction. Generate the literal
+recombinations separately. These
+change the operators of the
+corresponding inputs. Clean requires
+both originals and both literal
+recombinations correct.
+
+We use all 520 sets. They share 69
+ordered quadruples of arguments.
+Different uses the 174 sets with
+three different first digits.
+New omits five-tuples which occurred
+as the two donors with the same final
+addend in Appendix~\ref{app:arrival}.
+Many of the same expressions and
+argument quadruples still occur.
+Both our choice of block and our
+choice of three heads used the
+earlier results.
+
+\paragraph{Two interventions in time.}
+Swap the inner expression $I$ once
+at any boundary and allow the
+subsequent computation to proceed.
+The primary late intervention is a
+swap at the entrance to block 15.
+For the early intervention, swap $I$
+only for the duration of block 14,
+then restore it. The changed attention
+outputs at $R$ and later queries
+still propagate. Early plus late
+must reproduce the permanent swap
+at the entrance to block 14 since
+each inner expression is causally
+independent of the subsequent tokens.
+
+Repeat the early intervention
+with only the inner operator, $O$.
+The primary joint test requires a
+change of operation under this
+operator swap alone, a change of
+arguments with the late intervention
+alone, and the original answer with
+both. Each comparison must work in
+both directions, six complete answers.
+
+\paragraph{What reaches the receiving positions?}
+Test all subsets of the first inner
+digit $A$, operator $O$, second digit
+$B$ and closing punctuation $C$ for
+the early intervention. For the
+operator alone, also change just the
+key, just the value, or both. Again
+restore the original $I$ at the block
+output. Giving both must reproduce
+the effect of the residual swap at $O$.
+
+We can isolate the source further.
+Use the same demonstrations, followed
+by only the opening parenthesis, a
+digit and an operator. Supply the
+block 14 residual at the final token,
+with each of these two variables set
+to either its original or alternative
+value. The source is truncated before
+the other inner digit, any closing
+punctuation or outer operation.
+
+\paragraph{Head comparisons.}
+For the operator swap we also give the
+changed attention output to a single
+head, all but one head, H5,H7,H13 or
+their complement before the projection.
+Use positions from $R$ onward. For
+all heads vary which of $R$, $E$ and
+the generated digits $D$ receive the
+change. To restore an original head
+write, calculate the block's response
+before the proposed intervention using
+the branch's own generated history.
+An operator key change can affect
+the weights on \emph{other} positions.
+These head interventions include any
+such effects. We check the original
+run against the zero change, and
+the full change against the
+reconstructions, on every step
+including full vocabulary logits.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+&&&&&\multicolumn{5}{c}{Early change of $O$}&\multicolumn{5}{c}{Early change of $I$}\\
+\cmidrule(lr){6-10}\cmidrule(lr){11-15}
+Panel & $N$ & Args & Clean & Late & Early & Joint & Both & Six & Dist. & Early & Joint & Both & Six & Dist.\\
+\midrule
+\inputrows tables/operation_pairs.tex
+\bottomrule
+\end{tabular}
+\caption{Switching operation and arguments. Args counts distinct ordered quadruples. Early counts the operation pattern, Late the arguments pattern at boundary 15. Joint counts the original answer under both edits together. Both counts sets satisfying the separate Early and Late predictions. Six requires Both and Joint. Dist. counts distinct quadruples among Six.}
+\label{tab:operationpairs}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Clean}&\multicolumn{3}{c}{New}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Boundary & Op & Args & Old & Op & Args & Old & Op & Args & Old\\
+\midrule
+\inputrows tables/operation_depth.tex
+\bottomrule
+\end{tabular}
+\caption{Permanent swap of $I$ at each boundary in Qwen2.5-0.5B. Op counts changes of operation and Args changes of arguments. Old counts two correct original totals. The hypotheses are mutually exclusive. Boundary 24 precedes final normalization.}
+\label{tab:operationdepth}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Clean}&\multicolumn{3}{c}{New}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Early & Op & Args & Old & Op & Args & Old & Op & Args & Old\\
+\midrule
+\inputrows tables/operation_positions.tex
+\bottomrule
+\end{tabular}
+\caption{Temporary exchanges within block 14. Each row names the subset of positions supplied by the other prompt. Columns as in Table~\ref{tab:operationdepth}.}
+\label{tab:operationpos}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{All}&\multicolumn{4}{c}{Clean}&\multicolumn{4}{c}{New}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Condition & Sum & Prod & Pair & Old & Sum & Prod & Pair & Old & Sum & Prod & Pair & Old\\
+\midrule
+\inputrows tables/operation_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Tests of the operator prediction. Sum and Prod separately require $e+f+g$ and $uv+g$. Pair requires both. Old still requires $ef+g$ in both directions. The four isolated prefixes use the original digit and operation, change just the digit, just the operator, or both. The last rows restrict the operator change by head or query in block 14.}
+\label{tab:operationctrl}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}r*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Only this head}&\multicolumn{6}{c}{All but this head}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+&\multicolumn{2}{c}{All}&\multicolumn{2}{c}{Clean}&\multicolumn{2}{c}{New}&\multicolumn{2}{c}{All}&\multicolumn{2}{c}{Clean}&\multicolumn{2}{c}{New}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+Head & Pair & Old & Pair & Old & Pair & Old & Pair & Old & Pair & Old & Pair & Old\\
+\midrule
+\inputrows tables/operation_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Each query head in block 14 under the temporary operator change. Both scores require two complete answers as in Table~\ref{tab:operationctrl}.}
+\label{tab:operationheads}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{All}&\multicolumn{5}{c}{Clean}&\multicolumn{5}{c}{New}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(lr){12-16}
+Test & $+$ & $-$ & Diff & Low & High & $+$ & $-$ & Diff & Low & High & $+$ & $-$ & Diff & Low & High\\
+\midrule
+\inputrows tables/operation_diff.tex
+\bottomrule
+\end{tabular}
+\caption{Paired gains, losses, change in percentage points and central 95\% range in 10,000 resamples of argument quadruples. Late compares changes of arguments after permanent swaps. The remaining comparisons count changes of operation, except that O vs.\ arguments compares the two predictions under the same swap of $O$. Operator vs.\ digit uses isolated prefixes.}
+\label{tab:operationdiff}
+\end{table*}
+
+\paragraph{A narrow interval for changing the arguments.}
+Exchanging the expression at the
+entrance to block 15 gives both
+answers predicted by a change of
+arguments 24 times. At block 16 the
+count is 36, with 18 in common.
+Every other boundary gives zero.
+There are 149 sets in Clean. Of these,
+12 and 18 work at the two boundaries.
+The pattern is rare when we require
+a change of leading digit in each
+direction. Among 174 sets with three
+different first digits, just one works
+at 15 and three at 16. None of these
+is in Clean.
+
+\paragraph{The isolated operator prediction fails.}
+With the change confined to block
+14, giving the operator state alone
+never produces both of the predicted
+answers. Nor does changing its key
+or its value, or taking the operator
+from a truncated prefix. Even a
+one-way change from multiplication
+to addition deserves caution. The
+operator swap gives the corresponding
+answer on 32 sets. The unedited
+model already gives it on 21.
+
+Giving all four positions in that
+block gives seven successes in both
+directions. The highest count among
+subsets is 11, for $O,B,C$. Both $B$
+and $C$ have seen the full expression
+up to the second digit. Either can
+depend on both arguments.
+
+Only one set passes all six tests
+when we combine the temporary
+exchange of $I$ with the later
+change. The equations are
+$(5\times 2)+4$ and $(7+3)+4$.
+The early intervention gives 11
+and 25. The later one gives 25
+and 11. Applying both gives 14
+and 14. The unmodified model also
+solves the four literal equations.
+No set passes the six tests with
+the temporary change confined to
+$O$. We find a timing difference
+but little support for the proposed
+decomposition into separate switches
+for the operation and the arguments.

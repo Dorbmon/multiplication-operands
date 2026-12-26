@@ -1,0 +1,302 @@
+\clearpage
+\section{Generating complete answers from separate inputs}
+\label{app:calculator}
+The restricted computation in Appendix~\ref{app:bounded} acts
+on an intact recipient equation. Its success leaves open how much
+information comes from that particular recipient. The single-position
+tests in Figure~\ref{fig:circuits}b dispense with the recipient but
+also with generation. Here we ask whether the upper eight blocks of
+Qwen2.5-0.5B can generate the entire answer starting at the equals sign.
+At test time the computation receives two input indices $n,b$,
+with no run of any model on the equation $n\times b$.
+
+\subsection{Preparing the inputs}
+\paragraph{Cache before the equals sign.}
+For each of blocks 16--23 retain a fixed mean of the keys and
+values for all positions before $E$. Average over the 261
+development equations, the 29 two-digit numbers with tens
+2, 5 or 8 other than 23, crossed with multipliers 1--9.
+We can supply three more informative entries.
+\begin{enumerate}
+\item The tens position $T$ is indexed by the tens digit $a$.
+It comes from an ordinary prefix. Nothing to its right can
+alter it.
+\item The units position $U$ is indexed by $n=10a+u$. Run the
+prefix ending with the two digits of $n$, before any operator
+or right operand. Thus this entry may depend on \emph{both}
+digits of the left input. We include all 90 such prefixes.
+\item The right position $R$ is indexed by the multiplier $b$.
+It is the mean over the 29 development contexts at that $b$.
+\end{enumerate}
+We can replace a key, a value, or both within any individual
+query head's inputs. The grouping of key and value heads in
+the original model fixes the source group of each entry. All
+unreplaced entries take their fixed means. The operator position
+and demonstrations always take these means.
+
+To assess how much the joint entry at $U$ matters, write it as
+$U_{au}$ and let $D_u$ denote its average over the three
+development tens. This average uses prefixes only, including
+the left prefix for 23 when $u=3$. In one control replace it
+with $D_u$. In a second predict it additively by
+\[
+ \widehat U_{au}=D_u+
+ \frac{1}{9}\sum_{w\ne u}(U_{aw}-D_w).
+\]
+For a test tens digit this formula never uses $U_{au}$.
+All of these choices are made before generating the answer.
+
+\paragraph{Query input.}
+Take a fixed set of 27 development examples, one for each
+development tens and multiplier. Append to each the same string
+of zero through three digits after $E$. Average the residual at
+the last position at the input to block 16. Do so for all
+$1+10+100+1000$ strings, including leading zeros. Every string
+receives exactly the same example distribution. A string enters
+the table regardless of whether it is a valid answer prefix.
+This table supplies $x_{16,t}$ for prediction step $t$. An
+alternative with 31 entries keeps just the step and most recent
+token, averaging over all earlier digits at that length.
+
+\paragraph{Generation.}
+At step zero the current token is $E$. Run the ordinary upper
+blocks on one position at a time with the prepared pre-$E$ cache.
+Use the original rotary positions, the current position's key
+and value, and all retained keys and values from earlier steps
+in the same generation. For each block $i$ this gives
+\begin{align*}
+ y_{i,t}&=x_{i,t}+W^O_i[z_{iht}]_h,\\
+ x_{i+1,t}&=y_{i,t}+F_i(y_{i,t}),
+\end{align*}
+where $z_{iht}$ is the usual head output and $F_i$ includes
+the post-attention normalization. Apply the final norm and
+vocabulary projection to $x_{24,t}$. Greedily select the next
+token over the entire vocabulary. The generated digits determine
+the next input to block 16. Neither the correct answer length
+nor any correct prefix is provided. We require the complete
+integer followed immediately by a newline in at most four steps.
+After any invalid token the trial is already lost. For validation
+only we use the native pre-$E$ caches and native residuals entering
+block 16 on the same trajectory. Every predicted token in this
+check matches ordinary generation on all 261 development and
+539 test equations, including the errors.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& Dev. & \multicolumn{3}{c}{Test products} & \multicolumn{4}{c}{Compared with ordinary generation}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-9}
+Available inputs & 261 & Two & Three & All & Both correct & Gained & Same & Same error\\
+\midrule
+\inputrows tables/upper_base.tex
+\bottomrule
+\end{tabular}
+\caption{Free generation starting at block 16. There are 141 two-digit and 398 three-digit test products. Same compares tokens through the first newline, or all four if none occurs. Ordinary is an intact run in this layout. Constant removes all three operand inputs. Later layers provides them only after block 16. From Keys onwards, inputs appear only in block 16. The last two rows use earlier, fixed value-only choices described in the text.}
+\label{tab:upperbase}
+\end{table*}
+
+\paragraph{Results.}
+Only the three input positions differ between the 477 and the
+single success in Table~\ref{tab:upperbase}. When we restrict
+the changes to block 16, keys alone give zero, values alone 443.
+The keys can matter jointly with the values. With both supplied,
+the first token is correct on 517 equations and the first two
+on 502. Prediction of the third token, which can include the
+newline, accounts for the remaining losses. The smaller
+last-token table makes the same number of first- and second-token
+predictions correctly and gives 457 complete products. Relative
+to the intact run there are 17 new successes and 52 losses in the
+477 condition. The reconstruction sometimes computes a different
+answer even when both versions fail. It explains much of the
+behavior under these inputs, with incomplete agreement on errors.
+
+For comparison, use only the values in H11 for $T$, H0, H8,
+H10 and H11 for $U$ and H7 and H8 for $R$. This union of the
+earlier first- and last-digit selections gives 427 successes.
+Dropping all $U$ reads except H10 gives 150. These are
+fixed choices, distinct from the selection for whole products.
+
+\subsection{Reducing the number of reads}
+\label{app:compact}
+Starting with all 42 combinations of three positions and
+14 query heads in block 16, give each both the key and the value.
+At every step try removing each remaining combination.
+Keep the deletion that maximizes how many of the original
+226 correct development products remain correct. Break ties by
+total correct, then by the earliest deletion in $T,U,R$ order
+and increasing head index. Stop at the first failure to retain
+90\%. Record the last sets passing 95\% and 90\%.
+The package contains the token sequences for all 897 choices
+tried, including the failing step.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Query heads at block 16}&
+\multicolumn{2}{c}{Development}&\multicolumn{3}{c}{Test}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(l){8-10}
+Threshold & Reads & $T$ & $U$ & $R$ & Exact & Retained & Exact & Retained & Complement\\
+\midrule
+\inputrows tables/upper_compact.tex
+\bottomrule
+\end{tabular}
+\caption{Source selection on development products. Retention counts successes shared with the 42-read starting point, 226 on development and 477 on test. Complement uses only the unselected reads.}
+\label{tab:uppercompact}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Threshold & Change & Two & Three & All & Retained & Both correct & Same\\
+\midrule
+\inputrows tables/upper_omit.tex
+\bottomrule
+\end{tabular}
+\caption{Changing the selected inputs to block 16. Retained follows Table~\ref{tab:uppercompact}. Both correct and Same compare with the intact model as in Table~\ref{tab:upperbase}. In Omit rows only the indicated position in one head reverts to its constant mean.}
+\label{tab:upperomit}
+\end{table*}
+
+The four retained inputs use three query heads and one value
+group. H11 takes both digits of the left operand, H10 the units
+position, H7 the multiplier. H8 still evaluates its attention
+but sees constant input entries for the operands. The normalization
+of each head can still change with previous answer tokens.
+Of 477 test successes, 434 survive and 13 new ones appear
+(Table~\ref{tab:uppercompact}). Removing the $R$ read in H7
+leaves 26. Removing the $U$ read in H11 leaves 152.
+Replacing the joint $U$ entry with a units-only mean leaves 239
+(Table~\ref{tab:upperomit}). The tens digit reaches the calculation
+both at its own position and through the units position.
+The selection is conditional on a particular background and
+deletion order.
+
+\subsection{What must still respond after the input reads?}
+\label{app:pruned}
+The four-read calculation above leaves all later heads and MLPs
+live. To disable a component, replace its write by the corresponding
+write of the same computation with \emph{all} inputs set to their
+means, forced to use the actual generated prefix. This reference
+depends on the history but has no other way to distinguish inputs.
+The response of a head is its vector before the output projection.
+The response of an MLP is its complete write. Active heads use
+the current computation's own key and value history.
+
+\paragraph{Adding one head at a time.}
+With M16--M23 live we first disable all 98 later heads.
+This leaves 266 test products. Permitting just the three
+heads of block 22 from Appendix~\ref{app:bounded} gives 355.
+Starting with no later heads, at each step add the head giving
+the most retained development successes from the four-read
+starting point. Break ties by total correct then smaller
+block and head indices. We stop after 12 additions with 192
+of 222 retained, below the goal of 90\%. With those heads
+we try all 256 subsets of the eight MLPs. Only the full set
+retains 90\% of that version's correct development products.
+On test it gives 379, against three if only M20 responds.
+Several steps give no immediate gain. The replication package
+includes every attempted addition and every MLP subset.
+
+\paragraph{Starting with groups of heads.}
+As a follow-up, try all 128 subsets of the seven later attention
+blocks. Minimize the number of blocks retaining at least 95\% of
+the original 222 development successes. Break ties by retention,
+total correct and increasing mask with block 17 in the low bit.
+Blocks 18, 19 and 22 retain 212. From their 42 heads, greedily
+delete heads as in the source search. Stop before the first
+deletion that would fall below 90\% of the original 222. The
+888 comparisons leave six heads, H12 of block 18, H3 of block 19
+and H0, H3, H4 and H6 of block 22. Together they retain 204
+development products. The best further deletion retains 198.
+This procedure makes no claim of global minimality.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Original prefix}&\multicolumn{4}{c}{New prefix}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Responsive components & Exact & Retained & Both & Same & Exact & Retained & Both & Same\\
+\midrule
+\inputrows tables/upper_pruned.tex
+\bottomrule
+\end{tabular}
+\caption{Each prefix uses 539 test equations and the same four input reads, except for the ordinary reference. Retained compares to all later heads in the four-read calculation. Both and Same compare with the intact model for that prefix. Average writes, Last token and all individual omissions start from the selected six heads.}
+\label{tab:upperlate}
+\end{table*}
+
+With the same selected components, recompute the lookup tables
+using \texttt{87*3=261}, \texttt{21*4=84} and \texttt{58*6=348}
+as demonstrations. The validation again matches all four tokens.
+The reduction from 447 to 385 exact products on the original prompt
+is similar to the reduction from 436 to 379 with the new examples
+(Table~\ref{tab:upperlate}). The omitted heads' history dependence
+does little here. Averaging their responses by position alone
+gives 391 and 379. Keeping only the most recent token and position
+for both their responses and the inputs to block 16 gives 352
+and 345. The largest individual MLP losses come from M16 and M20.
+In each model reduction, an omitted component still supplies
+a background response. A failure to reconstruct every answer
+limits the scope of these sufficiency claims.
+
+\subsection{An independent calculation with the upper weights}
+\label{app:uppercpu}
+Can we obtain the same answers from the
+four input reads without relying on the
+model library? We reimplemented the whole
+recurrence from block 16 through the final
+vocabulary in NumPy. It reads the checkpoint
+directly and uses all later heads and all MLP
+channels. It reuses the same input tables,
+so it checks the recurrence and scoring given
+those inputs. The computation uses float32 on
+a CPU with batches of 90, in place of bfloat16
+on the GPU with batches of 200. Both see the
+same rounded background vectors and rotary
+coefficients. We chose these checks after
+examining the GPU results.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Exact} & \multicolumn{2}{c}{Agreement} & \multicolumn{2}{c}{CPU vs. GPU} & \multicolumn{2}{c}{Logit gap}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Inputs at 16 & GPU & CPU & Same & Errors & Gain & Loss & Differ & Match\\
+\midrule
+\inputrows tables/upper_numpy.tex
+\bottomrule
+\end{tabular}
+\caption{Independent implementation on 539 equations. Same includes identical errors, shown separately. Gain and Loss count changes in exact answers. The last columns give the median gap between the two highest CPU logits at the first disagreement, or on all steps with matching predictions through the end or up to the step before disagreement. Last token, Digit means, single omissions and key or value tests use the selected four reads. The last row uses the second demonstration set.}
+\label{tab:uppercpu}
+\end{table*}
+
+With all operand reads in block 16 the two
+implementations each give 477 exact products,
+with two gains and two losses. With four reads
+they give the same answer on 532 of the 539
+equations, including 89 identical errors
+(Table~\ref{tab:uppercpu}). Even when the hit
+count agrees, individual errors can differ.
+With only the keys each implementation gives
+one exact answer, on different equations.
+Across the seven disagreements with four reads,
+the median CPU logit gap at the first difference
+is .039, versus 3.020 for the matching steps.
+Changes in precision and implementation are
+most visible near close decisions.
+
+In this reconstruction the only input depending
+on $b$ is the entry at $R$ for H7. Removing it
+makes the answer invariant to $b$ for each of
+the 60 left numbers in both implementations.
+The CPU program also lets us change this input
+separately for each step. For 34, always giving
+6 yields 204 and always giving 3 yields 102.
+Giving 3 only at the first step produces 104.
+Giving 3 only at the third step produces 202.
+These examples change one input to a restricted
+computation. They need not predict the effect of
+the same change in the full network.

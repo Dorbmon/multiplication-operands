@@ -1,0 +1,6800 @@
+{
+  "dev": {
+    "width": 256,
+    "errors": [
+      0.9725120355540523,
+      0.9329716682649414,
+      0.7941445751976675,
+      0.580531861115378,
+      0.46218555958328633,
+      0.3636520592700849,
+      0.3232709399140397,
+      0.29039522415709756,
+      0.24839657150236902,
+      0.17355138850046817,
+      0.11458304014811187,
+      0.07830414354753909,
+      0.020154120922209383,
+      0.0
+    ],
+    "integral": 3.035168883964755e-07,
+    "summary": [
+      {
+        "layer": 16,
+        "top": [
+          2827,
+          1775,
+          58,
+          2397,
+          3064,
+          2814,
+          371,
+          2695,
+          3432,
+          1134,
+          2178,
+          3686,
+          3244,
+          1551,
+          627,
+          3044,
+          871,
+          4158,
+          3612,
+          4750,
+          4630,
+          3451,
+          102,
+          4776,
+          1737,
+          1160,
+          1576,
+          3462,
+          1767,
+          4456,
+          4352,
+          4832
+        ],
+        "first": 0.42690571481434525,
+        "four": 0.784185363658037,
+        "thirtytwo": 0.986236332838154,
+        "global_size": 152,
+        "overlap": 199
+      },
+      {
+        "layer": 17,
+        "top": [
+          85,
+          937,
+          3865,
+          1000,
+          1614,
+          3445,
+          3338,
+          4434,
+          2524,
+          2817,
+          2614,
+          4787,
+          964,
+          643,
+          4045,
+          610,
+          1289,
+          4741,
+          1465,
+          4410,
+          938,
+          4809,
+          4503,
+          1814,
+          1909,
+          1420,
+          3116,
+          4670,
+          2743,
+          2527,
+          3401,
+          1766
+        ],
+        "first": 0.6605739555578325,
+        "four": 0.794593066593134,
+        "thirtytwo": 0.9060345446916883,
+        "global_size": 205,
+        "overlap": 188
+      },
+      {
+        "layer": 18,
+        "top": [
+          2630,
+          3042,
+          1983,
+          1124,
+          3154,
+          3714,
+          719,
+          854,
+          4428,
+          853,
+          2288,
+          790,
+          4171,
+          4469,
+          364,
+          590,
+          1722,
+          1858,
+          200,
+          2046,
+          1213,
+          3633,
+          4766,
+          2243,
+          2647,
+          4176,
+          479,
+          3744,
+          1989,
+          2537,
+          3144,
+          2862
+        ],
+        "first": 0.3248700203968614,
+        "four": 0.6432010153232898,
+        "thirtytwo": 0.9023677577027291,
+        "global_size": 406,
+        "overlap": 176
+      },
+      {
+        "layer": 19,
+        "top": [
+          2272,
+          2974,
+          3230,
+          3057,
+          1247,
+          1922,
+          4827,
+          2941,
+          31,
+          2052,
+          1308,
+          1425,
+          2091,
+          1594,
+          4059,
+          117,
+          1300,
+          4810,
+          268,
+          229,
+          4067,
+          1188,
+          3076,
+          1249,
+          1582,
+          327,
+          2383,
+          1268,
+          2271,
+          4831,
+          2350,
+          1225
+        ],
+        "first": 0.27834705691527245,
+        "four": 0.7100737435272462,
+        "thirtytwo": 0.9130876851035554,
+        "global_size": 380,
+        "overlap": 163
+      },
+      {
+        "layer": 20,
+        "top": [
+          2734,
+          3912,
+          4312,
+          91,
+          1565,
+          1056,
+          2448,
+          3611,
+          3883,
+          1417,
+          1075,
+          2733,
+          2516,
+          1233,
+          412,
+          4688,
+          3812,
+          4732,
+          3721,
+          2793,
+          2385,
+          3243,
+          3276,
+          1155,
+          2577,
+          90,
+          269,
+          3182,
+          1250,
+          1072,
+          4595,
+          2568
+        ],
+        "first": 0.2986536314628885,
+        "four": 0.6661007880031793,
+        "thirtytwo": 0.9488277312181769,
+        "global_size": 287,
+        "overlap": 157
+      },
+      {
+        "layer": 21,
+        "top": [
+          97,
+          3665,
+          3397,
+          588,
+          182,
+          3591,
+          4405,
+          3090,
+          869,
+          2113,
+          2550,
+          1793,
+          2846,
+          4290,
+          2652,
+          1661,
+          1819,
+          3415,
+          1556,
+          3435,
+          3030,
+          1982,
+          1840,
+          785,
+          439,
+          2164,
+          3102,
+          4492,
+          2962,
+          1678,
+          1430,
+          3758
+        ],
+        "first": 0.8739986039477092,
+        "four": 0.9391007835381167,
+        "thirtytwo": 0.9916233915625625,
+        "global_size": 106,
+        "overlap": 132
+      }
+    ]
+  },
+  "panels": {
+    "original": {
+      "n": 268,
+      "N": 300,
+      "precision": {
+        "full": {
+          "maximum": 0.8077487945556641,
+          "rms": 0.24375258747294548
+        },
+        "start": {
+          "maximum": 0.3180389404296875,
+          "rms": 0.06339775751656845
+        }
+      },
+      "arms": {
+        "at20_1": {
+          "error": 0.6409284370741005,
+          "message": 89,
+          "match": 90,
+          "eligible_match": 82,
+          "full": {
+            "hit": 168,
+            "raw": 173,
+            "gained": 1,
+            "lost": 53
+          },
+          "small": {
+            "hit": 149,
+            "raw": 153,
+            "gained": 2,
+            "lost": 46
+          }
+        },
+        "at20_1024": {
+          "error": 0.08376588384613184,
+          "message": 274,
+          "match": 273,
+          "eligible_match": 241,
+          "full": {
+            "hit": 220,
+            "raw": 233,
+            "gained": 1,
+            "lost": 1
+          },
+          "small": {
+            "hit": 192,
+            "raw": 204,
+            "gained": 2,
+            "lost": 3
+          }
+        },
+        "at20_128": {
+          "error": 0.15977948872855324,
+          "message": 244,
+          "match": 245,
+          "eligible_match": 217,
+          "full": {
+            "hit": 215,
+            "raw": 225,
+            "gained": 2,
+            "lost": 7
+          },
+          "small": {
+            "hit": 184,
+            "raw": 193,
+            "gained": 1,
+            "lost": 10
+          }
+        },
+        "at20_16": {
+          "error": 0.236481892011161,
+          "message": 217,
+          "match": 216,
+          "eligible_match": 193,
+          "full": {
+            "hit": 211,
+            "raw": 219,
+            "gained": 3,
+            "lost": 12
+          },
+          "small": {
+            "hit": 179,
+            "raw": 186,
+            "gained": 2,
+            "lost": 16
+          }
+        },
+        "at20_2": {
+          "error": 0.5393285249560507,
+          "message": 116,
+          "match": 118,
+          "eligible_match": 105,
+          "full": {
+            "hit": 178,
+            "raw": 184,
+            "gained": 1,
+            "lost": 43
+          },
+          "small": {
+            "hit": 155,
+            "raw": 159,
+            "gained": 2,
+            "lost": 40
+          }
+        },
+        "at20_2048": {
+          "error": 0.04321911449518781,
+          "message": 285,
+          "match": 284,
+          "eligible_match": 253,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 1,
+            "lost": 1
+          },
+          "small": {
+            "hit": 193,
+            "raw": 204,
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "at20_256": {
+          "error": 0.13894971024108074,
+          "message": 254,
+          "match": 255,
+          "eligible_match": 224,
+          "full": {
+            "hit": 218,
+            "raw": 230,
+            "gained": 2,
+            "lost": 4
+          },
+          "small": {
+            "hit": 190,
+            "raw": 201,
+            "gained": 1,
+            "lost": 4
+          }
+        },
+        "at20_32": {
+          "error": 0.20476249140434513,
+          "message": 224,
+          "match": 223,
+          "eligible_match": 200,
+          "full": {
+            "hit": 213,
+            "raw": 221,
+            "gained": 3,
+            "lost": 10
+          },
+          "small": {
+            "hit": 180,
+            "raw": 187,
+            "gained": 2,
+            "lost": 15
+          }
+        },
+        "at20_4": {
+          "error": 0.45269095862900915,
+          "message": 140,
+          "match": 142,
+          "eligible_match": 127,
+          "full": {
+            "hit": 182,
+            "raw": 188,
+            "gained": 1,
+            "lost": 39
+          },
+          "small": {
+            "hit": 161,
+            "raw": 166,
+            "gained": 2,
+            "lost": 34
+          }
+        },
+        "at20_4096": {
+          "error": 0.014244899708214088,
+          "message": 294,
+          "match": 293,
+          "eligible_match": 262,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 206,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "at20_4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 295,
+          "eligible_match": 264,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 206,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "at20_512": {
+          "error": 0.1119575961067139,
+          "message": 265,
+          "match": 266,
+          "eligible_match": 235,
+          "full": {
+            "hit": 218,
+            "raw": 230,
+            "gained": 2,
+            "lost": 4
+          },
+          "small": {
+            "hit": 190,
+            "raw": 201,
+            "gained": 2,
+            "lost": 5
+          }
+        },
+        "at20_64": {
+          "error": 0.19091007964552964,
+          "message": 233,
+          "match": 232,
+          "eligible_match": 205,
+          "full": {
+            "hit": 214,
+            "raw": 224,
+            "gained": 3,
+            "lost": 9
+          },
+          "small": {
+            "hit": 181,
+            "raw": 190,
+            "gained": 2,
+            "lost": 14
+          }
+        },
+        "at20_8": {
+          "error": 0.31746642672683256,
+          "message": 195,
+          "match": 198,
+          "eligible_match": 174,
+          "full": {
+            "hit": 203,
+            "raw": 211,
+            "gained": 2,
+            "lost": 19
+          },
+          "small": {
+            "hit": 174,
+            "raw": 181,
+            "gained": 2,
+            "lost": 21
+          }
+        },
+        "at21_1": {
+          "error": 0.425773631680186,
+          "message": 165,
+          "match": 166,
+          "eligible_match": 148,
+          "full": {
+            "hit": 194,
+            "raw": 201,
+            "gained": 1,
+            "lost": 27
+          },
+          "small": {
+            "hit": 166,
+            "raw": 171,
+            "gained": 2,
+            "lost": 29
+          }
+        },
+        "at21_1024": {
+          "error": 0.03780140177066748,
+          "message": 284,
+          "match": 285,
+          "eligible_match": 254,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 193,
+            "raw": 204,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_128": {
+          "error": 0.07232849300251327,
+          "message": 277,
+          "match": 276,
+          "eligible_match": 247,
+          "full": {
+            "hit": 217,
+            "raw": 228,
+            "gained": 0,
+            "lost": 3
+          },
+          "small": {
+            "hit": 191,
+            "raw": 201,
+            "gained": 1,
+            "lost": 3
+          }
+        },
+        "at21_16": {
+          "error": 0.11268410760076071,
+          "message": 264,
+          "match": 263,
+          "eligible_match": 234,
+          "full": {
+            "hit": 219,
+            "raw": 230,
+            "gained": 2,
+            "lost": 3
+          },
+          "small": {
+            "hit": 190,
+            "raw": 200,
+            "gained": 1,
+            "lost": 4
+          }
+        },
+        "at21_2": {
+          "error": 0.3358671750057913,
+          "message": 195,
+          "match": 195,
+          "eligible_match": 174,
+          "full": {
+            "hit": 207,
+            "raw": 215,
+            "gained": 1,
+            "lost": 14
+          },
+          "small": {
+            "hit": 178,
+            "raw": 185,
+            "gained": 1,
+            "lost": 16
+          }
+        },
+        "at21_2048": {
+          "error": 0.028119733052655648,
+          "message": 289,
+          "match": 290,
+          "eligible_match": 259,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 193,
+            "raw": 204,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_256": {
+          "error": 0.06637677675460371,
+          "message": 278,
+          "match": 277,
+          "eligible_match": 248,
+          "full": {
+            "hit": 217,
+            "raw": 228,
+            "gained": 0,
+            "lost": 3
+          },
+          "small": {
+            "hit": 190,
+            "raw": 200,
+            "gained": 0,
+            "lost": 3
+          }
+        },
+        "at21_32": {
+          "error": 0.07767511025771905,
+          "message": 272,
+          "match": 273,
+          "eligible_match": 242,
+          "full": {
+            "hit": 219,
+            "raw": 231,
+            "gained": 2,
+            "lost": 3
+          },
+          "small": {
+            "hit": 190,
+            "raw": 201,
+            "gained": 0,
+            "lost": 3
+          }
+        },
+        "at21_4": {
+          "error": 0.2452041912706871,
+          "message": 229,
+          "match": 229,
+          "eligible_match": 202,
+          "full": {
+            "hit": 212,
+            "raw": 223,
+            "gained": 2,
+            "lost": 10
+          },
+          "small": {
+            "hit": 183,
+            "raw": 193,
+            "gained": 0,
+            "lost": 10
+          }
+        },
+        "at21_4096": {
+          "error": 0.006197419483395428,
+          "message": 297,
+          "match": 294,
+          "eligible_match": 262,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 206,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "at21_4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 295,
+          "eligible_match": 264,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 206,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "at21_512": {
+          "error": 0.05252528543449847,
+          "message": 278,
+          "match": 277,
+          "eligible_match": 247,
+          "full": {
+            "hit": 219,
+            "raw": 231,
+            "gained": 1,
+            "lost": 2
+          },
+          "small": {
+            "hit": 191,
+            "raw": 202,
+            "gained": 0,
+            "lost": 2
+          }
+        },
+        "at21_64": {
+          "error": 0.06353933681720624,
+          "message": 279,
+          "match": 278,
+          "eligible_match": 248,
+          "full": {
+            "hit": 219,
+            "raw": 231,
+            "gained": 1,
+            "lost": 2
+          },
+          "small": {
+            "hit": 191,
+            "raw": 202,
+            "gained": 0,
+            "lost": 2
+          }
+        },
+        "at21_8": {
+          "error": 0.13832084905224845,
+          "message": 250,
+          "match": 251,
+          "eligible_match": 222,
+          "full": {
+            "hit": 216,
+            "raw": 226,
+            "gained": 2,
+            "lost": 6
+          },
+          "small": {
+            "hit": 188,
+            "raw": 197,
+            "gained": 2,
+            "lost": 7
+          }
+        },
+        "bf16": {
+          "error": 0.006658197431747315,
+          "message": 295,
+          "match": 300,
+          "eligible_match": 268,
+          "full": {
+            "hit": 220,
+            "raw": 233,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 193,
+            "raw": 205,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "bf16_start": {
+          "error": 1.0000547767960413,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 29,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 95,
+            "raw": 96,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "change": {
+          "error": 0.38262245397174777,
+          "message": 162,
+          "match": 162,
+          "eligible_match": 140,
+          "full": {
+            "hit": 189,
+            "raw": 198,
+            "gained": 2,
+            "lost": 33
+          },
+          "small": {
+            "hit": 162,
+            "raw": 170,
+            "gained": 0,
+            "lost": 31
+          }
+        },
+        "direct20": {
+          "error": 0.49100093433975256,
+          "message": 125,
+          "match": 126,
+          "eligible_match": 114,
+          "full": {
+            "hit": 183,
+            "raw": 189,
+            "gained": 1,
+            "lost": 38
+          },
+          "small": {
+            "hit": 158,
+            "raw": 162,
+            "gained": 2,
+            "lost": 37
+          }
+        },
+        "direct21": {
+          "error": 0.0,
+          "message": 300,
+          "match": 295,
+          "eligible_match": 264,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 206,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "drop1": {
+          "error": 0.6841354853108171,
+          "message": 91,
+          "match": 91,
+          "eligible_match": 78,
+          "full": {
+            "hit": 148,
+            "raw": 153,
+            "gained": 1,
+            "lost": 73
+          },
+          "small": {
+            "hit": 131,
+            "raw": 136,
+            "gained": 2,
+            "lost": 64
+          }
+        },
+        "drop1024": {
+          "error": 1.0066678047849786,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "drop128": {
+          "error": 1.0042784232603348,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 29,
+          "full": {
+            "hit": 107,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 97,
+            "raw": 98,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "drop16": {
+          "error": 0.9985937386394262,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 27,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 95,
+            "raw": 96,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop2": {
+          "error": 0.8450233010170056,
+          "message": 48,
+          "match": 48,
+          "eligible_match": 42,
+          "full": {
+            "hit": 127,
+            "raw": 129,
+            "gained": 0,
+            "lost": 93
+          },
+          "small": {
+            "hit": 114,
+            "raw": 115,
+            "gained": 2,
+            "lost": 81
+          }
+        },
+        "drop2048": {
+          "error": 1.007747356671787,
+          "message": 37,
+          "match": 38,
+          "eligible_match": 29,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "drop256": {
+          "error": 1.0049374327001168,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 29,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "drop32": {
+          "error": 0.9993102812814815,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 29,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 95,
+            "raw": 96,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop4": {
+          "error": 0.9485649216689631,
+          "message": 41,
+          "match": 41,
+          "eligible_match": 33,
+          "full": {
+            "hit": 116,
+            "raw": 117,
+            "gained": 0,
+            "lost": 104
+          },
+          "small": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 1,
+            "lost": 91
+          }
+        },
+        "drop4096": {
+          "error": 1.0083537528542992,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "drop4864": {
+          "error": 1.0088633384186498,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 104,
+            "raw": 105,
+            "gained": 0,
+            "lost": 116
+          },
+          "small": {
+            "hit": 94,
+            "raw": 95,
+            "gained": 1,
+            "lost": 100
+          }
+        },
+        "drop512": {
+          "error": 1.0044692992067399,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 30,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 94,
+            "raw": 95,
+            "gained": 1,
+            "lost": 100
+          }
+        },
+        "drop64": {
+          "error": 1.0007183951267096,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 29,
+          "full": {
+            "hit": 107,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "drop8": {
+          "error": 0.989403961258928,
+          "message": 40,
+          "match": 40,
+          "eligible_match": 31,
+          "full": {
+            "hit": 110,
+            "raw": 111,
+            "gained": 0,
+            "lost": 110
+          },
+          "small": {
+            "hit": 98,
+            "raw": 99,
+            "gained": 1,
+            "lost": 96
+          }
+        },
+        "except20": {
+          "error": 0.23378654188759346,
+          "message": 226,
+          "match": 227,
+          "eligible_match": 203,
+          "full": {
+            "hit": 211,
+            "raw": 220,
+            "gained": 1,
+            "lost": 10
+          },
+          "small": {
+            "hit": 185,
+            "raw": 193,
+            "gained": 1,
+            "lost": 9
+          }
+        },
+        "full": {
+          "error": 0.0,
+          "message": 300,
+          "match": 295,
+          "eligible_match": 264,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 206,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "gate20": {
+          "error": 0.4486731311466534,
+          "message": 168,
+          "match": 170,
+          "eligible_match": 158,
+          "full": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 2,
+            "lost": 22
+          },
+          "small": {
+            "hit": 177,
+            "raw": 181,
+            "gained": 2,
+            "lost": 18
+          }
+        },
+        "gate21": {
+          "error": 0.602332093095723,
+          "message": 100,
+          "match": 102,
+          "eligible_match": 89,
+          "full": {
+            "hit": 157,
+            "raw": 162,
+            "gained": 0,
+            "lost": 63
+          },
+          "small": {
+            "hit": 143,
+            "raw": 147,
+            "gained": 2,
+            "lost": 52
+          }
+        },
+        "global": {
+          "error": 0.31807405153305873,
+          "message": 193,
+          "match": 194,
+          "eligible_match": 170,
+          "full": {
+            "hit": 199,
+            "raw": 209,
+            "gained": 2,
+            "lost": 23
+          },
+          "small": {
+            "hit": 176,
+            "raw": 185,
+            "gained": 1,
+            "lost": 18
+          }
+        },
+        "hidden20": {
+          "error": 0.23784727263454608,
+          "message": 218,
+          "match": 218,
+          "eligible_match": 197,
+          "full": {
+            "hit": 210,
+            "raw": 218,
+            "gained": 1,
+            "lost": 11
+          },
+          "small": {
+            "hit": 181,
+            "raw": 188,
+            "gained": 1,
+            "lost": 13
+          }
+        },
+        "hidden21": {
+          "error": 0.08504276733540672,
+          "message": 278,
+          "match": 279,
+          "eligible_match": 247,
+          "full": {
+            "hit": 218,
+            "raw": 231,
+            "gained": 1,
+            "lost": 3
+          },
+          "small": {
+            "hit": 190,
+            "raw": 202,
+            "gained": 0,
+            "lost": 3
+          }
+        },
+        "keep1": {
+          "error": 0.9982292600216152,
+          "message": 36,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 109,
+            "raw": 110,
+            "gained": 0,
+            "lost": 111
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "keep1024": {
+          "error": 0.20912543603059583,
+          "message": 225,
+          "match": 226,
+          "eligible_match": 200,
+          "full": {
+            "hit": 211,
+            "raw": 222,
+            "gained": 1,
+            "lost": 10
+          },
+          "small": {
+            "hit": 181,
+            "raw": 191,
+            "gained": 0,
+            "lost": 12
+          }
+        },
+        "keep128": {
+          "error": 0.3998678132770469,
+          "message": 165,
+          "match": 165,
+          "eligible_match": 143,
+          "full": {
+            "hit": 193,
+            "raw": 202,
+            "gained": 2,
+            "lost": 29
+          },
+          "small": {
+            "hit": 171,
+            "raw": 179,
+            "gained": 2,
+            "lost": 24
+          }
+        },
+        "keep16": {
+          "error": 0.5970667393141119,
+          "message": 116,
+          "match": 117,
+          "eligible_match": 101,
+          "full": {
+            "hit": 166,
+            "raw": 173,
+            "gained": 2,
+            "lost": 56
+          },
+          "small": {
+            "hit": 140,
+            "raw": 146,
+            "gained": 2,
+            "lost": 55
+          }
+        },
+        "keep2": {
+          "error": 1.0240761843132276,
+          "message": 35,
+          "match": 36,
+          "eligible_match": 27,
+          "full": {
+            "hit": 104,
+            "raw": 105,
+            "gained": 0,
+            "lost": 116
+          },
+          "small": {
+            "hit": 94,
+            "raw": 95,
+            "gained": 1,
+            "lost": 100
+          }
+        },
+        "keep2048": {
+          "error": 0.11247814726315253,
+          "message": 261,
+          "match": 262,
+          "eligible_match": 232,
+          "full": {
+            "hit": 216,
+            "raw": 228,
+            "gained": 1,
+            "lost": 5
+          },
+          "small": {
+            "hit": 189,
+            "raw": 200,
+            "gained": 1,
+            "lost": 5
+          }
+        },
+        "keep256": {
+          "error": 0.3573841948453636,
+          "message": 174,
+          "match": 174,
+          "eligible_match": 153,
+          "full": {
+            "hit": 196,
+            "raw": 206,
+            "gained": 2,
+            "lost": 26
+          },
+          "small": {
+            "hit": 171,
+            "raw": 180,
+            "gained": 2,
+            "lost": 24
+          }
+        },
+        "keep32": {
+          "error": 0.5014716338186546,
+          "message": 138,
+          "match": 138,
+          "eligible_match": 120,
+          "full": {
+            "hit": 179,
+            "raw": 186,
+            "gained": 2,
+            "lost": 43
+          },
+          "small": {
+            "hit": 153,
+            "raw": 159,
+            "gained": 1,
+            "lost": 41
+          }
+        },
+        "keep4": {
+          "error": 0.8840174498471984,
+          "message": 49,
+          "match": 50,
+          "eligible_match": 42,
+          "full": {
+            "hit": 124,
+            "raw": 126,
+            "gained": 0,
+            "lost": 96
+          },
+          "small": {
+            "hit": 111,
+            "raw": 113,
+            "gained": 1,
+            "lost": 83
+          }
+        },
+        "keep4096": {
+          "error": 0.027355993783384696,
+          "message": 291,
+          "match": 288,
+          "eligible_match": 259,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 204,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "keep4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 295,
+          "eligible_match": 264,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 194,
+            "raw": 206,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "keep512": {
+          "error": 0.278420678204926,
+          "message": 210,
+          "match": 211,
+          "eligible_match": 184,
+          "full": {
+            "hit": 206,
+            "raw": 217,
+            "gained": 2,
+            "lost": 16
+          },
+          "small": {
+            "hit": 180,
+            "raw": 190,
+            "gained": 1,
+            "lost": 14
+          }
+        },
+        "keep64": {
+          "error": 0.4568942209680171,
+          "message": 147,
+          "match": 147,
+          "eligible_match": 127,
+          "full": {
+            "hit": 185,
+            "raw": 193,
+            "gained": 2,
+            "lost": 37
+          },
+          "small": {
+            "hit": 160,
+            "raw": 167,
+            "gained": 2,
+            "lost": 35
+          }
+        },
+        "keep8": {
+          "error": 0.6976292018034385,
+          "message": 89,
+          "match": 90,
+          "eligible_match": 78,
+          "full": {
+            "hit": 155,
+            "raw": 161,
+            "gained": 1,
+            "lost": 66
+          },
+          "small": {
+            "hit": 133,
+            "raw": 137,
+            "gained": 2,
+            "lost": 62
+          }
+        },
+        "leading20": {
+          "error": 0.20295029396206404,
+          "message": 228,
+          "match": 227,
+          "eligible_match": 203,
+          "full": {
+            "hit": 212,
+            "raw": 221,
+            "gained": 3,
+            "lost": 11
+          },
+          "small": {
+            "hit": 180,
+            "raw": 188,
+            "gained": 2,
+            "lost": 15
+          }
+        },
+        "none": {
+          "error": 1.0,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 29,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 95,
+            "raw": 96,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "nopair16": {
+          "error": 0.8276513567552937,
+          "message": 61,
+          "match": 62,
+          "eligible_match": 53,
+          "full": {
+            "hit": 135,
+            "raw": 138,
+            "gained": 1,
+            "lost": 86
+          },
+          "small": {
+            "hit": 119,
+            "raw": 121,
+            "gained": 2,
+            "lost": 76
+          }
+        },
+        "nopair17": {
+          "error": 0.7177187977343115,
+          "message": 90,
+          "match": 89,
+          "eligible_match": 79,
+          "full": {
+            "hit": 146,
+            "raw": 151,
+            "gained": 1,
+            "lost": 75
+          },
+          "small": {
+            "hit": 132,
+            "raw": 136,
+            "gained": 2,
+            "lost": 63
+          }
+        },
+        "nopair18": {
+          "error": 0.7540968924065208,
+          "message": 80,
+          "match": 81,
+          "eligible_match": 72,
+          "full": {
+            "hit": 145,
+            "raw": 147,
+            "gained": 0,
+            "lost": 75
+          },
+          "small": {
+            "hit": 135,
+            "raw": 137,
+            "gained": 2,
+            "lost": 60
+          }
+        },
+        "nopair19": {
+          "error": 1.0034022510224985,
+          "message": 36,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 109,
+            "raw": 110,
+            "gained": 0,
+            "lost": 111
+          },
+          "small": {
+            "hit": 98,
+            "raw": 99,
+            "gained": 1,
+            "lost": 96
+          }
+        },
+        "nopair20": {
+          "error": 0.9247880428982389,
+          "message": 43,
+          "match": 43,
+          "eligible_match": 33,
+          "full": {
+            "hit": 114,
+            "raw": 116,
+            "gained": 0,
+            "lost": 106
+          },
+          "small": {
+            "hit": 102,
+            "raw": 104,
+            "gained": 2,
+            "lost": 93
+          }
+        },
+        "omit2021": {
+          "error": 0.49100093433975256,
+          "message": 125,
+          "match": 126,
+          "eligible_match": 114,
+          "full": {
+            "hit": 183,
+            "raw": 189,
+            "gained": 1,
+            "lost": 38
+          },
+          "small": {
+            "hit": 158,
+            "raw": 162,
+            "gained": 2,
+            "lost": 37
+          }
+        },
+        "omit_leading20": {
+          "error": 0.5348128113327597,
+          "message": 124,
+          "match": 125,
+          "eligible_match": 114,
+          "full": {
+            "hit": 183,
+            "raw": 189,
+            "gained": 1,
+            "lost": 38
+          },
+          "small": {
+            "hit": 156,
+            "raw": 160,
+            "gained": 2,
+            "lost": 39
+          }
+        },
+        "only20": {
+          "error": 0.827095001963254,
+          "message": 53,
+          "match": 54,
+          "eligible_match": 43,
+          "full": {
+            "hit": 128,
+            "raw": 131,
+            "gained": 0,
+            "lost": 92
+          },
+          "small": {
+            "hit": 115,
+            "raw": 118,
+            "gained": 1,
+            "lost": 79
+          }
+        },
+        "only2021": {
+          "error": 0.12984193813211944,
+          "message": 256,
+          "match": 251,
+          "eligible_match": 224,
+          "full": {
+            "hit": 219,
+            "raw": 230,
+            "gained": 1,
+            "lost": 2
+          },
+          "small": {
+            "hit": 190,
+            "raw": 200,
+            "gained": 2,
+            "lost": 5
+          }
+        },
+        "only21": {
+          "error": 0.30026678621752056,
+          "message": 209,
+          "match": 208,
+          "eligible_match": 188,
+          "full": {
+            "hit": 210,
+            "raw": 217,
+            "gained": 2,
+            "lost": 12
+          },
+          "small": {
+            "hit": 180,
+            "raw": 186,
+            "gained": 2,
+            "lost": 15
+          }
+        },
+        "pair16": {
+          "error": 1.0170258670996426,
+          "message": 33,
+          "match": 33,
+          "eligible_match": 24,
+          "full": {
+            "hit": 107,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 95,
+            "raw": 96,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "pair17": {
+          "error": 1.0108959928067656,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 29,
+          "full": {
+            "hit": 108,
+            "raw": 109,
+            "gained": 0,
+            "lost": 112
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "pair18": {
+          "error": 0.9955698424719384,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 29,
+          "full": {
+            "hit": 109,
+            "raw": 110,
+            "gained": 0,
+            "lost": 111
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "pair19": {
+          "error": 0.9957145322730324,
+          "message": 38,
+          "match": 39,
+          "eligible_match": 30,
+          "full": {
+            "hit": 108,
+            "raw": 109,
+            "gained": 0,
+            "lost": 112
+          },
+          "small": {
+            "hit": 97,
+            "raw": 98,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "pair20": {
+          "error": 0.960112647687686,
+          "message": 40,
+          "match": 41,
+          "eligible_match": 33,
+          "full": {
+            "hit": 114,
+            "raw": 115,
+            "gained": 0,
+            "lost": 106
+          },
+          "small": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 1,
+            "lost": 91
+          }
+        },
+        "random1337": {
+          "error": 1.0087534984011974,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "random3381": {
+          "error": 1.009123507885068,
+          "message": 37,
+          "match": 38,
+          "eligible_match": 29,
+          "full": {
+            "hit": 108,
+            "raw": 109,
+            "gained": 0,
+            "lost": 112
+          },
+          "small": {
+            "hit": 97,
+            "raw": 98,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "random5767": {
+          "error": 1.0082621699475687,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 104,
+            "raw": 105,
+            "gained": 0,
+            "lost": 116
+          },
+          "small": {
+            "hit": 94,
+            "raw": 95,
+            "gained": 1,
+            "lost": 100
+          }
+        },
+        "random6511": {
+          "error": 1.010240704520242,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 95,
+            "raw": 96,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "random8959": {
+          "error": 1.007192739626586,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 27,
+          "full": {
+            "hit": 107,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 96,
+            "raw": 97,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "restore20_1": {
+          "error": 0.0960600366189948,
+          "message": 280,
+          "match": 279,
+          "eligible_match": 250,
+          "full": {
+            "hit": 219,
+            "raw": 230,
+            "gained": 1,
+            "lost": 2
+          },
+          "small": {
+            "hit": 192,
+            "raw": 202,
+            "gained": 1,
+            "lost": 2
+          }
+        },
+        "restore20_16": {
+          "error": 0.5120998977294023,
+          "message": 134,
+          "match": 134,
+          "eligible_match": 122,
+          "full": {
+            "hit": 189,
+            "raw": 196,
+            "gained": 1,
+            "lost": 32
+          },
+          "small": {
+            "hit": 161,
+            "raw": 166,
+            "gained": 2,
+            "lost": 34
+          }
+        },
+        "restore20_256": {
+          "error": 0.5818324991503218,
+          "message": 112,
+          "match": 113,
+          "eligible_match": 103,
+          "full": {
+            "hit": 179,
+            "raw": 185,
+            "gained": 1,
+            "lost": 42
+          },
+          "small": {
+            "hit": 154,
+            "raw": 158,
+            "gained": 2,
+            "lost": 41
+          }
+        },
+        "restore20_32": {
+          "error": 0.5310621891766113,
+          "message": 124,
+          "match": 125,
+          "eligible_match": 114,
+          "full": {
+            "hit": 184,
+            "raw": 190,
+            "gained": 1,
+            "lost": 37
+          },
+          "small": {
+            "hit": 158,
+            "raw": 162,
+            "gained": 2,
+            "lost": 37
+          }
+        },
+        "restore20_4": {
+          "error": 0.31903601516140795,
+          "message": 200,
+          "match": 202,
+          "eligible_match": 184,
+          "full": {
+            "hit": 208,
+            "raw": 217,
+            "gained": 1,
+            "lost": 13
+          },
+          "small": {
+            "hit": 181,
+            "raw": 189,
+            "gained": 0,
+            "lost": 12
+          }
+        },
+        "restore20_64": {
+          "error": 0.5408383531747903,
+          "message": 123,
+          "match": 124,
+          "eligible_match": 113,
+          "full": {
+            "hit": 183,
+            "raw": 189,
+            "gained": 1,
+            "lost": 38
+          },
+          "small": {
+            "hit": 158,
+            "raw": 162,
+            "gained": 2,
+            "lost": 37
+          }
+        },
+        "restore21_1": {
+          "error": 0.4791880718317127,
+          "message": 162,
+          "match": 163,
+          "eligible_match": 144,
+          "full": {
+            "hit": 180,
+            "raw": 188,
+            "gained": 1,
+            "lost": 41
+          },
+          "small": {
+            "hit": 163,
+            "raw": 170,
+            "gained": 1,
+            "lost": 31
+          }
+        },
+        "restore21_16": {
+          "error": 0.7141646045353894,
+          "message": 76,
+          "match": 77,
+          "eligible_match": 66,
+          "full": {
+            "hit": 141,
+            "raw": 145,
+            "gained": 0,
+            "lost": 79
+          },
+          "small": {
+            "hit": 130,
+            "raw": 133,
+            "gained": 2,
+            "lost": 65
+          }
+        },
+        "restore21_256": {
+          "error": 0.7285108358164853,
+          "message": 72,
+          "match": 73,
+          "eligible_match": 63,
+          "full": {
+            "hit": 143,
+            "raw": 147,
+            "gained": 0,
+            "lost": 77
+          },
+          "small": {
+            "hit": 130,
+            "raw": 133,
+            "gained": 2,
+            "lost": 65
+          }
+        },
+        "restore21_32": {
+          "error": 0.7360094829640309,
+          "message": 72,
+          "match": 73,
+          "eligible_match": 63,
+          "full": {
+            "hit": 141,
+            "raw": 145,
+            "gained": 0,
+            "lost": 79
+          },
+          "small": {
+            "hit": 129,
+            "raw": 133,
+            "gained": 2,
+            "lost": 66
+          }
+        },
+        "restore21_4": {
+          "error": 0.6421130030196742,
+          "message": 103,
+          "match": 105,
+          "eligible_match": 92,
+          "full": {
+            "hit": 153,
+            "raw": 158,
+            "gained": 0,
+            "lost": 67
+          },
+          "small": {
+            "hit": 139,
+            "raw": 143,
+            "gained": 2,
+            "lost": 56
+          }
+        },
+        "restore21_64": {
+          "error": 0.7339451443309356,
+          "message": 71,
+          "match": 72,
+          "eligible_match": 62,
+          "full": {
+            "hit": 142,
+            "raw": 146,
+            "gained": 0,
+            "lost": 78
+          },
+          "small": {
+            "hit": 129,
+            "raw": 132,
+            "gained": 2,
+            "lost": 66
+          }
+        },
+        "skip20": {
+          "error": 0.23378654188759346,
+          "message": 226,
+          "match": 227,
+          "eligible_match": 203,
+          "full": {
+            "hit": 211,
+            "raw": 220,
+            "gained": 1,
+            "lost": 10
+          },
+          "small": {
+            "hit": 185,
+            "raw": 193,
+            "gained": 1,
+            "lost": 9
+          }
+        },
+        "skip21": {
+          "error": 0.7559346542613713,
+          "message": 62,
+          "match": 63,
+          "eligible_match": 53,
+          "full": {
+            "hit": 141,
+            "raw": 145,
+            "gained": 0,
+            "lost": 79
+          },
+          "small": {
+            "hit": 129,
+            "raw": 132,
+            "gained": 2,
+            "lost": 66
+          }
+        },
+        "start": {
+          "error": 1.0,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 29,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 95,
+            "raw": 96,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "through20": {
+          "error": 0.5605647712373457,
+          "message": 110,
+          "match": 111,
+          "eligible_match": 99,
+          "full": {
+            "hit": 168,
+            "raw": 174,
+            "gained": 1,
+            "lost": 53
+          },
+          "small": {
+            "hit": 150,
+            "raw": 155,
+            "gained": 2,
+            "lost": 45
+          }
+        },
+        "up20": {
+          "error": 0.38932921659139874,
+          "message": 168,
+          "match": 170,
+          "eligible_match": 150,
+          "full": {
+            "hit": 193,
+            "raw": 202,
+            "gained": 1,
+            "lost": 28
+          },
+          "small": {
+            "hit": 165,
+            "raw": 173,
+            "gained": 2,
+            "lost": 30
+          }
+        },
+        "up21": {
+          "error": 0.22033474179900822,
+          "message": 228,
+          "match": 228,
+          "eligible_match": 207,
+          "full": {
+            "hit": 210,
+            "raw": 219,
+            "gained": 0,
+            "lost": 10
+          },
+          "small": {
+            "hit": 186,
+            "raw": 194,
+            "gained": 1,
+            "lost": 8
+          }
+        },
+        "visible20": {
+          "error": 0.466187456827059,
+          "message": 133,
+          "match": 134,
+          "eligible_match": 122,
+          "full": {
+            "hit": 187,
+            "raw": 193,
+            "gained": 1,
+            "lost": 34
+          },
+          "small": {
+            "hit": 165,
+            "raw": 169,
+            "gained": 2,
+            "lost": 30
+          }
+        },
+        "visible21": {
+          "error": 0.7229840481845357,
+          "message": 72,
+          "match": 73,
+          "eligible_match": 63,
+          "full": {
+            "hit": 146,
+            "raw": 149,
+            "gained": 0,
+            "lost": 74
+          },
+          "small": {
+            "hit": 135,
+            "raw": 138,
+            "gained": 2,
+            "lost": 60
+          }
+        }
+      },
+      "comp": {
+        "keep256-drop256": {
+          "full": {
+            "gain": 90,
+            "loss": 0,
+            "positive": 33,
+            "negative": 0,
+            "interval": [
+              0.28888888888888886,
+              0.384
+            ]
+          },
+          "small": {
+            "gain": 75,
+            "loss": 0,
+            "positive": 34,
+            "negative": 0,
+            "interval": [
+              0.23478194591728527,
+              0.32692669172932326
+            ]
+          }
+        },
+        "full-keep256": {
+          "full": {
+            "gain": 27,
+            "loss": 2,
+            "positive": 17,
+            "negative": 2,
+            "interval": [
+              0.05241935483870968,
+              0.13433149379154644
+            ]
+          },
+          "small": {
+            "gain": 25,
+            "loss": 2,
+            "positive": 19,
+            "negative": 0,
+            "interval": [
+              0.058823529411764705,
+              0.11428571428571428
+            ]
+          }
+        },
+        "full-omit2021": {
+          "full": {
+            "gain": 39,
+            "loss": 1,
+            "positive": 23,
+            "negative": 1,
+            "interval": [
+              0.09503755202992098,
+              0.18992441860465115
+            ]
+          },
+          "small": {
+            "gain": 38,
+            "loss": 2,
+            "positive": 23,
+            "negative": 0,
+            "interval": [
+              0.09829059829059829,
+              0.17323231521463037
+            ]
+          }
+        },
+        "full-restore21_1": {
+          "full": {
+            "gain": 42,
+            "loss": 1,
+            "positive": 18,
+            "negative": 1,
+            "interval": [
+              0.096,
+              0.20666666666666667
+            ]
+          },
+          "small": {
+            "gain": 32,
+            "loss": 1,
+            "positive": 19,
+            "negative": 0,
+            "interval": [
+              0.07751801506714708,
+              0.1551750910259156
+            ]
+          }
+        },
+        "at21_1-restore21_1": {
+          "full": {
+            "gain": 34,
+            "loss": 20,
+            "positive": 14,
+            "negative": 11,
+            "interval": [
+              -0.017101449275362314,
+              0.11510791366906475
+            ]
+          },
+          "small": {
+            "gain": 23,
+            "loss": 20,
+            "positive": 11,
+            "negative": 10,
+            "interval": [
+              -0.04910897248243559,
+              0.06711409395973154
+            ]
+          }
+        },
+        "gate20-up20": {
+          "full": {
+            "gain": 19,
+            "loss": 12,
+            "positive": 12,
+            "negative": 6,
+            "interval": [
+              -0.03308823529411765,
+              0.08064826302729523
+            ]
+          },
+          "small": {
+            "gain": 20,
+            "loss": 8,
+            "positive": 13,
+            "negative": 6,
+            "interval": [
+              0.0,
+              0.08636619958988376
+            ]
+          }
+        },
+        "up21-gate21": {
+          "full": {
+            "gain": 54,
+            "loss": 1,
+            "positive": 23,
+            "negative": 1,
+            "interval": [
+              0.1366906474820144,
+              0.2535211267605634
+            ]
+          },
+          "small": {
+            "gain": 45,
+            "loss": 2,
+            "positive": 20,
+            "negative": 1,
+            "interval": [
+              0.1124031007751938,
+              0.20300751879699247
+            ]
+          }
+        },
+        "full-start": {
+          "full": {
+            "gain": 116,
+            "loss": 0,
+            "positive": 33,
+            "negative": 0,
+            "interval": [
+              0.37383177570093457,
+              0.4870717285587975
+            ]
+          },
+          "small": {
+            "gain": 100,
+            "loss": 1,
+            "positive": 35,
+            "negative": 0,
+            "interval": [
+              0.3129241267058971,
+              0.427536231884058
+            ]
+          }
+        }
+      }
+    },
+    "new": {
+      "n": 270,
+      "N": 300,
+      "precision": {
+        "full": {
+          "maximum": 0.8819015026092529,
+          "rms": 0.26542054114584285
+        },
+        "start": {
+          "maximum": 0.1731548309326172,
+          "rms": 0.054817805370694736
+        }
+      },
+      "arms": {
+        "at20_1": {
+          "error": 0.6457403814705184,
+          "message": 91,
+          "match": 92,
+          "eligible_match": 81,
+          "full": {
+            "hit": 159,
+            "raw": 167,
+            "gained": 1,
+            "lost": 62
+          },
+          "small": {
+            "hit": 145,
+            "raw": 152,
+            "gained": 1,
+            "lost": 53
+          }
+        },
+        "at20_1024": {
+          "error": 0.08336729115120563,
+          "message": 272,
+          "match": 274,
+          "eligible_match": 245,
+          "full": {
+            "hit": 220,
+            "raw": 233,
+            "gained": 1,
+            "lost": 1
+          },
+          "small": {
+            "hit": 194,
+            "raw": 205,
+            "gained": 1,
+            "lost": 4
+          }
+        },
+        "at20_128": {
+          "error": 0.16438553756187468,
+          "message": 243,
+          "match": 245,
+          "eligible_match": 218,
+          "full": {
+            "hit": 219,
+            "raw": 231,
+            "gained": 2,
+            "lost": 3
+          },
+          "small": {
+            "hit": 192,
+            "raw": 202,
+            "gained": 2,
+            "lost": 7
+          }
+        },
+        "at20_16": {
+          "error": 0.24971321679821756,
+          "message": 213,
+          "match": 215,
+          "eligible_match": 194,
+          "full": {
+            "hit": 209,
+            "raw": 220,
+            "gained": 1,
+            "lost": 12
+          },
+          "small": {
+            "hit": 181,
+            "raw": 191,
+            "gained": 1,
+            "lost": 17
+          }
+        },
+        "at20_2": {
+          "error": 0.5399762172584478,
+          "message": 112,
+          "match": 113,
+          "eligible_match": 100,
+          "full": {
+            "hit": 176,
+            "raw": 185,
+            "gained": 1,
+            "lost": 45
+          },
+          "small": {
+            "hit": 155,
+            "raw": 163,
+            "gained": 1,
+            "lost": 43
+          }
+        },
+        "at20_2048": {
+          "error": 0.044151347514190885,
+          "message": 285,
+          "match": 285,
+          "eligible_match": 257,
+          "full": {
+            "hit": 221,
+            "raw": 234,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 198,
+            "raw": 209,
+            "gained": 2,
+            "lost": 1
+          }
+        },
+        "at20_256": {
+          "error": 0.14182062029506287,
+          "message": 249,
+          "match": 251,
+          "eligible_match": 225,
+          "full": {
+            "hit": 218,
+            "raw": 230,
+            "gained": 2,
+            "lost": 4
+          },
+          "small": {
+            "hit": 193,
+            "raw": 203,
+            "gained": 2,
+            "lost": 6
+          }
+        },
+        "at20_32": {
+          "error": 0.21331729334664723,
+          "message": 221,
+          "match": 223,
+          "eligible_match": 201,
+          "full": {
+            "hit": 213,
+            "raw": 224,
+            "gained": 1,
+            "lost": 8
+          },
+          "small": {
+            "hit": 186,
+            "raw": 196,
+            "gained": 1,
+            "lost": 12
+          }
+        },
+        "at20_4": {
+          "error": 0.45214755817455177,
+          "message": 142,
+          "match": 143,
+          "eligible_match": 129,
+          "full": {
+            "hit": 183,
+            "raw": 192,
+            "gained": 1,
+            "lost": 38
+          },
+          "small": {
+            "hit": 160,
+            "raw": 169,
+            "gained": 1,
+            "lost": 38
+          }
+        },
+        "at20_4096": {
+          "error": 0.015167655536335724,
+          "message": 294,
+          "match": 294,
+          "eligible_match": 265,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 197,
+            "raw": 207,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at20_4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 298,
+          "eligible_match": 268,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 198,
+            "raw": 208,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "at20_512": {
+          "error": 0.1155393852778811,
+          "message": 259,
+          "match": 261,
+          "eligible_match": 233,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 2,
+            "lost": 2
+          },
+          "small": {
+            "hit": 193,
+            "raw": 203,
+            "gained": 1,
+            "lost": 5
+          }
+        },
+        "at20_64": {
+          "error": 0.19836365419844523,
+          "message": 221,
+          "match": 223,
+          "eligible_match": 200,
+          "full": {
+            "hit": 212,
+            "raw": 223,
+            "gained": 1,
+            "lost": 9
+          },
+          "small": {
+            "hit": 185,
+            "raw": 195,
+            "gained": 1,
+            "lost": 13
+          }
+        },
+        "at20_8": {
+          "error": 0.33565350311596615,
+          "message": 194,
+          "match": 196,
+          "eligible_match": 181,
+          "full": {
+            "hit": 203,
+            "raw": 212,
+            "gained": 2,
+            "lost": 19
+          },
+          "small": {
+            "hit": 178,
+            "raw": 187,
+            "gained": 3,
+            "lost": 22
+          }
+        },
+        "at21_1": {
+          "error": 0.4395311570612368,
+          "message": 155,
+          "match": 157,
+          "eligible_match": 142,
+          "full": {
+            "hit": 189,
+            "raw": 198,
+            "gained": 1,
+            "lost": 32
+          },
+          "small": {
+            "hit": 163,
+            "raw": 170,
+            "gained": 1,
+            "lost": 35
+          }
+        },
+        "at21_1024": {
+          "error": 0.03860321956993998,
+          "message": 288,
+          "match": 290,
+          "eligible_match": 261,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 196,
+            "raw": 206,
+            "gained": 0,
+            "lost": 1
+          }
+        },
+        "at21_128": {
+          "error": 0.0713891181394897,
+          "message": 278,
+          "match": 278,
+          "eligible_match": 250,
+          "full": {
+            "hit": 219,
+            "raw": 232,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 195,
+            "raw": 206,
+            "gained": 0,
+            "lost": 2
+          }
+        },
+        "at21_16": {
+          "error": 0.11453167303720252,
+          "message": 259,
+          "match": 261,
+          "eligible_match": 236,
+          "full": {
+            "hit": 219,
+            "raw": 232,
+            "gained": 1,
+            "lost": 2
+          },
+          "small": {
+            "hit": 192,
+            "raw": 203,
+            "gained": 0,
+            "lost": 5
+          }
+        },
+        "at21_2": {
+          "error": 0.34187251993427337,
+          "message": 185,
+          "match": 187,
+          "eligible_match": 169,
+          "full": {
+            "hit": 204,
+            "raw": 214,
+            "gained": 1,
+            "lost": 17
+          },
+          "small": {
+            "hit": 174,
+            "raw": 183,
+            "gained": 0,
+            "lost": 23
+          }
+        },
+        "at21_2048": {
+          "error": 0.028088441206081123,
+          "message": 293,
+          "match": 291,
+          "eligible_match": 262,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 197,
+            "raw": 207,
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "at21_256": {
+          "error": 0.06699986066497685,
+          "message": 277,
+          "match": 277,
+          "eligible_match": 249,
+          "full": {
+            "hit": 219,
+            "raw": 232,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 194,
+            "raw": 205,
+            "gained": 0,
+            "lost": 3
+          }
+        },
+        "at21_32": {
+          "error": 0.0780561617835241,
+          "message": 278,
+          "match": 280,
+          "eligible_match": 253,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 196,
+            "raw": 206,
+            "gained": 0,
+            "lost": 1
+          }
+        },
+        "at21_4": {
+          "error": 0.24745106686764778,
+          "message": 236,
+          "match": 238,
+          "eligible_match": 214,
+          "full": {
+            "hit": 216,
+            "raw": 227,
+            "gained": 1,
+            "lost": 5
+          },
+          "small": {
+            "hit": 185,
+            "raw": 194,
+            "gained": 0,
+            "lost": 12
+          }
+        },
+        "at21_4096": {
+          "error": 0.006772535083245994,
+          "message": 295,
+          "match": 297,
+          "eligible_match": 268,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 197,
+            "raw": 207,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 298,
+          "eligible_match": 268,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 198,
+            "raw": 208,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "at21_512": {
+          "error": 0.05469043347582919,
+          "message": 279,
+          "match": 281,
+          "eligible_match": 252,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 1,
+            "lost": 1
+          },
+          "small": {
+            "hit": 194,
+            "raw": 204,
+            "gained": 0,
+            "lost": 3
+          }
+        },
+        "at21_64": {
+          "error": 0.06521522242919028,
+          "message": 281,
+          "match": 283,
+          "eligible_match": 255,
+          "full": {
+            "hit": 220,
+            "raw": 233,
+            "gained": 1,
+            "lost": 1
+          },
+          "small": {
+            "hit": 195,
+            "raw": 206,
+            "gained": 0,
+            "lost": 2
+          }
+        },
+        "at21_8": {
+          "error": 0.1452118264989714,
+          "message": 245,
+          "match": 247,
+          "eligible_match": 222,
+          "full": {
+            "hit": 217,
+            "raw": 229,
+            "gained": 1,
+            "lost": 4
+          },
+          "small": {
+            "hit": 190,
+            "raw": 200,
+            "gained": 0,
+            "lost": 7
+          }
+        },
+        "bf16": {
+          "error": 0.0073630139161205066,
+          "message": 298,
+          "match": 300,
+          "eligible_match": 270,
+          "full": {
+            "hit": 220,
+            "raw": 232,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 197,
+            "raw": 207,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "bf16_start": {
+          "error": 1.0000946105182056,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 25,
+          "full": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 0,
+            "lost": 117
+          },
+          "small": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "change": {
+          "error": 0.3931776692981964,
+          "message": 164,
+          "match": 166,
+          "eligible_match": 146,
+          "full": {
+            "hit": 186,
+            "raw": 196,
+            "gained": 1,
+            "lost": 35
+          },
+          "small": {
+            "hit": 168,
+            "raw": 177,
+            "gained": 0,
+            "lost": 29
+          }
+        },
+        "direct20": {
+          "error": 0.495410928185312,
+          "message": 119,
+          "match": 121,
+          "eligible_match": 107,
+          "full": {
+            "hit": 175,
+            "raw": 184,
+            "gained": 1,
+            "lost": 46
+          },
+          "small": {
+            "hit": 154,
+            "raw": 162,
+            "gained": 1,
+            "lost": 44
+          }
+        },
+        "direct21": {
+          "error": 0.0,
+          "message": 300,
+          "match": 298,
+          "eligible_match": 268,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 198,
+            "raw": 208,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "drop1": {
+          "error": 0.6711792354871967,
+          "message": 93,
+          "match": 94,
+          "eligible_match": 81,
+          "full": {
+            "hit": 146,
+            "raw": 153,
+            "gained": 0,
+            "lost": 74
+          },
+          "small": {
+            "hit": 138,
+            "raw": 145,
+            "gained": 1,
+            "lost": 60
+          }
+        },
+        "drop1024": {
+          "error": 1.0064361641449802,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 25,
+          "full": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 0,
+            "lost": 119
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop128": {
+          "error": 1.0035185561365108,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 26,
+          "full": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 0,
+            "lost": 117
+          },
+          "small": {
+            "hit": 100,
+            "raw": 101,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "drop16": {
+          "error": 0.9979079841411809,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 27,
+          "full": {
+            "hit": 104,
+            "raw": 105,
+            "gained": 0,
+            "lost": 116
+          },
+          "small": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "drop2": {
+          "error": 0.8396104564093015,
+          "message": 49,
+          "match": 50,
+          "eligible_match": 42,
+          "full": {
+            "hit": 121,
+            "raw": 124,
+            "gained": 0,
+            "lost": 99
+          },
+          "small": {
+            "hit": 117,
+            "raw": 119,
+            "gained": 1,
+            "lost": 81
+          }
+        },
+        "drop2048": {
+          "error": 1.0078749090913963,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 26,
+          "full": {
+            "hit": 102,
+            "raw": 103,
+            "gained": 0,
+            "lost": 118
+          },
+          "small": {
+            "hit": 100,
+            "raw": 101,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "drop256": {
+          "error": 1.004484225375382,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 26,
+          "full": {
+            "hit": 102,
+            "raw": 103,
+            "gained": 0,
+            "lost": 118
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop32": {
+          "error": 0.999156479864953,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 27,
+          "full": {
+            "hit": 102,
+            "raw": 103,
+            "gained": 0,
+            "lost": 118
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop4": {
+          "error": 0.9475197468144709,
+          "message": 41,
+          "match": 41,
+          "eligible_match": 31,
+          "full": {
+            "hit": 110,
+            "raw": 111,
+            "gained": 0,
+            "lost": 110
+          },
+          "small": {
+            "hit": 107,
+            "raw": 108,
+            "gained": 1,
+            "lost": 91
+          }
+        },
+        "drop4096": {
+          "error": 1.0080618233939012,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 26,
+          "full": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 0,
+            "lost": 119
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop4864": {
+          "error": 1.0085357511152968,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 26,
+          "full": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 0,
+            "lost": 119
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop512": {
+          "error": 1.0032755543647471,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 25,
+          "full": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 0,
+            "lost": 119
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "drop64": {
+          "error": 1.000004050663315,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 26,
+          "full": {
+            "hit": 104,
+            "raw": 105,
+            "gained": 0,
+            "lost": 116
+          },
+          "small": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "drop8": {
+          "error": 0.9856680829001507,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 29,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 102,
+            "raw": 103,
+            "gained": 1,
+            "lost": 96
+          }
+        },
+        "except20": {
+          "error": 0.2412046346697108,
+          "message": 222,
+          "match": 224,
+          "eligible_match": 204,
+          "full": {
+            "hit": 215,
+            "raw": 227,
+            "gained": 1,
+            "lost": 6
+          },
+          "small": {
+            "hit": 188,
+            "raw": 198,
+            "gained": 0,
+            "lost": 9
+          }
+        },
+        "full": {
+          "error": 0.0,
+          "message": 300,
+          "match": 298,
+          "eligible_match": 268,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 198,
+            "raw": 208,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "gate20": {
+          "error": 0.45419710966231563,
+          "message": 162,
+          "match": 164,
+          "eligible_match": 152,
+          "full": {
+            "hit": 187,
+            "raw": 195,
+            "gained": 2,
+            "lost": 35
+          },
+          "small": {
+            "hit": 164,
+            "raw": 170,
+            "gained": 2,
+            "lost": 35
+          }
+        },
+        "gate21": {
+          "error": 0.6008083571845287,
+          "message": 94,
+          "match": 95,
+          "eligible_match": 84,
+          "full": {
+            "hit": 155,
+            "raw": 162,
+            "gained": 0,
+            "lost": 65
+          },
+          "small": {
+            "hit": 147,
+            "raw": 153,
+            "gained": 1,
+            "lost": 51
+          }
+        },
+        "global": {
+          "error": 0.3262677356303377,
+          "message": 191,
+          "match": 193,
+          "eligible_match": 175,
+          "full": {
+            "hit": 199,
+            "raw": 209,
+            "gained": 1,
+            "lost": 22
+          },
+          "small": {
+            "hit": 177,
+            "raw": 186,
+            "gained": 0,
+            "lost": 20
+          }
+        },
+        "hidden20": {
+          "error": 0.24614324943480473,
+          "message": 209,
+          "match": 211,
+          "eligible_match": 192,
+          "full": {
+            "hit": 214,
+            "raw": 225,
+            "gained": 1,
+            "lost": 7
+          },
+          "small": {
+            "hit": 185,
+            "raw": 195,
+            "gained": 1,
+            "lost": 13
+          }
+        },
+        "hidden21": {
+          "error": 0.0839980861172754,
+          "message": 276,
+          "match": 278,
+          "eligible_match": 250,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 197,
+            "raw": 207,
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "keep1": {
+          "error": 0.9958342409322728,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 27,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 1,
+            "lost": 95
+          }
+        },
+        "keep1024": {
+          "error": 0.20520863840905648,
+          "message": 234,
+          "match": 234,
+          "eligible_match": 210,
+          "full": {
+            "hit": 213,
+            "raw": 225,
+            "gained": 1,
+            "lost": 8
+          },
+          "small": {
+            "hit": 186,
+            "raw": 196,
+            "gained": 0,
+            "lost": 11
+          }
+        },
+        "keep128": {
+          "error": 0.41348857722192567,
+          "message": 160,
+          "match": 162,
+          "eligible_match": 143,
+          "full": {
+            "hit": 192,
+            "raw": 202,
+            "gained": 1,
+            "lost": 29
+          },
+          "small": {
+            "hit": 172,
+            "raw": 181,
+            "gained": 1,
+            "lost": 26
+          }
+        },
+        "keep16": {
+          "error": 0.6082968480834903,
+          "message": 114,
+          "match": 115,
+          "eligible_match": 100,
+          "full": {
+            "hit": 156,
+            "raw": 166,
+            "gained": 1,
+            "lost": 65
+          },
+          "small": {
+            "hit": 139,
+            "raw": 148,
+            "gained": 1,
+            "lost": 59
+          }
+        },
+        "keep2": {
+          "error": 1.0227785262698368,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 26,
+          "full": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 0,
+            "lost": 117
+          },
+          "small": {
+            "hit": 97,
+            "raw": 98,
+            "gained": 1,
+            "lost": 101
+          }
+        },
+        "keep2048": {
+          "error": 0.11186212938694974,
+          "message": 264,
+          "match": 266,
+          "eligible_match": 237,
+          "full": {
+            "hit": 219,
+            "raw": 231,
+            "gained": 2,
+            "lost": 3
+          },
+          "small": {
+            "hit": 196,
+            "raw": 206,
+            "gained": 2,
+            "lost": 3
+          }
+        },
+        "keep256": {
+          "error": 0.3692870529930627,
+          "message": 171,
+          "match": 173,
+          "eligible_match": 154,
+          "full": {
+            "hit": 195,
+            "raw": 205,
+            "gained": 1,
+            "lost": 26
+          },
+          "small": {
+            "hit": 173,
+            "raw": 182,
+            "gained": 1,
+            "lost": 25
+          }
+        },
+        "keep32": {
+          "error": 0.5122580617907521,
+          "message": 135,
+          "match": 136,
+          "eligible_match": 120,
+          "full": {
+            "hit": 175,
+            "raw": 185,
+            "gained": 1,
+            "lost": 46
+          },
+          "small": {
+            "hit": 155,
+            "raw": 164,
+            "gained": 1,
+            "lost": 43
+          }
+        },
+        "keep4": {
+          "error": 0.8697991915249821,
+          "message": 45,
+          "match": 45,
+          "eligible_match": 35,
+          "full": {
+            "hit": 118,
+            "raw": 120,
+            "gained": 0,
+            "lost": 102
+          },
+          "small": {
+            "hit": 111,
+            "raw": 113,
+            "gained": 1,
+            "lost": 87
+          }
+        },
+        "keep4096": {
+          "error": 0.030206808088534483,
+          "message": 290,
+          "match": 290,
+          "eligible_match": 261,
+          "full": {
+            "hit": 222,
+            "raw": 234,
+            "gained": 2,
+            "lost": 0
+          },
+          "small": {
+            "hit": 199,
+            "raw": 209,
+            "gained": 2,
+            "lost": 0
+          }
+        },
+        "keep4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 298,
+          "eligible_match": 268,
+          "full": {
+            "hit": 221,
+            "raw": 233,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 198,
+            "raw": 208,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "keep512": {
+          "error": 0.28416000973527394,
+          "message": 215,
+          "match": 217,
+          "eligible_match": 197,
+          "full": {
+            "hit": 206,
+            "raw": 217,
+            "gained": 1,
+            "lost": 15
+          },
+          "small": {
+            "hit": 182,
+            "raw": 191,
+            "gained": 0,
+            "lost": 15
+          }
+        },
+        "keep64": {
+          "error": 0.46996494487687124,
+          "message": 143,
+          "match": 145,
+          "eligible_match": 126,
+          "full": {
+            "hit": 176,
+            "raw": 186,
+            "gained": 1,
+            "lost": 45
+          },
+          "small": {
+            "hit": 158,
+            "raw": 167,
+            "gained": 1,
+            "lost": 40
+          }
+        },
+        "keep8": {
+          "error": 0.7127926211346705,
+          "message": 85,
+          "match": 86,
+          "eligible_match": 73,
+          "full": {
+            "hit": 149,
+            "raw": 158,
+            "gained": 1,
+            "lost": 72
+          },
+          "small": {
+            "hit": 135,
+            "raw": 143,
+            "gained": 1,
+            "lost": 63
+          }
+        },
+        "leading20": {
+          "error": 0.21058889705272626,
+          "message": 221,
+          "match": 223,
+          "eligible_match": 201,
+          "full": {
+            "hit": 211,
+            "raw": 222,
+            "gained": 1,
+            "lost": 10
+          },
+          "small": {
+            "hit": 185,
+            "raw": 195,
+            "gained": 1,
+            "lost": 13
+          }
+        },
+        "none": {
+          "error": 1.0,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 25,
+          "full": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 0,
+            "lost": 117
+          },
+          "small": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "nopair16": {
+          "error": 0.7985879670937589,
+          "message": 67,
+          "match": 68,
+          "eligible_match": 56,
+          "full": {
+            "hit": 137,
+            "raw": 142,
+            "gained": 1,
+            "lost": 84
+          },
+          "small": {
+            "hit": 123,
+            "raw": 127,
+            "gained": 1,
+            "lost": 75
+          }
+        },
+        "nopair17": {
+          "error": 0.7042017816145552,
+          "message": 99,
+          "match": 100,
+          "eligible_match": 88,
+          "full": {
+            "hit": 149,
+            "raw": 155,
+            "gained": 1,
+            "lost": 72
+          },
+          "small": {
+            "hit": 141,
+            "raw": 145,
+            "gained": 1,
+            "lost": 57
+          }
+        },
+        "nopair18": {
+          "error": 0.745480892109929,
+          "message": 75,
+          "match": 75,
+          "eligible_match": 65,
+          "full": {
+            "hit": 137,
+            "raw": 138,
+            "gained": 0,
+            "lost": 83
+          },
+          "small": {
+            "hit": 132,
+            "raw": 133,
+            "gained": 1,
+            "lost": 66
+          }
+        },
+        "nopair19": {
+          "error": 1.0022563214206988,
+          "message": 37,
+          "match": 37,
+          "eligible_match": 28,
+          "full": {
+            "hit": 105,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 104,
+            "raw": 105,
+            "gained": 1,
+            "lost": 94
+          }
+        },
+        "nopair20": {
+          "error": 0.9295466614354373,
+          "message": 40,
+          "match": 40,
+          "eligible_match": 30,
+          "full": {
+            "hit": 109,
+            "raw": 110,
+            "gained": 0,
+            "lost": 111
+          },
+          "small": {
+            "hit": 109,
+            "raw": 110,
+            "gained": 1,
+            "lost": 89
+          }
+        },
+        "omit2021": {
+          "error": 0.495410928185312,
+          "message": 119,
+          "match": 121,
+          "eligible_match": 107,
+          "full": {
+            "hit": 175,
+            "raw": 184,
+            "gained": 1,
+            "lost": 46
+          },
+          "small": {
+            "hit": 154,
+            "raw": 162,
+            "gained": 1,
+            "lost": 44
+          }
+        },
+        "omit_leading20": {
+          "error": 0.5377701159470596,
+          "message": 122,
+          "match": 123,
+          "eligible_match": 111,
+          "full": {
+            "hit": 176,
+            "raw": 185,
+            "gained": 2,
+            "lost": 46
+          },
+          "small": {
+            "hit": 152,
+            "raw": 159,
+            "gained": 1,
+            "lost": 46
+          }
+        },
+        "only20": {
+          "error": 0.8255175943691669,
+          "message": 52,
+          "match": 53,
+          "eligible_match": 42,
+          "full": {
+            "hit": 125,
+            "raw": 129,
+            "gained": 0,
+            "lost": 95
+          },
+          "small": {
+            "hit": 120,
+            "raw": 124,
+            "gained": 1,
+            "lost": 78
+          }
+        },
+        "only2021": {
+          "error": 0.13124485326175994,
+          "message": 260,
+          "match": 258,
+          "eligible_match": 231,
+          "full": {
+            "hit": 219,
+            "raw": 232,
+            "gained": 3,
+            "lost": 4
+          },
+          "small": {
+            "hit": 194,
+            "raw": 205,
+            "gained": 3,
+            "lost": 6
+          }
+        },
+        "only21": {
+          "error": 0.30150044965907796,
+          "message": 201,
+          "match": 203,
+          "eligible_match": 186,
+          "full": {
+            "hit": 208,
+            "raw": 219,
+            "gained": 1,
+            "lost": 13
+          },
+          "small": {
+            "hit": 183,
+            "raw": 193,
+            "gained": 0,
+            "lost": 14
+          }
+        },
+        "pair16": {
+          "error": 1.0166538061787889,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 25,
+          "full": {
+            "hit": 100,
+            "raw": 101,
+            "gained": 0,
+            "lost": 120
+          },
+          "small": {
+            "hit": 97,
+            "raw": 98,
+            "gained": 1,
+            "lost": 101
+          }
+        },
+        "pair17": {
+          "error": 1.0118136809240594,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 25,
+          "full": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 0,
+            "lost": 119
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "pair18": {
+          "error": 0.9941923371648016,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 26,
+          "full": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 0,
+            "lost": 117
+          },
+          "small": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 1,
+            "lost": 95
+          }
+        },
+        "pair19": {
+          "error": 0.9928806597692983,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 28,
+          "full": {
+            "hit": 106,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 1,
+            "lost": 95
+          }
+        },
+        "pair20": {
+          "error": 0.9513611169595189,
+          "message": 41,
+          "match": 41,
+          "eligible_match": 31,
+          "full": {
+            "hit": 114,
+            "raw": 115,
+            "gained": 0,
+            "lost": 106
+          },
+          "small": {
+            "hit": 111,
+            "raw": 112,
+            "gained": 1,
+            "lost": 87
+          }
+        },
+        "random1337": {
+          "error": 1.0084184251292814,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 26,
+          "full": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 0,
+            "lost": 119
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "random3381": {
+          "error": 1.0080379330775397,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 26,
+          "full": {
+            "hit": 102,
+            "raw": 103,
+            "gained": 0,
+            "lost": 118
+          },
+          "small": {
+            "hit": 100,
+            "raw": 101,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "random5767": {
+          "error": 1.0081955870562593,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 26,
+          "full": {
+            "hit": 102,
+            "raw": 103,
+            "gained": 0,
+            "lost": 118
+          },
+          "small": {
+            "hit": 100,
+            "raw": 101,
+            "gained": 1,
+            "lost": 98
+          }
+        },
+        "random6511": {
+          "error": 1.0100944972159582,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 25,
+          "full": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 0,
+            "lost": 119
+          },
+          "small": {
+            "hit": 99,
+            "raw": 100,
+            "gained": 1,
+            "lost": 99
+          }
+        },
+        "random8959": {
+          "error": 1.0065345545416318,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 25,
+          "full": {
+            "hit": 104,
+            "raw": 105,
+            "gained": 0,
+            "lost": 116
+          },
+          "small": {
+            "hit": 102,
+            "raw": 103,
+            "gained": 1,
+            "lost": 96
+          }
+        },
+        "restore20_1": {
+          "error": 0.09693593543088265,
+          "message": 282,
+          "match": 284,
+          "eligible_match": 254,
+          "full": {
+            "hit": 218,
+            "raw": 230,
+            "gained": 0,
+            "lost": 2
+          },
+          "small": {
+            "hit": 196,
+            "raw": 206,
+            "gained": 0,
+            "lost": 1
+          }
+        },
+        "restore20_16": {
+          "error": 0.5141169915577808,
+          "message": 127,
+          "match": 128,
+          "eligible_match": 117,
+          "full": {
+            "hit": 180,
+            "raw": 189,
+            "gained": 2,
+            "lost": 42
+          },
+          "small": {
+            "hit": 156,
+            "raw": 164,
+            "gained": 1,
+            "lost": 42
+          }
+        },
+        "restore20_256": {
+          "error": 0.5881742626585812,
+          "message": 109,
+          "match": 110,
+          "eligible_match": 98,
+          "full": {
+            "hit": 169,
+            "raw": 178,
+            "gained": 1,
+            "lost": 52
+          },
+          "small": {
+            "hit": 147,
+            "raw": 154,
+            "gained": 1,
+            "lost": 51
+          }
+        },
+        "restore20_32": {
+          "error": 0.5352738654291006,
+          "message": 124,
+          "match": 125,
+          "eligible_match": 113,
+          "full": {
+            "hit": 176,
+            "raw": 185,
+            "gained": 2,
+            "lost": 46
+          },
+          "small": {
+            "hit": 152,
+            "raw": 159,
+            "gained": 1,
+            "lost": 46
+          }
+        },
+        "restore20_4": {
+          "error": 0.32476242117986454,
+          "message": 195,
+          "match": 197,
+          "eligible_match": 185,
+          "full": {
+            "hit": 209,
+            "raw": 218,
+            "gained": 1,
+            "lost": 12
+          },
+          "small": {
+            "hit": 180,
+            "raw": 188,
+            "gained": 0,
+            "lost": 17
+          }
+        },
+        "restore20_64": {
+          "error": 0.5462488247263704,
+          "message": 119,
+          "match": 120,
+          "eligible_match": 108,
+          "full": {
+            "hit": 173,
+            "raw": 182,
+            "gained": 1,
+            "lost": 48
+          },
+          "small": {
+            "hit": 150,
+            "raw": 157,
+            "gained": 1,
+            "lost": 48
+          }
+        },
+        "restore21_1": {
+          "error": 0.4659957937025666,
+          "message": 161,
+          "match": 162,
+          "eligible_match": 145,
+          "full": {
+            "hit": 180,
+            "raw": 190,
+            "gained": 0,
+            "lost": 40
+          },
+          "small": {
+            "hit": 169,
+            "raw": 178,
+            "gained": 1,
+            "lost": 29
+          }
+        },
+        "restore21_16": {
+          "error": 0.7158584770812653,
+          "message": 73,
+          "match": 74,
+          "eligible_match": 64,
+          "full": {
+            "hit": 138,
+            "raw": 143,
+            "gained": 0,
+            "lost": 82
+          },
+          "small": {
+            "hit": 130,
+            "raw": 134,
+            "gained": 1,
+            "lost": 68
+          }
+        },
+        "restore21_256": {
+          "error": 0.7298648109903534,
+          "message": 68,
+          "match": 69,
+          "eligible_match": 59,
+          "full": {
+            "hit": 138,
+            "raw": 144,
+            "gained": 0,
+            "lost": 82
+          },
+          "small": {
+            "hit": 129,
+            "raw": 134,
+            "gained": 1,
+            "lost": 69
+          }
+        },
+        "restore21_32": {
+          "error": 0.7377506629200846,
+          "message": 64,
+          "match": 65,
+          "eligible_match": 55,
+          "full": {
+            "hit": 135,
+            "raw": 140,
+            "gained": 0,
+            "lost": 85
+          },
+          "small": {
+            "hit": 128,
+            "raw": 132,
+            "gained": 1,
+            "lost": 70
+          }
+        },
+        "restore21_4": {
+          "error": 0.6450084687681334,
+          "message": 106,
+          "match": 107,
+          "eligible_match": 92,
+          "full": {
+            "hit": 153,
+            "raw": 161,
+            "gained": 0,
+            "lost": 67
+          },
+          "small": {
+            "hit": 141,
+            "raw": 148,
+            "gained": 1,
+            "lost": 57
+          }
+        },
+        "restore21_64": {
+          "error": 0.7351933291004724,
+          "message": 67,
+          "match": 68,
+          "eligible_match": 58,
+          "full": {
+            "hit": 137,
+            "raw": 143,
+            "gained": 0,
+            "lost": 83
+          },
+          "small": {
+            "hit": 129,
+            "raw": 134,
+            "gained": 1,
+            "lost": 69
+          }
+        },
+        "skip20": {
+          "error": 0.2412046346697108,
+          "message": 222,
+          "match": 224,
+          "eligible_match": 204,
+          "full": {
+            "hit": 215,
+            "raw": 227,
+            "gained": 1,
+            "lost": 6
+          },
+          "small": {
+            "hit": 188,
+            "raw": 198,
+            "gained": 0,
+            "lost": 9
+          }
+        },
+        "skip21": {
+          "error": 0.7582108514310424,
+          "message": 60,
+          "match": 60,
+          "eligible_match": 50,
+          "full": {
+            "hit": 133,
+            "raw": 139,
+            "gained": 0,
+            "lost": 87
+          },
+          "small": {
+            "hit": 127,
+            "raw": 132,
+            "gained": 1,
+            "lost": 71
+          }
+        },
+        "start": {
+          "error": 1.0,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 25,
+          "full": {
+            "hit": 103,
+            "raw": 104,
+            "gained": 0,
+            "lost": 117
+          },
+          "small": {
+            "hit": 101,
+            "raw": 102,
+            "gained": 1,
+            "lost": 97
+          }
+        },
+        "through20": {
+          "error": 0.5543250780679236,
+          "message": 118,
+          "match": 119,
+          "eligible_match": 107,
+          "full": {
+            "hit": 174,
+            "raw": 181,
+            "gained": 1,
+            "lost": 47
+          },
+          "small": {
+            "hit": 163,
+            "raw": 168,
+            "gained": 0,
+            "lost": 34
+          }
+        },
+        "up20": {
+          "error": 0.3934546307105144,
+          "message": 161,
+          "match": 163,
+          "eligible_match": 146,
+          "full": {
+            "hit": 196,
+            "raw": 207,
+            "gained": 2,
+            "lost": 26
+          },
+          "small": {
+            "hit": 171,
+            "raw": 180,
+            "gained": 2,
+            "lost": 28
+          }
+        },
+        "up21": {
+          "error": 0.22689284388332437,
+          "message": 227,
+          "match": 229,
+          "eligible_match": 212,
+          "full": {
+            "hit": 210,
+            "raw": 220,
+            "gained": 0,
+            "lost": 10
+          },
+          "small": {
+            "hit": 185,
+            "raw": 194,
+            "gained": 0,
+            "lost": 12
+          }
+        },
+        "visible20": {
+          "error": 0.4704410425938507,
+          "message": 125,
+          "match": 127,
+          "eligible_match": 114,
+          "full": {
+            "hit": 176,
+            "raw": 184,
+            "gained": 1,
+            "lost": 45
+          },
+          "small": {
+            "hit": 154,
+            "raw": 161,
+            "gained": 1,
+            "lost": 44
+          }
+        },
+        "visible21": {
+          "error": 0.7255519580488137,
+          "message": 67,
+          "match": 68,
+          "eligible_match": 58,
+          "full": {
+            "hit": 139,
+            "raw": 146,
+            "gained": 0,
+            "lost": 81
+          },
+          "small": {
+            "hit": 133,
+            "raw": 139,
+            "gained": 1,
+            "lost": 65
+          }
+        }
+      },
+      "comp": {
+        "keep256-drop256": {
+          "full": {
+            "gain": 93,
+            "loss": 0,
+            "positive": 34,
+            "negative": 0,
+            "interval": [
+              0.2842447275056667,
+              0.4057971014492754
+            ]
+          },
+          "small": {
+            "gain": 74,
+            "loss": 0,
+            "positive": 34,
+            "negative": 0,
+            "interval": [
+              0.22793992597038815,
+              0.32456304006284364
+            ]
+          }
+        },
+        "full-keep256": {
+          "full": {
+            "gain": 27,
+            "loss": 1,
+            "positive": 17,
+            "negative": 1,
+            "interval": [
+              0.05952380952380952,
+              0.1323529411764706
+            ]
+          },
+          "small": {
+            "gain": 26,
+            "loss": 1,
+            "positive": 17,
+            "negative": 0,
+            "interval": [
+              0.06086809635722679,
+              0.12318968156766685
+            ]
+          }
+        },
+        "full-omit2021": {
+          "full": {
+            "gain": 47,
+            "loss": 1,
+            "positive": 28,
+            "negative": 1,
+            "interval": [
+              0.123415611814346,
+              0.2210144927536232
+            ]
+          },
+          "small": {
+            "gain": 45,
+            "loss": 1,
+            "positive": 26,
+            "negative": 0,
+            "interval": [
+              0.12080536912751678,
+              0.20740929705215416
+            ]
+          }
+        },
+        "full-restore21_1": {
+          "full": {
+            "gain": 41,
+            "loss": 0,
+            "positive": 19,
+            "negative": 0,
+            "interval": [
+              0.10330578512396695,
+              0.1956521739130435
+            ]
+          },
+          "small": {
+            "gain": 30,
+            "loss": 1,
+            "positive": 18,
+            "negative": 0,
+            "interval": [
+              0.07083333333333333,
+              0.14285714285714285
+            ]
+          }
+        },
+        "at21_1-restore21_1": {
+          "full": {
+            "gain": 34,
+            "loss": 25,
+            "positive": 16,
+            "negative": 14,
+            "interval": [
+              -0.03604239319965126,
+              0.0935483870967742
+            ]
+          },
+          "small": {
+            "gain": 17,
+            "loss": 23,
+            "positive": 9,
+            "negative": 16,
+            "interval": [
+              -0.0782608695652174,
+              0.026143790849673203
+            ]
+          }
+        },
+        "gate20-up20": {
+          "full": {
+            "gain": 20,
+            "loss": 29,
+            "positive": 10,
+            "negative": 14,
+            "interval": [
+              -0.10985651001540832,
+              0.035433768917183216
+            ]
+          },
+          "small": {
+            "gain": 18,
+            "loss": 25,
+            "positive": 9,
+            "negative": 15,
+            "interval": [
+              -0.09504132231404959,
+              0.03594771241830065
+            ]
+          }
+        },
+        "up21-gate21": {
+          "full": {
+            "gain": 56,
+            "loss": 1,
+            "positive": 24,
+            "negative": 1,
+            "interval": [
+              0.14173228346456693,
+              0.26333783783783776
+            ]
+          },
+          "small": {
+            "gain": 41,
+            "loss": 3,
+            "positive": 21,
+            "negative": 2,
+            "interval": [
+              0.09090909090909091,
+              0.18656847803237334
+            ]
+          }
+        },
+        "full-start": {
+          "full": {
+            "gain": 118,
+            "loss": 0,
+            "positive": 34,
+            "negative": 0,
+            "interval": [
+              0.37332971014492755,
+              0.49640352004111
+            ]
+          },
+          "small": {
+            "gain": 98,
+            "loss": 1,
+            "positive": 34,
+            "negative": 0,
+            "interval": [
+              0.30141843971631205,
+              0.4166666666666667
+            ]
+          }
+        }
+      }
+    },
+    "fresh": {
+      "n": 280,
+      "N": 300,
+      "precision": {
+        "full": {
+          "maximum": 0.9504013061523438,
+          "rms": 0.22300350601582908
+        },
+        "start": {
+          "maximum": 0.2123403549194336,
+          "rms": 0.05451858582380852
+        }
+      },
+      "arms": {
+        "at20_1": {
+          "error": 0.6504523126291241,
+          "message": 91,
+          "match": 91,
+          "eligible_match": 84,
+          "full": {
+            "hit": 164,
+            "raw": 169,
+            "gained": 0,
+            "lost": 57
+          },
+          "small": {
+            "hit": 147,
+            "raw": 151,
+            "gained": 0,
+            "lost": 53
+          }
+        },
+        "at20_1024": {
+          "error": 0.08126311063945037,
+          "message": 282,
+          "match": 282,
+          "eligible_match": 263,
+          "full": {
+            "hit": 219,
+            "raw": 225,
+            "gained": 0,
+            "lost": 2
+          },
+          "small": {
+            "hit": 198,
+            "raw": 204,
+            "gained": 1,
+            "lost": 3
+          }
+        },
+        "at20_128": {
+          "error": 0.16114923167036938,
+          "message": 256,
+          "match": 256,
+          "eligible_match": 239,
+          "full": {
+            "hit": 217,
+            "raw": 222,
+            "gained": 0,
+            "lost": 4
+          },
+          "small": {
+            "hit": 192,
+            "raw": 197,
+            "gained": 1,
+            "lost": 9
+          }
+        },
+        "at20_16": {
+          "error": 0.24474820409179204,
+          "message": 227,
+          "match": 227,
+          "eligible_match": 213,
+          "full": {
+            "hit": 210,
+            "raw": 216,
+            "gained": 0,
+            "lost": 11
+          },
+          "small": {
+            "hit": 185,
+            "raw": 190,
+            "gained": 1,
+            "lost": 16
+          }
+        },
+        "at20_2": {
+          "error": 0.5371549154433786,
+          "message": 116,
+          "match": 116,
+          "eligible_match": 108,
+          "full": {
+            "hit": 178,
+            "raw": 183,
+            "gained": 0,
+            "lost": 43
+          },
+          "small": {
+            "hit": 158,
+            "raw": 163,
+            "gained": 1,
+            "lost": 43
+          }
+        },
+        "at20_2048": {
+          "error": 0.043812145285373576,
+          "message": 291,
+          "match": 291,
+          "eligible_match": 271,
+          "full": {
+            "hit": 220,
+            "raw": 226,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at20_256": {
+          "error": 0.13721112216901046,
+          "message": 265,
+          "match": 265,
+          "eligible_match": 248,
+          "full": {
+            "hit": 218,
+            "raw": 223,
+            "gained": 1,
+            "lost": 4
+          },
+          "small": {
+            "hit": 193,
+            "raw": 198,
+            "gained": 1,
+            "lost": 8
+          }
+        },
+        "at20_32": {
+          "error": 0.2071721651335711,
+          "message": 238,
+          "match": 238,
+          "eligible_match": 224,
+          "full": {
+            "hit": 213,
+            "raw": 219,
+            "gained": 0,
+            "lost": 8
+          },
+          "small": {
+            "hit": 187,
+            "raw": 192,
+            "gained": 1,
+            "lost": 14
+          }
+        },
+        "at20_4": {
+          "error": 0.4509802153005003,
+          "message": 144,
+          "match": 144,
+          "eligible_match": 137,
+          "full": {
+            "hit": 186,
+            "raw": 190,
+            "gained": 0,
+            "lost": 35
+          },
+          "small": {
+            "hit": 164,
+            "raw": 168,
+            "gained": 1,
+            "lost": 37
+          }
+        },
+        "at20_4096": {
+          "error": 0.015274273278627426,
+          "message": 298,
+          "match": 298,
+          "eligible_match": 278,
+          "full": {
+            "hit": 220,
+            "raw": 226,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at20_4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 300,
+          "eligible_match": 280,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at20_512": {
+          "error": 0.11141992791053772,
+          "message": 272,
+          "match": 272,
+          "eligible_match": 255,
+          "full": {
+            "hit": 220,
+            "raw": 225,
+            "gained": 1,
+            "lost": 2
+          },
+          "small": {
+            "hit": 195,
+            "raw": 200,
+            "gained": 1,
+            "lost": 6
+          }
+        },
+        "at20_64": {
+          "error": 0.19404544904559742,
+          "message": 243,
+          "match": 243,
+          "eligible_match": 229,
+          "full": {
+            "hit": 214,
+            "raw": 220,
+            "gained": 0,
+            "lost": 7
+          },
+          "small": {
+            "hit": 189,
+            "raw": 194,
+            "gained": 1,
+            "lost": 12
+          }
+        },
+        "at20_8": {
+          "error": 0.3222573455429789,
+          "message": 193,
+          "match": 193,
+          "eligible_match": 184,
+          "full": {
+            "hit": 208,
+            "raw": 213,
+            "gained": 2,
+            "lost": 15
+          },
+          "small": {
+            "hit": 184,
+            "raw": 188,
+            "gained": 3,
+            "lost": 19
+          }
+        },
+        "at21_1": {
+          "error": 0.4401622427611857,
+          "message": 160,
+          "match": 160,
+          "eligible_match": 150,
+          "full": {
+            "hit": 198,
+            "raw": 202,
+            "gained": 1,
+            "lost": 24
+          },
+          "small": {
+            "hit": 169,
+            "raw": 172,
+            "gained": 2,
+            "lost": 33
+          }
+        },
+        "at21_1024": {
+          "error": 0.037553734370196136,
+          "message": 289,
+          "match": 289,
+          "eligible_match": 271,
+          "full": {
+            "hit": 220,
+            "raw": 226,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_128": {
+          "error": 0.07463664116338267,
+          "message": 281,
+          "match": 281,
+          "eligible_match": 262,
+          "full": {
+            "hit": 222,
+            "raw": 228,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "at21_16": {
+          "error": 0.11914809111195625,
+          "message": 264,
+          "match": 264,
+          "eligible_match": 246,
+          "full": {
+            "hit": 219,
+            "raw": 225,
+            "gained": 1,
+            "lost": 3
+          },
+          "small": {
+            "hit": 197,
+            "raw": 203,
+            "gained": 1,
+            "lost": 4
+          }
+        },
+        "at21_2": {
+          "error": 0.3472346668958708,
+          "message": 193,
+          "match": 193,
+          "eligible_match": 181,
+          "full": {
+            "hit": 211,
+            "raw": 217,
+            "gained": 1,
+            "lost": 11
+          },
+          "small": {
+            "hit": 183,
+            "raw": 188,
+            "gained": 2,
+            "lost": 19
+          }
+        },
+        "at21_2048": {
+          "error": 0.027792342382327175,
+          "message": 296,
+          "match": 296,
+          "eligible_match": 277,
+          "full": {
+            "hit": 220,
+            "raw": 226,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_256": {
+          "error": 0.07015302170530932,
+          "message": 282,
+          "match": 282,
+          "eligible_match": 263,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 198,
+            "raw": 204,
+            "gained": 0,
+            "lost": 2
+          }
+        },
+        "at21_32": {
+          "error": 0.0799545123621997,
+          "message": 277,
+          "match": 277,
+          "eligible_match": 260,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 1,
+            "lost": 1
+          },
+          "small": {
+            "hit": 201,
+            "raw": 207,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "at21_4": {
+          "error": 0.25345461526274893,
+          "message": 238,
+          "match": 238,
+          "eligible_match": 221,
+          "full": {
+            "hit": 218,
+            "raw": 223,
+            "gained": 1,
+            "lost": 4
+          },
+          "small": {
+            "hit": 191,
+            "raw": 196,
+            "gained": 1,
+            "lost": 10
+          }
+        },
+        "at21_4096": {
+          "error": 0.006942048814745663,
+          "message": 299,
+          "match": 299,
+          "eligible_match": 279,
+          "full": {
+            "hit": 220,
+            "raw": 226,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 300,
+          "eligible_match": 280,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_512": {
+          "error": 0.05633821738886593,
+          "message": 280,
+          "match": 280,
+          "eligible_match": 262,
+          "full": {
+            "hit": 221,
+            "raw": 226,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 205,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "at21_64": {
+          "error": 0.06509962624913732,
+          "message": 283,
+          "match": 283,
+          "eligible_match": 264,
+          "full": {
+            "hit": 222,
+            "raw": 228,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "at21_8": {
+          "error": 0.14763802610800114,
+          "message": 256,
+          "match": 256,
+          "eligible_match": 239,
+          "full": {
+            "hit": 217,
+            "raw": 223,
+            "gained": 1,
+            "lost": 5
+          },
+          "small": {
+            "hit": 194,
+            "raw": 200,
+            "gained": 1,
+            "lost": 7
+          }
+        },
+        "bf16": {
+          "error": 0.006102192658960697,
+          "message": 300,
+          "match": 300,
+          "eligible_match": 280,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "bf16_start": {
+          "error": 0.9998332635696473,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 28,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "change": {
+          "error": 0.3773493997267781,
+          "message": 171,
+          "match": 171,
+          "eligible_match": 157,
+          "full": {
+            "hit": 194,
+            "raw": 200,
+            "gained": 1,
+            "lost": 28
+          },
+          "small": {
+            "hit": 170,
+            "raw": 175,
+            "gained": 2,
+            "lost": 32
+          }
+        },
+        "direct20": {
+          "error": 0.49233924247085337,
+          "message": 124,
+          "match": 124,
+          "eligible_match": 118,
+          "full": {
+            "hit": 180,
+            "raw": 184,
+            "gained": 0,
+            "lost": 41
+          },
+          "small": {
+            "hit": 158,
+            "raw": 161,
+            "gained": 1,
+            "lost": 43
+          }
+        },
+        "direct21": {
+          "error": 0.0,
+          "message": 300,
+          "match": 300,
+          "eligible_match": 280,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "drop1": {
+          "error": 0.6540885239207684,
+          "message": 92,
+          "match": 92,
+          "eligible_match": 86,
+          "full": {
+            "hit": 147,
+            "raw": 151,
+            "gained": 0,
+            "lost": 74
+          },
+          "small": {
+            "hit": 135,
+            "raw": 138,
+            "gained": 1,
+            "lost": 66
+          }
+        },
+        "drop1024": {
+          "error": 1.006086164806424,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 29,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 99,
+            "raw": 99,
+            "gained": 0,
+            "lost": 101
+          }
+        },
+        "drop128": {
+          "error": 1.002586991442347,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 30,
+          "full": {
+            "hit": 106,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 97,
+            "raw": 97,
+            "gained": 0,
+            "lost": 103
+          }
+        },
+        "drop16": {
+          "error": 0.9967379331134716,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 31,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 99,
+            "raw": 99,
+            "gained": 0,
+            "lost": 101
+          }
+        },
+        "drop2": {
+          "error": 0.8291702451763797,
+          "message": 51,
+          "match": 51,
+          "eligible_match": 47,
+          "full": {
+            "hit": 127,
+            "raw": 129,
+            "gained": 0,
+            "lost": 94
+          },
+          "small": {
+            "hit": 117,
+            "raw": 118,
+            "gained": 0,
+            "lost": 83
+          }
+        },
+        "drop2048": {
+          "error": 1.0078949792747014,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 28,
+          "full": {
+            "hit": 106,
+            "raw": 106,
+            "gained": 0,
+            "lost": 115
+          },
+          "small": {
+            "hit": 97,
+            "raw": 97,
+            "gained": 0,
+            "lost": 103
+          }
+        },
+        "drop256": {
+          "error": 1.0035272329468277,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 30,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "drop32": {
+          "error": 0.9971846232318617,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 30,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "drop4": {
+          "error": 0.9441834268192681,
+          "message": 41,
+          "match": 41,
+          "eligible_match": 36,
+          "full": {
+            "hit": 116,
+            "raw": 116,
+            "gained": 0,
+            "lost": 105
+          },
+          "small": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 93
+          }
+        },
+        "drop4096": {
+          "error": 1.008668416232384,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 29,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 99,
+            "raw": 99,
+            "gained": 0,
+            "lost": 101
+          }
+        },
+        "drop4864": {
+          "error": 1.0094613468650135,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 29,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 99,
+            "raw": 99,
+            "gained": 0,
+            "lost": 101
+          }
+        },
+        "drop512": {
+          "error": 1.0029594398485155,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 31,
+          "full": {
+            "hit": 109,
+            "raw": 109,
+            "gained": 0,
+            "lost": 112
+          },
+          "small": {
+            "hit": 100,
+            "raw": 100,
+            "gained": 0,
+            "lost": 100
+          }
+        },
+        "drop64": {
+          "error": 0.9993312451295523,
+          "message": 33,
+          "match": 33,
+          "eligible_match": 29,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "drop8": {
+          "error": 0.9882149560860314,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 33,
+          "full": {
+            "hit": 110,
+            "raw": 110,
+            "gained": 0,
+            "lost": 111
+          },
+          "small": {
+            "hit": 102,
+            "raw": 102,
+            "gained": 0,
+            "lost": 98
+          }
+        },
+        "except20": {
+          "error": 0.24940313625842983,
+          "message": 238,
+          "match": 238,
+          "eligible_match": 224,
+          "full": {
+            "hit": 212,
+            "raw": 219,
+            "gained": 0,
+            "lost": 9
+          },
+          "small": {
+            "hit": 188,
+            "raw": 195,
+            "gained": 1,
+            "lost": 13
+          }
+        },
+        "full": {
+          "error": 0.0,
+          "message": 300,
+          "match": 300,
+          "eligible_match": 280,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "gate20": {
+          "error": 0.46259737636618536,
+          "message": 172,
+          "match": 172,
+          "eligible_match": 168,
+          "full": {
+            "hit": 193,
+            "raw": 197,
+            "gained": 0,
+            "lost": 28
+          },
+          "small": {
+            "hit": 172,
+            "raw": 174,
+            "gained": 0,
+            "lost": 28
+          }
+        },
+        "gate21": {
+          "error": 0.5853310091220623,
+          "message": 102,
+          "match": 102,
+          "eligible_match": 94,
+          "full": {
+            "hit": 160,
+            "raw": 165,
+            "gained": 0,
+            "lost": 61
+          },
+          "small": {
+            "hit": 146,
+            "raw": 150,
+            "gained": 1,
+            "lost": 55
+          }
+        },
+        "global": {
+          "error": 0.3110201095780315,
+          "message": 202,
+          "match": 202,
+          "eligible_match": 189,
+          "full": {
+            "hit": 203,
+            "raw": 209,
+            "gained": 0,
+            "lost": 18
+          },
+          "small": {
+            "hit": 181,
+            "raw": 186,
+            "gained": 1,
+            "lost": 20
+          }
+        },
+        "hidden20": {
+          "error": 0.24972376465700963,
+          "message": 225,
+          "match": 225,
+          "eligible_match": 213,
+          "full": {
+            "hit": 214,
+            "raw": 220,
+            "gained": 0,
+            "lost": 7
+          },
+          "small": {
+            "hit": 188,
+            "raw": 193,
+            "gained": 1,
+            "lost": 13
+          }
+        },
+        "hidden21": {
+          "error": 0.08304017432949878,
+          "message": 287,
+          "match": 287,
+          "eligible_match": 268,
+          "full": {
+            "hit": 218,
+            "raw": 224,
+            "gained": 0,
+            "lost": 3
+          },
+          "small": {
+            "hit": 198,
+            "raw": 204,
+            "gained": 0,
+            "lost": 2
+          }
+        },
+        "keep1": {
+          "error": 0.9972053565458717,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 33,
+          "full": {
+            "hit": 114,
+            "raw": 114,
+            "gained": 0,
+            "lost": 107
+          },
+          "small": {
+            "hit": 105,
+            "raw": 105,
+            "gained": 0,
+            "lost": 95
+          }
+        },
+        "keep1024": {
+          "error": 0.2008021676083813,
+          "message": 235,
+          "match": 235,
+          "eligible_match": 219,
+          "full": {
+            "hit": 215,
+            "raw": 220,
+            "gained": 1,
+            "lost": 7
+          },
+          "small": {
+            "hit": 193,
+            "raw": 198,
+            "gained": 2,
+            "lost": 9
+          }
+        },
+        "keep128": {
+          "error": 0.395680742243508,
+          "message": 174,
+          "match": 174,
+          "eligible_match": 161,
+          "full": {
+            "hit": 197,
+            "raw": 203,
+            "gained": 0,
+            "lost": 24
+          },
+          "small": {
+            "hit": 173,
+            "raw": 178,
+            "gained": 1,
+            "lost": 28
+          }
+        },
+        "keep16": {
+          "error": 0.5943463737657614,
+          "message": 110,
+          "match": 110,
+          "eligible_match": 99,
+          "full": {
+            "hit": 171,
+            "raw": 176,
+            "gained": 1,
+            "lost": 51
+          },
+          "small": {
+            "hit": 148,
+            "raw": 153,
+            "gained": 2,
+            "lost": 54
+          }
+        },
+        "keep2": {
+          "error": 1.0237421279025678,
+          "message": 38,
+          "match": 38,
+          "eligible_match": 32,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 97,
+            "raw": 97,
+            "gained": 0,
+            "lost": 103
+          }
+        },
+        "keep2048": {
+          "error": 0.10774116241469896,
+          "message": 269,
+          "match": 269,
+          "eligible_match": 249,
+          "full": {
+            "hit": 220,
+            "raw": 226,
+            "gained": 2,
+            "lost": 3
+          },
+          "small": {
+            "hit": 199,
+            "raw": 205,
+            "gained": 3,
+            "lost": 4
+          }
+        },
+        "keep256": {
+          "error": 0.35341491600403546,
+          "message": 181,
+          "match": 181,
+          "eligible_match": 168,
+          "full": {
+            "hit": 199,
+            "raw": 205,
+            "gained": 1,
+            "lost": 23
+          },
+          "small": {
+            "hit": 176,
+            "raw": 181,
+            "gained": 2,
+            "lost": 26
+          }
+        },
+        "keep32": {
+          "error": 0.4947629750482659,
+          "message": 134,
+          "match": 134,
+          "eligible_match": 122,
+          "full": {
+            "hit": 183,
+            "raw": 189,
+            "gained": 1,
+            "lost": 39
+          },
+          "small": {
+            "hit": 158,
+            "raw": 163,
+            "gained": 2,
+            "lost": 44
+          }
+        },
+        "keep4": {
+          "error": 0.8635499893196377,
+          "message": 47,
+          "match": 47,
+          "eligible_match": 40,
+          "full": {
+            "hit": 125,
+            "raw": 127,
+            "gained": 0,
+            "lost": 96
+          },
+          "small": {
+            "hit": 112,
+            "raw": 113,
+            "gained": 0,
+            "lost": 88
+          }
+        },
+        "keep4096": {
+          "error": 0.028723969465678713,
+          "message": 294,
+          "match": 294,
+          "eligible_match": 274,
+          "full": {
+            "hit": 222,
+            "raw": 228,
+            "gained": 1,
+            "lost": 0
+          },
+          "small": {
+            "hit": 201,
+            "raw": 207,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "keep4864": {
+          "error": 0.0,
+          "message": 300,
+          "match": 300,
+          "eligible_match": 280,
+          "full": {
+            "hit": 221,
+            "raw": 227,
+            "gained": 0,
+            "lost": 0
+          },
+          "small": {
+            "hit": 200,
+            "raw": 206,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "keep512": {
+          "error": 0.2745766249050575,
+          "message": 212,
+          "match": 212,
+          "eligible_match": 197,
+          "full": {
+            "hit": 205,
+            "raw": 211,
+            "gained": 0,
+            "lost": 16
+          },
+          "small": {
+            "hit": 183,
+            "raw": 189,
+            "gained": 1,
+            "lost": 18
+          }
+        },
+        "keep64": {
+          "error": 0.4540279887385094,
+          "message": 151,
+          "match": 151,
+          "eligible_match": 138,
+          "full": {
+            "hit": 186,
+            "raw": 192,
+            "gained": 1,
+            "lost": 36
+          },
+          "small": {
+            "hit": 162,
+            "raw": 167,
+            "gained": 2,
+            "lost": 40
+          }
+        },
+        "keep8": {
+          "error": 0.7026957565503057,
+          "message": 90,
+          "match": 90,
+          "eligible_match": 81,
+          "full": {
+            "hit": 158,
+            "raw": 162,
+            "gained": 0,
+            "lost": 63
+          },
+          "small": {
+            "hit": 134,
+            "raw": 137,
+            "gained": 0,
+            "lost": 66
+          }
+        },
+        "leading20": {
+          "error": 0.20589656064438505,
+          "message": 240,
+          "match": 240,
+          "eligible_match": 226,
+          "full": {
+            "hit": 214,
+            "raw": 220,
+            "gained": 1,
+            "lost": 8
+          },
+          "small": {
+            "hit": 189,
+            "raw": 194,
+            "gained": 2,
+            "lost": 13
+          }
+        },
+        "none": {
+          "error": 1.0,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 28,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "nopair16": {
+          "error": 0.799589938999299,
+          "message": 66,
+          "match": 66,
+          "eligible_match": 59,
+          "full": {
+            "hit": 136,
+            "raw": 138,
+            "gained": 0,
+            "lost": 85
+          },
+          "small": {
+            "hit": 122,
+            "raw": 123,
+            "gained": 0,
+            "lost": 78
+          }
+        },
+        "nopair17": {
+          "error": 0.6969540562501921,
+          "message": 97,
+          "match": 97,
+          "eligible_match": 89,
+          "full": {
+            "hit": 150,
+            "raw": 154,
+            "gained": 0,
+            "lost": 71
+          },
+          "small": {
+            "hit": 140,
+            "raw": 143,
+            "gained": 0,
+            "lost": 60
+          }
+        },
+        "nopair18": {
+          "error": 0.7406200583071012,
+          "message": 80,
+          "match": 80,
+          "eligible_match": 74,
+          "full": {
+            "hit": 151,
+            "raw": 152,
+            "gained": 0,
+            "lost": 70
+          },
+          "small": {
+            "hit": 140,
+            "raw": 141,
+            "gained": 0,
+            "lost": 60
+          }
+        },
+        "nopair19": {
+          "error": 1.0003918230821411,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 28,
+          "full": {
+            "hit": 113,
+            "raw": 113,
+            "gained": 0,
+            "lost": 108
+          },
+          "small": {
+            "hit": 102,
+            "raw": 102,
+            "gained": 0,
+            "lost": 98
+          }
+        },
+        "nopair20": {
+          "error": 0.9293965239076527,
+          "message": 43,
+          "match": 43,
+          "eligible_match": 37,
+          "full": {
+            "hit": 118,
+            "raw": 118,
+            "gained": 0,
+            "lost": 103
+          },
+          "small": {
+            "hit": 109,
+            "raw": 109,
+            "gained": 0,
+            "lost": 91
+          }
+        },
+        "omit2021": {
+          "error": 0.49233924247085337,
+          "message": 124,
+          "match": 124,
+          "eligible_match": 118,
+          "full": {
+            "hit": 180,
+            "raw": 184,
+            "gained": 0,
+            "lost": 41
+          },
+          "small": {
+            "hit": 158,
+            "raw": 161,
+            "gained": 1,
+            "lost": 43
+          }
+        },
+        "omit_leading20": {
+          "error": 0.5452636091879363,
+          "message": 125,
+          "match": 125,
+          "eligible_match": 118,
+          "full": {
+            "hit": 186,
+            "raw": 191,
+            "gained": 0,
+            "lost": 35
+          },
+          "small": {
+            "hit": 163,
+            "raw": 168,
+            "gained": 0,
+            "lost": 37
+          }
+        },
+        "only20": {
+          "error": 0.8184763269159813,
+          "message": 56,
+          "match": 56,
+          "eligible_match": 50,
+          "full": {
+            "hit": 128,
+            "raw": 130,
+            "gained": 0,
+            "lost": 93
+          },
+          "small": {
+            "hit": 120,
+            "raw": 122,
+            "gained": 0,
+            "lost": 80
+          }
+        },
+        "only2021": {
+          "error": 0.13394017769379066,
+          "message": 263,
+          "match": 263,
+          "eligible_match": 246,
+          "full": {
+            "hit": 217,
+            "raw": 224,
+            "gained": 2,
+            "lost": 6
+          },
+          "small": {
+            "hit": 193,
+            "raw": 200,
+            "gained": 2,
+            "lost": 9
+          }
+        },
+        "only21": {
+          "error": 0.3097500148087316,
+          "message": 208,
+          "match": 208,
+          "eligible_match": 197,
+          "full": {
+            "hit": 209,
+            "raw": 215,
+            "gained": 0,
+            "lost": 12
+          },
+          "small": {
+            "hit": 183,
+            "raw": 188,
+            "gained": 1,
+            "lost": 18
+          }
+        },
+        "pair16": {
+          "error": 1.0158234417354726,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 28,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "pair17": {
+          "error": 1.0130284237633114,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 30,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 99,
+            "raw": 99,
+            "gained": 0,
+            "lost": 101
+          }
+        },
+        "pair18": {
+          "error": 0.9950894662837916,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 31,
+          "full": {
+            "hit": 112,
+            "raw": 112,
+            "gained": 0,
+            "lost": 109
+          },
+          "small": {
+            "hit": 102,
+            "raw": 102,
+            "gained": 0,
+            "lost": 98
+          }
+        },
+        "pair19": {
+          "error": 0.9922255495211314,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 30,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "pair20": {
+          "error": 0.9491500144394301,
+          "message": 43,
+          "match": 43,
+          "eligible_match": 36,
+          "full": {
+            "hit": 113,
+            "raw": 113,
+            "gained": 0,
+            "lost": 108
+          },
+          "small": {
+            "hit": 104,
+            "raw": 104,
+            "gained": 0,
+            "lost": 96
+          }
+        },
+        "random1337": {
+          "error": 1.0097721243444897,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 30,
+          "full": {
+            "hit": 108,
+            "raw": 108,
+            "gained": 0,
+            "lost": 113
+          },
+          "small": {
+            "hit": 99,
+            "raw": 99,
+            "gained": 0,
+            "lost": 101
+          }
+        },
+        "random3381": {
+          "error": 1.009330097345895,
+          "message": 36,
+          "match": 36,
+          "eligible_match": 30,
+          "full": {
+            "hit": 110,
+            "raw": 110,
+            "gained": 0,
+            "lost": 111
+          },
+          "small": {
+            "hit": 100,
+            "raw": 100,
+            "gained": 0,
+            "lost": 100
+          }
+        },
+        "random5767": {
+          "error": 1.0084425616985482,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 28,
+          "full": {
+            "hit": 105,
+            "raw": 105,
+            "gained": 0,
+            "lost": 116
+          },
+          "small": {
+            "hit": 97,
+            "raw": 97,
+            "gained": 0,
+            "lost": 103
+          }
+        },
+        "random6511": {
+          "error": 1.010897981425717,
+          "message": 35,
+          "match": 35,
+          "eligible_match": 29,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "random8959": {
+          "error": 1.0075267728769925,
+          "message": 32,
+          "match": 32,
+          "eligible_match": 27,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 99,
+            "raw": 99,
+            "gained": 0,
+            "lost": 101
+          }
+        },
+        "restore20_1": {
+          "error": 0.10445411880332017,
+          "message": 282,
+          "match": 282,
+          "eligible_match": 264,
+          "full": {
+            "hit": 220,
+            "raw": 225,
+            "gained": 0,
+            "lost": 1
+          },
+          "small": {
+            "hit": 200,
+            "raw": 205,
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "restore20_16": {
+          "error": 0.5232212659002363,
+          "message": 134,
+          "match": 134,
+          "eligible_match": 127,
+          "full": {
+            "hit": 186,
+            "raw": 192,
+            "gained": 0,
+            "lost": 35
+          },
+          "small": {
+            "hit": 163,
+            "raw": 168,
+            "gained": 0,
+            "lost": 37
+          }
+        },
+        "restore20_256": {
+          "error": 0.5971118510261346,
+          "message": 116,
+          "match": 116,
+          "eligible_match": 109,
+          "full": {
+            "hit": 179,
+            "raw": 184,
+            "gained": 0,
+            "lost": 42
+          },
+          "small": {
+            "hit": 155,
+            "raw": 159,
+            "gained": 0,
+            "lost": 45
+          }
+        },
+        "restore20_32": {
+          "error": 0.544339318256333,
+          "message": 127,
+          "match": 127,
+          "eligible_match": 120,
+          "full": {
+            "hit": 186,
+            "raw": 191,
+            "gained": 0,
+            "lost": 35
+          },
+          "small": {
+            "hit": 162,
+            "raw": 167,
+            "gained": 0,
+            "lost": 38
+          }
+        },
+        "restore20_4": {
+          "error": 0.3343732831988019,
+          "message": 205,
+          "match": 205,
+          "eligible_match": 196,
+          "full": {
+            "hit": 212,
+            "raw": 218,
+            "gained": 1,
+            "lost": 10
+          },
+          "small": {
+            "hit": 185,
+            "raw": 190,
+            "gained": 1,
+            "lost": 16
+          }
+        },
+        "restore20_64": {
+          "error": 0.5538416182579992,
+          "message": 126,
+          "match": 126,
+          "eligible_match": 119,
+          "full": {
+            "hit": 186,
+            "raw": 191,
+            "gained": 0,
+            "lost": 35
+          },
+          "small": {
+            "hit": 163,
+            "raw": 168,
+            "gained": 0,
+            "lost": 37
+          }
+        },
+        "restore21_1": {
+          "error": 0.4548440529734102,
+          "message": 163,
+          "match": 163,
+          "eligible_match": 151,
+          "full": {
+            "hit": 178,
+            "raw": 184,
+            "gained": 1,
+            "lost": 44
+          },
+          "small": {
+            "hit": 166,
+            "raw": 171,
+            "gained": 2,
+            "lost": 36
+          }
+        },
+        "restore21_16": {
+          "error": 0.7063912804967755,
+          "message": 76,
+          "match": 76,
+          "eligible_match": 71,
+          "full": {
+            "hit": 138,
+            "raw": 142,
+            "gained": 0,
+            "lost": 83
+          },
+          "small": {
+            "hit": 128,
+            "raw": 131,
+            "gained": 0,
+            "lost": 72
+          }
+        },
+        "restore21_256": {
+          "error": 0.721327834192879,
+          "message": 69,
+          "match": 69,
+          "eligible_match": 64,
+          "full": {
+            "hit": 142,
+            "raw": 146,
+            "gained": 0,
+            "lost": 79
+          },
+          "small": {
+            "hit": 130,
+            "raw": 133,
+            "gained": 0,
+            "lost": 70
+          }
+        },
+        "restore21_32": {
+          "error": 0.7284891410707869,
+          "message": 65,
+          "match": 65,
+          "eligible_match": 60,
+          "full": {
+            "hit": 138,
+            "raw": 142,
+            "gained": 0,
+            "lost": 83
+          },
+          "small": {
+            "hit": 127,
+            "raw": 130,
+            "gained": 0,
+            "lost": 73
+          }
+        },
+        "restore21_4": {
+          "error": 0.6316693819676882,
+          "message": 108,
+          "match": 108,
+          "eligible_match": 100,
+          "full": {
+            "hit": 153,
+            "raw": 157,
+            "gained": 0,
+            "lost": 68
+          },
+          "small": {
+            "hit": 138,
+            "raw": 141,
+            "gained": 0,
+            "lost": 62
+          }
+        },
+        "restore21_64": {
+          "error": 0.7267245900740323,
+          "message": 66,
+          "match": 66,
+          "eligible_match": 61,
+          "full": {
+            "hit": 138,
+            "raw": 142,
+            "gained": 0,
+            "lost": 83
+          },
+          "small": {
+            "hit": 130,
+            "raw": 133,
+            "gained": 0,
+            "lost": 70
+          }
+        },
+        "skip20": {
+          "error": 0.24940313625842983,
+          "message": 238,
+          "match": 238,
+          "eligible_match": 224,
+          "full": {
+            "hit": 212,
+            "raw": 219,
+            "gained": 0,
+            "lost": 9
+          },
+          "small": {
+            "hit": 188,
+            "raw": 195,
+            "gained": 1,
+            "lost": 13
+          }
+        },
+        "skip21": {
+          "error": 0.7516433651107554,
+          "message": 61,
+          "match": 61,
+          "eligible_match": 56,
+          "full": {
+            "hit": 137,
+            "raw": 141,
+            "gained": 0,
+            "lost": 84
+          },
+          "small": {
+            "hit": 128,
+            "raw": 131,
+            "gained": 0,
+            "lost": 72
+          }
+        },
+        "start": {
+          "error": 1.0,
+          "message": 34,
+          "match": 34,
+          "eligible_match": 28,
+          "full": {
+            "hit": 107,
+            "raw": 107,
+            "gained": 0,
+            "lost": 114
+          },
+          "small": {
+            "hit": 98,
+            "raw": 98,
+            "gained": 0,
+            "lost": 102
+          }
+        },
+        "through20": {
+          "error": 0.5644149952397931,
+          "message": 115,
+          "match": 115,
+          "eligible_match": 106,
+          "full": {
+            "hit": 176,
+            "raw": 182,
+            "gained": 0,
+            "lost": 45
+          },
+          "small": {
+            "hit": 162,
+            "raw": 167,
+            "gained": 1,
+            "lost": 39
+          }
+        },
+        "up20": {
+          "error": 0.3757577063419434,
+          "message": 177,
+          "match": 177,
+          "eligible_match": 164,
+          "full": {
+            "hit": 204,
+            "raw": 210,
+            "gained": 0,
+            "lost": 17
+          },
+          "small": {
+            "hit": 175,
+            "raw": 181,
+            "gained": 1,
+            "lost": 26
+          }
+        },
+        "up21": {
+          "error": 0.2339278443117202,
+          "message": 234,
+          "match": 234,
+          "eligible_match": 221,
+          "full": {
+            "hit": 213,
+            "raw": 219,
+            "gained": 1,
+            "lost": 9
+          },
+          "small": {
+            "hit": 191,
+            "raw": 196,
+            "gained": 2,
+            "lost": 11
+          }
+        },
+        "visible20": {
+          "error": 0.46879406480732544,
+          "message": 133,
+          "match": 133,
+          "eligible_match": 126,
+          "full": {
+            "hit": 182,
+            "raw": 187,
+            "gained": 0,
+            "lost": 39
+          },
+          "small": {
+            "hit": 160,
+            "raw": 164,
+            "gained": 1,
+            "lost": 41
+          }
+        },
+        "visible21": {
+          "error": 0.7202581007417509,
+          "message": 71,
+          "match": 71,
+          "eligible_match": 65,
+          "full": {
+            "hit": 141,
+            "raw": 145,
+            "gained": 0,
+            "lost": 80
+          },
+          "small": {
+            "hit": 132,
+            "raw": 135,
+            "gained": 0,
+            "lost": 68
+          }
+        }
+      },
+      "comp": {
+        "keep256-drop256": {
+          "full": {
+            "gain": 92,
+            "loss": 0,
+            "positive": 34,
+            "negative": 0,
+            "interval": [
+              0.2653061224489796,
+              0.4014084507042254
+            ]
+          },
+          "small": {
+            "gain": 78,
+            "loss": 0,
+            "positive": 33,
+            "negative": 0,
+            "interval": [
+              0.23140214763591388,
+              0.32936507936507936
+            ]
+          }
+        },
+        "full-keep256": {
+          "full": {
+            "gain": 23,
+            "loss": 1,
+            "positive": 14,
+            "negative": 1,
+            "interval": [
+              0.041353383458646614,
+              0.1165444862155388
+            ]
+          },
+          "small": {
+            "gain": 26,
+            "loss": 2,
+            "positive": 18,
+            "negative": 2,
+            "interval": [
+              0.04964471333441611,
+              0.12069254802129133
+            ]
+          }
+        },
+        "full-omit2021": {
+          "full": {
+            "gain": 41,
+            "loss": 0,
+            "positive": 22,
+            "negative": 0,
+            "interval": [
+              0.09259259259259259,
+              0.2097902097902098
+            ]
+          },
+          "small": {
+            "gain": 43,
+            "loss": 1,
+            "positive": 25,
+            "negative": 1,
+            "interval": [
+              0.10273972602739725,
+              0.2028985507246377
+            ]
+          }
+        },
+        "full-restore21_1": {
+          "full": {
+            "gain": 44,
+            "loss": 1,
+            "positive": 21,
+            "negative": 1,
+            "interval": [
+              0.09615384615384616,
+              0.2173954530368403
+            ]
+          },
+          "small": {
+            "gain": 36,
+            "loss": 2,
+            "positive": 22,
+            "negative": 1,
+            "interval": [
+              0.08399923664122139,
+              0.1576923076923077
+            ]
+          }
+        },
+        "at21_1-restore21_1": {
+          "full": {
+            "gain": 40,
+            "loss": 20,
+            "positive": 17,
+            "negative": 8,
+            "interval": [
+              -0.003788601665510062,
+              0.1488126899696048
+            ]
+          },
+          "small": {
+            "gain": 26,
+            "loss": 23,
+            "positive": 12,
+            "negative": 10,
+            "interval": [
+              -0.04964597717345357,
+              0.06299864813585039
+            ]
+          }
+        },
+        "gate20-up20": {
+          "full": {
+            "gain": 12,
+            "loss": 23,
+            "positive": 6,
+            "negative": 11,
+            "interval": [
+              -0.11504512571990448,
+              0.029411764705882353
+            ]
+          },
+          "small": {
+            "gain": 15,
+            "loss": 18,
+            "positive": 11,
+            "negative": 11,
+            "interval": [
+              -0.07407407407407407,
+              0.05039372976155422
+            ]
+          }
+        },
+        "up21-gate21": {
+          "full": {
+            "gain": 55,
+            "loss": 2,
+            "positive": 24,
+            "negative": 1,
+            "interval": [
+              0.12,
+              0.2662752206809584
+            ]
+          },
+          "small": {
+            "gain": 48,
+            "loss": 3,
+            "positive": 23,
+            "negative": 2,
+            "interval": [
+              0.10384615384615385,
+              0.2133343949044586
+            ]
+          }
+        },
+        "full-start": {
+          "full": {
+            "gain": 114,
+            "loss": 0,
+            "positive": 36,
+            "negative": 0,
+            "interval": [
+              0.3452361751152074,
+              0.47279371207942633
+            ]
+          },
+          "small": {
+            "gain": 102,
+            "loss": 0,
+            "positive": 35,
+            "negative": 0,
+            "interval": [
+              0.308,
+              0.42174252717391303
+            ]
+          }
+        }
+      }
+    }
+  }
+}

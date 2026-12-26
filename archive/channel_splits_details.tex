@@ -1,0 +1,191 @@
+\clearpage
+\subsection{What makes a request unfamiliar?}
+\label{app:channelsplits}
+The fitted assignments in Qwen2.5
+performed much better during training
+than on unseen left tens digits. We
+changed two things at once. At test
+time we scored whole answers generated
+freely, and the left number belonged to
+a different part of the multiplication
+table. We separate these differences.
+
+\paragraph{The scoring rule.}
+With deterministic greedy decoding,
+successful prediction of every digit
+given its correct history implies correct
+generation of those digits without a
+supplied history, provided each step uses
+the same computation and vocabulary.
+Here the fitting calculation uses ten
+tokens and stops after three digits.
+Free generation also has to beat every
+other token and produce a newline.
+Moreover a separate implementation
+evaluates the supplied histories.
+Test both ways on the 382 development
+and 672 test contrasts using the final
+binary masks with the original examples.
+
+\paragraph{Which examples enter training?}
+For each request in the original test we
+make five predictions of each hybrid,
+varying which equations the fit has seen.
+The held-out variable is one of the
+following.
+\begin{itemize}
+\item \emph{Tens.} The original exclusion
+of the entire left tens digit.
+\item \emph{Number.} Exclude $n$ while
+including other numbers with the same
+left tens digit. Use four folds of
+left operands, balancing the number of
+requests within each tens digit.
+\item \emph{Pair.} Include $n$ with other
+multiplier pairs, excluding this pair
+in both directions. Use four folds
+within left operands.
+\item \emph{Before} or \emph{After.}
+Exclude the old or the new multiplier
+from both positions in every training
+triple. Fit once per multiplier in 2
+through 9 and score each request under
+both exclusions. No multiplier of one
+can give a three-digit product here.
+\end{itemize}
+
+These restrictions concern learning the
+mask. The nine value means and all
+pretrained weights remain fixed.
+The training pool comprises the 527
+unordered triples of the two panels.
+Use 191 triples in both directions per
+fit. Except for Tens, match the numbers
+of training triples across fits at each
+left tens digit from 2 to 9. The counts
+are 12, 15, 28, 21, 20, 36, 36 and 23.
+Prefer different left operands within
+each stratum. Keep the folds, training
+samples, examples, learning schedule and
+test contrasts fixed across seeds and both
+arithmetic rules. The separate fits
+serve to predict different subsets of
+the test. We never use the test score
+to select an assignment. This follow-up
+reuses a familiar panel and many of the
+same arithmetic facts.
+
+\paragraph{Where accuracy is lost.}
+For the decimal assignment, scoring
+the three training digits with their
+correct histories gives 299 to 308
+successes on 382 directions across
+the three seeds. Requiring both free
+answers and newlines leaves 295 to
+304. On the 672 test directions with
+unseen left tens, both measures give
+exactly the same 27 to 32 successes
+(Table~\ref{tab:splitgiven}). Given
+the correct preceding digit, the two
+tens predictions are both correct on
+just 37 to 44 directions. Their failure
+cannot be accounted for by propagation
+of a wrong hundreds digit.
+
+On the same 550 eligible directions,
+the decimal fits give 21 to 27 pairs
+of correct answers with unseen tens,
+33 to 50 with unseen left numbers
+but familiar tens, and 43 to 52 when
+only the pair is held out for this
+number. In the last comparison, 178
+directions have both ordinary endpoints
+in training in separate combinations,
+and 108 have neither. The latter
+yield only eight or nine successes.
+Holding out the starting multiplier
+everywhere gives two to nine and
+holding out the requested multiplier
+five to eleven. The intervention can
+fit many training requests. Even its
+most favorable test here gives both
+answers on less than a tenth of the
+eligible directions. The rankings
+vary with seed and several intervals
+for paired differences include zero.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+Fit & Trials & Eligible & Changed & Checks & Base & Full & Actual & Binary\\
+\midrule
+\inputrows tables/channel_splits_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Held-out directions and implementation checks. Changed counts eligibility disagreements with the original test. Checks counts differences in five internal control comparisons, including development replay for Tens. The last four columns compare repeated four-token runs with Appendix~\ref{app:channelfit}. Only the original Tens fit has a previous binary assignment for comparison.}
+\label{tab:splitchecks}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrl*{10}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Supplied}&\multicolumn{4}{c}{Generated prefix}&\multicolumn{2}{c}{Only}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}\cmidrule(l){12-13}
+Rule & Seed & Exclude & H & T & U & All & H & HT & HTU & Full & Free & Given\\
+\midrule
+\inputrows tables/channel_splits_all.tex
+\bottomrule
+\end{tabular}
+\caption{Training on 382 and testing on the same 672 directed contrasts under each exclusion. Both requested hybrids must meet the criterion. With supplied histories, H, T and U count predictions of the indicated digit, All requires all three. Generated columns successively require the first, first two and first three digits, then also the newline. Only compares Full and All.}
+\label{tab:splitgiven}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrl*{11}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{Supplied}&\multicolumn{6}{c}{Generated}\\
+\cmidrule(lr){5-8}\cmidrule(l){9-14}
+Rule & Seed & Exclude & $N$ & H & T & U & All & T & H & HT & HTU & Full & Other\\
+\midrule
+\inputrows tables/channel_splits_eligible.tex
+\bottomrule
+\end{tabular}
+\caption{As in Table~\ref{tab:splitgiven} restricted to cases with both ordinary products correct. On the test we use the same eligibility mask for every fit. Generated T scores the tens in isolation even after a wrong hundreds digit. Other requires both complete predictions for the competing account.}
+\label{tab:splittest}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}rrl*{6}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Neither}&\multicolumn{2}{c}{One}&\multicolumn{2}{c}{Both}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Rule & Seed & Exclude & $N$ & Full & $N$ & Full & $N$ & Full\\
+\midrule
+\inputrows tables/channel_splits_ends.tex
+\bottomrule
+\end{tabular}
+\caption{How many of the two ordinary equations $n\times b,n\times d$ occurred separately in the training contrasts? Count eligible directions and complete paired successes within each group. Neither ordering of the exact triple occurs in its training set.}
+\label{tab:splitends}
+\end{table*}
+
+\newcommand{\assignmentcontrast}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}rrll*{5}{r}@{}}
+\toprule
+Rule & Seed & A & B & Gains & Losses & Diff. & Low & High\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Paired differences in full success for rule #1 in percentage points, A minus B. Central 95\% intervals resample test left operands 10,000 times, keeping the fitted masks fixed. Fits share training rows. These intervals summarize case variation on the panel.}
+\end{table*}}
+\assignmentcontrast{0}{tables/channel_splits_paired0.tex}
+\assignmentcontrast{1}{tables/channel_splits_paired1.tex}

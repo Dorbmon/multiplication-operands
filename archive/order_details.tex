@@ -1,0 +1,204 @@
+\clearpage
+\subsection{Can either operand explain the sign of the response?}
+\label{app:order}
+The preceding directional prediction
+works best when the hundreds digit
+stays fixed. In that case either an
+increase in the product or an increase
+in the multiplier predicts a decrease
+in the activation of channel 3533.
+We now separate these explanations
+and include the left operand as a
+third possibility. The previous
+comparison of margins within an
+interval (Appendix~\ref{app:dial})
+motivates testing both directions
+of the same pair on the path just
+identified.
+
+\paragraph{Opposed predictions.}
+Take the 539 equations used in the
+preceding experiment. Construct all
+11,592 unordered pairs of three-digit
+products with the same hundreds digit
+and different left and right factors.
+Call the member with the smaller
+product the lower endpoint, breaking
+ties by smaller multiplier.
+When the tens digit differs, separate
+cases according to which operand
+increases along with the product.
+In Left the multiplier decreases.
+In Right the left input decreases.
+In Both the two factors increase.
+Also examine cases where the
+products differ only in units and
+cases with equal products.
+
+\paragraph{One path in two directions.}
+Use each endpoint in turn as the
+recipient. Leave H7,H8 and the rest
+of its calculation intact. In a
+parallel calculation at $E$ replace
+the recipient's M20 output by the
+donor's ordinary M20 output.
+Recompute the recipient's later
+layers at $E$. Use the recipient's
+own unmodified first prediction.
+Only H0,H4,H6 of block 22 at the
+second query see the corresponding
+keys and values from the parallel
+calculation. This procedure prevents
+the donor's own generated digits
+from entering the calculation.
+
+Using the masks from
+Appendix~\ref{app:scalarm}, let
+none (0), channel 3533 alone (2),
+the other channels and skip (5),
+or everything (7) transmit this
+change at block 22. Check the
+ordinary predictions against
+Appendix~\ref{app:digitspace}.
+Verify masks 0 and 7 against an
+uninterrupted forward pass with
+the corresponding choice of reads.
+Use the actual generated history
+for all subsequent queries.
+
+\paragraph{Predictions.}
+For Left and Right we predicted
+that more than half of pairs with
+two ordinary answers correct would
+show the expected sign in both
+directions. For 3533 this means a
+decrease when using the higher
+product and an increase in reverse.
+We specified the comparison after
+seeing the earlier responses on
+these questions. Decimal targets
+are used only for pairing and
+scoring. Counts describe a finite
+set of overlapping pairs.
+
+For each direction let $u,v$ denote
+the original and donor tens digits.
+Compute the change in $\ell_v-\ell_u$
+for logits $\ell$ at the second
+prediction. Also measure the actual
+selection of $v$ against the whole
+vocabulary and the reproduction of
+the donor tens followed by the
+original units and newline.
+
+\paragraph{Order within an interval.}
+The prediction for channel 3533 holds
+both ways for 3,419 of 4,763 Left
+pairs and 2,678 of 3,807 Right pairs.
+With new examples the counts are
+3,581 of 4,993 and 2,735 of 3,949.
+Of the 8,340 pairs eligible on both
+layouts, 5,682 show both signs on
+both layouts. A rule following either
+operand alone would predict the
+wrong sign for an entire group.
+
+Using only 3533's response, the
+relative logit favors the donor
+more than before in both directions
+on 5,915 of 8,570 pairs. Only 22
+of the 17,140 individual exchanges
+produce the donor tens digit. No
+pair produces both. With all three
+contributions, 12 pairs produce
+both, including six that retain
+both units and newlines. With new
+examples the scalar alone improves
+the margin both ways on 6,097 of
+8,942 pairs, changes 11 individual
+tens digits to the donor's and
+again swaps both on none.
+
+When only the units differ, 262
+of 846 eligible pairs show the
+expected sign both ways and 265
+the reversed sign. The magnitudes
+of these changes are close to those
+for equal products. We find a
+preference for larger or smaller
+tens within a hundreds interval.
+These tests leave the exact value
+of the product underdetermined.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{5}{r}@{}}
+\toprule
+& Directions & Trials & Ties & Digits & Clean pairs\\
+\midrule
+\inputrows tables/order_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Each directed exchange uses four masks. Ties count equal top-two logits among the last three predictions. Digits counts second-token predictions of a decimal digit. Clean pairs require both ordinary products and newlines.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&&\multicolumn{6}{c}{Channel 3533}&\multicolumn{3}{c}{Both directions}\\
+\cmidrule(lr){5-10}\cmidrule(l){11-13}
+& Panel & Increase & Pairs & Up & Down & Both & Rev. & Ties & Size & 640 & 4183 & 997\\
+\midrule
+\inputrows tables/order_signs.tex
+\bottomrule
+\end{tabular}
+\caption{Signs for changes of M20 within a hundreds interval. Up and Down count agreement with the product direction, or multiplier direction for Equal. Both and Rev.\ require the expected or reversed sign in both directions. Ties count pairs with either change zero. Size gives the mean absolute change of the activation. The comparison channels use the sign of their own readout slopes.}
+\label{tab:ordersigns}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Increase & Pairs & Original & New & Both & Neither\\
+\midrule
+\inputrows tables/order_shared.tex
+\bottomrule
+\end{tabular}
+\caption{Pairs passing both ordinary checks in both layouts. A success requires the predicted change in 3533 in both directions. Both and Neither refer to the two demonstration layouts.}
+\end{table*}
+
+\newcommand{\ordertrials}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllr l*{8}{r}@{}}
+\toprule
+&&&&&\multicolumn{4}{c}{Logit margin}&\multicolumn{2}{c}{Donor tens}&\multicolumn{2}{c}{Plus suffix}\\
+\cmidrule(lr){6-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+& Panel & Increase & Pairs & Path & Mean & Gain & Both & Rev. & Count & Both & Count & Both\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Actual predictions under #1 demonstrations. C, Rest and All are masks 2, 5 and 7 compared to mask 0. C last compares mask 7 to 5. Gain counts directions with a larger margin for the donor tens digit. Both and Rev.\ in this group require an increase or a decrease in both directions. The last four columns score the first mask of each comparison. The suffix requires the original units and a newline.}
+\end{table*}}
+\ordertrials{original}{tables/order_outO.tex}
+\ordertrials{new}{tables/order_outN.tex}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+&&\multicolumn{5}{c}{Within a tens digit}&\multicolumn{5}{c}{Across a tens boundary}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+& Gap & Pairs & Both & Rev. & Size & Signed & Pairs & Both & Rev. & Size & Signed\\
+\midrule
+\inputrows tables/order_distance.tex
+\bottomrule
+\end{tabular}
+\caption{Differences between products from one to nine on pairs with both ordinary answers correct. Both, Rev.\ and Size follow Table~\ref{tab:ordersigns}. Signed counts an upward change in 3533 on the higher to lower transfer as positive, and likewise for a downward change on the lower to higher transfer. The last column in each group averages those signed changes.}
+\end{table*}

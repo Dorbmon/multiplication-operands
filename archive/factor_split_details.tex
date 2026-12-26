@@ -1,0 +1,281 @@
+\subsection{Can separate directions in a head transmit different multipliers?}
+\label{app:split}
+A head can carry more than one feature. Sending a
+single integer along each edge could miss an
+internal division of labor. Here we try to learn
+two complementary parts of the change in a
+right value in Qwen2.5. We also test a different
+way of multiplying the same numbers. A method
+that yields both decompositions equally well
+would offer little evidence for digit boundaries.
+
+\paragraph{Two competing decompositions.}
+Moving one ten from the high to the low part of a
+number preserves the original answer. With $s=0$
+or 1, define the two hybrids
+\begin{align*}
+ H_s &= 10(a-s)d + (u+10s)b,\\
+ L_s &= 10(a-s)b + (u+10s)d.
+\end{align*}
+For $36\times 7$ and $36\times 9$, the ordinary
+products are 252 and 324. Changing only the
+multiplier of 30, then only that of 6, predicts
+312 and 264. Changing it for 20, then for 16,
+predicts 292 and 284. All six tens digits differ.
+We impose this property throughout, keep only
+three-digit integers and require different units in
+the two ordinary answers. The previous panel
+then gives 382 directed development contrasts
+and 672 test contrasts. This controls the cases
+and the budget across rules. The difficulty of
+obtaining each target may still differ. For
+example, the two terms have a different relative
+size in each decomposition.
+
+\paragraph{Changing directions.}
+Let $\delta=\bar v_d-\bar v_b$, the difference
+between the two mean right values in the group
+read by H7 and H8 (block 16). The nine means
+from the original demonstrations and development
+left inputs span eight directions after centering.
+Call this space $V$. For each head and query
+we add to its weighted read of $R$ the original
+attention weight times one of
+\[
+       x=P\delta,\qquad y=\delta-P\delta.
+\]
+We use $x$ to request $H_s$ and $y$ to request
+$L_s$. An orthogonal projection $P=QQ^\top$
+gives $x^\top y=0$ and $x+y=\delta$ in value
+space. There is no additivity constraint on the
+resulting computations. No edit is made for the
+newline. No other activation is replaced.
+
+The primary test (Ambient) gives each head a
+separate rank-eight projector in 64 dimensions,
+constant for all three queries. Narrow uses rank
+four in $V$ for each head. Common uses a single
+rank-four projector in $V$ for both. Timed gives
+each of the six head and query pairs a separate
+rank-eight projector in 64 dimensions. We report
+the initial random subspaces, as well as whole
+head changes and assignments across time. For
+rule $k$ the four bits of $k$ in order of increasing
+significance specify high changes for H7 at the
+first two queries, then H8 at the same two
+queries. Both stay unchanged at the last digit.
+The low changes are complementary. Thus rule
+5 sends the high change only at $E$. A whole
+head control assigns all three reads of one head
+to the high change and all three reads of the
+other to the low change.
+
+\paragraph{Optimization and evaluation.}
+For each hypothesis keep the model frozen,
+orthonormalize the basis at every step using a
+Cholesky factorization, and minimize the mean
+cross-entropy among the ten digit logits for both
+hybrids on the development set. We supply the
+desired histories in training. Adam uses 256
+updates with replacement, batch size 48, learning
+rate 0.02 for 192 steps and 0.004 for the rest.
+Each seed fixes the initialization and sampled
+rows across offsets. We train on the original
+prompt. A reuse of prefix states makes the fit
+tractable. Before and after fitting we compare
+the digit logits to those of an edited model run on
+the same histories for 48 development comparisons.
+All agree exactly. We also check all unedited
+development histories for both offsets.
+
+For evaluation the ordinary decoder selects
+tokens greedily from the whole vocabulary. None
+of the hybrid answers or their states are provided.
+Use both the original prompt and the replacement
+examples from Appendix~\ref{app:sparse}. Score
+an eligible hit only if both ordinary products are
+correct without intervention and both requested
+integers are correct under their respective changes,
+including termination. Count a reciprocal hit if
+the reverse direction also qualifies and succeeds.
+These experiments reuse the left inputs and many
+individual facts from earlier evaluations.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Basis & Seed & $s$ & Start & End & Digits & Min & Max & Outside\\
+\midrule
+\inputrows tables/factor_fits.tex
+\bottomrule
+\end{tabular}
+\caption{Projection training. Start and End give the mean loss over the first and last ten updates. Digits gives mean digit accuracy among digit logits over the last ten. For each projector, sum squared lengths over all 72 ordered differences and divide the sum for the high change by that for the full change. Min and Max describe these ratios across projectors. Outside is the mean fraction of high change energy outside $V$.}
+\label{tab:splitfit}
+\end{table*}
+
+\newcommand{\splitcolumns}{%
+&&&\multicolumn{6}{c}{Development}&\multicolumn{6}{c}{Test}&\multicolumn{6}{c}{New demonstrations}\\
+\cmidrule(lr){4-9}\cmidrule(lr){10-15}\cmidrule(l){16-21}
+Method & Seed & $s$ & H & L & B & R & U & X & H & L & B & R & U & X & H & L & B & R & U & X\\}
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}l*{20}{r}@{}}
+\toprule
+\splitcolumns
+\midrule
+\inputrows tables/factor_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Controls for splitting a right value. The rows with seeds use the initial random projectors. Half assigns half the change to each term. H and L count individual successes, B both in the same directed case, R reciprocal hits counting each unordered pair once, U unfiltered joint hits, and X both answers for the other offset. Score the ordinary decomposition ($s=0$) as primary for all controls.}
+\label{tab:splitcontrols}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}l*{20}{r}@{}}
+\toprule
+\splitcolumns
+\midrule
+\inputrows tables/factor_answers.tex
+\bottomrule
+\end{tabular}
+\caption{Free answers after fitting complementary subspaces. Columns follow Table~\ref{tab:splitcontrols}. Each projector is tested under the rule used for optimization ($s$) and against the competing rule (X).}
+\label{tab:splitanswers}
+\end{table*}
+
+\paragraph{Joint responses.}
+The ordinary answers are correct on 318 of 382
+development cases, 552 of 672 test cases and
+598 of the same 672 with new demonstrations.
+Applying the whole mean difference in both heads
+gives 286, 513 and 549 exact multiplier transfers
+among these. With fixed rank-eight projections
+per head, the ordinary split gives both hybrids on
+8, 9 and 12 of the 552 eligible tests across the
+three seeds. The rule assigning the high change
+to $E$ alone already gives 18. Thus better
+development loss for the learned edit
+(Table~\ref{tab:splitfit}) is compatible with
+little control over complete answers.
+
+A separate projection for each query gives
+31, 31 and 30 paired hits. All three seeds give
+11 reciprocal hits on the 276 eligible unordered
+pairs. None gives both shifted answers. Fitting
+that competing objective directly gives 3, 3 and
+1 shifted hits and no reciprocal hits. The
+difference between objectives is compatible with
+some preference for ordinary digit boundaries.
+The absolute yield is small even after fitting for
+these outcomes.
+
+\paragraph{Do we need different directions at different times?}
+After observing an advantage for Timed, we asked
+whether it comes just from changing the strength
+of the intervention over time. Fit two more
+families on the identical data, schedules and
+offsets (Table~\ref{tab:splitmore}). Coded gives
+each head and query its own rank-four projector
+within $V$. Gain learns just six scalars, each
+the sigmoid of a parameter initialized at zero.
+Use $x=\lambda\delta$ and $y=(1-\lambda)\delta$.
+The changes still sum to the full change but they
+need no longer be orthogonal.
+
+We also dissect the actual Timed solution
+without further fitting. Let $v$ be the projection
+of its high change $x$ on $V$ and $p$ the
+projection on $\delta$. For each head and query
+compute an average gain
+\[
+     c=\frac{\sum_{\delta}\delta^\top x}
+             {\sum_{\delta}\|\delta\|^2}
+\]
+using all 72 ordered differences. Exchange the
+high change for $v$ (Inside), $p$ (Along),
+$c\delta$ (Average), $c\delta+v-p$ (Side),
+or $2v-x$ (Reflect). The last reverses only the
+part outside $V$. The low change always takes
+the remainder. Compare the two objectives and
+both prompts in Tables~\ref{tab:splitgain0}
+and~\ref{tab:splitgain1}.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+&&&&&&\multicolumn{2}{c}{Hundreds}&\multicolumn{2}{c}{Tens}&\multicolumn{2}{c}{Units}\\
+\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Method & Seed & $s$ & Start & End & Digits & H7 & H8 & H7 & H8 & H7 & H8\\
+\midrule
+\inputrows tables/factor_gain_fit.tex
+\bottomrule
+\end{tabular}
+\caption{Learning the gain or a projector within the digit span at each query. Start, End and Digits follow Table~\ref{tab:splitfit}. The last columns give $c$ for each head and query. This equals the learned fraction for Gain and the fraction of squared change for Coded.}
+\label{tab:splitmore}
+\end{table*}
+
+\newcommand{\gaincolumns}{%
+&&\multicolumn{6}{c}{Development}&\multicolumn{6}{c}{Test}&\multicolumn{6}{c}{New demonstrations}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}\cmidrule(l){15-20}
+Method & Seed & H & L & B & R & U & X & H & L & B & R & U & X & H & L & B & R & U & X\\}
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}l*{19}{r}@{}}
+\toprule
+\gaincolumns
+\midrule
+\inputrows tables/factor_gain0.tex
+\bottomrule
+\end{tabular}
+\caption{Timing and direction controls on ordinary place values ($s=0$). Counts as in Table~\ref{tab:splitcontrols}. B requires both requested answers. X requires both offset answers.}
+\label{tab:splitgain0}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}l*{19}{r}@{}}
+\toprule
+\gaincolumns
+\midrule
+\inputrows tables/factor_gain1.tex
+\bottomrule
+\end{tabular}
+\caption{Timing and direction controls when moving ten into the low term ($s=1$). Counts as in Table~\ref{tab:splitcontrols}. B requires both offset answers. X requires both ordinary place-value answers.}
+\label{tab:splitgain1}
+\end{table*}
+
+\paragraph{What explains the timing advantage?}
+For $s=0$, Gain sends about three quarters
+of the change to the high term for the first
+digit and at most 14 percent for either later
+digit. This gives 17 paired hits each time,
+similar to rule 5. Coded gives 6 to 12. About
+53 percent of the squared high change for Timed
+lies outside $V$ when averaging the six energy
+fractions. Removing that component leaves 10 to
+14 hits and reversing it leaves one or two.
+The part outside the span of the digit means
+therefore matters for this optimized intervention.
+It may be steering the downstream network in
+a direction unusual for a natural multiplier
+change.
+
+Against rule 5, Timed gains 19, 19 and 17 cases,
+losing 6, 6 and 5. For seed 760, resampling by
+left input 10,000 times gives a central 95\%
+range of $0.4$ to $4.5$ percentage points for
+the change in success rate. With different
+demonstrations the counts are 22, 19 and 22,
+against 16 for rule 5. The corresponding ranges
+include zero for all three seeds. Timed is a
+follow-up on the same equations, with many
+choices of intervention. We do not interpret
+these ranges as accounting for that search, or
+these changes as recovering two independently
+transmitted partial products.

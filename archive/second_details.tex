@@ -1,0 +1,210 @@
+\clearpage
+\subsection{How does the effect reach the second digit?}
+\label{app:second}
+Let $T'$ be the position after $E$. For
+the same question and the same first
+generated token, the model can still
+make different predictions at $T'$.
+Which blocks convey the internal change?
+We designed this test after seeing the
+original continuation counts and before
+scoring the new demonstrations.
+
+\paragraph{Counting the opportunities for transfer.}
+The intervention X modifies one expert
+response at $E$ in M32. The state at $T'$
+itself is still unchanged at that point.
+Seven blocks remain. Any subsequent
+influence of X on $T'$ must cross
+positions at one or more of the seven
+attention or recurrent operations. The
+MLPs and residual connections act
+separately by position.
+
+For each block from 33 through 39,
+choose whether the incoming state at $E$
+comes from an ordinary run or a run with
+the expert change. Keep that choice for
+the one block only. Preserve every update
+at $T'$. For example, choosing X at 33 and
+omitting it at 34 lets block 34 respond
+to the changed state of $T'$ but restores
+its input at $E$. The state at $E$ supplied
+to block 35 then depends only on the choice
+made for block 35. All calculated states
+use the actual first token from Both.
+
+\paragraph{Two additional choices for V.}
+The change in the convolution at $E$
+can affect $T'$ through recurrence during
+block 38. It can also affect the state
+supplied at $E$ to block 39. We test
+these two effects separately. At 38
+choose whether to apply V as well as
+selecting the input at $E$. At 39 choose
+between the four observed states at $E$
+for Text, X, V and Both, according to
+the two choices for that block. Choosing
+both uses the actual joint state.
+This gives nine binary choices in the order
+\begin{gather*}
+ X_{33},X_{34},X_{35},X_{36},X_{37},\\
+ X_{38},V_{38},X_{39},V_{39}.
+\end{gather*}
+Number assignments by summing $2^j$
+for enabled choices, starting with $j=0$.
+We test all 512 on every request, leaving
+only the state of $T'$ to carry changes
+across blocks. Each run uses ordinary
+routing, projections and normalization.
+
+\paragraph{Checks.}
+For efficiency two assignments with the
+same choices so far share the state of
+$T'$ until their first different read.
+We independently require all states up
+to and including $E$ after each block to
+be invariant to the past choices at $T'$
+for fixed choices in that block. Inputs
+before $E$ must also be invariant to those
+choices. For assignments 0, 191, 320 and
+511 we require the full-vocabulary winner
+and all ten digit scores to agree exactly
+with Text, X, V and Both in
+Appendix~\ref{app:tail}. This evaluates
+all nine choices at one sequence length.
+It does not reuse activations measured
+before appending the first token.
+
+\paragraph{Scoring.}
+Measure agreement with Both on the
+second prediction, separating requests
+where that prediction changes from
+Text and requests where it stays the
+same. On the original demonstration
+set, choose the fewest switches giving
+at least 95\% of changes and preserving
+at least 99\% of agreements. Maximize
+changes retained, then overall matches,
+then prefer the lower assignment number.
+Freeze this choice for the other
+demonstrations. The outcome is fidelity
+to a specific intervention. Both itself
+can generate an incorrect product.
+
+On the original demonstrations the
+second token changes 1,300 times between
+Text and Both. No setting with four or
+fewer switches meets both thresholds.
+Exactly one of size five does. It takes
+X at blocks 34, 36, 37 and 38, and V
+at block 38 (mask 122). It keeps 1,281
+changes and 1,477 of 1,486 agreements.
+Its complement gives 16 of the changes.
+Using only $X_{37}$ gives 708. Allowing
+all switches except $X_{37}$ gives 621.
+These two counts use different
+backgrounds and need not sum to 1,300.
+
+\paragraph{Transfer to the new demonstrations.}
+Using the frozen setting gives 1,320
+of the 1,339 changes (98.6\%) and
+1,438 of 1,447 agreements (99.4\%).
+Its complement gives 11 changes.
+Setting $X_{37}$ alone gives 756,
+and omitting it from Both leaves 562.
+In a separate enumeration on this
+second set, the same five switches
+are again the unique smallest set
+meeting both thresholds. That search
+is descriptive. The two settings use
+the same 2,786 requests.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{10}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{Agreement with Both}&\multicolumn{3}{c}{Changes retained, \%}&\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-11}
+& Edit & Mask & Size & All & Change & Same & Neither & Mean & Low & High & Gap\\
+\midrule
+\inputrows tables/second_overall.tex
+\bottomrule
+\end{tabular}
+\caption{Effects of X and V on the second generated token. Size counts enabled switches. Transfer is the setting selected on the original demonstrations. Neither counts matches on the 818 impossible first-digit requests. Gap is the change from Text in the margin between the digit winners of Both and Text on cases where these are distinct. Intervals resample left inputs 10,000 times.}
+\label{tab:second}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{Alone}&\multicolumn{2}{c}{Omit}&\multicolumn{4}{c}{Any switch of this input}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-10}
+& Signal & Change & Same & Change & Same & Ever & Mean & Low & High\\
+\midrule
+\inputrows tables/second_paths.tex
+\bottomrule
+\end{tabular}
+\caption{Enabled alone or omitted from Both. Change and Same count predictions matching Both as in Table~\ref{tab:second}. Ever counts requests on which flipping this switch changes at least one prediction among the 256 settings of the other eight. Mean gives the percentage of predictions changed over all requests and settings.}
+\label{tab:secondpaths}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{Most changes retained}&\multicolumn{4}{c}{Most agreements with Both}\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+& Size & All & Pass & Mask & Total & Change & Same & Mask & Total & Change & Same\\
+\midrule
+\inputrows tables/second_size.tex
+\bottomrule
+\end{tabular}
+\caption{All settings and those passing the two thresholds, by number of switches. The two selections are shown separately for each demonstration set to display the full range of the search. The fresh results of these selections cannot serve as validation of the corresponding choice.}
+\label{tab:secondsize}
+\end{table*}
+
+\paragraph{Average contributions.}
+For a switch and a set of $k$ other
+active switches, weight its effect by
+$1/\big(9\binom8k\big)$. Summing over
+all subsets gives the average over
+insertion orders as in
+Appendix~\ref{app:mixed}. We check the sum
+against the observed difference for
+each input. For agreement with Both
+use all requests. For the logit margin
+use only the subset with different digit
+winners under Both and Text. Selecting
+the winners in this way makes the change
+in that margin nonnegative by construction.
+
+The largest average effect on agreement
+is at $X_{37}$, adding 24.2 percentage
+points on the original requests. The
+next two are $X_{38}$ and $X_{34}$ at
+11.2 and 7.4. With the new demonstrations
+the same three account for 27.7, 12.3
+and 3.7 points, respectively. These effects concern
+transmission of a change from $E$.
+The later blocks may also transform
+information already at $T'$ even when
+their switches have very small effects.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{Margin}&\multicolumn{3}{c}{Allocated margin}&\multicolumn{3}{c}{Allocated agreement}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& Signal & Alone & Last & Mean & Low & High & Mean & Low & High\\
+\midrule
+\inputrows tables/second_allotment.tex
+\bottomrule
+\end{tabular}
+\caption{Effects on the margin in logit units and on agreement in percentage points. Alone and Last add the indicated switch first and last, respectively. Means average across insertion orders and requests.}
+\label{tab:secondalloc}
+\end{table*}

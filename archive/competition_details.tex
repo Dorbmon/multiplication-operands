@@ -1,0 +1,196 @@
+\clearpage
+\section{Does head 8 read both inputs?}
+\label{app:competition}
+When we approximate the combined writes of
+the operand positions on development examples,
+H8 appears three times in a set of eight reads
+(Appendix~\ref{app:chain}). This suggests a
+competing explanation of the benefit of adding
+H8 to H7. H8 may communicate information
+about \emph{both} operands. The two reads
+compete for attention within a single head.
+We can measure exactly how strongly this couples
+the two signals. We designed this analysis
+after seeing the earlier results on these inputs.
+
+\paragraph{Two separate sources.}
+Start at $n\times b$. Read the two left digits
+$T,U$ from $m\times b$ and the right digit $R$
+from $n\times d$. The question is whether the
+answer becomes $md$. We never supply features
+from $m\times d$. The four products have distinct
+digits in each column. Of 200 rectangles under the
+original demonstrations and 918 other rectangles
+under new demonstrations, 161 and 661 have four
+correct ordinary answers in this batch layout.
+We require three freely generated digits followed
+by the newline, choosing from the full vocabulary.
+
+\paragraph{Changing keys as well as values.}
+At block 16, give H11 the two left entries,
+H10 the second left entry and H7 the right entry.
+Call these four reads Four. In a second comparison
+(Rest) every head except H8 gets all three entries.
+In both comparisons vary \emph{only} the reads by
+H8 at $T,U,R$. At each query starting with $E$,
+use the current rotated query and replace the
+selected rotated keys and values in the attention
+sum for that head. Compute the difference in
+float32, add it to the native head output and
+round once to bfloat16 before projection. All
+later computation runs freely unless we specify
+an intervention at M20.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+Set & Total & Eligible & Lefts & $nb$ & $mb$ & $nd$ & $md$ & Identity & Values & Kernel\\
+\midrule
+\inputrows tables/competition_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Ordinary accuracy and numerical checks for H8. Lefts counts distinct eligible $n$. The four product columns count correct unedited answers among all rectangles. Identity and Values are maximum Euclidean discrepancies for Eq.~\ref{eq:competition} and for additivity with fixed keys. Kernel is the RMS discrepancy of the recalculated original head relative to its native output. The no-change intervention reproduces every generated ID.}
+\label{tab:competitionchecks}
+\end{table*}
+
+\paragraph{The exact interaction.}
+Let $z,l,r,j$ be H8's outputs using neither
+donor, just the left donor, just the right donor
+and both. All four use the same query and
+generated history. Write $Z$ for the original
+softmax denominator and let $d_L,d_R$ be the
+respective changes in this denominator divided
+by $Z$. Since the two sets of positions are
+disjoint, the changes in the unnormalized
+numerator add. Hence
+\[
+ (1+d_L+d_R)j=(1+d_L)l+(1+d_R)r-z .
+\]
+The difference from adding the two single effects
+has an especially simple form,
+\begin{equation}
+ j-l-r+z=
+ -\frac{d_R(l-z)+d_L(r-z)}{1+d_L+d_R}.
+ \label{eq:competition}
+\end{equation}
+For unchanged keys, both $d$'s vanish. When
+keys can change this term still lies in the span
+of the two single changes. We verify the equation
+at all four queries of both joint interventions,
+computing the mass ratios in float64
+(Table~\ref{tab:competitionchecks}).
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+Set & Eligible & L & L+ & R & R+ & V78 & Seven & Eight & All & Three & Three+\\
+\midrule
+\inputrows tables/competition_single.tex
+\bottomrule
+\end{tabular}
+\caption{Producing the three new products. L and R change only the left or right part of Four and score $mb$ or $nd$. Plus gives H8 the same operand positions. V78 supplies only right values in H7 and H8. Seven adds H8's three reads to Four. Eight also adds H0 at $U$. All supplies all three entries in all heads. These three columns score $md$. Three requires all of $mb,nd,md$ in separate generations with the corresponding subsets of Four. Three+ repeats this with Seven.}
+\label{tab:competitionsingle}
+\end{table*}
+
+\paragraph{What changes the answer?}
+Adding H8's left reads alone to the left part of
+Four raises exact left substitutions on the extra
+cases from 336 to 547. Adding its right read to H7
+raises right substitutions from 350 to 602.
+Across the three separate interventions, the number
+of rectangles yielding all three new answers rises
+from 32 to 398 (Table~\ref{tab:competitionsingle}).
+With both donors present in Four, adding H8's
+right read to its left reads gains 265 joint
+answers and loses 18. Adding its left reads to
+its right read gains 225 and loses 16. Both
+effects survive giving the other thirteen heads
+every entry. Thus H8 contributes on both sides
+of the multiplication.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+& & \multicolumn{8}{c}{H8 at block 16} & \multicolumn{2}{c}{vs.\ None} & \multicolumn{2}{c}{vs.\ Add}\\
+\cmidrule(lr){3-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Set & Others & None & TU & R & TUR & Add & Double & V & K & Restore & Give & Restore & Give\\
+\midrule
+\inputrows tables/competition_via.tex
+\bottomrule
+\end{tabular}
+\caption{Exact joint answers $md$ among the 161 and 661 eligible cases. None leaves H8 unchanged. Add supplies $l+r-z$ and Double adds the interaction twice to this sum. V or K supplies only values or only keys at all three positions. Restore keeps TUR and takes the M20 input from the indicated comparison. Give does the converse.}
+\label{tab:competitionvia}
+\end{table*}
+
+\paragraph{How much is due to competition?}
+At $E$ the interaction after the output projection
+has 11.0\% or 7.4\% of the RMS size of the joint
+change. In Four the full intervention gives 126
+and 497 correct joint answers. Replacing it by
+$l+r-z$ gives 123 and 495. The second difference
+combines nine gains and seven losses, with a
+resampling range of $-0.8$ to $1.7$ percentage
+points. Values alone give 123 and 487, keys alone
+52 and 134. Keys can matter even when the specific
+interaction in Eq.~\ref{eq:competition} has
+little net effect.
+
+\paragraph{A downstream test.}
+Synchronize a second branch to the generated
+history. At every query from $E$ onwards replace
+only the input to M20, before its normalization.
+Keep the residual skip of the receiving branch.
+Restoring this input from the branch with H8
+unchanged reduces 497 joint answers to 269.
+Giving the changed M20 input to that branch
+raises 119 to 380. Restoring from the additive
+branch leaves 492. These are interventions on
+the entire input, which includes the responses
+of intervening layers. They support a downstream
+role for M20 and leave open which other paths
+convey the remaining effects.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+Set & Others & Query & $d_L$ & $d_R$ & Left & Right & Joint & Mixed & Head & Write\\
+\midrule
+\inputrows tables/competition_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Size of the H8 interaction on all cases. The query is $E$ or the position occupied by the generated hundreds (H), tens or units token. Mass changes are signed means. Left, Right, Joint and Mixed give RMS norms of $l-z$, $r-z$, $j-z$ and Eq.~\ref{eq:competition} after applying H8's output matrix. Head and Write give mixed to joint RMS ratios before and after this projection.}
+\label{tab:competitiongeometry}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+Set & Others & H8 & Eligible & First & $nb$ & $mb$ & $nd$ & $md$ & Raw & Same\\
+\midrule
+\inputrows tables/competition_roles.tex
+\bottomrule
+\end{tabular}
+\caption{Changing each subset of the three H8 reads. First counts eligible leading digits of $md$. The four products count exact eligible answers. Raw counts exact $md$ on all inputs. Same counts four-token matches to TUR on eligible inputs, including errors.}
+\label{tab:competitionroles}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}llll*{5}{r}@{}}
+\toprule
+Set & Others & First & Second & Win & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/competition_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes in eligible joint answers. Win and Loss favor the first and second condition respectively. Differences favor the first in percentage points. Ranges are the central 95\% of 10,000 resamples of the original left numbers. Rectangles also share donors. The intervals describe sensitivity to the recipient mix.}
+\label{tab:competitioneffects}
+\end{table*}

@@ -1,0 +1,308 @@
+\clearpage
+\subsection{Which directions carry the response of M20?}
+\label{app:digitspace}
+In the opposed-donor test M20 can
+change the leading digit. Here we
+use the actual change that follows
+a multiplier intervention at H7 and
+H8. Can we retain its effect while
+restricting M20 to eight directions
+in its 896-dimensional output?
+Results on withheld factorizations
+(Appendix~\ref{app:balance}) motivated
+the choice of the leading digit.
+
+\paragraph{One fixed basis.}
+Take the 261 development equations
+under the original demonstrations.
+Stack M20 writes at the equals sign
+in a matrix $F$. Let $X$ contain
+indicators of the entire left input
+and of each pair of units and
+multiplier. Let $Y$ indicate the
+correct first digit. Define
+\begin{align*}
+ R &= I-XX^+, \quad Z=RY,\\
+ G &= Z^+RF, \quad U=ZG.
+\end{align*}
+The $+$ denotes the Moore--Penrose
+inverse. Take the first $k$ right
+singular vectors of $U$ in decreasing
+order of singular value as columns
+of $Q$. As the nine indicators sum
+to a constant, $Z$ has rank at most
+eight. We find rank eight. Use
+$P=QQ^\top$ at all ranks one to
+eight. Keep this basis fixed over
+both sets of test demonstrations.
+Test equations have different left
+tens digits from development.
+Neither prompt demonstrates a test
+equation. All three new demonstrations
+are development equations. The fit
+itself uses only the original prompt.
+
+\paragraph{Rank controls.}
+At rank eight replace $Y$ with
+indicators of $ab$ or the tens digit
+of the answer, or permute the leading
+labels over all 261 equations with
+seeds 701 through 705. Also take
+the leading eight right singular
+vectors of $RF$ itself or of $F$
+after subtracting its row mean
+across questions. These last two
+choices use no answer labels.
+
+\paragraph{Two trajectories.}
+Repeat the float32 two-head change
+of Appendix~\ref{app:common}. Write
+$f$ and $g$ for the original and
+edited M20 outputs at $E$. At just
+that position form
+\[
+ v=P(g-f),\qquad w=(I-P)(g-f).
+\]
+Supply $f+v$ or $f+w$ in the edited
+run, leaving its residual skip and
+all other interventions in place.
+Repeat with the write inserted into
+the ordinary computation. In this
+case only the MLP write differs from
+ordinary generation until its effects
+propagate. Test $f$ and $g$ as
+endpoints. For scale controls match
+the length of $v$ or $w$ to the
+length of $g-f$ on each request.
+Use all 2,510 contrasts and the
+subset for which both ordinary
+answers are correct. Generate four
+tokens freely and require the desired
+integer and newline. Measure first
+digits separately when they must
+change. For paired comparisons
+resample whole left operands as in
+Appendix~\ref{app:common}.
+
+\paragraph{Preserving the edited trajectory.}
+In the original layout the full
+response yields 2,003 of 2,146
+products. Reverting just M20 at
+$E$ leaves 377. The eight directions
+from first digits retain on average
+46.6\% of the squared change in the
+write. They give 1,708 products,
+their complement 711. Matching
+lengths gives 1,796 and 892. In
+the ordinary trajectory inserting
+only the eight directions changes
+the leading digit correctly on 891
+of 1,844 eligible requests with
+different leading digits, yet only
+97 of those 1,844 give the full
+target. Later reads still have the
+original multiplier.
+
+The same eight directions carry
+46.2\% of the squared change with
+new demonstrations. Among 2,248
+eligible requests the edited run
+gives 2,055 products, reverting M20
+gives 391 and projecting the change
+gives 1,762. The complement gives
+764. The projection wins on 1,045
+requests and loses on 47, a paired
+advantage of 44.4 percentage points
+(95\% interval 38.7 to 49.9).
+
+\paragraph{What do the labels identify?}
+In the edited trajectory the high
+product gives 1,703 correct answers
+and the first eight directions of
+$RF$ give 1,721. Even centered raw
+writes give 1,706. After observing
+this proximity we measured the
+overlap of the eight-dimensional
+spaces. For two bases $Q_1,Q_2$
+we use $\lVert Q_1^\top Q_2\rVert_F^2/8$,
+the mean squared cosine of their
+principal angles. The high-product
+and $RF$ spaces have overlap 0.993.
+On the three development tens digits,
+after applying $R$, the $ab$
+indicators span 15 of the 16
+dimensions available to an arbitrary
+table of $(a,b)$. A successful edit
+in this space cannot distinguish
+a high-product computation from
+many other interactions.
+With new demonstrations $RF$
+even has a small advantage over
+the first-digit fit, 1,794 against
+1,762 (1.4 points, interval 0.5
+to 2.3).
+
+\paragraph{Requesting a digit directly.}
+Each row $G_j$ of $G$ is a fitted
+contribution for leading digit $j$.
+Return to the 539 ordinary test
+equations without changing any read.
+Take $i$ from the model's own first
+prediction. For every other digit
+$j$ from 1 to 9 replace $f$ at $E$ by
+\[
+ f+\lambda(G_j-G_i).
+\]
+The target digit is supplied to
+the intervention. No target product
+is supplied. Test $\lambda=1$,
+half that strength, twice it and
+the reverse sign. Verify that $j=i$
+leaves the original tokens unchanged.
+Separately, as a descriptive check
+after the first results, score each
+target $j$ using all seven other
+destinations apart from $i,j$.
+This uses exactly the same menu of
+changes. It measures how often an
+edit directed elsewhere happens
+to give the requested digit.
+
+Of 1,366 requests with a correct
+original answer and a new digit
+that cannot begin any product of
+the left number by 1 through 9,
+476 give the desired token at
+$\lambda=1$. The seven alternatives
+give an average of 37.3. The
+original suffix through the newline
+survives on 132 of the 476. Thus
+M20 can supply information specific
+to a digit outside this set of
+possible multipliers. Its effect
+can extend to other digits.
+The corresponding counts on new
+demonstrations are 432 of 1,377,
+38.0 on average for the alternatives
+and 108 with the suffix preserved.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&&\multicolumn{2}{c}{Original}&\multicolumn{2}{c}{Changed}&\multicolumn{2}{c}{Eight}&\multicolumn{2}{c}{Rest}\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+& Run & Cases & $n$ & Lead & Exact & Lead & Exact & Lead & Exact & Lead & Exact\\
+\midrule
+\inputrows tables/digit_space_focus.tex
+\bottomrule
+\end{tabular}
+\caption{Original (O) and new (N) demonstrations. Ordinary keeps the original multiplier reads. Edited changes H7 and H8 from the equals sign onward. Original and Changed use the two endpoint writes at M20. Eight uses only the change in the first-digit space. Rest uses only the complement. Different and Same split the eligible set according to the required first digit.}
+\label{tab:digitspace}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Basis & First8 & High & Tens & Interaction & Raw\\
+\midrule
+\inputrows tables/digit_space_overlap.tex
+\bottomrule
+\end{tabular}
+\caption{Exploratory overlap of the eight-dimensional spaces fit on development questions. Interaction takes the leading directions of $RF$. Raw uses centered ordinary writes. The five shuffles permute first-digit labels before fitting.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& Batch & Train & Classes & Ties C & Ties S & Checked & Error\\
+\midrule
+\inputrows tables/digit_space_check.tex
+\bottomrule
+\end{tabular}
+\caption{C counts ties on class interventions and S on substitutions. Checked counts four-token agreements with the intact and changed endpoints of Appendix~\ref{app:common}. Error is the largest absolute difference in projected lengths recomputed in double precision using the recorded development writes and test changes.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{All}&\multicolumn{2}{c}{Eligible}&\multicolumn{2}{c}{Different}&\multicolumn{2}{c}{Same}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+& Basis & Mean & Med & Mean & Med & Mean & Med & Mean & Med\\
+\midrule
+\inputrows tables/digit_space_length.tex
+\bottomrule
+\end{tabular}
+\caption{Mean and median fraction of the squared change in M20 retained by the projection. Case definitions follow Table~\ref{tab:digitspace}. First1 through First8 are nested. The other projections have rank eight.}
+\end{table*}
+
+\newcommand{\mspaceout}[4]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Eligible}&\multicolumn{3}{c}{Different}&\multicolumn{3}{c}{Same}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(l){13-15}
+& Basis & Part & Lead & Exact & Old & Lead & Exact & Old & Lead & Exact & Old & Lead & Exact & Old\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{#2 trajectory with #3 demonstrations. #4 Lead and Exact count the desired first digit and whole answer. Old counts the original product. The all-case panel contains 2,510 requests. Other denominators appear in Table~\ref{tab:digitspace}.}
+\end{table*}}
+\newcommand{\mspacebase}{Part and Rest use the projected change and its complement.}
+\newcommand{\mspacesize}{Length and Other scale the projection and its complement to the full length.}
+\mspaceout{tables/digit_space_scoresOEdited.tex}{Edited}{original}{\mspacebase}
+\mspaceout{tables/digit_space_scoresNEdited.tex}{Edited}{new}{\mspacebase}
+\mspaceout{tables/digit_space_scoresOEditedMatch.tex}{Edited}{original}{\mspacesize}
+\mspaceout{tables/digit_space_scoresNEditedMatch.tex}{Edited}{new}{\mspacesize}
+\mspaceout{tables/digit_space_scoresOOrdinary.tex}{Ordinary}{original}{\mspacebase}
+\mspaceout{tables/digit_space_scoresNOrdinary.tex}{Ordinary}{new}{\mspacebase}
+\mspaceout{tables/digit_space_scoresOOrdinaryMatch.tex}{Ordinary}{original}{\mspacesize}
+\mspaceout{tables/digit_space_scoresNOrdinaryMatch.tex}{Ordinary}{new}{\mspacesize}
+
+\newcommand{\mspacedelta}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrllrrrrr@{}}
+\toprule
+Run & Score & $n$ & A & B & Gain & Loss & Change & Low & High\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Comparisons with #2 demonstrations. The first digit uses eligible requests with different hundreds. Exact uses all eligible requests. Gains and losses compare A against B. The last three columns use percentage points with paired 95\% intervals resampling left operands.}
+\end{table*}}
+\mspacedelta{tables/digit_space_deltaO.tex}{original}
+\mspacedelta{tables/digit_space_deltaN.tex}{new}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{7}{r}@{}}
+\toprule
+& Cases & Target & $\lambda$ & $n$ & First & Suffix & Old & Product & Both\\
+\midrule
+\inputrows tables/digit_space_classes.tex
+\bottomrule
+\end{tabular}
+\caption{Direct first-digit assignments. Clean requires an ordinary correct answer. Possible means some single-digit multiplier in 1 through 9 can give this first token. Suffix additionally requires preservation of all later tokens through newline. Old counts the ordinary output, Product any valid product for this left number and Both the requested digit and a valid product.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+& Target & $\lambda$ & $n$ & First & Total & Mean & Change & Low & High\\
+\midrule
+\inputrows tables/digit_space_designation.tex
+\bottomrule
+\end{tabular}
+\caption{Exploratory relabeling of the same assignments on clean equations. First uses the requested destination. Total counts hits summed across the seven alternative destinations and Mean divides by seven. The final columns give the difference from the mean in percentage points with 95\% intervals resampling left numbers.}
+\end{table*}

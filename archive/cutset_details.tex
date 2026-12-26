@@ -1,0 +1,305 @@
+\clearpage
+\subsection{Can we find block 16 without scoring answers?}
+\label{app:cutset}
+The four reads in Appendix~\ref{app:calculator}
+were selected by removing inputs from
+an already restricted computation.
+We now ask whether looking at local
+changes in attention alone would give
+the same choices if all blocks were
+available. This question was motivated
+by the earlier results. We do not use
+the earlier masks or any arithmetic
+scores to select the reads.
+
+\paragraph{Separate sources throughout.}
+Use the independent float32 implementation
+in Appendix~\ref{app:weights}. Process the
+demonstrations, then the two digits of
+$n$ and the asterisk. Save keys and values
+at $T,U,O$ from this prefix. For $R$, use
+the means for multiplier $b$ across 29
+development left numbers, separately by
+block and key and value head, stopping
+before the equals sign. The test left
+numbers are disjoint from those 29.
+The right entry is identical for all test
+questions with a common $b$ and layout.
+For each disabled input use the mean at
+its position over all 261 development
+equations. Keep the demonstrations.
+
+Start with the equals sign and generate
+freely. The query heads sharing a key
+and value may have different restrictions.
+Recompute attention, including the
+normalizer, with these choices at every
+prediction. All 24 blocks, all reads of
+earlier answer positions and the full
+output vocabulary remain live. The
+same mask applies at every step.
+
+\paragraph{A local criterion.}
+With the original demonstrations and
+all reads enabled, generate four tokens
+for each development equation. Hold
+each resulting query and all states of
+the generated history fixed for scoring
+alternatives. At head $i$, let $h_i(S)$
+be the vector read with input positions
+$S\subseteq A=\{T,U,O,R\}$ enabled
+and let $W_i$ be its output projection.
+For each of the 16 choices measure
+\[
+ d_i(S)=\sum_{x,t}
+ \|W_i(h_i(S)-h_i(A))\|_2^2 .
+\]
+Here $x$ indexes questions and $t$
+indexes the four predictions. We use
+$W_i^\top W_i$ and check a sample
+against direct projection. This is a sum
+of local squared changes. It omits both
+cancellation between heads and
+amplification in subsequent steps.
+
+There are $24\cdot 14\cdot 4=1{,}344$
+possible reads. Minimize total error
+for exactly $k$ reads. Initialize
+$D_0(0)=0$, other entries infinite.
+Update for each head in block order,
+with negative indices infeasible,
+\[
+ D_i(k)=\min_{S\subseteq A}
+ [D_{i-1}(k-|S|)+d_i(S)] .
+\]
+Save each minimizing choice, preferring
+the lower binary index in a tie, with
+$T,U,O,R$ in increasing bit order.
+Recompute the optima using local
+minima at each size and separately
+track the two best assignments at
+small budgets. Report reductions
+relative to $D_{336}(0)$.
+
+\paragraph{A concentrated but variable solution.}
+The best four reads are precisely H7
+at $R$, H10 at $U$ and H11 at $T,U$,
+all in block 16. The best eight add H0
+at $U$ and H8 at $T,U,R$ in the same
+block. They reduce squared error by
+75.52\%. The best alternative achieves
+75.48\%. Forbidding block 16 altogether
+leaves just 6.57\%. Forbidding its H7
+or H8 multiplier read alone leaves
+59.41\% or 72.91\%. The concentration
+also depends on prediction step
+(Table~\ref{tab:cutsensitivity}).
+
+\paragraph{Stopping at the newline.}
+In the four-step criterion, an equation
+ending early can contribute a step after
+the newline. We repeated selection
+through the first predicted newline
+inclusive in each layout. Both used 993
+of 1,044 predictions. Each recovered
+both full sets of four and eight. For
+each of 1,000 paired draws of 29 left
+numbers with replacement, keeping
+the means fixed, sum the contributions
+of their nine multipliers and select
+again. With eight reads H7 and H8
+always read $R$ in block 16. H8's
+read of $T$ appears in only 579 and
+880 draws. With four reads in the new
+layout H8 at $U$ sometimes replaces
+H11 at $T$. These are stability checks
+conditional on the bank of means, not
+new transfer observations.
+
+\paragraph{Whole products.}
+Freeze the masks from the original
+four-step criterion. Recompute the
+means for the demonstration layout.
+Generate on 539 test equations,
+including ordinary model failures.
+Keep the smallest budget achieving
+each specified error reduction, six
+fixed budgets, two complementary
+sets, and two sets of omissions
+(Tables~\ref{tab:cutsizes}--\ref{tab:cutcheck}).
+Only this evaluation compares output
+tokens with arithmetic labels. For
+paired comparisons resample 60 test
+left numbers with replacement 10,000
+times and take percentiles 2.5 and 97.5.
+These intervals describe individual
+contrasts on a repeatedly studied panel.
+
+\paragraph{Disabling an entire block's inputs.}
+The unrestricted independent sources
+give 519 and 517 complete answers
+out of 539. Permitting all 56 input
+reads at block 16 and no others gives
+483 and 492. Its complement gives
+11 and six. Removing block 16 loses
+508 and 511 answers and gains none
+(resampled losses of 92.0 to 96.3
+and 92.7 to 96.7 percentage points).
+The best four reads by local error
+give 442 and 432. The eight give
+464 in each layout, including 447
+shared successes. The 40 reads at
+the 90\% threshold give 513 and
+514. Enabling only the complements
+of the 99\% and 99.9\% sets gives
+one success per layout for each.
+
+Allowing $R$ only through H7 and H8
+at block 16, with all other positions
+available, gives 503 and 497. Removing
+those two reads instead gives 104 and
+111. Removing H7 alone leaves 302
+and 328, removing H8 alone 519 and
+515. H8 can matter when H7 is absent.
+Deleting the two earlier reads at 10
+and 14 studied in Appendix~\ref{app:before}
+changes no total. In each layout
+this comparison gains and loses
+three cases. Changing which inputs
+can carry information changes how
+much these earlier heads matter.
+
+\paragraph{Agreement with ordinary computation.}
+The CPU and GPU ordinary runs agree
+on all four predictions in both
+layouts. The ordinary CPU run gives
+508 and 517 exact products. The full
+independent sources match its tokens
+through the newline on 522 and 524
+questions, including 14 and 13 shared
+errors. The eight reads match 452
+and 456, including six and five shared
+errors. A reduced calculation can
+correct an ordinary mistake. Counting
+correct answers alone overstates how
+closely it reproduces the model on
+some questions.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{6}{r}@{}}
+\toprule
+Step & Reads & Best & Second & Outside & Inside & No H7 & No H8\\
+\midrule
+\inputrows tables/cutset_sensitivity.tex
+\bottomrule
+\end{tabular}
+\caption{Percent reduction of local projected squared error on development equations. Optimize separately at each prediction or across all four. Second is the next best distinct assignment. Outside forbids block 16 and Inside permits only that block. The last two restrictions each forbid one read of $R$ at block 16. Step four can include predictions after a newline.}
+\label{tab:cutsensitivity}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+Examples & Size & Steps & Shared & At 16 & Same set & All at 16 & Distinct\\
+\midrule
+\inputrows tables/cutset_stability.tex
+\bottomrule
+\end{tabular}
+\caption{Selections through the first generated newline. Shared counts reads also selected by the original four-step criterion and At 16 counts reads in this block. The next two columns count draws out of 1,000. Distinct counts reads selected at least once.}
+\label{tab:cutstability}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}rrc*{4}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Original}&\multicolumn{2}{c}{New}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Block & Head & Position & Four & Eight & Four & Eight\\
+\midrule
+\inputrows tables/cutset_frequency.tex
+\bottomrule
+\end{tabular}
+\caption{Inclusion frequencies out of 1,000 draws. Every other entry has frequency zero.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{8}{r}@{}}
+\toprule
+Plan & Size & $T$ & $U$ & $O$ & $R$ & Earlier & At 16 & Later & Error\\
+\midrule
+\inputrows tables/cutset_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{How many inputs are enabled by each plan? Percentages in the first column are the requested reductions. Rest uses the complement. Error is the remaining local error as a percentage of the error without any inputs.}
+\label{tab:cutsizes}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}r*{12}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{95\%}&\multicolumn{4}{c}{99\%}&\multicolumn{4}{c}{99.9\%}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Block & $T$ & $U$ & $O$ & $R$ & $T$ & $U$ & $O$ & $R$ & $T$ & $U$ & $O$ & $R$\\
+\midrule
+\inputrows tables/cutset_blocks.tex
+\bottomrule
+\end{tabular}
+\caption{Number of enabled heads at each position, out of 14 per block.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{7}{r}@{}}
+\toprule
+& Plan & First & Two & Three & Exact & Same & Errors & Both\\
+\midrule
+\inputrows tables/cutset_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Freely generated answers with original (O) and new (N) demonstrations. First is correct first token. Two and Three are exact products including newline by length, Exact is their sum. Same compares output sequences through the first newline with ordinary generation and Errors counts identical incorrect sequences. Both requires exact answers under both layouts. Each row uses all 539 test questions.}
+\label{tab:cutscores}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{5}{r}@{}}
+\toprule
+& Plan & Gains & Losses & Points & Low & High\\
+\midrule
+\inputrows tables/cutset_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes from the calculation with all 1,344 independent reads to the specified plan. Count gains and losses of exact answers, then report the difference in percentage points with a left-operand interval. Ordinary processes the original full questions.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+& Plan & Change & Reads & Start & End & Gains & Losses & Points & Low & High\\
+\midrule
+\inputrows tables/cutset_ablate.tex
+\bottomrule
+\end{tabular}
+\caption{Changes in exact answers with all or 644 inputs initially enabled. Drop16 or only16 removes or retains just the block 16 inputs. Only78 permits $R$ only through H7 and H8 in block 16. No78, no7 and no8 remove the corresponding $R$ reads there. Left8 removes both left digits in H8. Early2 removes $R$ at block 10 H4 and block 14 H13. Early and late remove $R$ before and after 16 respectively. Reads counts retained connections.}
+\label{tab:cutablate}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Examples & Distinct & Four tokens & To newline\\
+\midrule
+\inputrows tables/cutset_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Distinct masks among 38 specifications and numbers of ordinary questions disagreeing with the separate GPU calculation of Appendix~\ref{app:partition}. Compare all four tokens, then stop at the first newline.}
+\label{tab:cutcheck}
+\end{table*}

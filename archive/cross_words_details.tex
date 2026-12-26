@@ -1,0 +1,212 @@
+\clearpage
+\subsection{Number words from another checkpoint}
+\label{app:words}
+Can a value from the other model
+change the answer if that model
+never sees an equation? We use the
+same 200 substitutions and the same
+two Qwen3.5 models as in
+Appendix~\ref{app:bridge}. We had seen
+earlier results on these equations,
+including the scale difference in the
+digit means, before designing this test.
+
+\paragraph{From one word to a product.}
+Present the source model with
+\texttt{Item}, a newline and a single
+token such as \texttt{five}. Take
+the value at the final position in
+blocks 19 and 23. Change the value
+from $R$ at each of these two sites
+in the recipient for every head with
+a query from $E$ onward. Leave
+the recipient's queries through $R$
+unchanged. Generate four tokens by
+unrestricted greedy decoding, each
+branch using only its own history.
+Count an exact hit only for the three
+digits of the requested product in
+order and a newline.
+
+English words are the primary source.
+Repeat with Chinese numerals in
+ordinary and financial forms, digits
+in ASCII or full width and the letters
+A through I in order
+(Appendix~\ref{app:symbol}). The two
+tokenizers assign each of these 54
+distinct symbols the same token ID.
+Give the recipient either the raw
+value or the following adjustment.
+
+\paragraph{A scale estimate without paired tokens.}
+At each layer and in each group
+take the first 512 alphabetic tokens
+of Appendix~\ref{app:bridge} for the
+source, the next 512 for the recipient.
+Let $\mu_s,\mu_r$ be the means of
+their values and $r_s,r_r$ the
+root-mean-square lengths after
+centering. Supply
+\[
+  \mu_r+(v-\mu_s)\frac{r_r}{r_s}.
+\]
+These sets are disjoint. Estimating
+the adjustment uses no arithmetic
+examples, digits, correspondence
+between token values or optimization
+on the results. The assignment of
+words to requested digits is supplied.
+
+\paragraph{Controls.}
+With the adjustment, cycle the
+English words forward one place
+before lookup. Separately use
+the recipient's own raw English
+value. In the same batch layout
+repeat the exchange of arithmetic
+digit means, supplying these either
+directly, adjusted as above, or
+matched using the local arithmetic
+table as in Appendix~\ref{app:bridge}.
+Check both ordinary prompts and
+an identity intervention. Compare
+full free scores to the earlier
+candidate scores for the six
+common edits.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}llr*{8}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Raw}&\multicolumn{4}{c}{Adjusted}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+To & Source & $N$ & First & Full & Kept & Clean & First & Full & Kept & Clean\\
+\midrule
+\inputrows tables/words_scripts.tex
+\bottomrule
+\end{tabular}
+\caption{Free generation with a single symbol from the other model. To gives the recipient. First and Full count the requested first digit and complete result. Kept counts complete original results. All three use 200 contrasts. Clean gives full successes on the $N$ contrasts where both ordinary answers are correct.}
+\label{tab:wordscripts}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+To & Source & First & Full & Kept & Clean & Free only & Prior only\\
+\midrule
+\inputrows tables/words_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Natural runs, identity controls and competing sources. Local, Raw and Matched give arithmetic means from the recipient, from the other model directly and from the other model with its mean and scale matched to local arithmetic. Unpaired applies the alphabetic adjustment to the other model's arithmetic means. Entries marked 19 use that layer alone. The last two columns count hits exclusive to the free run or to the corresponding earlier test with causal scoring.}
+\label{tab:wordctrl}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{5}{r}@{}}
+\toprule
+To & Source A & Source B & Gain & Loss & Change & Low & High\\
+\midrule
+\inputrows tables/words_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Exact transfers gained and lost with A relative to B over all 200 contrasts. Change is in percentage points with the central 95\% interval from 10,000 paired resamples of left operands.}
+\label{tab:wordpairs}
+\end{table*}
+
+\paragraph{Words from 9B-Base.}
+The 200 substitutions use 50 different
+left operands and 177 distinct target
+equations. The new multipliers range
+from 2 to 9 because the target must
+have three digits. In 4B, the raw
+English values from 9B-Base yield
+all 200 correct products. The raw
+values from letters give 22. The two
+alphabets supply the same number of
+codes and the same correspondence
+to requested digits. The model uses
+the values differently.
+
+After the adjustment based on
+alphabetic tokens the English values
+give 197 correct products. Cycling
+the word labels with this same
+adjustment gives zero. With the
+recipient's own English values,
+199 work. The natural questions and
+identity controls are correct on
+all 200. The only change of exact
+outcome between causal and free
+scoring of the six common edits is
+one extra success with matched means
+in block 19 alone
+(Table~\ref{tab:wordctrl}).
+
+\paragraph{What happens after cycling the labels?}
+After seeing the results in 4B we
+also scored the control against the
+product for the \emph{supplied} word.
+Write $d^+=1+(d\bmod 9)$.
+The number $nd^+$ can have two
+digits. In that case require a
+newline as the third generated token
+and ignore anything after it.
+Table~\ref{tab:wordshift} separates
+cases in which $d^+=b$ and the
+shift would restore the recipient.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{7}{r}@{}}
+\toprule
+&&&&&\multicolumn{2}{c}{Word for $d$}&\multicolumn{2}{c}{Adjusted word for $d^+$}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+To & Set & $N$ & Left & Facts & Raw $nd$ & Adjusted $nd$ & $nd$ & $nd^+$\\
+\midrule
+\inputrows tables/words_shift.tex
+\bottomrule
+\end{tabular}
+\caption{Exact English-word transfers in free generation. Same and Changed split the requests according to whether $d^+=b$. The last two rows split Changed into results with two or three digits under the new label. Left counts values of $n$ and Facts counts distinct $(n,d^+)$ pairs.}
+\label{tab:wordshift}
+\end{table*}
+
+In the first request, 4B originally
+gives 180 for $30\times 6$. The
+values for \texttt{nine} give 270.
+Cycling to \texttt{one} gives 30.
+Of 179 cases in which cycling changes
+the multiplier from the recipient's,
+169 give the product for the shifted
+word. These include 19 of 27 where
+the required length changes. In the
+remaining 21 requests the shift
+restores $b$ and every answer is the
+original one.
+
+\paragraph{Words from 4B.}
+In the reverse direction, supplying
+the raw English values to 9B-Base
+gives 133 exact products. The
+alphabetic adjustment raises this to
+194, compared with 197 using the
+recipient's own English values and
+seven using adjusted letters.
+The rotation gives zero for the
+originally requested product and
+166 for the shifted product. This
+includes all 21 cases that restore
+the starting multiplier, 141 of 152
+other three-digit products and only
+four of 27 two-digit products.
+Thus alignment and the length of the
+answer matter differently in the
+two directions. These checkpoints
+share token identities and unusually
+similar value coordinates even for
+alphabetic tokens. We cannot assume
+interchangeability across unrelated
+models.

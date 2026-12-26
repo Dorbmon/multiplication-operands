@@ -1,0 +1,221 @@
+\clearpage
+\subsection{Which path changes the units prediction?}
+\label{app:units}
+We designed a path intervention after
+seeing the common-hundreds results, using
+the same 300 requests per model. Call the
+positions of the hundreds and tens tokens
+$H$ and $T$. The state at $H$ predicts
+the tens digit. The state at $T$ predicts
+the units. There are two ways for the
+early changes at $R$ to affect this last
+prediction at a fixed answer prefix.
+They can change the residual propagated
+between blocks at $H$. They can also affect
+$T$ even with that residual held fixed.
+We separate these paths.
+
+\paragraph{Four runs on identical text.}
+Use the target answer tokens and measure
+the full-vocabulary argmax on their causal
+prefixes, including the prediction of newline.
+Check both ordinary answers separately.
+Give $E$ in the late blocks throughout.
+Recompute Late and Split as in
+Appendix~\ref{app:timing}. For Relay use
+Late but supply the state of $H$ from
+Split at the output of every block. For
+Direct use Split but supply the state of
+$H$ from Late at every block output.
+All four start with the same embedding
+at $H$. Only $T$ accumulates its own
+response up to the units prediction in
+the two new runs. A recurrent update
+inside one block can still depend on
+earlier positions, including $H$. Direct
+excludes transmission of the change via
+the \emph{residual at $H$ between blocks}.
+It need not be a single attention edge.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+ & & & & \multicolumn{4}{c}{Correct units} & \multicolumn{4}{c}{Relay and Direct} & \multicolumn{2}{c}{Block $i$}\\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}\cmidrule(lr){13-14}
+Model & Set & $N$ & Left & Late & Relay & Direct & Split & Both & D only & R only & Neither & One & Omit\\
+\midrule
+\inputrows tables/units_routes.tex
+\bottomrule
+\end{tabular}
+\caption{Units under the two path interventions. Matched requires both ordinary equations correct, Split exact through newline and Late correct on the first two tokens. Old further requires that Late return the original units digit. Left counts distinct multiplicands. D and R denote the Direct and Relay runs. One and Omit give the early state at $R$ in the transition block $i$ alone or all early blocks except $i$, keeping $H$ as in Late.}
+\label{tab:unitsroutes}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+ & & & \multicolumn{5}{c}{Supply in Late} & \multicolumn{5}{c}{Restore in Direct}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+Model & Set & $N$ & All & First & Second & Pair & Rest & All & First & Second & Pair & Rest\\
+\midrule
+\inputrows tables/units_values.tex
+\bottomrule
+\end{tabular}
+\caption{Correct units after changing the value read at $T$ from $R$ in the transition block only. First and Second use the original ranking from Table~\ref{tab:series}. Pair uses both and Rest all others. Restore returns the old value while retaining all other consequences of the early changes in Direct. All requests use the target's first two digits as input even after errors. Matched and Old reach those digits without assistance.}
+\label{tab:unitsvalues}
+\end{table*}
+
+\paragraph{One value in one block.}
+With $H$ fixed to Late, use the original
+head order chosen on different hundreds.
+Change the value it reads from $R$ at
+$T$ in the selected block alone.
+For each direction evaluate an extra
+copy with exactly the same incoming
+block states. Change the value at $R$
+only in that copy. Transfer the resulting
+heads at $T$ immediately before the
+output projection. This localizes the
+change even if other blocks reuse the
+same values. In Late give the donor value.
+In Direct restore the original value.
+The read keeps its key, query, competing
+values and any output gate.
+
+\paragraph{Checks.}
+The two unedited recipient runs, supplied
+different correct continuations, agree
+on all logits up to the tens prediction.
+The first prediction agrees with the
+recipient for every edit. Holding $H$
+to a source reproduces that source's
+tens logits. Returning $H$ to its own
+state and copying an empty set of
+heads must leave all four logit vectors
+unchanged. The comparisons with the
+earlier free runs keep changes of
+eligibility distinct from changes in
+individual interventions.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+ & & \multicolumn{4}{c}{Matched} & \multicolumn{4}{c}{Disagreements} & \multicolumn{4}{c}{Given target prefix}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Model & Elig. & Free & Here & Out & In & Elig. & Early & Late & Split & Late & Relay & Direct & Split\\
+\midrule
+\inputrows tables/units_layout.tex
+\bottomrule
+\end{tabular}
+\caption{Eligibility checks the two ordinary equations. Matched counts requests in the previous free and present causal runs, including departures and additions. Disagreements count changes in eligibility or exact success over the 300 cases. The final columns score the units digit on all 300 supplied prefixes, regardless of earlier errors.}
+\label{tab:unitslayout}
+\end{table*}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ll*{5}{r}@{}}
+\toprule
+Model & Run & New & Old & Else & Full & Gap\\
+\midrule
+\inputrows tables/units_answers.tex
+\bottomrule
+\end{tabular}
+\caption{Matched requests. The first three counts partition the units token. Full also requires the terminating newline and all preceding tokens correct. Gap is the mean target minus original units logit. Pair and Restore pair are the two value changes in Table~\ref{tab:unitsvalues}.}
+\label{tab:unitsanswers}
+\end{table}
+
+\paragraph{The final read in Qwen2.5.}
+With H7 and H8 at $T$ taking the changed
+value, the requested units digit appears on
+298 of all 300 supplied prefixes. H7 alone
+gives 294. Of the 118 matched requests,
+86 still get the original units digit in
+Late. Holding $H$ to Late while making
+the early change gives the new units digit
+on all 86. Sending the change only through
+$H$ between blocks gives ten. Restricting
+the early change to block 16 still gives 86,
+omitting only that block gives two.
+Supplying only the corresponding H7 value
+contribution at $T$ in Late gives 84, H8
+gives five and the pair gives 86.
+Restoring the original contributions of the
+pair in Direct leaves one. On this subset
+an explicit path from $R$ to $T$ explains
+nearly all these changes without an altered
+residual at $H$.
+
+\paragraph{The same test in Qwen3.5-0.8B.}
+Here Late returns the original units digit
+on 178 of the 274 matched requests.
+Transmitting the change through $H$ alone
+corrects all 178. Direct corrects 31.
+Giving only the pair of value changes
+at $T$ corrects five.
+Over all 300 prefixes Relay gives the
+target units digit 300 times and Direct
+129. In this model a change already
+present at the hundreds position suffices
+for the subsequent units prediction.
+It may affect $T$ at several depths.
+The comparison does not identify what
+quantity the model carries at $H$.
+
+The 4B model shows a related pattern.
+Of 164 cases with the old units digit,
+Relay changes 154 to the requested digit,
+Direct changes 21 and all of these also
+succeed with Relay. Ten require both
+changes in this comparison.
+
+In 9B-Base, 292 requests qualify and
+190 produce the old units digit with
+Late. This is two more than in the earlier
+layout with free generation. Relay
+repairs 184 and Direct repairs 33, all
+within the 184. Giving just the pair
+of changed values at the tens position
+repairs 16. This result persists despite
+holding the generated tokens fixed.
+
+\paragraph{A further direct read in Gemma 4.}
+There are 161 Old cases. Direct repairs
+160 units digits, Relay repairs 13 and
+their intersection has 12 cases. In
+Late, supplying only H11's changed value
+contribution at block 34 when predicting
+the units gives 157 repairs. H8 gives
+one and the two together give 159.
+Reversing the two contributions in Direct
+leaves four. This is another example
+of a dominant head on this test.
+
+For the score checks, break ties among
+digits and newline in vocabulary order.
+In Gemma 4 newline has the smallest ID.
+There are six cases across these branches
+where using the order of the saved
+columns would instead select a digit.
+All six occur at the fourth prediction
+and leave the units comparison unchanged.
+
+\paragraph{Few errors left to explain in Qwen4.}
+All 300 requests qualify as Matched.
+Late gives the exact new answer 294
+times. The remaining six are a subset
+of the eight that ended with the
+original units digit under free
+generation in the earlier layout.
+Relay repairs all six, Direct none.
+Supplying even all the heads' new
+values at block 27 when predicting the
+units also repairs none. This is a
+small and narrow set. Each of the six
+changes involves the multiplier 7.

@@ -1,0 +1,121 @@
+\clearpage
+\subsection{Recomputing the interventions from prompt tokens}
+\label{app:weights}
+The previous calculation shares
+input tables with its GPU counterpart.
+For a stronger check, we independently
+implement \emph{all 24 blocks} of
+Qwen2.5-0.5B in NumPy on a CPU.
+The only model inputs are the public
+weight file and the text of each prompt.
+The script checks the file hash, expands
+the stored bfloat16 tensors to float32
+and computes the rotation at each position.
+It processes one token at a time, reusing
+the keys and values of identical prefixes.
+The tied output matrix scores all 151,936
+tokens. Four successive argmax decisions
+supply a complete three-digit response
+and newline. No stored activations, earlier
+replies or correct answer tokens enter
+the generation.
+
+\paragraph{Implementation controls.}
+The symbol mapping agrees with the reference
+tokenizer for all $99\times 9$ one- and
+two-digit input equations, including
+demonstrations. For eight equations we
+compare the ordinary computation to
+a float32 Transformers CPU forward
+recomputed without a cache. The maximum
+absolute discrepancy in 4,861,952 logits
+is below $5.2\times10^{-5}$. The 32 argmax
+decisions agree. Restoring either the original
+value reads, first MLP write or block 16
+output to itself leaves each answer intact.
+
+\paragraph{Comparison to GPU runs.}
+Repeat the interventions on each directed
+change in the test grid. The two branches
+of an M20 comparison receive the same
+tokens, chosen by the intervened branch.
+For the timing test recompute the isolated
+states at their own prompt lengths. Apply
+the same difference at $R$ and $E$, either
+before or after attention. Recompute the
+value used for rescue from the earlier
+intervention. Compare with the prior
+float32 and bfloat16 runs. The earlier
+results were known. This test addresses
+implementation dependence on the same
+arithmetic cases.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{All 2,510}&\multicolumn{3}{c}{Common}&\multicolumn{2}{c}{Same}&\multicolumn{2}{c}{Same miss}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Condition & CPU & F & B & CPU & F & B & F & B & F & B\\
+\midrule
+\inputrows tables/from_weights_grid.tex
+\bottomrule
+\end{tabular}
+\caption{Independent replay of the directed changes. F and B are float32 and bfloat16 GPU runs. Count exact new products, except that Original counts original products. Common requires correct ordinary answers on both equations in every compared layout. Same counts exact matches with the CPU on the four token IDs, including matches on errors (Same miss). The last four columns use all 2,510 directions.}
+\label{tab:weightgrid}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{All 160}&\multicolumn{3}{c}{Common}&\multicolumn{2}{c}{Same}&\multicolumn{2}{c}{Same miss}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Condition & CPU & F & B & CPU & F & B & F & B & F & B\\
+\midrule
+\inputrows tables/from_weights_timing.tex
+\bottomrule
+\end{tabular}
+\caption{Replay of the timing experiment. The first six counts require both multiplier predictions for one recipient. Common applies the original paired controls and requires correct ordinary recipient products in the CPU and float32 GPU runs. Same and Same miss compare four tokens on each of the 320 individual requests. A new difference is computed at that later site. Rescue retains the delayed early difference and supplies both early value reads.}
+\label{tab:weighttiming}
+\end{table*}
+
+\paragraph{What replicates?}
+All $14\times2{,}510+11\times320
+=38{,}660$ four-token sequences
+match the float32 GPU results. This
+includes repeated prompts, controls
+and errors. It does not imply exact
+agreement of hidden states or scores.
+The bfloat16 comparison differs on
+721 grid sequences and 123 timing
+sequences. Different numerical precision
+and batching can affect argmax decisions.
+
+On the 2,140 directions passing the
+ordinary controls in every grid layout,
+H7 gives 1,494 new products and H8
+two in float32. Both together give 1,999.
+Changing M0 gives all 2,140 and restoring
+the original reads leaves one. The direct
+change alone to M20 gives zero. Subtracting
+it from M20's altered input still gives
+1,910 (Table~\ref{tab:weightgrid}).
+After the late copy the first token matches
+the alternative equation on all 2,510
+directions. Allowing H7 and H8 to use
+the alternative multiplier later raises
+the common count of complete answers
+from 504 to 2,098.
+
+For timing, 152 recipients pass the shared
+checks (Table~\ref{tab:weighttiming}).
+Early delivery gives both predictions for
+98 recipients. Delaying across attention
+leaves zero. Supplying the early value
+to both heads restores 92 of these 98,
+with four further successes. These
+numbers use a common subset and a
+different precision from the main text.

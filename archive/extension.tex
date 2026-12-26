@@ -1,0 +1,63 @@
+\section{Extending the Transfer Test}
+\label{sec:extension}
+We ran a separate exploratory study after the six chat-model runs. We retained the original chat format for Gemma 3 4B and Qwen3-4B. For three additional base models we used two worked examples followed by an unfinished equation (Appendix~\ref{app:extension}). Table~\ref{tab:extension} reports the same paired scoring rule for this setting.
+
+\paragraph{New recipients.}
+We drew 160 new two-digit multiplication recipients, excluding all twenty original recipients and the worked examples. Each donor product occurs 32 times. We required a carry from the lower part of the multiplicand so that prefix copying and partial-product substitution differ. We evaluated all 160 on both chat models and on Qwen2.5-0.5B, SmolLM2-1.7B and OLMo-2-0425-1B.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+& & & &\multicolumn{2}{c}{Embedded}&\multicolumn{2}{c}{Isolated}&\multicolumn{2}{c}{Joint}\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Model & Digits & Site & Eligible/total & M & P & M & P & M & P\\
+\midrule
+\inputrows tables/extension.tex 
+\bottomrule
+\end{tabular}
+\caption{Exploratory extension. Digits specify operand lengths and operation. M replaces the right operand and P substitutes the donor result. Each column requires both donors to match. Joint requires the same rule in both contexts. All counts use the eligible denominator, including for sites with weak isolated calibration.}
+\label{tab:extension}
+\end{table*}
+
+\paragraph{Other arithmetic contexts.}
+For 80 three-digit recipients $n=100a+u$, we contrasted $100cd+ub$ with $nd$, requiring $ub\ge100$. For another 80 cases we changed the operation to addition. Here $n=10t+a$ and donors share a sum $p=c+d$. Replacing the units sum gives $10t+p$, while changing the addend gives $n+d$. We required $a+b\ge10$ and $p\ge10$. Substituting both local operands also predicts $10t+p$, so this comparison cannot isolate an abstract sum. Both extensions use Qwen2.5-0.5B.
+
+\paragraph{Results.}
+At the middle block, both donors yield the multiplier prediction on 84 of 146 eligible Qwen3-4B cases and 126 of 157 Gemma 3 4B cases. The three base models give 103 to 138 such hits each. No model gives a paired partial-product hit there. At the later block Gemma 3 4B sets the isolated donor product on 152 cases, of which three also match in context. The right operand also predicts both embedded answers for 23 of 50 eligible three-digit cases and 69 of 73 additions at the middle block. Neither extension has isolated donor-result calibration there.
+
+\subsection{Where does the effect change?}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.9\textwidth]{figures/depth.pdf}
+\caption{Full-suffix interventions after each block, with zero-based indices. Each point counts cases where both donors independently give the prescribed answer. The Qwen scan uses the expanded panel and the Gemma scan uses its first 40 cases.}
+\label{fig:depth}
+\end{figure*}
+Adjacent blocks can give different answers to the transfer question (Figure~\ref{fig:depth}). On Qwen2.5-0.5B the embedded multiplier count falls from 99 at block 15 to zero at 16. At block 16, 15 of 153 recipients give both partial-product predictions, including eight of the 68 with isolated donor-product success. At block 17 the corresponding joint count is nine of 73. A test confined to the two original relative depths would miss these matches.
+
+Gemma 3 4B shows a different pattern. At block 20, 12 of 38 give paired embedded multiplier matches. At block 21 this falls to zero while isolated donor-product matches rise from zero to 36. No block gives more than one paired embedded partial-product match on this subset.
+
+\paragraph{Restricting the edit.}
+We projected each difference onto four directions per position fitted on separate facts in Qwen2.5-0.5B. We used operand and product labels separately, with three norm-matched random controls per fit (Appendix~\ref{app:extension}). At block 11 the right-operand projection yields eight joint multiplier matches against zero for all three controls. The product projection sets the isolated donor product on at most one case per block. Its failure in context thus provides little evidence about product encoding.
+
+\subsection{Which components carry the multiplier effect?}
+We edited Qwen2.5-0.5B at block 11 and restored individual downstream components to their clean outputs. Screening attention blocks on the first 40 recipients selected block 16. Among 114 eligible remaining cases, the edit gives 77 paired multiplier hits. Restoring head 7 reduces this to four. Restoring the MLP at block 20 reduces it to two. We used these observations to select components for a new test.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Block 16 & Restore & Insert & Insert + clean MLP\\
+\midrule
+\inputrows tables/confirm.tex 
+\bottomrule
+\end{tabular}
+\caption{Paired multiplier hits on 70 new eligible cases. Restore replaces edited outputs with clean ones. Insert moves edited outputs into a clean run. The last column also fixes the block 20 MLP output at its clean value. The full edit gives 48 hits.}
+\label{tab:confirm}
+\end{table}
+
+\paragraph{Testing the selected components.}
+We generated 80 further recipients by continuing the sampling sequence. On the 70 eligible cases, restoring head 7 leaves two paired hits, compared with 48 for restoring head 0 (Table~\ref{tab:confirm}). Head 7 restoration removes 46 of the original 48 hits and adds none. Restoring the block 20 MLP leaves three. Inserting head 7 alone into a clean run never reproduces both answers. Inserting heads 7 and 8 together yields four hits, all lost when the block 20 MLP is held clean. The contribution of head 7 depends on the surrounding computation.
+
+We also swapped outputs between ordinary prompts $n\times b$ and $n\times d$ without the residual edit. For 59 cases both alternative multiplications were also clean-correct. Inserting head 7 from the alternative prompts into the originals produces both alternative answers once and preserves both original answers twice. Head 0 preserves both originals on all 59. The strong disruption from head 7 therefore extends to natural inputs, but it rarely replaces the multiplier coherently on its own.

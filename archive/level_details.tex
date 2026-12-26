@@ -1,0 +1,133 @@
+\clearpage
+\subsection{Separating scale from digit directions}
+\label{app:level}
+After examining the raw and centered
+results with Qwen3.5-4B as recipient,
+we asked whether a larger change along
+its own digit directions would have a
+similar effect. We specified the
+comparison before scoring the 9B
+recipient in the preceding study.
+
+For each of the four groups at block 19,
+decompose a $9\times256$ matrix of
+digit means $V$ as
+\[
+ V=\mathbf 1 M+LD,
+ \qquad L=\lVert V-\mathbf 1M\rVert_F.
+\]
+Here $M$ is the row mean, $L$ the total
+centered length and $D$ the matrix of
+centered rows divided by $L$.
+Independently choose the receiving model
+or the other checkpoint for each part,
+applying the same choice to all groups.
+Give every head the selected value at
+$R$ on queries from $E$ onward. Use the
+200 contrasts, developmental averages
+and causal scoring procedure of
+Appendix~\ref{app:bridge}. Check the
+ordinary answers and the identity
+interventions independently in this
+layout.
+
+Also vary the length within the
+receiving model, using
+$\mathbf 1 M + \alpha LD$ with the
+local $M,L,D$. Repeat with the rows
+of $D$ shifted forward by one digit,
+wrapping 9 to 1. The digit margin
+subtracts the logit of the original
+leading digit from that of the
+requested one. A larger margin can
+still accompany errors in later digits.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{Local length $L$}&\multicolumn{4}{c}{Other length $L$}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+To & $M$ & $D$ & First & Full & Margin & Clean & First & Full & Margin & Clean\\
+\midrule
+\inputrows tables/level_gain.tex
+\bottomrule
+\end{tabular}
+\caption{Recombining the mean, scale and directions. To is the recipient. Local refers to that model and Other to the other checkpoint. Offset cycles the labels of the other model's digit directions. Clean counts exact transfers in cases with two correct ordinary answers.}
+\label{tab:gainbridge}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{5}{r}@{}}
+\toprule
+To & $M$ & $D$ & Gain & Loss & Change & Low & High\\
+\midrule
+\inputrows tables/level_diff.tex
+\bottomrule
+\end{tabular}
+\caption{Change in full transfers from the local length to the other model's length. Gain and Loss count changes of outcome. The remaining columns give percentage points and the central 95\% interval for 10,000 paired bootstrap draws of left operands.}
+\label{tab:diffbridge}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Requested digit}&\multicolumn{4}{c}{Offset digit}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+To & $\alpha$ & First & Full & Margin & Clean & First & Full & Margin & Clean\\
+\midrule
+\inputrows tables/level_sweep.tex
+\bottomrule
+\end{tabular}
+\caption{Varying the scale around the local mean with all digit directions taken from the receiving model. Columns follow Table~\ref{tab:gainbridge}. Both assignments are scored against the product for the requested multiplier.}
+\label{tab:sweepbridge}
+\end{table*}
+
+\paragraph{The same change from scale alone.}
+Both ordinary answers are correct in
+all 200 directions for both recipients.
+No exact outcome differs across layouts
+for the three shared interventions.
+With 4B receiving, the raw 9B transfer
+gives 199 exact products, against 181
+for its own digit means. Keeping both
+the mean and the directions of 4B and
+changing only $L$ gives the very same
+199 successes. These are 18 gains and
+no losses. Changing the directions
+alone gives 185. Thus the increase
+with the raw exchange can be reproduced
+without using the other model's
+direction for any digit.
+
+In 9B the local means give 195 and
+the exchange gives 105. Changing $L$
+alone reduces 195 to 126, with no gains.
+Also changing $M$ and $D$ gives one
+gain and 22 further losses relative
+to 126. In both models the sign of
+the length effect persists for every
+setting of the mean and directions
+(Table~\ref{tab:diffbridge}). Scale
+explains much of the asymmetry but
+the other parts still matter.
+
+Doubling the local centered lengths
+gives 199 in each model. Quadrupling
+them reduces these counts to 170 and
+130. Shifting the labels gives at most
+one exact answer at any tested length.
+The first digit alone can mislead.
+With shifted labels and doubled length
+the 4B model gets 80 leading digits
+right with a positive mean margin
+and zero complete products. The lengths
+here pertain to a change of values
+within one block. Increasing them can
+override other evidence for the original
+operand. These tests do not establish
+that one code is intrinsically better
+or that the enlarged values occur in
+ordinary inference.

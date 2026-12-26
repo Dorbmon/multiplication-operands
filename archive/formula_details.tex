@@ -1,0 +1,177 @@
+\subsection{What does a lag change write?}
+\label{app:formula}
+We can test a more specific prediction about how the lag
+affects the computation. Within a recurrent head at $U$, let
+$S^-$ be the incoming matrix after decay, $\hat k$ and $\hat q$
+the length-normalized key and query, $v$ the value,
+$d$ the key width and $\beta$ the write strength. With keys
+on the rows, write the gated delta update as
+\[
+\begin{aligned}
+ S &= S^-+\beta\,\hat k\,(v^\top-\hat k^\top S^-),\\
+ r^\top &= \hat q^\top S/\sqrt d.
+\end{aligned}
+\]
+Changing only the convolved value by $\Delta v$ predicts a
+particular shift in the head response before normalization,
+\begin{equation}
+ \Delta r = \underbrace{
+       \beta\,\hat q^\top\hat k/\sqrt d}_{c}
+                 \,\Delta v .
+ \label{eq:shift}
+\end{equation}
+The incoming matrix cancels from this local difference.
+It may still affect every response at later blocks. Also,
+changing $v$ has a second effect through the altered state
+seen by later positions of this block.
+
+\paragraph{Separating the two effects.}
+At each of the twelve recurrent blocks before block 15
+in Qwen3.5-0.8B compute both responses with identical
+inputs except for the value at $U$. Use the lag-one
+substitution of Appendix~\ref{app:lag}. At each block take
+the response change only at $U$, only at subsequent positions,
+or both. All computations at later layers are live. Next
+apply Eq.~\ref{eq:shift} directly at $U$, leaving the
+state updates intact. Compare the predicted and actual
+changes on the trajectory that takes only the immediate effect.
+Use normalized squared error summed over the full prompt set,
+so a large response has more weight than a small one.
+
+\paragraph{Removing context from the shift.}
+Let $z$ be the preactivation at $U$ excluding lag one,
+including the current input. Approximate $c$ and $z$ by
+their means $\bar c$ and $\bar z$ over the 30 development
+prefixes ending at $U$, separately at each block.
+Compute $p(a)$ from a prefix ending at the tens digit $a$.
+The fixed entry in that block for digit $a$ is
+\[
+  F(a)=\bar c\,\operatorname{SiLU}\big(
+                \bar z+w_1\odot p(a)\big).
+\]
+Broadcast each head factor across its value coordinates.
+For a tens change $a\to a'$ add $F(a')-F(a)$ to the
+ordinary response at $U$. Thus each block uses the same
+nine entries for every units digit, right operand and output
+prefix. Also replace just $c$ or just the difference of
+values, reverse the sign, and substitute the next digit in
+the cycle in place of $a'$. The last test makes a distinct
+prediction for each of the 539 prompts. As in the earlier
+test we can block or supply just the resulting $U$ values at
+the two later reads.
+
+\begin{table}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Change & Target & Base & Other & Raw\\
+\midrule
+\inputrows tables/series_formula.tex
+\bottomrule
+\end{tabular}
+\caption{Complete products after a change to the recurrent response. Other counts predictions for the other digit in the control. Raw counts target products without conditioning on the two clean runs. First two means blocks 0 and 1. The last two rows use the table shift.}
+\label{tab:formula}
+\end{table}
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& & &\multicolumn{4}{c}{Relative squared error in the immediate shift}\\
+\cmidrule(l){4-7}
+Block & Conv. & Squared norm & Eq.~\ref{eq:shift} & Table & Mean factor & Fixed values\\
+\midrule
+\inputrows tables/series_formula_terms.tex
+\bottomrule
+\end{tabular}
+\caption{Analytic check by block. Conv. gives relative squared discrepancy between directly evaluating the value formula in float32 and running the convolution in the model on the 30 calibration inputs. Squared norm sums the measured squared shifts over all 539 full prompts, before response normalization and gating. The last four columns use that norm as denominator.}
+\label{tab:formulaerr}
+\end{table*}
+
+The immediate response suffices for 537 products. Restricting
+the effect to later positions in each affected block preserves
+all 539 original products. The analytic shifts and the fixed
+table recover precisely the same 537 successes as the measured
+immediate responses (Table~\ref{tab:formula}). Negating the table
+gives zero successes. Substituting another digit instead gives
+its predicted product in 533 cases. Applying the analytic change
+at just blocks 0 and 1 gives 351, compared with five and 39
+for each alone.
+
+Summed over the twelve blocks, squared error relative to
+the measured change is 0.0066 for Eq.~\ref{eq:shift} and
+0.0953 for the table. The approximation is uneven across
+layers (Table~\ref{tab:formulaerr}). The table also changes
+the subsequent computation. Supplying just its two resulting
+values at $U$ recovers 453 answers, well below 538 for
+the earlier lag intervention. Agreement on the final product
+does not establish identical processing.
+
+\paragraph{Scaling the recurrence.}
+In the larger Qwen3.5 models the two
+specified reads are at blocks 19 and 23.
+Apply the same calculation to the 15
+recurrent blocks before the first read.
+Use each model's own projections and
+calibration (Tables~\ref{tab:formulaLarge}
+and \ref{tab:formulaTransfer}). In 4B,
+the immediate shift gives 421 of 539,
+the distribution to subsequent positions
+alone gives zero, and allowing both gives
+438. The analytic version also gives 421.
+With a lookup by tens digit alone the
+number falls to 409, even though relative
+squared error in this setting is smaller
+than in 0.8B. Negating the change gives
+zero, and use of the wrong digit gives
+its predicted result 411 times.
+
+In 9B-Base the corresponding immediate,
+later and combined counts are 399, zero
+and 421. The predicted shift gives 401
+and the tens table 372. Negation gives
+zero while the wrong digit produces
+the corresponding alternative product
+422 times. Relative squared error of the
+predicted shift is substantially higher
+here (.089 versus .007 in 4B). Close
+agreement in success counts can coexist
+with poorer approximation of the changes
+inside the recurrent layers.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ &\multicolumn{4}{c}{Qwen3.5-4B}&\multicolumn{4}{c}{Qwen3.5-9B-Base}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Change & Target & Base & Other & Raw & Target & Base & Other & Raw\\
+\midrule
+\inputrows tables/series_formula_large.tex
+\bottomrule
+\end{tabular}
+\caption{Repeating the substitutions of Table~\ref{tab:formula}
+in the larger checkpoints, with each evaluated at its own two read sites.
+Eligibility requires two ordinary correct answers.}
+\label{tab:formulaLarge}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lr*{8}{r}@{}}
+\toprule
+ &&\multicolumn{4}{c}{Relative squared error}
+ &\multicolumn{4}{c}{Successes retained}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Model & $N$ & Eq.~\ref{eq:shift} & Table & Mean factor & Fixed values &
+Immediate & Later & Eq.~\ref{eq:shift} & Table\\
+\midrule
+\inputrows tables/series_formula_retention.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5. $N$ counts eligible equations out of 539.
+Relative errors pool squared shifts across all earlier recurrent layers.
+The last four columns count eligible successes in common with the
+intervention allowing both immediate and later effects.}
+\label{tab:formulaTransfer}
+\end{table*}

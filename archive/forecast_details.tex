@@ -1,0 +1,188 @@
+\clearpage
+\subsection{Can the weights predict the read block?}
+\label{app:forecast}
+Several heads that share one value
+in block 16 of Qwen2.5-0.5B have
+very similar or opposite output
+matrices. Can this identify the
+block in a different checkpoint
+before we use any equations?
+
+\paragraph{Frozen forecasts.}
+We inspected this pattern first
+in Qwen2.5-0.5B. We knew the
+timing results for the first eleven
+checkpoints. We recorded the rule
+before examining the other ten
+sets of weights. We then made two
+forecasts on additional checkpoints,
+Qwen2.5-1.5B and Qwen3.5-2B
+\citep{q25extra,q35extra}. We
+recorded both indices before running
+the arithmetic tests on either model.
+The supplementary code includes the
+design note, forecasts, program hashes
+and Gram matrices. These are local
+records of the sequence of analysis.
+Both families contributed to earlier
+experiments.
+
+\paragraph{A rule independent of prompts.}
+For each softmax attention block
+group the $g$ heads sharing one
+value. Normalize each head's output
+matrix by its Frobenius norm and
+form the $g$ by $g$ matrix $G$ of
+inner products between them. Score
+the group by
+\[
+ (\lambda_{\max}(G)-1)/(g-1).
+\]
+The score ranges from zero for
+orthogonal matrices to one for
+collinear matrices. It allows
+opposite signs. Average the scores
+of all groups in each block and pick
+the largest average. Break ties
+toward earlier blocks. We used
+the actual number of groups in
+each block, including the two
+attention types in Gemma 4.
+Recurrent blocks and heads without
+value sharing have no score.
+All blocks compete in the subsequent
+arithmetic test.
+
+This rule is invariant to an
+orthogonal change of shared value
+coordinates. Rescaling individual
+coordinates can affect the ordering.
+The rule ignores how often each
+head attends to the multiplier,
+gates, the value projection and
+downstream computation.
+
+As controls use the best single
+group score, the largest absolute
+off-diagonal entry in any $G$ and
+the eligible block nearest $2L/3$
+for $L$ blocks. Each forecast
+predicts the precise block of the
+largest drop and the block of the
+most effective value intervention.
+
+\paragraph{Results.}
+The average selects the right block
+in four of the nine earlier models
+with shared values. This includes
+the discovery model and both Granite
+releases. It misses both additional
+checkpoints. In Qwen2.5-1.5B it
+predicts 16 while the two interventions
+agree on 22. In Qwen3.5-2B the
+prediction is 11 and both selections
+are 15. No individual head at either
+forecast block transfers any product
+on the development panel. The two
+numerical misses also have different
+implications for ranking all blocks.
+Block 22 ranks thirteenth of 28
+by weight score. Block 15 ranks
+second of six eligible blocks.
+
+We repeated the same selection and
+free generation as in
+Table~\ref{tab:series}. We also
+repeated the subset and resampling
+analysis of Appendix~\ref{app:stability}.
+The two tests of the read agree
+for any two subsets of at least eight
+of the 27 development left numbers,
+even when they share no questions.
+This is a statement about subsets
+of the recorded data.
+
+In Qwen2.5-1.5B the read gives 182
+of 197 eligible held-out products.
+Restoring the MLP output in the
+same block leaves none. In Qwen3.5-2B
+the corresponding counts are 196
+of 200 and 13, with restoration two
+blocks later. The spacing of four
+blocks in the four dense Qwen models
+of Table~\ref{tab:series} fails in both
+additional models. The MLP test
+selects a site of sensitivity, without
+establishing that this MLP multiplies.
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+Checkpoint & $L$ & $K$ & Mean & Top & Cos & Depth & Score & Drop & Read & Rank & $N$ & At mean & At read\\
+\midrule
+\inputrows tables/forecast_known.tex
+\midrule
+\inputrows tables/forecast_new.tex
+\bottomrule
+\end{tabular}
+\caption{All forecasts, with the two additional checkpoints below the rule. $K$ of $L$ blocks have scores. Mean is the forecast block, Top, Cos and Depth are controls. Score gives the best mean and Rank locates the observed read under that rule. Of $N$ eligible development contrasts the last two columns count exact transfers by changing the right value at the forecast and selected blocks. Qwen and Gemma sizes are in billions of parameters.}
+\label{tab:forecast}
+\end{table*}
+
+\begin{table*}[p]
+\centering\small
+\begin{tabular}{@{}lrr*{12}{r}@{}}
+\toprule
+Checkpoint & Block & All & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+\midrule
+\inputrows tables/forecast_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Right-value interventions on 54 eligible contrasts in each additional checkpoint. All changes every head in the specified block. Each numbered column changes one head alone. Dashes denote absent heads.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lrrrrlr*{9}{r}@{}}
+\toprule
+Checkpoint & Read & H & H$'$ & M & Set & $N$ & Before & After & Once & V & H & H$'$ & Pair & Rest & Clamp\\
+\midrule
+\inputrows tables/forecast_test.tex
+\bottomrule
+\end{tabular}
+\caption{Free generation. The first four numbers are indices of the selected block, the first two heads and MLP. Both requires two correct unedited products. All counts hits before filtering. Agree counts agreements on success or failure between free generation and scoring the exact candidate under causal masking. Before and After replace the multiplier state. Once restores the state after one block. V changes its value read. Clamp also restores the selected MLP output.}
+\label{tab:forecastfree}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+Checkpoint & Left & Used & Drop size & Read size & Drop & Read & Same & Best & Pair & MLP\\
+\midrule
+\inputrows tables/forecast_sensitivity.tex
+\bottomrule
+\end{tabular}
+\caption{Stability. Used counts left numbers with an eligible contrast. Size is the smallest subset size guaranteeing the same strict winner on all subsets at least that large. Drop, Read and Same count recoveries and agreement on opposite halves in 10,000 ordered splits. Best, Pair and MLP count recoveries of component choices in 10,000 resamples with replacement.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\newcommand{\weightprofile}[2]{%
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+\multicolumn{9}{c}{#1}\\
+Block & Pre & Post & Drop & Once & V & Margin & Score & Rank\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}}
+\weightprofile{Qwen2.5-1.5B}{tables/forecast_qa.tex}
+\hspace{1em}
+\weightprofile{Qwen3.5-2B}{tables/forecast_qb.tex}
+\caption{Every block in the two prospective tests. Pre and Post give hits for swaps before and after the block. Drop is their difference. Once and V are the temporary swap and value change. Margin is the mean first-digit logit difference between target and original answers for V. Scores and ranks use only output matrices. Both samples have 54 eligible contrasts.}
+\end{table*}

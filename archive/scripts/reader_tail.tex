@@ -1,0 +1,146 @@
+\onecolumn
+\pdfbookmark[1]{Following the multiplier}{readerpath}
+\section*{Following the multiplier in Qwen2.5-0.5B}
+\noindent The right operand is available to the model on every step of generation. The first test asks
+how the model uses a read at the equals sign. The second asks how far that explanation extends to
+an answer that may require several reads.
+
+\medskip
+\noindent\hypertarget{pointer.fig:cuts}{}\textbf{One prediction}\hfill
+\small Figure~\ref*{fig:cuts} in the full paper, p.~\pageref*{fig:cuts}\par
+\smallskip
+\begin{center}\includegraphics[width=.94\textwidth]{figures/through_m20.pdf}\end{center}
+\noindent The two heads supply a value from $R$. All five MLPs can read it through the residual stream.
+One cut removes the red contribution to M20. The other removes both red and blue contributions.
+Earlier writes still reach the upper layers. The first column restores a value that was replaced by
+a mean. The second changes the multiplier while other parts of the prompt can still favor the old one.
+
+\medskip
+\noindent\hypertarget{pointer.fig:relay}{}\textbf{A whole answer}\hfill
+Figure~\ref*{fig:relay} in the full paper, p.~\pageref*{fig:relay}\par
+\begin{center}\includegraphics[width=.96\textwidth]{figures/relay.pdf}\end{center}
+\noindent This experiment starts again at the read and allows every MLP to respond. Two synchronized
+runs share the tokens generated so far. The three additional heads can receive changed keys and values
+from the equals sign when the model chooses the tens digit. The counts use 2,164 eligible contrasts.
+The original run provides all background responses in this calculation.
+\clearpage
+\pdfbookmark[1]{Across positions and checkpoints}{readercompare}
+\section*{Across positions and checkpoints}
+\noindent\hypertarget{pointer.fig:series}{}\textbf{When does a change stop transferring?}\hfill
+Figure~\ref*{fig:series} in the full paper, p.~\pageref*{fig:series}\par
+\begin{center}\includegraphics[width=.97\textwidth]{figures/series.pdf}\end{center}
+\noindent The scans use 54 development substitutions per model. Parentheses count cases with two
+correct ordinary answers. Each point or bar intervenes in one block. Replace $R$ inserts the other
+multiplier's residual and permits all consequences. The one-block test restores $R$ just after that
+block. Value changes the read from $R$. The largest fall and the strongest isolated value effect
+coincide in the original format. Changing operand order can separate them.
+
+\bigskip
+\noindent\begin{minipage}[t]{.43\textwidth}
+\hypertarget{pointer.fig:units}{}\textbf{Predicting the last digit}\\[4pt]
+Figure~\ref*{fig:units} in the full paper, p.~\pageref*{fig:units}
+\par\smallskip
+\includegraphics[width=\linewidth]{figures/units.pdf}
+\par\smallskip
+\noindent Qwen2.5-0.5B. Each cell is a prediction using two digit tables and fixed attention weights.
+All three errors have a true last digit of 6.
+\end{minipage}\hfill
+\begin{minipage}[t]{.51\textwidth}
+\textbf{A later message in Qwen4}\\[4pt]
+Appendices~\ref*{app:disentangle}--\ref*{app:tail}
+\par\smallskip
+\noindent Change one expert in block 32 of $30\times4$. At the equals sign change one input to the block 38 convolution. Which source favors the first digit of $30\times8$?
+
+\smallskip
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & First digit & Multiplier\\
+\midrule
+$58\times4=232$ & 2 & 4\\
+$21\times8=168$ & 1 & 8\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\noindent Matching the desired first digit gives 473 hits in 494 trials. Matching the multiplier gives 322. Without the expert change neither source suffices.
+
+\smallskip
+\noindent No multiplier from 1 to 9 makes $30$ times that digit start with 7. Supplying both sites with averages for 7 nevertheless makes $30\times5$ start with 7. Of 818 such requests 601 succeed, and 600 with different demonstrations.
+\end{minipage}
+\clearpage
+\normalsize
+\pdfbookmark[1]{From an operand read to one activation}{readerchannel}
+\section*{From an operand read to one activation}
+\noindent Start with $41\times5=205$. Give two heads the multiplier 7. The requested product is
+$41\times7=287$. Both answers begin with 2. What helps the model choose 8 next?
+
+\subsection*{A controlled change to the next prediction}
+\noindent In Qwen2.5-0.5B let heads 7 and 8 of block 16 read the new multiplier throughout
+generation. Run the model twice, restoring the original output of the block 20 MLP (M20)
+at the equals sign in one run. Use the first digit from the unrestricted edit. For later
+predictions, take the keys and values at the equals sign from the restored run.
+
+\smallskip
+\noindent Allow heads 0, 4 and 6 of block 22 to see the effect of M20's new output only while
+choosing the tens digit. Their response can bypass the MLP or change its activations.
+Earlier experiments linked channel 3533 to a preference for higher or lower digits.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+& $41\times5\to41\times7$ & \multicolumn{2}{c}{Exact products}\\
+\cmidrule(lr){3-4}
+Response passed on & Original examples & Original (263) & New (270)\\
+\midrule
+None & 227 & 210 & 221\\
+Bypass only & 287 & 230 & 242\\
+Channel 3533 only & 287 & 238 & 249\\
+Other MLP channels only & 227 & 225 & 238\\
+All except 3533 & 287 & 237 & 251\\
+All three contributions & 287 & 256 & 265\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent The two right columns use different demonstrations. Both ordinary products must
+be correct. The hundreds digit must be the same and correctly generated with both M20
+outputs, and the other two digits must need changing. Each success includes the newline.
+In the example the single activation falls from $14.37$ to $-17.95$.
+The bypass alone also works. Across the subset, passing just the channel adds 28 correct
+products on each layout. Other paths can compensate when it is removed.
+
+\subsection*{What if the operand reads still favor the original answer?}
+\noindent In a separate experiment, exchange the M20 outputs of two questions in both
+directions. Keep each question's own multiplier. Use the same three heads and allow
+only the change in channel 3533 through. Choose pairs with the same hundreds digit and
+different tens digits in which the larger product has one larger factor and one smaller
+factor. Both ordinary answers must be correct.
+
+\smallskip
+\noindent On 5,915 of 8,570 pairs, the donor's tens digit gains score relative to the recipient's
+in both directions. \textbf{No pair swaps its two tens predictions.} New examples give
+6,097 of 8,942 score gains and again zero two-way swaps. A channel can help choose a digit
+when the operands support the change and have little control when they disagree. Each
+equation occurs in many pairs.
+
+\smallskip
+\noindent\textbf{Could a stronger signal do it?}
+Choosing among 608 activations separately in each direction gives only 151 and 143 two-way
+swaps. With both final writes fixed, each digit's score is a line in the activation up to a common
+scale. For 94 pairs per layout, at least one direction fails at every real value. Letting just the
+last MLP respond recovers 94 and 87 swaps at values that work with the full block. Of the 52
+pairs common to these two sets of 94, the MLP recovers 48 in both layouts.
+
+\subsection*{Why keep track of earlier interventions?}
+\noindent In Qwen4 an edit that gives the desired tens digit can interfere with the units.
+Restoring the earlier computation while keeping the first two generated digits raises
+complete successes from 112 to 383 of 588, and from 131 to 398 with new demonstrations.
+At block 38, with block 37 unchanged, restoring just the preceding token's contribution to
+the convolution gives 245 desired units out of 502 with correct prefixes and successful
+controls. Restoring only the recurrent memory contribution gives 103.
+
+\medskip
+\noindent\textbf{Full paper}\quad
+Channel, p.~\pageref*{app:scalarm}\quad
+Swaps, p.~\pageref*{app:order}\quad
+Bounds, p.~\pageref*{app:envelope}\quad
+History, p.~\pageref*{app:historypaths}\quad
+Components, p.~\pageref*{app:signals}

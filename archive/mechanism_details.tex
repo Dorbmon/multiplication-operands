@@ -1,0 +1,127 @@
+\section{Intervention and scoring details}
+\label{app:procedures}
+Earlier work using intermediate
+decoding found a division of labor
+between attention and MLPs in models
+proficient in arithmetic
+\citep{baeumel2025disentangling}.
+Our tests separate what an attention
+head can transfer from what a later
+MLP can transfer. We also ask whether
+restricting their connections preserves
+the same behavior.
+
+\paragraph{Sequence of studies.}
+The feature ablation and six-checkpoint paired study (Appendices~\ref{sec:design} and \ref{app:ablation}) preceded the expansion, layer scans and initial head interventions in Appendix~\ref{sec:extension}. These analyses motivated the focus on Qwen2.5-0.5B. In particular, restoring H7 almost eliminated the effect of the early edit in a separate 80-case test. Our timing study returns to the 160-case scan and reproduces its original clean and block 15 and 16 generations token for token. The scan and the expanded two-site evaluation have different eligible denominators (153 and 154) because the clean checks include the scan's batching. In the 80-case follow-up, 70 pass the original tests and 59 also yield both correct alternative products.
+
+The design notes in the experiment directories describe the order of testing. They are internal records. Choices informed by earlier results include the model, heads, digit readout, input tables and the held-out checks themselves. Only the specific selection rules described for each experiment use strictly separated development and evaluation inputs.
+
+\paragraph{Computation.}
+The detailed circuit runs use Transformers 4.57.1, PyTorch 2.14.0 with CUDA 13.0 and bfloat16 weights on a single NVIDIA RTX A6000. We run in evaluation mode, reuse only unmodified prefix caches, and reinitialize the suffix for every intervention. At $R$ and $E$ we add differences in float32 and round back to model precision. For Eq.~\ref{eq:edge} we recover the attention weight using the rotated query, the cached rotated keys and the native scaling. We compute the change before the output projection. The maximum relative discrepancy when reconstructing H7 and H8 across the attention diagnostics is below 0.004. A separate implementation expands the grouped values, changes the selected rows before scaled dot-product attention and runs the attention kernel again. It produces the same aggregate 2,048 successes. Parsed answers agree on 2,192 eligible cases and all five tokens on 2,112. The identity control gives all 2,204 clean answers.
+
+The first five generated tokens are archived. Parsing stops at the first newline and rejects nondecimal prefixes or missing terminators. Tokens after the first newline can differ without changing the parsed integer. Full integer, first token, next digit under a common prefix, and fixed-slot reconstruction are distinct outcomes in the records.
+
+\paragraph{Numerical checks.}
+A repeated inference run of the 39 detailed circuit archives reproduced every recorded array and generation. A separate sensitivity test converts the released weights to float32, disables TF32 and uses the mathematical attention implementation. With the original 153 recipients, early delivery, late delivery and the two-head rescue give 98, 0 and 97 paired multiplier matches. Restricting also to the 152 recipients still answered correctly in this precision gives 98, 0 and 96. The new arithmetic leaves the checkpoint's original weight precision as a limit.
+
+In the natural grid, the basic layout pairs a clean recipient and a separate alternative run. The path experiments use two synchronized recipients and a separate alternative. Among the 2,140 contrasts that pass the clean checks in both layouts and the float32 run, two-head success is 2,006, 2,002 and 1,999 respectively. In the latter two runs M20 interruption leaves 108 and 110. The direct path alone gives zero in both. Quantiles for paired changes use 10,000 draws of left operands with replacement (seed 716), keeping all eligible directions for each sampled operand together. Equal weighting of left operands gives a 22.5 percentage point advantage for H7 and H8 over H7 alone.
+
+\section{Controls on the role of the donor}
+\label{app:roles}
+\paragraph{Value geometry and interference.}
+On the 810 equations, grouping by the right digit accounts for 98.91\% of the total squared variation in the shared H7 and H8 value. At $E$ the mean attention weights to $R$ are 0.862 and 0.308. These descriptive statistics alone cannot identify the transmitted variable.
+
+The development table excludes all left inputs with $n=23$ to avoid the worked example. For the value-change projections, the first one through eight principal directions of the centered table give 1, 76, 230, 584, 967, 1,340, 1,835 and 2,036 correct completions. Random projections use orthonormalized Gaussian matrices of rank eight and match the original change norm for each input. Scaling the magnitude direction to this same norm increases its count from 1 to 44. Changing just the key at $R$ gives no exact substitutions. Source changes that keep $b$ but alter both left digits preserve 2,186 answers.
+
+We can ask the two heads to transmit conflicting digits. Let $e$ be the next digit after $d$ on the cycle from 2 to 9, skipping $b$. Require all three clean answers. Among 1,925 contrasts, assigning $(d,e)$ to (H7,H8) produces $nd$ on 1,474 and $ne$ on 16. Reversing the assignment produces $nd$ on 27 and $ne$ on 1,648. Assigning $d$ to both produces 1,790 hits. Thus H7 usually determines the outcome in conflict even though agreement improves transfer.
+
+\paragraph{Different prompts.}
+In the synchronized layout, moving the right digit from a prompt containing only the digit gives 74 correct completions. Using the text \texttt{Digit:} followed by a space and that digit gives 1,896. Using the original mean code with new demonstrations $52\times7=364$ and $28\times3=84$ gives 2,195 of 2,404. Using the multiplication sign throughout in place of the asterisk gives 2,315 of 2,466. In the original format, the grid where one or both answers have fewer than three digits gives 1,209 of 1,708 with the two-head natural edit. The effect depends on context and output length.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Swap at $E$ & $(g,f)$ & $(f,g)$ & $(f,f)$ & $(g,g)$\\
+\midrule
+\inputrows tables/crossed.tex
+\bottomrule
+\end{tabular}
+\caption{Paired first tokens on the 558 eligible opposed-donor contrasts. The first column of outcomes is consistent with the multiplier and the second with the donor's first digit. Outputs outside these alternatives account for any remainder.}
+\label{tab:opposed}
+\end{table}
+
+\paragraph{Opposed donors.}
+For each test contrast with distinct leading digits, choose one donor per role, uniformly from qualifying facts using seed 8191. Each donor has a development tens digit, a different left units digit from the recipient, a correct answer in a preliminary run, and a product distinct from both $nb$ and $nd$. We check all four clean outputs again in the intervention layout. In Table~\ref{tab:opposed} each donor supplies only the indicated component. The MLP effect varies across blocks.
+
+\paragraph{Alternative predictions.}
+In the four-outcome control, choose a development multiplicand $m$ such that $nb,nd,mb,md$ have distinct hundreds digits and are all three digits. After clean checks, 1,146 of 1,472 contrasts qualify. A donor $m\times d$ gives the digit of $nd$ in 1,102 cases for H7 and H8. M20 gives the digit of $md$ in 766, $mb$ in 71, $nd$ in 14 and $nb$ in 103. To test nearby inputs, choose $m,m+1$ with the same tens and multiplier and different leading product digits. Require distinct hundreds digits of $nb,nd,md,(m+1)d$. Of 965 contrasts, 564 qualify across 13 boundaries. Both M20 swaps give the respective donor digits on 96. A complete digit copier would perform much better.
+
+\input{dial_details}
+\input{direction_details}
+\input{common_details}
+\input{redirect_details}
+
+\section{Which downstream paths matter?}
+\label{app:interactions}
+\paragraph{Synchronized branches.}
+To keep histories identical, the comparison branch receives each token chosen by the evaluated branch. For MLP interruption, its normalization input is replaced by the corresponding input in the comparison branch. For the reverse experiment the comparison branch receives the value edit and the evaluated branch uses its MLP input. For a direct connection from block 16 the change in attention output is added to the ordinary MLP input. Subtraction uses the opposite change in the edited branch. The residual skip is left untouched. These are controlled changes of one route through a nonlinear computation. They need not sum to the total effect.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Integer}&\multicolumn{3}{c}{Units digit}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+MLP & Fix & Insert & Fix & Add & Insert\\
+\midrule
+\inputrows tables/per_mlp.tex
+\bottomrule
+\end{tabular}
+\caption{Interventions by MLP. Integer columns use 2,164 contrasts and a two-head change, with 2,013 unrestricted hits. Units columns use 10,414 contrasts with 6,369 unrestricted hits. Fix means retaining the reference write, Insert passes only the indicated MLP response, and Add supplies the two single-change responses minus baseline.}
+\label{tab:permlp}
+\end{table}
+
+\paragraph{Within M20.}
+Rank the 4,864 gated coordinates on 980 development contrasts that change the first digit. For each branch, multiply each coordinate by its down-projection column's dot product with the difference between the two leading-digit unembedding rows, including final normalization gain. Divide by that branch's final residual RMS. Rank by the mean signed change from the original branch. The ranking uses the first query only. Keep the same 32 coordinates at every answer query, returning every other M20 coordinate to its synchronized reference. This retains 1,544 exact substitutions. Keeping the top eight or sixteen gives 680 or 1,335. Returning just the 32 to reference leaves 402. Five equal-size random sets retain 108 to 154. Ranking by change norm gives 1,494 and overlaps the selected set in 21 coordinates. These comparisons show concentration, with limited evidence for specificity to the ranking criterion.
+
+Passing only the part of the M20 write change in the span of the nine independent differences between decimal unembedding rows gives 1,043 exact answers. Passing only its orthogonal complement gives 1,034. Both allow downstream responses and changes to the final normalization scale. Hence a direct readout direction accounts for only part of the intervention.
+
+\paragraph{Graph selection.}
+Of 980 development contrasts with a changed first digit, the unrestricted mean intervention succeeds on 940. The graph must retain at least 846 of those successes. We minimize the number of MLPs, break ties by correct first tokens, retained successes, then lexicographic order, and greedily delete connections while meeting the same floor. The final graph retains 857 and is correct on 881. It is sufficient for many changes under this conditioning. The search does not prove necessity or global minimality. The new prefix consists of $87\times3=261$, $21\times4=84$ and $58\times6=348$, again with literal asterisks.
+
+\paragraph{Attention during generation.}
+In a development screen on every third contrast (402 eligible), the downstream MLPs alone give 222 correct products. Allowing block 22 attention to respond gives 340, more than any other individual block. Its three best single heads are 4, 6 and 0. Using just the changed value from the immediately preceding position through these three heads with reference attention weights gives 1,549 test hits. Reading two positions back gives 1,319, close to the MLP-only count of 1,317. Restoring the preceding value when predicting the tens digit in the unrestricted mean edit reduces 2,016 to 1,633. Restoring it only at the units prediction leaves 2,015. These are different effects of the same attention heads at successive times.
+
+\section{Independent digit reconstruction}
+\label{app:detached}
+Let $s$ index one of the three input roles, $d_s$ its digit and $H_s$ its retained heads. Write $\mu_s(d_s)$ for the role-specific value table, $\bar v_s$ for its development reference and $\bar\alpha_{hs}$ for mean attention. For the first prediction, initialize M16 with
+\begin{equation}
+ \bar r_{16}+\sum_s\sum_{h\in H_s}
+ \bar\alpha_{hs} W_h(\mu_s(d_s)-\bar v_s).
+\end{equation}
+The appropriate value group is used for each head. We use 261 development equations, excluding $n=23$. For the left tens digit the prefix stops at that digit. For the other two roles the means are conditioned on the digit in the indicated position. Later attention writes are development means. An omitted MLP also contributes its mean. All other MLPs receive the evolving residual and use their native normalization, gating and output projection.
+
+We greedily removed reads on development inputs while keeping the two right reads, preferring correct first digits for long products then short ones. On 398 long products the resulting four reads agree with the intact first token 343 times. They are correct on 55 of 91 cases where $ub$ changes the hundreds digit. On the 141 shorter products the first token is correct 93 times. A four-step variant restores all downstream attention with mean prefix caches, uses all left reads, and lets the first predicted digit index a development mean for the second slot. We obtain these means by forcing each possible leading token over the same development equations. The variant produces the exact three digits and newline on 237 of 398 long products, versus 372 for the intact model. The three position counts are 345, 247 and 379. This identifies the tens digit as a weakness of the reconstruction.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=.91\columnwidth]{figures/units.pdf}
+\caption{Predictions using two digit tables and fixed attention weights in Qwen2.5-0.5B. Each cell shows the predicted units digit. The three dark cells are errors, all with true units digit 6.}
+\label{fig:units}
+\end{figure}
+
+\paragraph{Independent units.}
+For the third prediction, average units values over the three development tens prefixes ending at the requested unit. Estimate the right values and slot constants without any left unit congruent to the requested unit modulo five. The constants use development continuations. The test inputs themselves are only the indices $u,b$. Choosing only H11 for the units and H7 for the multiplier gives 74 correct last digits. Restoring the chosen reads raises the count to 87. The misses are $(1,6)$, $(2,8)$ and $(4,4)$, predicting 2, 4 and 8 respectively.
+
+\paragraph{Recombining units.}
+In the intact model, at the query predicting the last digit, independently supply a new unit $x$ and multiplier $d$ with the same value tables. Hold the generated prefix fixed and require distinct predictions modulo ten from $ub,xb,ud,xd$. Both changes yield $xd\bmod 10$ on 6,369 of 10,414 eligible contrasts from 331 clean equations, against 293 or 184 with just the unit or multiplier change. Intervene on M20 by substituting the sum of its two single-change responses minus the original.
+
+\paragraph{Effects of inconsistent histories.}
+In the intact units experiment there are 11,256 directed contrasts, of which 10,414 have a correct clean recipient. Replacing the M20 write by its additive version gives 2,089 recombinations. Matching the norm of the write or the norm of its change gives 2,383 or 2,604. Removing only the digit-readout projection of the interaction gives 3,612. Keeping only that projection of the interaction gives 4,892.
+
+For a second check require a three-digit product for the new equation $(10a+x)d$ and correct clean answers at both endpoints. On these 7,306 contrasts, changing the values only at the last digit yields 4,427 correct units digits. Recomputing the earlier hidden states under the same edits but holding the original tokens fixed gives 5,414. Supplying the alternative equation's clean answer prefix instead gives 5,694 with the final edit alone and 6,926 with all three queries edited. The last two conditions use an oracle prefix for diagnosis. A free run with the three-query edits gives 5,447 correct third tokens but only 1,884 entire target answers. This quantifies how the surrounding computation can change the apparent success of a fixed intervention.
+
+\input{carry_details}

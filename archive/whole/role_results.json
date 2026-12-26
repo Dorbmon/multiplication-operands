@@ -1,0 +1,6064 @@
+{
+  "g41": {
+    "size": 946,
+    "common": 946,
+    "left": 31,
+    "checks": {
+      "rebuild": 1.8775463104248047e-05,
+      "worst": 4.1961669921875e-05,
+      "base": 0,
+      "sham": 0,
+      "all": 0,
+      "M": 0,
+      "P": 0,
+      "all_mul_mul": 0,
+      "literal_all_mul": 0,
+      "same_all_mul": 0,
+      "M_mul_mul": 0,
+      "literal_M_mul": 0,
+      "same_M_mul": 0,
+      "P_mul_mul": 0,
+      "literal_P_mul": 0,
+      "same_P_mul": 0,
+      "all_add_add": 0,
+      "literal_all_add": 0,
+      "same_all_add": 0,
+      "M_add_add": 0,
+      "literal_M_add": 0,
+      "same_M_add": 0,
+      "P_add_add": 0,
+      "literal_P_add": 0,
+      "same_P_add": 0,
+      "all_sub_sub": 0,
+      "literal_all_sub": 0,
+      "same_all_sub": 0,
+      "M_sub_sub": 0,
+      "literal_M_sub": 0,
+      "same_M_sub": 0,
+      "P_sub_sub": 0,
+      "literal_P_sub": 0,
+      "same_P_sub": 0
+    },
+    "results": {
+      "mul": {
+        "eligible": 946,
+        "arms": {
+          "base": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.441451272299123
+          },
+          "sham": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.441451272299123
+          },
+          "native_all": {
+            "common": 852,
+            "raw": 852,
+            "eligible": 852,
+            "numeral": 852,
+            "original": 88,
+            "margin": 7.389289943662809
+          },
+          "native_M": {
+            "common": 802,
+            "raw": 802,
+            "eligible": 802,
+            "numeral": 802,
+            "original": 131,
+            "margin": 4.472840811183034
+          },
+          "native_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.12170697165846
+          },
+          "all": {
+            "common": 852,
+            "raw": 852,
+            "eligible": 852,
+            "numeral": 852,
+            "original": 88,
+            "margin": 7.389289552515203
+          },
+          "M": {
+            "common": 802,
+            "raw": 802,
+            "eligible": 802,
+            "numeral": 802,
+            "original": 131,
+            "margin": 4.47284069525011
+          },
+          "P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.121707154126803
+          },
+          "four": {
+            "common": 836,
+            "raw": 836,
+            "eligible": 836,
+            "numeral": 836,
+            "original": 103,
+            "margin": 6.139897962453249
+          },
+          "other": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -11.726094178367115
+          },
+          "noM": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -11.221210212586547
+          },
+          "noP": {
+            "common": 830,
+            "raw": 830,
+            "eligible": 830,
+            "numeral": 830,
+            "original": 105,
+            "margin": 5.938649158397134
+          },
+          "1": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 945,
+            "margin": -9.1719195646161
+          },
+          "no1": {
+            "common": 463,
+            "raw": 463,
+            "eligible": 463,
+            "numeral": 463,
+            "original": 449,
+            "margin": -0.6307550202464453
+          },
+          "12": {
+            "common": 101,
+            "raw": 101,
+            "eligible": 101,
+            "numeral": 101,
+            "original": 777,
+            "margin": -4.6439677171928935
+          },
+          "no12": {
+            "common": 13,
+            "raw": 13,
+            "eligible": 13,
+            "numeral": 13,
+            "original": 899,
+            "margin": -6.217476847811935
+          },
+          "13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.297115067850964
+          },
+          "no13": {
+            "common": 836,
+            "raw": 836,
+            "eligible": 836,
+            "numeral": 836,
+            "original": 101,
+            "margin": 6.582370095726803
+          },
+          "20": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.314472545276988
+          },
+          "no20": {
+            "common": 845,
+            "raw": 845,
+            "eligible": 845,
+            "numeral": 845,
+            "original": 94,
+            "margin": 6.844361484680821
+          },
+          "all_mul_mul": {
+            "common": 852,
+            "raw": 852,
+            "eligible": 852,
+            "numeral": 852,
+            "original": 88,
+            "margin": 7.389289552515203
+          },
+          "all_mul_add": {
+            "common": 824,
+            "raw": 824,
+            "eligible": 824,
+            "numeral": 824,
+            "original": 104,
+            "margin": 6.22570471531745
+          },
+          "all_mul_sub": {
+            "common": 794,
+            "raw": 794,
+            "eligible": 794,
+            "numeral": 794,
+            "original": 130,
+            "margin": 4.908623876833764
+          },
+          "all_add_mul": {
+            "common": 112,
+            "raw": 112,
+            "eligible": 112,
+            "numeral": 112,
+            "original": 669,
+            "margin": -3.5094001036113713
+          },
+          "all_add_add": {
+            "common": 87,
+            "raw": 87,
+            "eligible": 87,
+            "numeral": 87,
+            "original": 706,
+            "margin": -3.8604737134614906
+          },
+          "all_add_sub": {
+            "common": 57,
+            "raw": 57,
+            "eligible": 57,
+            "numeral": 57,
+            "original": 759,
+            "margin": -4.506732839358533
+          },
+          "all_sub_mul": {
+            "common": 10,
+            "raw": 10,
+            "eligible": 10,
+            "numeral": 10,
+            "original": 886,
+            "margin": -7.54649588119152
+          },
+          "all_sub_add": {
+            "common": 7,
+            "raw": 7,
+            "eligible": 7,
+            "numeral": 7,
+            "original": 894,
+            "margin": -7.59649838251997
+          },
+          "all_sub_sub": {
+            "common": 6,
+            "raw": 6,
+            "eligible": 6,
+            "numeral": 6,
+            "original": 905,
+            "margin": -7.99438305385017
+          },
+          "exchange_all": {
+            "common": 467,
+            "raw": 467,
+            "eligible": 467,
+            "numeral": 467,
+            "original": 306,
+            "margin": 0.6359787108278173
+          },
+          "common_all": {
+            "common": 881,
+            "raw": 881,
+            "eligible": 881,
+            "numeral": 881,
+            "original": 57,
+            "margin": 8.77992476670989
+          },
+          "unit_all": {
+            "common": 918,
+            "raw": 918,
+            "eligible": 918,
+            "numeral": 918,
+            "original": 3,
+            "margin": 9.719375344209892
+          },
+          "M_mul_mul": {
+            "common": 802,
+            "raw": 802,
+            "eligible": 802,
+            "numeral": 802,
+            "original": 131,
+            "margin": 4.47284069525011
+          },
+          "M_mul_add": {
+            "common": 745,
+            "raw": 745,
+            "eligible": 745,
+            "numeral": 745,
+            "original": 174,
+            "margin": 3.315640761030653
+          },
+          "M_mul_sub": {
+            "common": 642,
+            "raw": 642,
+            "eligible": 642,
+            "numeral": 642,
+            "original": 255,
+            "margin": 1.7427867169612055
+          },
+          "M_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -11.961193834752411
+          },
+          "M_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -11.994249285401551
+          },
+          "M_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.034162685684624
+          },
+          "M_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.161974630698593
+          },
+          "M_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.182638319551819
+          },
+          "M_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.205562448400777
+          },
+          "exchange_M": {
+            "common": 6,
+            "raw": 6,
+            "eligible": 6,
+            "numeral": 6,
+            "original": 931,
+            "margin": -7.555153575558491
+          },
+          "common_M": {
+            "common": 802,
+            "raw": 802,
+            "eligible": 802,
+            "numeral": 802,
+            "original": 131,
+            "margin": 4.47284069525011
+          },
+          "unit_M": {
+            "common": 871,
+            "raw": 871,
+            "eligible": 871,
+            "numeral": 871,
+            "original": 62,
+            "margin": 6.713626302069891
+          },
+          "P_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.121707154126803
+          },
+          "P_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.08780822088552
+          },
+          "P_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.119668649064563
+          },
+          "P_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 917,
+            "margin": -8.496395799624743
+          },
+          "P_add_add": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 918,
+            "margin": -8.392285133265037
+          },
+          "P_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 929,
+            "margin": -8.772176954257311
+          },
+          "P_sub_mul": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 910,
+            "margin": -8.146748860341045
+          },
+          "P_sub_add": {
+            "common": 3,
+            "raw": 3,
+            "eligible": 3,
+            "numeral": 3,
+            "original": 909,
+            "margin": -8.064753539466455
+          },
+          "P_sub_sub": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 922,
+            "margin": -8.474328231609901
+          },
+          "exchange_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 942,
+            "margin": -10.100654828876069
+          },
+          "common_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 942,
+            "margin": -10.100654828876069
+          },
+          "unit_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 941,
+            "margin": -9.459634878670691
+          },
+          "12_mul_mul": {
+            "common": 101,
+            "raw": 101,
+            "eligible": 101,
+            "numeral": 101,
+            "original": 777,
+            "margin": -4.6439677171928935
+          },
+          "12_mul_add": {
+            "common": 64,
+            "raw": 64,
+            "eligible": 64,
+            "numeral": 64,
+            "original": 818,
+            "margin": -5.319532332914324
+          },
+          "12_mul_sub": {
+            "common": 21,
+            "raw": 21,
+            "eligible": 21,
+            "numeral": 21,
+            "original": 886,
+            "margin": -6.286249170847725
+          },
+          "12_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.263332035274384
+          },
+          "12_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.273521065459947
+          },
+          "12_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.286735985294206
+          },
+          "12_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.398882322533186
+          },
+          "12_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.401281342697951
+          },
+          "12_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.40390826783775
+          },
+          "exchange_12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.005511607478587
+          },
+          "common_12": {
+            "common": 101,
+            "raw": 101,
+            "eligible": 101,
+            "numeral": 101,
+            "original": 777,
+            "margin": -4.6439677171928935
+          },
+          "unit_12": {
+            "common": 280,
+            "raw": 280,
+            "eligible": 280,
+            "numeral": 280,
+            "original": 570,
+            "margin": -1.8485000249447328
+          },
+          "13_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.297115067850964
+          },
+          "13_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.290728104290952
+          },
+          "13_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.303065197160329
+          },
+          "13_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.330061963950353
+          },
+          "13_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.164540927959546
+          },
+          "13_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.41477983748938
+          },
+          "13_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.364872415272428
+          },
+          "13_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.197536220510212
+          },
+          "13_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.446718783509656
+          },
+          "exchange_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.50295459896515
+          },
+          "common_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -10.50295459896515
+          },
+          "unit_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -9.897635125206591
+          },
+          "pair_swap_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -11.342523585918338
+          },
+          "pair_swap_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 917,
+            "margin": -8.510115287772697
+          },
+          "literal_all_mul": {
+            "common": 852,
+            "raw": 852,
+            "eligible": 852,
+            "numeral": 852,
+            "original": 88,
+            "margin": 7.389289552515203
+          },
+          "same_all_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.441451272299123
+          },
+          "literal_M_mul": {
+            "common": 802,
+            "raw": 802,
+            "eligible": 802,
+            "numeral": 802,
+            "original": 131,
+            "margin": 4.47284069525011
+          },
+          "same_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.441451272299123
+          },
+          "literal_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.121707154126803
+          },
+          "same_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.441451272299123
+          },
+          "literal_all_add": {
+            "common": 832,
+            "raw": 832,
+            "eligible": 832,
+            "numeral": 832,
+            "original": 100,
+            "margin": 6.748186343316044
+          },
+          "same_all_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 941,
+            "margin": -12.157386567073443
+          },
+          "literal_M_add": {
+            "common": 774,
+            "raw": 774,
+            "eligible": 774,
+            "numeral": 774,
+            "original": 155,
+            "margin": 3.8813181205733382
+          },
+          "same_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.180131121871336
+          },
+          "literal_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.089388477373829
+          },
+          "same_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.42931379979559
+          },
+          "literal_all_sub": {
+            "common": 823,
+            "raw": 823,
+            "eligible": 823,
+            "numeral": 823,
+            "original": 104,
+            "margin": 6.208401198114956
+          },
+          "same_all_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -11.990639915425984
+          },
+          "literal_M_sub": {
+            "common": 737,
+            "raw": 737,
+            "eligible": 737,
+            "numeral": 737,
+            "original": 177,
+            "margin": 3.2314574279946453
+          },
+          "same_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.045517534332598
+          },
+          "literal_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.115157453000672
+          },
+          "same_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.431129075508037
+          }
+        },
+        "probability": [
+          0.02906256018749913,
+          0.7101703034142863,
+          0.005529222423160285,
+          0.06893616417387449,
+          0.04346731071897938,
+          0.007550371559258023,
+          0.003323197829730053,
+          0.000359206770632846,
+          0.0014339070058027557,
+          0.016972898001325794,
+          0.04338659663304655,
+          0.01293621768625591,
+          0.8345822779812218,
+          0.17373018470015889,
+          0.013622675304169163,
+          0.01176696928487756,
+          0.08184408491780591,
+          0.0009615359078190953,
+          0.0572626896214378,
+          0.006271251192292785,
+          0.18610280658459058,
+          0.0006381691671980753,
+          0.05372716865874433,
+          0.0742508294986242,
+          0.008906091656191294,
+          0.0019072717544290456,
+          0.015439713258103293,
+          0.004507564157631492,
+          0.00045292330196966074,
+          0.012955136393860424,
+          0.5858124067680024,
+          0.0509479351176331,
+          0.11289498142516102,
+          0.0786144384606318,
+          0.006470560324112501,
+          0.002203091688988357,
+          0.042883081014128306,
+          0.016266337145232138,
+          5.970827309395301e-05,
+          0.0010462841156246947
+        ],
+        "magnitude": [
+          34.862040545925275,
+          24.191721514970002,
+          71.94537168829436,
+          8.392459197981918,
+          75.06236102565903,
+          8.008874237915427,
+          31.299142184267588,
+          44.178693678615964
+        ],
+        "cosine": [
+          [
+            0.99999999470741,
+            0.9696438278506725,
+            0.9616387365484339
+          ],
+          [
+            1.0000000005040561,
+            0.9338062323677111,
+            0.8842971303498266
+          ],
+          [
+            0.9999999964716066,
+            0.9883968604543496,
+            0.9871269211204561
+          ],
+          [
+            0.9999999988658735,
+            0.79819731574986,
+            0.7516983437487741
+          ],
+          [
+            0.9999999969756629,
+            0.9898158994840013,
+            0.9877755428973515
+          ],
+          [
+            0.9999999963455926,
+            0.7923832322779972,
+            0.7273650861189683
+          ],
+          [
+            1.0000000099551098,
+            0.9739399844697868,
+            0.9688468632183922
+          ],
+          [
+            0.9999999952114662,
+            0.9895164631385884,
+            0.9882134228125687
+          ]
+        ],
+        "replay": {
+          "M-P": {
+            "difference": 0.8477801268498943,
+            "ci": [
+              0.8194747324748813,
+              0.8778540991320715
+            ],
+            "gains": 802,
+            "losses": 0
+          },
+          "noP-noM": {
+            "difference": 0.8773784355179705,
+            "ci": [
+              0.851404982989282,
+              0.9059310181127666
+            ],
+            "gains": 830,
+            "losses": 0
+          },
+          "12-13": {
+            "difference": 0.10676532769556026,
+            "ci": [
+              0.07566462167689161,
+              0.1423359847029651
+            ],
+            "gains": 101,
+            "losses": 0
+          },
+          "equal": {
+            "difference": 0.10676532769556026,
+            "ci": [
+              0.07566462167689161,
+              0.1423359847029651
+            ],
+            "gains": 101,
+            "losses": 0
+          },
+          "unit": {
+            "difference": 0.2959830866807611,
+            "ci": [
+              0.24309868188251946,
+              0.3532500674361486
+            ],
+            "gains": 280,
+            "losses": 0
+          },
+          "exchanged": {
+            "difference": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          },
+          "swapped": {
+            "difference": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "add": {
+        "eligible": 946,
+        "arms": {
+          "base": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.977115037325321
+          },
+          "sham": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.977115037325321
+          },
+          "native_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.497155402225873
+          },
+          "native_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.880916441217789
+          },
+          "native_P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.4318717095614995
+          },
+          "all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.497155569572529
+          },
+          "M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.880916711391908
+          },
+          "P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.431871264983937
+          },
+          "four": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 1,
+            "margin": 7.739301071610561
+          },
+          "other": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.484664559112291
+          },
+          "noM": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.36046965984159
+          },
+          "noP": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.28205620057991
+          },
+          "1": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.946215640666873
+          },
+          "no1": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.449956984651013
+          },
+          "12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.918045481466088
+          },
+          "no12": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.416352666205634
+          },
+          "13": {
+            "common": 59,
+            "raw": 59,
+            "eligible": 59,
+            "numeral": 59,
+            "original": 869,
+            "margin": -4.378882233738647
+          },
+          "no13": {
+            "common": 679,
+            "raw": 679,
+            "eligible": 679,
+            "numeral": 679,
+            "original": 235,
+            "margin": 2.0853975207306616
+          },
+          "20": {
+            "common": 215,
+            "raw": 215,
+            "eligible": 215,
+            "numeral": 215,
+            "original": 683,
+            "margin": -2.3045506477355957
+          },
+          "no20": {
+            "common": 426,
+            "raw": 426,
+            "eligible": 426,
+            "numeral": 426,
+            "original": 474,
+            "margin": -0.35126249986773567
+          },
+          "all_mul_mul": {
+            "common": 513,
+            "raw": 513,
+            "eligible": 513,
+            "numeral": 513,
+            "original": 391,
+            "margin": 0.2731413528732719
+          },
+          "all_mul_add": {
+            "common": 660,
+            "raw": 660,
+            "eligible": 660,
+            "numeral": 660,
+            "original": 257,
+            "margin": 2.2067710067958712
+          },
+          "all_mul_sub": {
+            "common": 577,
+            "raw": 577,
+            "eligible": 577,
+            "numeral": 577,
+            "original": 330,
+            "margin": 1.113825125623707
+          },
+          "all_add_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.064550078192422
+          },
+          "all_add_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.497155569572529
+          },
+          "all_add_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.265341643803215
+          },
+          "all_sub_mul": {
+            "common": 945,
+            "raw": 945,
+            "eligible": 945,
+            "numeral": 945,
+            "original": 1,
+            "margin": 8.00299721086756
+          },
+          "all_sub_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.36511665771678
+          },
+          "all_sub_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.166986180158297
+          },
+          "exchange_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.089614108047323
+          },
+          "common_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.664911140095104
+          },
+          "unit_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.588225980641726
+          },
+          "M_mul_mul": {
+            "common": 12,
+            "raw": 12,
+            "eligible": 12,
+            "numeral": 12,
+            "original": 928,
+            "margin": -5.910124582165643
+          },
+          "M_mul_add": {
+            "common": 30,
+            "raw": 30,
+            "eligible": 30,
+            "numeral": 30,
+            "original": 904,
+            "margin": -5.213700764275001
+          },
+          "M_mul_sub": {
+            "common": 17,
+            "raw": 17,
+            "eligible": 17,
+            "numeral": 17,
+            "original": 922,
+            "margin": -5.7928616501564205
+          },
+          "M_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.888194954168469
+          },
+          "M_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.880916711391908
+          },
+          "M_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.889816960623097
+          },
+          "M_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.933453462088586
+          },
+          "M_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.932066306503328
+          },
+          "M_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.936516691211919
+          },
+          "exchange_M": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 940,
+            "margin": -6.272349872750409
+          },
+          "common_M": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 940,
+            "margin": -6.272349872750409
+          },
+          "unit_M": {
+            "common": 14,
+            "raw": 14,
+            "eligible": 14,
+            "numeral": 14,
+            "original": 921,
+            "margin": -5.413702302452878
+          },
+          "P_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.178578727593129
+          },
+          "P_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.998721957458754
+          },
+          "P_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.11661647590976
+          },
+          "P_add_mul": {
+            "common": 930,
+            "raw": 930,
+            "eligible": 930,
+            "numeral": 930,
+            "original": 13,
+            "margin": 6.51506166881537
+          },
+          "P_add_add": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.431871264983937
+          },
+          "P_add_sub": {
+            "common": 941,
+            "raw": 941,
+            "eligible": 941,
+            "numeral": 941,
+            "original": 3,
+            "margin": 7.030156047853304
+          },
+          "P_sub_mul": {
+            "common": 940,
+            "raw": 940,
+            "eligible": 940,
+            "numeral": 940,
+            "original": 4,
+            "margin": 7.287008901479128
+          },
+          "P_sub_add": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.885975344740563
+          },
+          "P_sub_sub": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.620417546520273
+          },
+          "exchange_P": {
+            "common": 338,
+            "raw": 338,
+            "eligible": 338,
+            "numeral": 338,
+            "original": 563,
+            "margin": -1.0218124651757658
+          },
+          "common_P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.431871264983937
+          },
+          "unit_P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.734803480023309
+          },
+          "12_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 945,
+            "margin": -7.300639127324046
+          },
+          "12_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 943,
+            "margin": -6.779947161926527
+          },
+          "12_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 945,
+            "margin": -7.133256969693852
+          },
+          "12_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.925775325323512
+          },
+          "12_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.918045481466088
+          },
+          "12_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.92263323761696
+          },
+          "12_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.964204204510937
+          },
+          "12_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.96227146555959
+          },
+          "12_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.963269772035627
+          },
+          "exchange_12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 945,
+            "margin": -6.504259320192559
+          },
+          "common_12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 945,
+            "margin": -6.504259320192559
+          },
+          "unit_12": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 931,
+            "margin": -5.681893847709478
+          },
+          "13_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.799238700947349
+          },
+          "13_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.778122705334589
+          },
+          "13_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.795575558257154
+          },
+          "13_add_mul": {
+            "common": 14,
+            "raw": 14,
+            "eligible": 14,
+            "numeral": 14,
+            "original": 929,
+            "margin": -5.541560639790703
+          },
+          "13_add_add": {
+            "common": 59,
+            "raw": 59,
+            "eligible": 59,
+            "numeral": 59,
+            "original": 869,
+            "margin": -4.378882233738647
+          },
+          "13_add_sub": {
+            "common": 26,
+            "raw": 26,
+            "eligible": 26,
+            "numeral": 26,
+            "original": 909,
+            "margin": -5.165156811034705
+          },
+          "13_sub_mul": {
+            "common": 6,
+            "raw": 6,
+            "eligible": 6,
+            "numeral": 6,
+            "original": 939,
+            "margin": -5.681875314571388
+          },
+          "13_sub_add": {
+            "common": 49,
+            "raw": 49,
+            "eligible": 49,
+            "numeral": 49,
+            "original": 879,
+            "margin": -4.544067221514519
+          },
+          "13_sub_sub": {
+            "common": 21,
+            "raw": 21,
+            "eligible": 21,
+            "numeral": 21,
+            "original": 913,
+            "margin": -5.317201747450718
+          },
+          "exchange_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.898029128794438
+          },
+          "common_13": {
+            "common": 59,
+            "raw": 59,
+            "eligible": 59,
+            "numeral": 59,
+            "original": 869,
+            "margin": -4.378882233738647
+          },
+          "unit_13": {
+            "common": 187,
+            "raw": 187,
+            "eligible": 187,
+            "numeral": 187,
+            "original": 715,
+            "margin": -2.8060926241804127
+          },
+          "pair_swap_M": {
+            "common": 31,
+            "raw": 31,
+            "eligible": 31,
+            "numeral": 31,
+            "original": 902,
+            "margin": -4.996219831591681
+          },
+          "pair_swap_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.62388045893663
+          },
+          "literal_all_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.396856901761593
+          },
+          "same_all_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.927914829133178
+          },
+          "literal_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.88630849866484
+          },
+          "same_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.974538588372647
+          },
+          "literal_P_mul": {
+            "common": 941,
+            "raw": 941,
+            "eligible": 941,
+            "numeral": 941,
+            "original": 3,
+            "margin": 7.128751517854331
+          },
+          "same_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.977656075112664
+          },
+          "literal_all_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.497155569572529
+          },
+          "same_all_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.977115037325321
+          },
+          "literal_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.880916711391908
+          },
+          "same_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.977115037325321
+          },
+          "literal_P_add": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.431871264983937
+          },
+          "same_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.977115037325321
+          },
+          "literal_all_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.452211217698789
+          },
+          "same_all_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.95127963011663
+          },
+          "literal_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.886053178073487
+          },
+          "same_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.974169255311091
+          },
+          "literal_P_sub": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.35872609821989
+          },
+          "same_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.969453060601781
+          }
+        },
+        "probability": [
+          0.03419286984926676,
+          0.11446713926329673,
+          0.08284412778276029,
+          0.05739337419520032,
+          0.07601863309252715,
+          0.010912468267533827,
+          0.0008044422322611745,
+          0.000726398510076551,
+          0.0038372500303415994,
+          0.028301374709143068,
+          0.046420805601218036,
+          0.018370822631954817,
+          0.07818968271950838,
+          0.895095370914669,
+          0.013407093196138581,
+          0.029776676201574648,
+          0.3443544381800212,
+          0.00022782460013981643,
+          0.11293017882341815,
+          0.03215249963242553,
+          0.6396441576218757,
+          0.0016435017715991883,
+          0.03529788185911249,
+          0.09042870065484818,
+          0.024533615031143766,
+          0.010100951206124137,
+          0.034684634381554724,
+          0.012713827225271352,
+          0.002404143249955182,
+          0.03706994052015513,
+          0.527599802008391,
+          0.44644535258884915,
+          0.029209074323571605,
+          0.012545082621900542,
+          0.0013486944755014322,
+          0.001144121119880017,
+          0.15927066308412757,
+          0.008189197649625987,
+          6.006080834027963e-05,
+          0.0027676760173812763
+        ],
+        "magnitude": [
+          34.94696336467977,
+          25.455285925189738,
+          74.83186146774453,
+          9.23454008344364,
+          79.02601044475402,
+          9.3153318814445,
+          31.689475577679044,
+          46.19035826475373
+        ],
+        "cosine": [
+          [
+            0.9696438278506725,
+            0.9999999960935645,
+            0.9813625155997326
+          ],
+          [
+            0.9338062323677111,
+            0.9999999979837753,
+            0.9576388795330459
+          ],
+          [
+            0.9883968604543496,
+            1.0000000045365058,
+            0.996997092415364
+          ],
+          [
+            0.79819731574986,
+            0.9999999986138455,
+            0.8905927908092927
+          ],
+          [
+            0.9898158994840013,
+            0.9999999945813959,
+            0.997157324570178
+          ],
+          [
+            0.7923832322779972,
+            0.9999999978577612,
+            0.885472823777108
+          ],
+          [
+            0.9739399844697868,
+            0.9999999939513257,
+            0.9903326565065041
+          ],
+          [
+            0.9895164631385884,
+            0.9999999963455926,
+            0.9970696723486354
+          ]
+        ],
+        "replay": {
+          "M-P": {
+            "difference": -0.9957716701902748,
+            "ci": [
+              -1.0,
+              -0.9876885171156005
+            ],
+            "gains": 0,
+            "losses": 942
+          },
+          "noP-noM": {
+            "difference": -1.0,
+            "ci": [
+              -1.0,
+              -1.0
+            ],
+            "gains": 0,
+            "losses": 946
+          },
+          "12-13": {
+            "difference": -0.06236786469344609,
+            "ci": [
+              -0.08635478181270163,
+              -0.040354029898157597
+            ],
+            "gains": 0,
+            "losses": 59
+          },
+          "equal": {
+            "difference": -0.06236786469344609,
+            "ci": [
+              -0.08635478181270163,
+              -0.040354029898157597
+            ],
+            "gains": 0,
+            "losses": 59
+          },
+          "unit": {
+            "difference": -0.18921775898520085,
+            "ci": [
+              -0.2327104957147164,
+              -0.14740548996619043
+            ],
+            "gains": 0,
+            "losses": 179
+          },
+          "exchanged": {
+            "difference": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          },
+          "swapped": {
+            "difference": 0.03276955602536998,
+            "ci": [
+              0.020407667921537545,
+              0.04631585198149769
+            ],
+            "gains": 31,
+            "losses": 0
+          }
+        }
+      },
+      "sub": {
+        "eligible": 946,
+        "arms": {
+          "base": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.67986997136606
+          },
+          "sham": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.67986997136606
+          },
+          "native_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.310333837666422
+          },
+          "native_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.65393078201165
+          },
+          "native_P": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.6411666053546154
+          },
+          "all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.310333602776234
+          },
+          "M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.653930629786679
+          },
+          "P": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.64116597326815
+          },
+          "four": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 7.728404935268217
+          },
+          "other": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.298940060758692
+          },
+          "noM": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.275859028289988
+          },
+          "noP": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.247190415985237
+          },
+          "1": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.66475531515561
+          },
+          "no1": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.29126889912321
+          },
+          "12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.669916082386235
+          },
+          "no12": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.295999909052133
+          },
+          "13": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 934,
+            "margin": -5.887019401372865
+          },
+          "no13": {
+            "common": 911,
+            "raw": 911,
+            "eligible": 911,
+            "numeral": 911,
+            "original": 24,
+            "margin": 4.483627384863243
+          },
+          "20": {
+            "common": 522,
+            "raw": 522,
+            "eligible": 522,
+            "numeral": 522,
+            "original": 385,
+            "margin": 0.5035335085104686
+          },
+          "no20": {
+            "common": 135,
+            "raw": 135,
+            "eligible": 135,
+            "numeral": 135,
+            "original": 794,
+            "margin": -2.748140229231207
+          },
+          "all_mul_mul": {
+            "common": 265,
+            "raw": 265,
+            "eligible": 265,
+            "numeral": 265,
+            "original": 642,
+            "margin": -2.183646458147948
+          },
+          "all_mul_add": {
+            "common": 412,
+            "raw": 412,
+            "eligible": 412,
+            "numeral": 412,
+            "original": 494,
+            "margin": -0.6148222576488148
+          },
+          "all_mul_sub": {
+            "common": 336,
+            "raw": 336,
+            "eligible": 336,
+            "numeral": 336,
+            "original": 566,
+            "margin": -1.3897206122981065
+          },
+          "all_add_mul": {
+            "common": 945,
+            "raw": 945,
+            "eligible": 945,
+            "numeral": 945,
+            "original": 0,
+            "margin": 7.345675094435129
+          },
+          "all_add_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 7.944340727041942
+          },
+          "all_add_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 7.696624291119566
+          },
+          "all_sub_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.19475479811493
+          },
+          "all_sub_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.437834811261038
+          },
+          "all_sub_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.310333602776234
+          },
+          "exchange_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 7.87233578881552
+          },
+          "common_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.401276039018692
+          },
+          "unit_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.35212237839971
+          },
+          "M_mul_mul": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 944,
+            "margin": -6.843566445921239
+          },
+          "M_mul_add": {
+            "common": 4,
+            "raw": 4,
+            "eligible": 4,
+            "numeral": 4,
+            "original": 938,
+            "margin": -6.519228708416413
+          },
+          "M_mul_sub": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 942,
+            "margin": -6.78120734172442
+          },
+          "M_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.617004435863858
+          },
+          "M_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.613505617508677
+          },
+          "M_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.617642402648926
+          },
+          "M_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.652812616013573
+          },
+          "M_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.653053510516694
+          },
+          "M_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.653930629786679
+          },
+          "exchange_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.293444870390298
+          },
+          "common_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.293444870390298
+          },
+          "unit_M": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 942,
+            "margin": -6.8363578596780465
+          },
+          "P_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.890339862468631
+          },
+          "P_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.706632839952916
+          },
+          "P_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.82398558570265
+          },
+          "P_add_mul": {
+            "common": 929,
+            "raw": 929,
+            "eligible": 929,
+            "numeral": 929,
+            "original": 14,
+            "margin": 6.264179549307954
+          },
+          "P_add_add": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.296404310311122
+          },
+          "P_add_sub": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 1,
+            "margin": 6.88293388983664
+          },
+          "P_sub_mul": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 7.265510986521683
+          },
+          "P_sub_add": {
+            "common": 945,
+            "raw": 945,
+            "eligible": 945,
+            "numeral": 945,
+            "original": 0,
+            "margin": 7.880658599337362
+          },
+          "P_sub_sub": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.64116597326815
+          },
+          "exchange_P": {
+            "common": 565,
+            "raw": 565,
+            "eligible": 565,
+            "numeral": 565,
+            "original": 343,
+            "margin": 0.8223526200582815
+          },
+          "common_P": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.64116597326815
+          },
+          "unit_P": {
+            "common": 945,
+            "raw": 945,
+            "eligible": 945,
+            "numeral": 945,
+            "original": 0,
+            "margin": 7.859985553184977
+          },
+          "12_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.516013722087061
+          },
+          "12_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.240295821466103
+          },
+          "12_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.4351698853248775
+          },
+          "12_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.638747644726871
+          },
+          "12_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.63423696784086
+          },
+          "12_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.637769010555921
+          },
+          "12_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.670171004773195
+          },
+          "12_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.669171446221576
+          },
+          "12_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.669916082386235
+          },
+          "exchange_12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.373003803398342
+          },
+          "common_12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -7.373003803398342
+          },
+          "unit_12": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 945,
+            "margin": -6.928660364534084
+          },
+          "13_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.534321883768158
+          },
+          "13_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.51694692466526
+          },
+          "13_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.52956632831888
+          },
+          "13_add_mul": {
+            "common": 7,
+            "raw": 7,
+            "eligible": 7,
+            "numeral": 7,
+            "original": 936,
+            "margin": -6.035532711424233
+          },
+          "13_add_add": {
+            "common": 25,
+            "raw": 25,
+            "eligible": 25,
+            "numeral": 25,
+            "original": 909,
+            "margin": -5.187899170163822
+          },
+          "13_add_sub": {
+            "common": 15,
+            "raw": 15,
+            "eligible": 15,
+            "numeral": 15,
+            "original": 926,
+            "margin": -5.745865028453932
+          },
+          "13_sub_mul": {
+            "common": 3,
+            "raw": 3,
+            "eligible": 3,
+            "numeral": 3,
+            "original": 941,
+            "margin": -6.1625162703290295
+          },
+          "13_sub_add": {
+            "common": 15,
+            "raw": 15,
+            "eligible": 15,
+            "numeral": 15,
+            "original": 920,
+            "margin": -5.343006847776772
+          },
+          "13_sub_sub": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 934,
+            "margin": -5.887019401372865
+          },
+          "exchange_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.665449865272635
+          },
+          "common_13": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 934,
+            "margin": -5.887019401372865
+          },
+          "unit_13": {
+            "common": 45,
+            "raw": 45,
+            "eligible": 45,
+            "numeral": 45,
+            "original": 888,
+            "margin": -4.768271153875435
+          },
+          "pair_swap_M": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 943,
+            "margin": -6.629408831324184
+          },
+          "pair_swap_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.479157780492029
+          },
+          "literal_all_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.237610638519675
+          },
+          "same_all_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.630450347513275
+          },
+          "literal_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.660329497137734
+          },
+          "same_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.686524097813612
+          },
+          "literal_P_mul": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.455499926278757
+          },
+          "same_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.672277312450127
+          },
+          "literal_all_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.311805169627732
+          },
+          "same_all_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.659757839952917
+          },
+          "literal_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.654254331649232
+          },
+          "same_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.680490357679242
+          },
+          "literal_P_add": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.691833104946144
+          },
+          "same_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.666153116407656
+          },
+          "literal_all_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.310333602776234
+          },
+          "same_all_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.67986997136606
+          },
+          "literal_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.653930629786679
+          },
+          "same_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.67986997136606
+          },
+          "literal_P_sub": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 0,
+            "margin": 7.64116597326815
+          },
+          "same_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.67986997136606
+          }
+        },
+        "probability": [
+          0.028403285292743156,
+          0.10263299155216389,
+          0.008595492404070437,
+          0.5780165656676504,
+          0.002427978482529084,
+          0.012029252156081667,
+          0.0012210517960263862,
+          0.00048789289480093205,
+          0.002537812242047156,
+          0.019540695059575914,
+          0.06570119297340607,
+          0.04070188991044181,
+          0.022585122007285945,
+          0.8864928596115516,
+          0.0053676156859734665,
+          0.009884598013210498,
+          0.255282441110805,
+          0.0004927631331660369,
+          0.09663408505582659,
+          0.013921427342599655,
+          0.7530060341821917,
+          0.0010316171284654742,
+          0.01929209498987862,
+          0.06239698070001023,
+          0.03216039954859913,
+          0.008030309573201814,
+          0.031138115955307986,
+          0.005515131354381194,
+          0.0035236461167312354,
+          0.04441313625531897,
+          0.20634795445358148,
+          0.3735040994105077,
+          0.021942724614555754,
+          0.010953655830696699,
+          0.0033980523843922944,
+          0.0032178266339415555,
+          0.023760851393857415,
+          0.009558474769309778,
+          6.058676310211428e-05,
+          0.005634510500716384
+        ],
+        "magnitude": [
+          32.35263301454185,
+          24.84885817400749,
+          69.98770326287752,
+          8.647447392501993,
+          73.97907549029425,
+          9.07713888563515,
+          30.18194729278758,
+          43.18016911964336
+        ],
+        "cosine": [
+          [
+            0.9616387365484339,
+            0.9813625155997326,
+            0.9999999958415364
+          ],
+          [
+            0.8842971303498266,
+            0.9576388795330459,
+            0.9999999911790166
+          ],
+          [
+            0.9871269211204561,
+            0.996997092415364,
+            0.9999999962195786
+          ],
+          [
+            0.7516983437487741,
+            0.8905927908092927,
+            0.9999999929432133
+          ],
+          [
+            0.9877755428973515,
+            0.997157324570178,
+            0.9999999962195786
+          ],
+          [
+            0.7273650861189683,
+            0.885472823777108,
+            0.9999999997479719
+          ],
+          [
+            0.9688468632183922,
+            0.9903326565065041,
+            0.9999999963455926
+          ],
+          [
+            0.9882134228125687,
+            0.9970696723486354,
+            1.000000002394267
+          ]
+        ],
+        "replay": {
+          "M-P": {
+            "difference": -0.9978858350951374,
+            "ci": [
+              -1.0,
+              -0.9928400954653938
+            ],
+            "gains": 0,
+            "losses": 944
+          },
+          "noP-noM": {
+            "difference": -1.0,
+            "ci": [
+              -1.0,
+              -1.0
+            ],
+            "gains": 0,
+            "losses": 946
+          },
+          "12-13": {
+            "difference": -0.008456659619450317,
+            "ci": [
+              -0.016666666666666666,
+              -0.0020242914979757085
+            ],
+            "gains": 0,
+            "losses": 8
+          },
+          "equal": {
+            "difference": -0.008456659619450317,
+            "ci": [
+              -0.016666666666666666,
+              -0.0020242914979757085
+            ],
+            "gains": 0,
+            "losses": 8
+          },
+          "unit": {
+            "difference": -0.046511627906976744,
+            "ci": [
+              -0.06659619450317125,
+              -0.02924483987867807
+            ],
+            "gains": 0,
+            "losses": 44
+          },
+          "exchanged": {
+            "difference": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          },
+          "swapped": {
+            "difference": 0.0010570824524312897,
+            "ci": [
+              0.0,
+              0.0034802784222737818
+            ],
+            "gains": 1,
+            "losses": 0
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "add": {
+        "M": {
+          "difference": 1.8435517970401691,
+          "ci": [
+            1.8130432460052024,
+            1.8747018103771105
+          ],
+          "gains": 945,
+          "losses": 0
+        },
+        "noP": {
+          "difference": 1.8773784355179703,
+          "ci": [
+            1.8514049829892818,
+            1.9059310181127667
+          ],
+          "gains": 946,
+          "losses": 0
+        },
+        "12": {
+          "difference": 0.16913319238900634,
+          "ci": [
+            0.1378132118451025,
+            0.20459531845227055
+          ],
+          "gains": 154,
+          "losses": 0
+        },
+        "common_12": {
+          "difference": 0.16913319238900634,
+          "ci": [
+            0.1378132118451025,
+            0.20459531845227055
+          ],
+          "gains": 154,
+          "losses": 0
+        },
+        "unit_12": {
+          "difference": 0.48520084566596194,
+          "ci": [
+            0.43929165043500845,
+            0.5367692335554911
+          ],
+          "gains": 426,
+          "losses": 0
+        }
+      },
+      "sub": {
+        "M": {
+          "difference": 1.8456659619450317,
+          "ci": [
+            1.8157303370786517,
+            1.876906737053796
+          ],
+          "gains": 946,
+          "losses": 0
+        },
+        "noP": {
+          "difference": 1.8773784355179703,
+          "ci": [
+            1.8514049829892818,
+            1.9059310181127667
+          ],
+          "gains": 946,
+          "losses": 0
+        },
+        "12": {
+          "difference": 0.11522198731501057,
+          "ci": [
+            0.0860323886639676,
+            0.14845644597496083
+          ],
+          "gains": 108,
+          "losses": 0
+        },
+        "common_12": {
+          "difference": 0.11522198731501057,
+          "ci": [
+            0.0860323886639676,
+            0.14845644597496083
+          ],
+          "gains": 108,
+          "losses": 0
+        },
+        "unit_12": {
+          "difference": 0.34249471458773784,
+          "ci": [
+            0.2967473800460548,
+            0.39387373831179007
+          ],
+          "gains": 320,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "g42": {
+    "size": 946,
+    "common": 946,
+    "left": 31,
+    "checks": {
+      "rebuild": 1.71661376953125e-05,
+      "worst": 4.744529724121094e-05,
+      "base": 0,
+      "sham": 0,
+      "all": 0,
+      "M": 0,
+      "P": 0,
+      "all_mul_mul": 0,
+      "literal_all_mul": 0,
+      "same_all_mul": 0,
+      "M_mul_mul": 0,
+      "literal_M_mul": 0,
+      "same_M_mul": 0,
+      "P_mul_mul": 0,
+      "literal_P_mul": 0,
+      "same_P_mul": 0,
+      "all_add_add": 0,
+      "literal_all_add": 0,
+      "same_all_add": 0,
+      "M_add_add": 0,
+      "literal_M_add": 0,
+      "same_M_add": 0,
+      "P_add_add": 0,
+      "literal_P_add": 0,
+      "same_P_add": 0,
+      "all_sub_sub": 0,
+      "literal_all_sub": 0,
+      "same_all_sub": 0,
+      "M_sub_sub": 0,
+      "literal_M_sub": 0,
+      "same_M_sub": 0,
+      "P_sub_sub": 0,
+      "literal_P_sub": 0,
+      "same_P_sub": 0
+    },
+    "results": {
+      "mul": {
+        "eligible": 946,
+        "arms": {
+          "base": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.50544818107976
+          },
+          "sham": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.50544818107976
+          },
+          "native_all": {
+            "common": 891,
+            "raw": 891,
+            "eligible": 891,
+            "numeral": 891,
+            "original": 47,
+            "margin": 10.937202923393652
+          },
+          "native_M": {
+            "common": 820,
+            "raw": 820,
+            "eligible": 820,
+            "numeral": 820,
+            "original": 114,
+            "margin": 6.831224561493694
+          },
+          "native_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.08333988976025
+          },
+          "all": {
+            "common": 891,
+            "raw": 891,
+            "eligible": 891,
+            "numeral": 891,
+            "original": 47,
+            "margin": 10.937202894158393
+          },
+          "M": {
+            "common": 820,
+            "raw": 820,
+            "eligible": 820,
+            "numeral": 820,
+            "original": 114,
+            "margin": 6.83122453427466
+          },
+          "P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.083339866573665
+          },
+          "four": {
+            "common": 857,
+            "raw": 857,
+            "eligible": 857,
+            "numeral": 858,
+            "original": 79,
+            "margin": 8.975322514709408
+          },
+          "other": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.34955213941933
+          },
+          "noM": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.545740939093946
+          },
+          "noP": {
+            "common": 853,
+            "raw": 853,
+            "eligible": 853,
+            "numeral": 853,
+            "original": 79,
+            "margin": 9.308300013269985
+          },
+          "1": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -11.38356975672361
+          },
+          "no1": {
+            "common": 571,
+            "raw": 571,
+            "eligible": 571,
+            "numeral": 571,
+            "original": 356,
+            "margin": 1.7420000586398812
+          },
+          "12": {
+            "common": 145,
+            "raw": 145,
+            "eligible": 145,
+            "numeral": 145,
+            "original": 722,
+            "margin": -4.889152710835979
+          },
+          "no12": {
+            "common": 34,
+            "raw": 34,
+            "eligible": 34,
+            "numeral": 34,
+            "original": 852,
+            "margin": -6.210304706847693
+          },
+          "13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.356899358253399
+          },
+          "no13": {
+            "common": 868,
+            "raw": 868,
+            "eligible": 868,
+            "numeral": 868,
+            "original": 67,
+            "margin": 10.297346411497346
+          },
+          "20": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.286080381582957
+          },
+          "no20": {
+            "common": 869,
+            "raw": 869,
+            "eligible": 869,
+            "numeral": 869,
+            "original": 63,
+            "margin": 10.08553160270223
+          },
+          "all_mul_mul": {
+            "common": 891,
+            "raw": 891,
+            "eligible": 891,
+            "numeral": 891,
+            "original": 47,
+            "margin": 10.937202894158393
+          },
+          "all_mul_add": {
+            "common": 848,
+            "raw": 848,
+            "eligible": 848,
+            "numeral": 848,
+            "original": 76,
+            "margin": 9.004654434720255
+          },
+          "all_mul_sub": {
+            "common": 838,
+            "raw": 838,
+            "eligible": 838,
+            "numeral": 838,
+            "original": 86,
+            "margin": 8.366083196051276
+          },
+          "all_add_mul": {
+            "common": 426,
+            "raw": 426,
+            "eligible": 426,
+            "numeral": 426,
+            "original": 394,
+            "margin": 0.04563094143131571
+          },
+          "all_add_add": {
+            "common": 314,
+            "raw": 314,
+            "eligible": 314,
+            "numeral": 314,
+            "original": 477,
+            "margin": -1.4358036568502544
+          },
+          "all_add_sub": {
+            "common": 285,
+            "raw": 285,
+            "eligible": 285,
+            "numeral": 285,
+            "original": 521,
+            "margin": -1.9653396193119235
+          },
+          "all_sub_mul": {
+            "common": 116,
+            "raw": 116,
+            "eligible": 116,
+            "numeral": 116,
+            "original": 738,
+            "margin": -5.383157479082555
+          },
+          "all_sub_add": {
+            "common": 79,
+            "raw": 79,
+            "eligible": 79,
+            "numeral": 79,
+            "original": 780,
+            "margin": -6.177012149173664
+          },
+          "all_sub_sub": {
+            "common": 68,
+            "raw": 68,
+            "eligible": 68,
+            "numeral": 68,
+            "original": 815,
+            "margin": -6.545224107093085
+          },
+          "exchange_all": {
+            "common": 597,
+            "raw": 597,
+            "eligible": 597,
+            "numeral": 597,
+            "original": 223,
+            "margin": 2.8492330889873223
+          },
+          "common_all": {
+            "common": 915,
+            "raw": 915,
+            "eligible": 915,
+            "numeral": 917,
+            "original": 20,
+            "margin": 12.106971342518264
+          },
+          "unit_all": {
+            "common": 939,
+            "raw": 939,
+            "eligible": 939,
+            "numeral": 941,
+            "original": 0,
+            "margin": 12.981752821557366
+          },
+          "M_mul_mul": {
+            "common": 820,
+            "raw": 820,
+            "eligible": 820,
+            "numeral": 820,
+            "original": 114,
+            "margin": 6.83122453427466
+          },
+          "M_mul_add": {
+            "common": 770,
+            "raw": 770,
+            "eligible": 770,
+            "numeral": 771,
+            "original": 150,
+            "margin": 4.767044807841359
+          },
+          "M_mul_sub": {
+            "common": 734,
+            "raw": 734,
+            "eligible": 734,
+            "numeral": 734,
+            "original": 173,
+            "margin": 3.8869465768463263
+          },
+          "M_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.802606391100248
+          },
+          "M_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.93097670234535
+          },
+          "M_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.024880269113101
+          },
+          "M_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.984915027658733
+          },
+          "M_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.010352493592599
+          },
+          "M_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.038637579621522
+          },
+          "exchange_M": {
+            "common": 6,
+            "raw": 6,
+            "eligible": 6,
+            "numeral": 6,
+            "original": 937,
+            "margin": -9.252042677639404
+          },
+          "common_M": {
+            "common": 820,
+            "raw": 820,
+            "eligible": 820,
+            "numeral": 820,
+            "original": 114,
+            "margin": 6.83122453427466
+          },
+          "unit_M": {
+            "common": 918,
+            "raw": 918,
+            "eligible": 918,
+            "numeral": 919,
+            "original": 22,
+            "margin": 9.628379656446912
+          },
+          "P_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.083339866573665
+          },
+          "P_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.057107108844008
+          },
+          "P_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.080393935358801
+          },
+          "P_add_mul": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 929,
+            "margin": -10.899042805960011
+          },
+          "P_add_add": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 930,
+            "margin": -10.894646813451109
+          },
+          "P_add_sub": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 934,
+            "margin": -11.1437707748776
+          },
+          "P_sub_mul": {
+            "common": 9,
+            "raw": 9,
+            "eligible": 9,
+            "numeral": 9,
+            "original": 904,
+            "margin": -9.556346556096955
+          },
+          "P_sub_add": {
+            "common": 4,
+            "raw": 4,
+            "eligible": 4,
+            "numeral": 4,
+            "original": 906,
+            "margin": -9.752594005733917
+          },
+          "P_sub_sub": {
+            "common": 4,
+            "raw": 4,
+            "eligible": 4,
+            "numeral": 4,
+            "original": 915,
+            "margin": -10.041026338210317
+          },
+          "exchange_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.691026854968726
+          },
+          "common_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.691026854968726
+          },
+          "unit_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 944,
+            "margin": -11.729145042992041
+          },
+          "12_mul_mul": {
+            "common": 145,
+            "raw": 145,
+            "eligible": 145,
+            "numeral": 145,
+            "original": 722,
+            "margin": -4.889152710835979
+          },
+          "12_mul_add": {
+            "common": 46,
+            "raw": 46,
+            "eligible": 46,
+            "numeral": 46,
+            "original": 852,
+            "margin": -6.665720121048974
+          },
+          "12_mul_sub": {
+            "common": 32,
+            "raw": 32,
+            "eligible": 32,
+            "numeral": 32,
+            "original": 882,
+            "margin": -7.176715266628951
+          },
+          "12_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.786461907763814
+          },
+          "12_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.853504579112595
+          },
+          "12_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.880376945842396
+          },
+          "12_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.406958334037668
+          },
+          "12_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.413262058766145
+          },
+          "12_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.416274613104209
+          },
+          "exchange_12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.948886077953443
+          },
+          "common_12": {
+            "common": 145,
+            "raw": 145,
+            "eligible": 145,
+            "numeral": 145,
+            "original": 722,
+            "margin": -4.889152710835979
+          },
+          "unit_12": {
+            "common": 394,
+            "raw": 394,
+            "eligible": 394,
+            "numeral": 395,
+            "original": 442,
+            "margin": -0.811686572262399
+          },
+          "13_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.356899358253399
+          },
+          "13_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.353760617479965
+          },
+          "13_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.36324676146719
+          },
+          "13_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.371392059527794
+          },
+          "13_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.173338172299665
+          },
+          "13_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.352240139031762
+          },
+          "13_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.239696731527058
+          },
+          "13_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.03025495073508
+          },
+          "13_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.219771207765092
+          },
+          "exchange_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.331101706869758
+          },
+          "common_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -13.331101706869758
+          },
+          "unit_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -12.46513863396191
+          },
+          "pair_swap_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -14.187559330438207
+          },
+          "pair_swap_P": {
+            "common": 4,
+            "raw": 4,
+            "eligible": 4,
+            "numeral": 4,
+            "original": 904,
+            "margin": -9.4903572795255
+          },
+          "literal_all_mul": {
+            "common": 891,
+            "raw": 891,
+            "eligible": 891,
+            "numeral": 891,
+            "original": 47,
+            "margin": 10.937202894158393
+          },
+          "same_all_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.50544818107976
+          },
+          "literal_M_mul": {
+            "common": 820,
+            "raw": 820,
+            "eligible": 820,
+            "numeral": 820,
+            "original": 114,
+            "margin": 6.83122453427466
+          },
+          "same_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.50544818107976
+          },
+          "literal_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.083339866573665
+          },
+          "same_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.50544818107976
+          },
+          "literal_all_add": {
+            "common": 864,
+            "raw": 864,
+            "eligible": 864,
+            "numeral": 864,
+            "original": 69,
+            "margin": 10.058993519990691
+          },
+          "same_all_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.158363421926035
+          },
+          "literal_M_add": {
+            "common": 798,
+            "raw": 798,
+            "eligible": 798,
+            "numeral": 798,
+            "original": 127,
+            "margin": 5.860599448262511
+          },
+          "same_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.182355021825552
+          },
+          "literal_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.054005129896813
+          },
+          "same_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.49422302508203
+          },
+          "literal_all_sub": {
+            "common": 856,
+            "raw": 856,
+            "eligible": 856,
+            "numeral": 856,
+            "original": 74,
+            "margin": 9.804883152435496
+          },
+          "same_all_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.04550963173961
+          },
+          "literal_M_sub": {
+            "common": 777,
+            "raw": 777,
+            "eligible": 777,
+            "numeral": 777,
+            "original": 142,
+            "margin": 5.525875598129208
+          },
+          "same_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.083776509282957
+          },
+          "literal_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.077253040249202
+          },
+          "same_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -15.500917810718303
+          }
+        },
+        "probability": [
+          0.01811810493878784,
+          0.7344978313743438,
+          0.00834610753143344,
+          0.047893801858613215,
+          0.01552993736705343,
+          0.007375207687058657,
+          0.00502918803304863,
+          0.0011994445254501,
+          0.0019650159878203404,
+          0.02037260800513417,
+          0.020905774354493645,
+          0.010442504633083176,
+          0.819720931083405,
+          0.15842017237230915,
+          0.031404678549334,
+          0.010264025146809129,
+          0.12010102215406128,
+          0.0018730827270151485,
+          0.07767182128625995,
+          0.008594328604528315,
+          0.17834941358413808,
+          0.002065755154673664,
+          0.06849380810774595,
+          0.10375571795926286,
+          0.009012921175271683,
+          0.000997480981050199,
+          0.0077542077482187725,
+          0.0023173137630575218,
+          0.0005038813964439651,
+          0.00903368279205962,
+          0.6846209666819704,
+          0.05646562260077443,
+          0.07993877733379295,
+          0.07282539743075568,
+          0.017147355496855827,
+          0.0008073810109158955,
+          0.022711919075720816,
+          0.005243368743956739,
+          5.7924292716857815e-05,
+          0.0012115207071120488
+        ],
+        "magnitude": [
+          32.06466160264126,
+          22.006392228931,
+          69.2140911497475,
+          7.767869768888703,
+          71.81656112025706,
+          7.452259762342586,
+          29.813256249619336,
+          40.92856800329358
+        ],
+        "cosine": [
+          [
+            0.9999999991179017,
+            0.9592639762301778,
+            0.9504681407271177
+          ],
+          [
+            0.9999999993699298,
+            0.8785239082562243,
+            0.8371526871120702
+          ],
+          [
+            0.9999999938253117,
+            0.9738272037869024,
+            0.9772736242407221
+          ],
+          [
+            0.9999999923131431,
+            0.7571285439470101,
+            0.7167181506847479
+          ],
+          [
+            1.00000000529259,
+            0.9765782961129638,
+            0.9762476450797115
+          ],
+          [
+            1.0000000007560843,
+            0.7328582353748176,
+            0.6741473861274961
+          ],
+          [
+            0.9999999968496488,
+            0.9534616869801447,
+            0.9478004719691852
+          ],
+          [
+            0.9999999940773397,
+            0.9768154049020489,
+            0.977741835233273
+          ]
+        ],
+        "replay": {
+          "M-P": {
+            "difference": 0.8668076109936576,
+            "ci": [
+              0.8416201868331153,
+              0.8943518327538452
+            ],
+            "gains": 820,
+            "losses": 0
+          },
+          "noP-noM": {
+            "difference": 0.9016913319238901,
+            "ci": [
+              0.8758372035334813,
+              0.9282356897916116
+            ],
+            "gains": 853,
+            "losses": 0
+          },
+          "12-13": {
+            "difference": 0.15327695560253699,
+            "ci": [
+              0.11122239557855869,
+              0.20111142322097378
+            ],
+            "gains": 145,
+            "losses": 0
+          },
+          "equal": {
+            "difference": 0.15327695560253699,
+            "ci": [
+              0.11122239557855869,
+              0.20111142322097378
+            ],
+            "gains": 145,
+            "losses": 0
+          },
+          "unit": {
+            "difference": 0.4164904862579281,
+            "ci": [
+              0.34428989263815696,
+              0.494589036773162
+            ],
+            "gains": 394,
+            "losses": 0
+          },
+          "exchanged": {
+            "difference": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          },
+          "swapped": {
+            "difference": -0.004228329809725159,
+            "ci": [
+              -0.008247422680412371,
+              -0.0010162601626016261
+            ],
+            "gains": 0,
+            "losses": 4
+          }
+        }
+      },
+      "add": {
+        "eligible": 946,
+        "arms": {
+          "base": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.937791542069352
+          },
+          "sham": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.937791542069352
+          },
+          "native_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.13480950006723
+          },
+          "native_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.425943584321166
+          },
+          "native_P": {
+            "common": 925,
+            "raw": 925,
+            "eligible": 925,
+            "numeral": 925,
+            "original": 14,
+            "margin": 7.384734961245579
+          },
+          "all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.13480946679952
+          },
+          "M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.425944361575814
+          },
+          "P": {
+            "common": 925,
+            "raw": 925,
+            "eligible": 925,
+            "numeral": 925,
+            "original": 14,
+            "margin": 7.3847350781866155
+          },
+          "four": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 1,
+            "margin": 8.91139149615427
+          },
+          "other": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 944,
+            "margin": -10.110945253997222
+          },
+          "noM": {
+            "common": 945,
+            "raw": 945,
+            "eligible": 945,
+            "numeral": 945,
+            "original": 1,
+            "margin": 9.361460776460095
+          },
+          "noP": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 943,
+            "margin": -9.075624248190108
+          },
+          "1": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.819275132193374
+          },
+          "no1": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.944994516150896
+          },
+          "12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.609208353982163
+          },
+          "no12": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.648191387507175
+          },
+          "13": {
+            "common": 45,
+            "raw": 45,
+            "eligible": 45,
+            "numeral": 45,
+            "original": 885,
+            "margin": -5.967670080777706
+          },
+          "no13": {
+            "common": 767,
+            "raw": 767,
+            "eligible": 767,
+            "numeral": 767,
+            "original": 150,
+            "margin": 3.5280079498855557
+          },
+          "20": {
+            "common": 109,
+            "raw": 109,
+            "eligible": 109,
+            "numeral": 109,
+            "original": 798,
+            "margin": -4.21146440304359
+          },
+          "no20": {
+            "common": 577,
+            "raw": 577,
+            "eligible": 577,
+            "numeral": 577,
+            "original": 313,
+            "margin": 1.230714743535564
+          },
+          "all_mul_mul": {
+            "common": 606,
+            "raw": 606,
+            "eligible": 606,
+            "numeral": 606,
+            "original": 287,
+            "margin": 2.1180852775089836
+          },
+          "all_mul_add": {
+            "common": 794,
+            "raw": 794,
+            "eligible": 794,
+            "numeral": 794,
+            "original": 123,
+            "margin": 4.757869470447113
+          },
+          "all_mul_sub": {
+            "common": 724,
+            "raw": 724,
+            "eligible": 724,
+            "numeral": 724,
+            "original": 175,
+            "margin": 3.8941050835946145
+          },
+          "all_add_mul": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 1,
+            "margin": 9.067550314405251
+          },
+          "all_add_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.13480946679952
+          },
+          "all_add_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.841998301903239
+          },
+          "all_sub_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.443662778519677
+          },
+          "all_sub_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.346657911264368
+          },
+          "all_sub_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.107912505151857
+          },
+          "exchange_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.860632256271975
+          },
+          "common_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.641397482244964
+          },
+          "unit_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.549360663391823
+          },
+          "M_mul_mul": {
+            "common": 62,
+            "raw": 62,
+            "eligible": 62,
+            "numeral": 62,
+            "original": 857,
+            "margin": -5.692945862421274
+          },
+          "M_mul_add": {
+            "common": 131,
+            "raw": 131,
+            "eligible": 131,
+            "numeral": 131,
+            "original": 780,
+            "margin": -4.152804901937602
+          },
+          "M_mul_sub": {
+            "common": 93,
+            "raw": 93,
+            "eligible": 93,
+            "numeral": 93,
+            "original": 820,
+            "margin": -4.817411647538554
+          },
+          "M_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.499772020424647
+          },
+          "M_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.425944361575814
+          },
+          "M_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.458332993263422
+          },
+          "M_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.825774149461227
+          },
+          "M_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.812803169637604
+          },
+          "M_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.820423320786393
+          },
+          "exchange_M": {
+            "common": 38,
+            "raw": 38,
+            "eligible": 38,
+            "numeral": 38,
+            "original": 888,
+            "margin": -6.161823536830523
+          },
+          "common_M": {
+            "common": 38,
+            "raw": 38,
+            "eligible": 38,
+            "numeral": 38,
+            "original": 888,
+            "margin": -6.161823536830523
+          },
+          "unit_M": {
+            "common": 135,
+            "raw": 135,
+            "eligible": 135,
+            "numeral": 135,
+            "original": 770,
+            "margin": -3.78494666545134
+          },
+          "P_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -9.561918111482584
+          },
+          "P_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -9.217053405326213
+          },
+          "P_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -9.360053925383166
+          },
+          "P_add_mul": {
+            "common": 857,
+            "raw": 857,
+            "eligible": 857,
+            "numeral": 857,
+            "original": 69,
+            "margin": 5.245072922293278
+          },
+          "P_add_add": {
+            "common": 925,
+            "raw": 925,
+            "eligible": 925,
+            "numeral": 925,
+            "original": 14,
+            "margin": 7.3847350781866155
+          },
+          "P_add_sub": {
+            "common": 912,
+            "raw": 912,
+            "eligible": 912,
+            "numeral": 912,
+            "original": 26,
+            "margin": 6.712428745205256
+          },
+          "P_sub_mul": {
+            "common": 939,
+            "raw": 939,
+            "eligible": 939,
+            "numeral": 939,
+            "original": 3,
+            "margin": 7.949050360955849
+          },
+          "P_sub_add": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 1,
+            "margin": 9.233903914122955
+          },
+          "P_sub_sub": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 1,
+            "margin": 8.865950845512728
+          },
+          "exchange_P": {
+            "common": 309,
+            "raw": 309,
+            "eligible": 309,
+            "numeral": 309,
+            "original": 562,
+            "margin": -1.2625630058143407
+          },
+          "common_P": {
+            "common": 925,
+            "raw": 925,
+            "eligible": 925,
+            "numeral": 925,
+            "original": 14,
+            "margin": 7.3847350781866155
+          },
+          "unit_P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 8.527001102681393
+          },
+          "12_mul_mul": {
+            "common": 7,
+            "raw": 7,
+            "eligible": 7,
+            "numeral": 7,
+            "original": 934,
+            "margin": -7.815127022926702
+          },
+          "12_mul_add": {
+            "common": 32,
+            "raw": 32,
+            "eligible": 32,
+            "numeral": 32,
+            "original": 902,
+            "margin": -6.6773312691654265
+          },
+          "12_mul_sub": {
+            "common": 18,
+            "raw": 18,
+            "eligible": 18,
+            "numeral": 18,
+            "original": 920,
+            "margin": -7.1261908075522165
+          },
+          "12_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.669249708002264
+          },
+          "12_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.609208353982163
+          },
+          "12_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.626640357124376
+          },
+          "12_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.900858311522082
+          },
+          "12_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.8924779992779
+          },
+          "12_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.894152223937859
+          },
+          "exchange_12": {
+            "common": 23,
+            "raw": 23,
+            "eligible": 23,
+            "numeral": 23,
+            "original": 913,
+            "margin": -6.806821052922255
+          },
+          "common_12": {
+            "common": 23,
+            "raw": 23,
+            "eligible": 23,
+            "numeral": 23,
+            "original": 913,
+            "margin": -6.806821052922255
+          },
+          "unit_12": {
+            "common": 102,
+            "raw": 102,
+            "eligible": 102,
+            "numeral": 102,
+            "original": 808,
+            "margin": -4.568483009902922
+          },
+          "13_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.64849175963291
+          },
+          "13_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.600862912345386
+          },
+          "13_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.618311243883904
+          },
+          "13_add_mul": {
+            "common": 12,
+            "raw": 12,
+            "eligible": 12,
+            "numeral": 12,
+            "original": 929,
+            "margin": -7.295104537907413
+          },
+          "13_add_add": {
+            "common": 45,
+            "raw": 45,
+            "eligible": 45,
+            "numeral": 45,
+            "original": 885,
+            "margin": -5.967670080777706
+          },
+          "13_add_sub": {
+            "common": 26,
+            "raw": 26,
+            "eligible": 26,
+            "numeral": 26,
+            "original": 907,
+            "margin": -6.523254181819537
+          },
+          "13_sub_mul": {
+            "common": 13,
+            "raw": 13,
+            "eligible": 13,
+            "numeral": 13,
+            "original": 926,
+            "margin": -7.021359476932259
+          },
+          "13_sub_add": {
+            "common": 57,
+            "raw": 57,
+            "eligible": 57,
+            "numeral": 57,
+            "original": 868,
+            "margin": -5.579879500649192
+          },
+          "13_sub_sub": {
+            "common": 41,
+            "raw": 41,
+            "eligible": 41,
+            "numeral": 41,
+            "original": 886,
+            "margin": -6.187255134542195
+          },
+          "exchange_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.556000465570493
+          },
+          "common_13": {
+            "common": 45,
+            "raw": 45,
+            "eligible": 45,
+            "numeral": 45,
+            "original": 885,
+            "margin": -5.967670080777706
+          },
+          "unit_13": {
+            "common": 178,
+            "raw": 178,
+            "eligible": 178,
+            "numeral": 178,
+            "original": 713,
+            "margin": -3.245468048918323
+          },
+          "pair_swap_M": {
+            "common": 73,
+            "raw": 73,
+            "eligible": 73,
+            "numeral": 73,
+            "original": 843,
+            "margin": -5.036576338600659
+          },
+          "pair_swap_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.838016438433787
+          },
+          "literal_all_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.834632838251222
+          },
+          "same_all_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.78999021239815
+          },
+          "literal_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.487111291220021
+          },
+          "same_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.933573490973506
+          },
+          "literal_P_mul": {
+            "common": 904,
+            "raw": 904,
+            "eligible": 904,
+            "numeral": 904,
+            "original": 33,
+            "margin": 6.61377344070983
+          },
+          "same_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.907920055107132
+          },
+          "literal_all_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.13480946679952
+          },
+          "same_all_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.937791542069352
+          },
+          "literal_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.425944361575814
+          },
+          "same_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.937791542069352
+          },
+          "literal_P_add": {
+            "common": 925,
+            "raw": 925,
+            "eligible": 925,
+            "numeral": 925,
+            "original": 14,
+            "margin": 7.3847350781866155
+          },
+          "same_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.937791542069352
+          },
+          "literal_all_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 10.074325925452008
+          },
+          "same_all_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.92097355497816
+          },
+          "literal_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.444900165904652
+          },
+          "same_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.93101967313577
+          },
+          "literal_P_sub": {
+            "common": 921,
+            "raw": 921,
+            "eligible": 921,
+            "numeral": 921,
+            "original": 18,
+            "margin": 7.164172214887107
+          },
+          "same_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.952372964290433
+          }
+        },
+        "probability": [
+          0.055373919099947363,
+          0.21093776948104198,
+          0.1265870042294894,
+          0.025502114538024583,
+          0.03843257780310877,
+          0.017998428483657052,
+          0.0012046000231404437,
+          0.0006107188802213461,
+          0.005497379749265143,
+          0.04547966635012192,
+          0.051269793089471334,
+          0.008829862921795046,
+          0.17725796391892132,
+          0.818879207458355,
+          0.019659662543427804,
+          0.015328071010249803,
+          0.3441946552652889,
+          0.00026448722024651633,
+          0.10064093076700766,
+          0.018255988456383664,
+          0.5295592853622255,
+          0.003685818490154852,
+          0.028501088028068774,
+          0.11250062871834629,
+          0.013088548506745954,
+          0.0020053702538936884,
+          0.011678588881312887,
+          0.007844554460838824,
+          0.0013814752768836157,
+          0.014725578916859645,
+          0.6150688109545325,
+          0.3703301360409305,
+          0.039837784835296916,
+          0.023291208132034284,
+          0.003798741940187436,
+          0.00037618069385851713,
+          0.21690274718715702,
+          0.003769805192913915,
+          4.508249878125393e-05,
+          0.011227345805990276
+        ],
+        "magnitude": [
+          32.66791679188766,
+          23.418924638131205,
+          71.13899034979984,
+          8.58215408950225,
+          76.42061058512198,
+          8.472887733774003,
+          30.762162815440785,
+          42.8505824695934
+        ],
+        "cosine": [
+          [
+            0.9592639762301778,
+            1.0000000040324495,
+            0.9803830833818141
+          ],
+          [
+            0.8785239082562243,
+            0.9999999984878314,
+            0.9609111732710743
+          ],
+          [
+            0.9738272037869024,
+            1.0000000013861545,
+            0.994602871873666
+          ],
+          [
+            0.7571285439470101,
+            1.0000000012601404,
+            0.876943543899891
+          ],
+          [
+            0.9765782961129638,
+            0.9999999914310447,
+            0.9952846188373848
+          ],
+          [
+            0.7328582353748176,
+            0.9999999926911852,
+            0.8692586922242324
+          ],
+          [
+            0.9534616869801447,
+            1.0000000005040561,
+            0.9885020263603324
+          ],
+          [
+            0.9768154049020489,
+            0.9999999986138455,
+            0.9950678378784631
+          ]
+        ],
+        "replay": {
+          "M-P": {
+            "difference": -0.9778012684989429,
+            "ci": [
+              -0.9909821896044342,
+              -0.9614603934246112
+            ],
+            "gains": 0,
+            "losses": 925
+          },
+          "noP-noM": {
+            "difference": -0.9978858350951374,
+            "ci": [
+              -1.0,
+              -0.9928400954653938
+            ],
+            "gains": 0,
+            "losses": 944
+          },
+          "12-13": {
+            "difference": -0.04756871035940803,
+            "ci": [
+              -0.07422782858128801,
+              -0.02558589964140338
+            ],
+            "gains": 0,
+            "losses": 45
+          },
+          "equal": {
+            "difference": -0.023255813953488372,
+            "ci": [
+              -0.03628164380506301,
+              -0.01222216564833673
+            ],
+            "gains": 2,
+            "losses": 24
+          },
+          "unit": {
+            "difference": -0.080338266384778,
+            "ci": [
+              -0.10101062168072478,
+              -0.06060528280754155
+            ],
+            "gains": 1,
+            "losses": 77
+          },
+          "exchanged": {
+            "difference": 0.024312896405919663,
+            "ci": [
+              0.010917030567685589,
+              0.04035909255493969
+            ],
+            "gains": 23,
+            "losses": 0
+          },
+          "swapped": {
+            "difference": 0.07716701902748414,
+            "ci": [
+              0.046391232956434984,
+              0.11145261988921842
+            ],
+            "gains": 73,
+            "losses": 0
+          }
+        }
+      },
+      "sub": {
+        "eligible": 946,
+        "arms": {
+          "base": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.340775954546938
+          },
+          "sham": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.340775954546938
+          },
+          "native_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.704083297519805
+          },
+          "native_M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.29612650074868
+          },
+          "native_P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 8.586383307458986
+          },
+          "all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.704082833788108
+          },
+          "M": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.296127069324067
+          },
+          "P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 8.586382726786253
+          },
+          "four": {
+            "common": 944,
+            "raw": 944,
+            "eligible": 944,
+            "numeral": 944,
+            "original": 1,
+            "margin": 8.815064084454269
+          },
+          "other": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -9.783770093454114
+          },
+          "noM": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.625735545007169
+          },
+          "noP": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -9.651978906062894
+          },
+          "1": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.327303007339575
+          },
+          "no1": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.673438006677285
+          },
+          "12": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.312995672730008
+          },
+          "no12": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.661960536279336
+          },
+          "13": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 935,
+            "margin": -6.9998932711417785
+          },
+          "no13": {
+            "common": 876,
+            "raw": 876,
+            "eligible": 876,
+            "numeral": 876,
+            "original": 60,
+            "margin": 5.1977966149312
+          },
+          "20": {
+            "common": 550,
+            "raw": 550,
+            "eligible": 550,
+            "numeral": 550,
+            "original": 343,
+            "margin": 1.1194866333653004
+          },
+          "no20": {
+            "common": 164,
+            "raw": 164,
+            "eligible": 164,
+            "numeral": 164,
+            "original": 761,
+            "margin": -3.8355132459838095
+          },
+          "all_mul_mul": {
+            "common": 306,
+            "raw": 306,
+            "eligible": 306,
+            "numeral": 306,
+            "original": 593,
+            "margin": -1.7600309813501467
+          },
+          "all_mul_add": {
+            "common": 499,
+            "raw": 499,
+            "eligible": 499,
+            "numeral": 499,
+            "original": 409,
+            "margin": 0.48452127206653167
+          },
+          "all_mul_sub": {
+            "common": 439,
+            "raw": 439,
+            "eligible": 439,
+            "numeral": 439,
+            "original": 472,
+            "margin": -0.17325603432685577
+          },
+          "all_add_mul": {
+            "common": 932,
+            "raw": 932,
+            "eligible": 932,
+            "numeral": 932,
+            "original": 8,
+            "margin": 7.3425695820540255
+          },
+          "all_add_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 8.760946982506718
+          },
+          "all_add_sub": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 2,
+            "margin": 8.455307823406969
+          },
+          "all_sub_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.077973333524096
+          },
+          "all_sub_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.878498021946397
+          },
+          "all_sub_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.704082833788108
+          },
+          "exchange_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.303813482691824
+          },
+          "common_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.937146807825842
+          },
+          "unit_all": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.802708095526343
+          },
+          "M_mul_mul": {
+            "common": 6,
+            "raw": 6,
+            "eligible": 6,
+            "numeral": 6,
+            "original": 936,
+            "margin": -7.53039645039758
+          },
+          "M_mul_add": {
+            "common": 30,
+            "raw": 30,
+            "eligible": 30,
+            "numeral": 30,
+            "original": 905,
+            "margin": -6.808841628705724
+          },
+          "M_mul_sub": {
+            "common": 15,
+            "raw": 15,
+            "eligible": 15,
+            "numeral": 15,
+            "original": 920,
+            "margin": -7.08707512659956
+          },
+          "M_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.108244445308822
+          },
+          "M_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.069018514161382
+          },
+          "M_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.081240479588256
+          },
+          "M_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.3010269209396
+          },
+          "M_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.296994672013136
+          },
+          "M_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.296127069324067
+          },
+          "exchange_M": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 942,
+            "margin": -7.800893233139973
+          },
+          "common_M": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 942,
+            "margin": -7.800893233139973
+          },
+          "unit_M": {
+            "common": 15,
+            "raw": 15,
+            "eligible": 15,
+            "numeral": 15,
+            "original": 926,
+            "margin": -6.825328496243435
+          },
+          "P_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -9.127528358967561
+          },
+          "P_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.770714474530855
+          },
+          "P_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -8.916430918913312
+          },
+          "P_add_mul": {
+            "common": 807,
+            "raw": 807,
+            "eligible": 807,
+            "numeral": 807,
+            "original": 121,
+            "margin": 4.543617015661195
+          },
+          "P_add_add": {
+            "common": 916,
+            "raw": 916,
+            "eligible": 916,
+            "numeral": 916,
+            "original": 19,
+            "margin": 6.796159216011805
+          },
+          "P_add_sub": {
+            "common": 891,
+            "raw": 891,
+            "eligible": 891,
+            "numeral": 891,
+            "original": 42,
+            "margin": 6.116541547956729
+          },
+          "P_sub_mul": {
+            "common": 935,
+            "raw": 935,
+            "eligible": 935,
+            "numeral": 935,
+            "original": 3,
+            "margin": 7.612885662667595
+          },
+          "P_sub_add": {
+            "common": 943,
+            "raw": 943,
+            "eligible": 943,
+            "numeral": 943,
+            "original": 1,
+            "margin": 8.919946981030842
+          },
+          "P_sub_sub": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 8.586382726786253
+          },
+          "exchange_P": {
+            "common": 589,
+            "raw": 589,
+            "eligible": 589,
+            "numeral": 589,
+            "original": 310,
+            "margin": 1.541331766019664
+          },
+          "common_P": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 8.586382726786253
+          },
+          "unit_P": {
+            "common": 945,
+            "raw": 945,
+            "eligible": 945,
+            "numeral": 945,
+            "original": 0,
+            "margin": 9.044729492881082
+          },
+          "12_mul_mul": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 944,
+            "margin": -8.385305256470565
+          },
+          "12_mul_add": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 941,
+            "margin": -7.768678300224449
+          },
+          "12_mul_sub": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 943,
+            "margin": -8.010561790829229
+          },
+          "12_add_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.161748770175475
+          },
+          "12_add_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.124330389575272
+          },
+          "12_add_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.136796937180373
+          },
+          "12_sub_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.316601391322518
+          },
+          "12_sub_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.311840356782426
+          },
+          "12_sub_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.312995672730008
+          },
+          "exchange_12": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 944,
+            "margin": -7.94455891179736
+          },
+          "common_12": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 944,
+            "margin": -7.94455891179736
+          },
+          "unit_12": {
+            "common": 13,
+            "raw": 13,
+            "eligible": 13,
+            "numeral": 13,
+            "original": 928,
+            "margin": -6.994363173873934
+          },
+          "13_mul_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.133415349190129
+          },
+          "13_mul_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.094873224706024
+          },
+          "13_mul_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.107241102303309
+          },
+          "13_add_mul": {
+            "common": 2,
+            "raw": 2,
+            "eligible": 2,
+            "numeral": 2,
+            "original": 943,
+            "margin": -7.80198656025699
+          },
+          "13_add_add": {
+            "common": 18,
+            "raw": 18,
+            "eligible": 18,
+            "numeral": 18,
+            "original": 925,
+            "margin": -6.84303698227219
+          },
+          "13_add_sub": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 935,
+            "margin": -7.218288383322589
+          },
+          "13_sub_mul": {
+            "common": 1,
+            "raw": 1,
+            "eligible": 1,
+            "numeral": 1,
+            "original": 944,
+            "margin": -7.625425442580693
+          },
+          "13_sub_add": {
+            "common": 24,
+            "raw": 24,
+            "eligible": 24,
+            "numeral": 24,
+            "original": 914,
+            "margin": -6.588627975536451
+          },
+          "13_sub_sub": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 935,
+            "margin": -6.9998932711417785
+          },
+          "exchange_13": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.30602729849785
+          },
+          "common_13": {
+            "common": 8,
+            "raw": 8,
+            "eligible": 8,
+            "numeral": 8,
+            "original": 935,
+            "margin": -6.9998932711417785
+          },
+          "unit_13": {
+            "common": 56,
+            "raw": 56,
+            "eligible": 56,
+            "numeral": 56,
+            "original": 872,
+            "margin": -5.565609058920475
+          },
+          "pair_swap_M": {
+            "common": 10,
+            "raw": 10,
+            "eligible": 10,
+            "numeral": 10,
+            "original": 928,
+            "margin": -7.036994298971228
+          },
+          "pair_swap_P": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -9.735556982536396
+          },
+          "literal_all_mul": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.444380401304862
+          },
+          "same_all_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.167258011614294
+          },
+          "literal_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.307117808948863
+          },
+          "same_M_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.345056959236903
+          },
+          "literal_P_mul": {
+            "common": 939,
+            "raw": 939,
+            "eligible": 939,
+            "numeral": 939,
+            "original": 2,
+            "margin": 8.236768854596901
+          },
+          "same_P_mul": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.260209664229862
+          },
+          "literal_all_add": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.720940559661413
+          },
+          "same_all_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.32812590427681
+          },
+          "literal_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.293941440340328
+          },
+          "same_M_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.336589586407134
+          },
+          "literal_P_add": {
+            "common": 941,
+            "raw": 941,
+            "eligible": 941,
+            "numeral": 941,
+            "original": 3,
+            "margin": 8.671474035396132
+          },
+          "same_P_add": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.312658124443844
+          },
+          "literal_all_sub": {
+            "common": 946,
+            "raw": 946,
+            "eligible": 946,
+            "numeral": 946,
+            "original": 0,
+            "margin": 9.704082833788108
+          },
+          "same_all_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.340775954546938
+          },
+          "literal_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.296127069324067
+          },
+          "same_M_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.340775954546938
+          },
+          "literal_P_sub": {
+            "common": 942,
+            "raw": 942,
+            "eligible": 942,
+            "numeral": 942,
+            "original": 2,
+            "margin": 8.586382726786253
+          },
+          "same_P_sub": {
+            "common": 0,
+            "raw": 0,
+            "eligible": 0,
+            "numeral": 0,
+            "original": 946,
+            "margin": -10.340775954546938
+          }
+        },
+        "probability": [
+          0.021969310110868064,
+          0.13746760352012596,
+          0.0061176815272031265,
+          0.3047788492689425,
+          0.0016485045111593426,
+          0.01690532112824898,
+          0.0018314976456459912,
+          0.0009493788992822412,
+          0.0036792364371418715,
+          0.026380767551571697,
+          0.06790855830736127,
+          0.016088563952561523,
+          0.031315667255452775,
+          0.8484658162261165,
+          0.021461499871658535,
+          0.01627039441904821,
+          0.15323859081066057,
+          0.0002656388263489207,
+          0.05683199125273157,
+          0.015586907432432313,
+          0.7068486916212401,
+          0.001587040250801952,
+          0.023885370209521712,
+          0.055597736990477015,
+          0.021739064022725404,
+          0.0030930484149134453,
+          0.004033263556816247,
+          0.002656815530317314,
+          0.0026505895722071676,
+          0.013703460633325495,
+          0.3435749800493803,
+          0.4460469406988102,
+          0.03543360429829731,
+          0.02263756005692022,
+          0.0018995249768274582,
+          0.002881895594043366,
+          0.01949882581135963,
+          0.01103714140807426,
+          0.00011906996092129434,
+          0.047118606177763124
+        ],
+        "magnitude": [
+          31.18693222303975,
+          23.449005901183437,
+          68.25815039507683,
+          8.446782940789962,
+          73.06196050664083,
+          8.46065188462336,
+          29.745552171864418,
+          41.02007121918822
+        ],
+        "cosine": [
+          [
+            0.9504681407271177,
+            0.9803830833818141,
+            0.9999999911790166
+          ],
+          [
+            0.8371526871120702,
+            0.9609111732710743,
+            0.9999999954634943
+          ],
+          [
+            0.9772736242407221,
+            0.994602871873666,
+            1.000000007812871
+          ],
+          [
+            0.7167181506847479,
+            0.876943543899891,
+            0.9999999928171992
+          ],
+          [
+            0.9762476450797115,
+            0.9952846188373848,
+            0.9999999993699298
+          ],
+          [
+            0.6741473861274961,
+            0.8692586922242324,
+            0.9999999971016769
+          ],
+          [
+            0.9478004719691852,
+            0.9885020263603324,
+            0.9999999978577612
+          ],
+          [
+            0.977741835233273,
+            0.9950678378784631,
+            0.9999999964716066
+          ]
+        ],
+        "replay": {
+          "M-P": {
+            "difference": -0.9957716701902748,
+            "ci": [
+              -1.0,
+              -0.9856801909307876
+            ],
+            "gains": 0,
+            "losses": 942
+          },
+          "noP-noM": {
+            "difference": -1.0,
+            "ci": [
+              -1.0,
+              -1.0
+            ],
+            "gains": 0,
+            "losses": 946
+          },
+          "12-13": {
+            "difference": -0.008456659619450317,
+            "ci": [
+              -0.015244068494606515,
+              -0.0026236546013143854
+            ],
+            "gains": 0,
+            "losses": 8
+          },
+          "equal": {
+            "difference": -0.007399577167019027,
+            "ci": [
+              -0.013211382113821139,
+              -0.00228310502283105
+            ],
+            "gains": 0,
+            "losses": 7
+          },
+          "unit": {
+            "difference": -0.045454545454545456,
+            "ci": [
+              -0.060913851449909566,
+              -0.031124393840923862
+            ],
+            "gains": 1,
+            "losses": 44
+          },
+          "exchanged": {
+            "difference": 0.0010570824524312897,
+            "ci": [
+              0.0,
+              0.0034403669724770644
+            ],
+            "gains": 1,
+            "losses": 0
+          },
+          "swapped": {
+            "difference": 0.010570824524312896,
+            "ci": [
+              0.003393473642278582,
+              0.019362393619661678
+            ],
+            "gains": 10,
+            "losses": 0
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "add": {
+        "M": {
+          "difference": 1.8446088794926003,
+          "ci": [
+            1.8179245283018868,
+            1.873150170799529
+          ],
+          "gains": 939,
+          "losses": 0
+        },
+        "noP": {
+          "difference": 1.8995771670190276,
+          "ci": [
+            1.8732383476114418,
+            1.9266961170722277
+          ],
+          "gains": 946,
+          "losses": 0
+        },
+        "12": {
+          "difference": 0.20084566596194503,
+          "ci": [
+            0.15333230452674895,
+            0.25703443213034005
+          ],
+          "gains": 183,
+          "losses": 0
+        },
+        "common_12": {
+          "difference": 0.17653276955602537,
+          "ci": [
+            0.1303139528370582,
+            0.22869628757971447
+          ],
+          "gains": 164,
+          "losses": 2
+        },
+        "unit_12": {
+          "difference": 0.49682875264270615,
+          "ci": [
+            0.42158355239525847,
+            0.5783509137252225
+          ],
+          "gains": 436,
+          "losses": 1
+        }
+      },
+      "sub": {
+        "M": {
+          "difference": 1.8625792811839323,
+          "ci": [
+            1.835030037659767,
+            1.8919239904988123
+          ],
+          "gains": 945,
+          "losses": 0
+        },
+        "noP": {
+          "difference": 1.9016913319238902,
+          "ci": [
+            1.8758372035334812,
+            1.9282356897916118
+          ],
+          "gains": 946,
+          "losses": 0
+        },
+        "12": {
+          "difference": 0.16173361522198731,
+          "ci": [
+            0.11970297510711712,
+            0.2102692342846697
+          ],
+          "gains": 151,
+          "losses": 0
+        },
+        "common_12": {
+          "difference": 0.160676532769556,
+          "ci": [
+            0.1181469186375554,
+            0.20967741935483872
+          ],
+          "gains": 150,
+          "losses": 0
+        },
+        "unit_12": {
+          "difference": 0.4619450317124736,
+          "ci": [
+            0.39138045429708845,
+            0.5360486122404726
+          ],
+          "gains": 422,
+          "losses": 0
+        }
+      }
+    }
+  }
+}

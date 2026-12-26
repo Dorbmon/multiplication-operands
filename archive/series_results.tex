@@ -1,0 +1,131 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Checkpoint & Depth & Drop & Read & Heads & MLP & $N$ & Pre & Post & Best & Pair & Rest & All & Clamp\\
+\midrule
+\inputrows tables/series_main.tex 
+\bottomrule
+\end{tabular}
+\caption{Block selection and exact answers on $N$ eligible contrasts. Pre and Post insert the right residual before and after the largest drop. At the strongest read, swap the value for the best head, the pair, its complement, all heads, or all heads with the selected MLP held at its original response.}
+\label{tab:series}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Model & $N$ & Left & Right & Joint & All three & Pair & Clamp & Insert & Sum & Size\\
+\midrule
+\inputrows tables/series_rect.tex
+\bottomrule
+\end{tabular}
+\caption{Recombination at one block. Of 200 rectangles, $N$ have four correct answers. The first three edits target $mb$, $nd$, $md$. All three requires three hits. For $md$ we also restrict the right edit to two heads, restore the MLP output, insert only its joint response, or substitute the additive prediction with or without norm matching.}
+\label{tab:joint}
+\end{table*}
+
+The searches agree in all thirteen checkpoints, including two Granite models where we predicted agreement and two Qwen models where forecasts from output weights missed. Any eight or more of the 27 development left inputs preserve both winners (Appendices~\ref{app:stability}, \ref{app:whole}, \ref{app:forecast}). The MLP can occur in the same block, even in Qwen2.5-1.5B.
+
+Give 9B-Base just \texttt{Item}, a newline and an English number word. With the word's values at blocks 19 and 23, the 4B model generates all 200 products. Letters A to I give 22. Scale alone can also transfer digit information (Appendices~\ref{app:bridge}, \ref{app:level}, \ref{app:words}).
+
+\paragraph{Qwen4.}
+At block 27 no head succeeds alone on development inputs. Of 601 subsets, H9,H10,H12,H13 win. In this layout these give 113 test products, the top pair nine, all heads 130. Adding block 31 gives 174 against zero for 31 alone (Appendix~\ref{app:q4}).
+
+Restoring M32 expert 135's input at $E$ removes all 180 hits in another batch and all 299 on a set with shared hundreds. Later restoration preserves all 180 (Appendices~\ref{app:consensus}, \ref{app:overlap}).
+
+On 160 recipients, delaying the edit past block 27 gives zero multiplier pairs, supplying the early value alone 33, both together 151. Recomputing the difference after the block gives 154 (Appendix~\ref{app:recent}).
+
+\paragraph{Holding the first digit fixed.}
+For shared hundreds and different tens and units, give answer queries the changed $R$ through the selected block and $E$ thereafter. Qwen3.5-9B-Base and Qwen4 each give 300 of 300 products. Changing only the later $E$ gives 87 and 292. On fixed correct prefixes one value read repairs 84 of 86 returns to the old units digit in Qwen2.5 (H7) and 157 of 161 in Gemma 4 (H11) (Appendices~\ref{app:cache}, \ref{app:units}).
+
+\subsection{Changing both operands}
+Choose $nb,mb,nd,md$ with four distinct digits in each decimal column. In $43\times6=258$ supply left values from $95\times6=570$ and the right value from $43\times7=301$. Every digit of 665 differs from all three prompts. The edit uses no states of $95\times7$. Restore queries before $E$ and decode freely.
+
+Joint edits give 121 of 151 products in Qwen2.5 (Table~\ref{tab:joint}). Adding block 23, selected on 64 development rectangles, gives all three products on all 200 in Qwen3.5-4B and 9B-Base. On 918 more rectangles with new demonstrations, joint hits rise from 322 to 917 and 513 to 918. In Gemma 4 adding block 35 raises 56 to 145 of 153 in a matched test (Appendix~\ref{app:rect}).
+
+\paragraph{Where do the left digits meet?}
+Changing only the value at $U$ transfers \emph{both} digits on 174 of 200 cases in Qwen3.5-0.8B and zero of 155 in Qwen2.5. In the former, changing the preceding digit's contribution to value convolutions at $U$ before block 19 gives 539 of 539 products. Restoring the original $U$ values in blocks 15 and 19 leaves eight (Appendix~\ref{app:inside}).
+
+\section{What is computed locally?}
+\label{sec:mixed}
+Does M20 form an interaction or respond to one from earlier layers? At $E$ change seven reads in H7,H8,H10,H11 in Qwen2.5. Write $a_J$ for a joint activation and $a_+$ for the sum of left-only and right-only activations minus the original. For input $x$ to sublayer $f$, the joint write differs from $f_+$ by
+\[
+ \underbrace{f(x_+)-f_+}_{\text{local interaction}}+
+ \underbrace{f(x_J)-f(x_+)}_{\text{response to earlier interactions}}.
+\]
+Across 1,024 settings of ten local interactions, M20 contributes most to the first digit on average. On 661 eligible extra rectangles in float32, changing the reads throughout gives 495 products. Removing only M20's local term at $E$ leaves 109, removing only its response leaves 347 and removing both leaves 44. Keeping M20 as the only local source gives 73 (Appendix~\ref{app:sources}).
+
+At the query predicting tens, removing the source or response at M20 gives similar counts, 355 and 352. Restricting the left change to H8 and the right to H7 throughout gives one of 661 products.
+
+In Granite 4.2 the read gives 893 of 918 products. Holding M34 fixed leaves 12. Giving M34 its additive write leaves 881. Removing only M36's local interaction leaves 82 (Appendix~\ref{app:whole}).
+
+Now take $B,L,R,J$ from the four \emph{ordinary} equations $nb,mb,nd,md$. In a gated MLP $F=W(g\odot v)$, with activated gate $g$, up projection $v$ and down projection $W$. Set $\Delta_Lg=g_L-g_B$ and likewise for other differences. Multiplying $g_+$ and $v_+$ gives $O=F_+$ plus
+\begin{equation}
+ C=W\big[\Delta_Lg\odot\Delta_Rv+
+          \Delta_Rg\odot\Delta_Lv\big].
+ \label{eq:cross}
+\end{equation}
+This contrast depends on the starting corner. We test it in an ordinary run on $md$, keeping the residual skip and other modules intact at the edit.
+
+\paragraph{Replacing one write.}
+Of the 918 additional rectangles, 694 qualify in Qwen2.5. Replacing M20's write by $O$ gives 14 exact products, $O+C$ gives 190, and subtracting $C$ from the true write leaves 83. In Qwen3.5-0.8B an exploratory scan points to M17, two blocks before M19. The counts at M17 are 56, 815 and 62 of 918. At M19 they are 58, 71 and 670. We score the causal target trajectory here. In free generation on the first 200 rectangles, $O+C$ at M17 gives 176 products against five for $O$ (Appendix~\ref{app:products}).
+
+\paragraph{Does the change specify a digit?}
+Match rectangles on the first digits of $nb,mb,nd$, requiring different first digits of $md$ and changes to both its operands. At $E$ exchange $C$ between the two joint runs. Both leading digits switch as predicted on 68 of 413 eligible pairs at M20 in Qwen2.5 and 116 of 431 at M17 in Qwen3.5-0.8B. A norm-matched control with the same four leading digits gives one and two, respectively.
+
+At M17 exchanging just the part orthogonal to the digit readout gives 112 reciprocal hits. The readout projection gives zero. Holding the M19 write fixed during the full swap leaves five. Passing only the direct M17 change to M19 and adding only M19's response to the original run gives 57.
+
+\paragraph{Inside one Qwen4 expert.}
+Intervene before expert 135's down projection
+with all routes fixed at M32. Using $O$ in that
+expert gives 349 correct first digits on the 918
+rectangles. Adding $C$ gives 918. Exchanging
+just $C$ between matched rectangles swaps both
+digits on 121 of 431 pairs. The norm-matched
+control gives zero (Appendix~\ref{app:expert}).
+
+Swapping the activation gives 537 of 1,318 leading digits. Also changing $R$'s value in the block 38 convolution at $E$ gives 1,121, against zero for this value alone and 686 predicted by adding logit changes (Appendix~\ref{app:disentangle}).
+
+Giving both sites means for 7 makes $30\times5$ start with 7, impossible with any digit multiplier. This works on 601 of 818 requests, 600 with new examples (Appendix~\ref{app:joint}).
+
+Set tens via M32 at $E$ and units via the multiplier. Resetting M32 after tens preserves both tokens and raises hits from 112 to 383 of 588, or 131 to 398 with new examples. Much of the effect passes through the hundreds position in blocks 37 and 38 (Appendices~\ref{app:reset}--\ref{app:signals}).
+
+\subsection{Predicting the effect of a read}
+In Qwen2.5 fix the prompt at $24\times5$. At $E$ in block 16 supply left values from a prefix ending in $n$ and the mean code for $b$ to H7,H8. Vary each input alone around its mean (Appendix~\ref{app:isolated}).
+
+For gate changes $\ell_g(n),r_g(b)$ and up changes
+$\ell_v(n),r_v(b)$ the mixed term per channel is
+\[
+ \kappa(n,b)=\ell_g(n)r_v(b)+\ell_v(n)r_g(b).
+\]
+For $b\to d$ add $\kappa(n,d)-\kappa(n,b)$ to the
+right-only change. The additive control averages
+over development left operands.
+
+Rank M16--M20 channels by mixed effects on
+digit scores via the residual skip, centered over
+development inputs and digits. Using 128 channels
+gives 301 of 398 leading digits among ten choices,
+against 124 without interactions (Appendix~\ref{app:rule}).
+
+\paragraph{In the model.}
+Of 200 contrasts, 176 have two correct answers.
+The heads transfer 164 products. Holding the
+selected channels fixed at $E$ leaves zero, as does
+holding high-variance channels. Five random sets
+matched by layer leave 157 to 166.
+
+Replace the head edit at $E$ by predicted channel
+changes, keeping later reads edited. This gives 127
+products. The additive control gives 14, or 19 at
+matched length. Using $109-n$ for $n$ gives five
+(Appendix~\ref{app:ruleedits}).
+
+
+\paragraph{Which paths matter?}
+Let only these 128 channels respond through M20. Of 1,318 changes, 771 give the new leading digit. Removing M16's change at M20 leaves 547. Removing all four earlier MLP changes leaves 60. Letting only M16 and M20 respond gives 61 (Figure~\ref{fig:cuts}).
+
+\paragraph{Can local derivatives predict the effect?}
+H7 and H8 transfer 2,220 of 2,510 products. Linearizing each MLP from M16 onward at the recipient on the generated history leaves 69. Keeping 128 channels per layer nonlinear gives 1,651, random sets 71 to 75 (Appendix~\ref{app:follow}).
+

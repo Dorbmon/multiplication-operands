@@ -1,0 +1,90 @@
+\section{Tracing the multiplier from its embedding}
+\label{app:early}
+Where does the reusable value come from? We first construct a source using only a digit embedding and fixed weights and constants. We then test a component of this construction in ordinary forward passes.
+
+\paragraph{Constructing the value.}
+Let $e_d$ be the embedding of the requested digit. At position $R$, take the attention output and the MLP output of each block before block 16, averaged separately over 29 development left inputs and all nine multipliers. These 32 vectors are constants shared across digits. Denote them by $\bar A_i,\bar F_i$. For a subset $S$ of MLPs, start with $r_0=e_d$ and update
+\begin{align*}
+ u_i &= r_i+\bar A_i,\\
+ r_{i+1} &=u_i+
+ \begin{cases}
+ F_i(u_i) & i\in S,\\
+ \bar F_i & i\notin S.
+ \end{cases}
+\end{align*}
+Here $F_i$ includes the usual pre-MLP normalization. Apply the block 16 attention input normalization and the native value projection to $r_{16}$, taking the 64 coordinates shared by H7 and H8. Denote this vector by $w_d(S)$. Earlier queries, keys, attention weights and prompt tokens are absent from this construction. The downstream recipient still supplies a context.
+
+\paragraph{Choosing a subset without answer labels.}
+Let $w_d$ be the mean right value in an ordinary model run for the same 29 left inputs, and $\mu$ the grand mean. For each of the 65,536 subsets we compute
+\[
+  D(S)=\frac{\sum_{d=1}^9\|w_d(S)-w_d\|^2}
+                   {\sum_{d=1}^9\|w_d-\mu\|^2}.
+\]
+The search compares these nine vectors. It uses no product labels, readout weights or next-token predictions. Select the smallest subset with $D\leq0.10$, breaking ties by smaller $D$ then smaller mask with bit $i$ indicating M$i$. The fixed writes and the target means are fitted on the same inputs. The generalization test is the usability of the resulting vectors in other multiplications.
+
+\begin{table}[tp]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Active MLPs & Error $D$ & Exact & All\\
+\midrule
+\inputrows tables/links_early_subsets.tex
+\bottomrule
+\end{tabular}
+\caption{The lowest-error subset of each size, evaluated by transferring the resulting values through H7 and H8. Exact uses the 2,164 eligible cases and All uses all 2,510. Subsets of successive sizes need not be nested.}
+\label{tab:earlysize}
+\end{table}
+
+\paragraph{Many solutions with one shared component.}
+The criterion admits 5,064 subsets, including 14 with six active MLPs and none with fewer. M0 occurs in every qualifying subset. The minimum error without M0 is 1.004. M14 and M15 occur in 96.6\% and 93.6\% respectively. The selected set is $\{0,1,2,7,14,15\}$ with $D=0.061$. Its complement has $D=1.014$. Fewest here refers to this family of substitutions with the stated threshold. Even the best five-MLP solution that misses the threshold produces 1,888 correct products (Table~\ref{tab:earlysize}).
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Original prefix}&\multicolumn{3}{c}{New prefix}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Source or restriction & $D$ & Exact & Retained & All & Exact & Retained & All\\
+\midrule
+\inputrows tables/links_early.tex
+\bottomrule
+\end{tabular}
+\caption{Transfer from a single embedding. Until the restricted rows we insert only the H7 and H8 contribution changes and let all later activations respond. Retained counts hits shared with the ordinary table. The fit reference and ordinary table use the same development inputs in different batches. The last five rows use the selected six MLPs with the downstream restrictions in Table~\ref{tab:scalarpath}.}
+\label{tab:early}
+\end{table*}
+
+\paragraph{Controls on construction.}
+In Table~\ref{tab:early}, Raw applies the block 16 norm and value projection directly to $e_d$. No MLP keeps the mean writes throughout. Omit skip replaces $e_d$ with its mean in the final residual only, after the selected MLPs have responded. Live recomputes all attention on the development prompts. For any omitted MLP, only its write at $R$ is replaced by the constant. We then average the resulting values by right digit. Other digit shifts $d$ forward by three on the cycle 1 through 9.
+
+The selected six yield 1,957 hits. Holding those six fixed and allowing all other MLPs to respond gives 100. With live attention these counts are 1,940 and 104. The selected construction still gives 1,968 under the new prefix. With the restricted downstream computation and gain on H7 it gives 1,738 and 1,755, dropping to 80 and 90 on restoration of M20. These tests join the early construction to the later read. They allow the recipient to supply computations outside the manipulated path.
+
+\subsection{An intervention at M0 in the ordinary model}
+\label{app:first}
+Return to the real $n\times b$ prompt. During prompt processing change only the output of M0 at $R$, using the same location of $n\times d$. The original digit embedding, residual skip, M0 input and all other positions stay in the recipient. The write is cached only through its ordinary consequences. Because the prompts differ at a single position, only information about that digit and its context can differ here.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{Original prefix}&\multicolumn{3}{c}{New prefix}&\multicolumn{3}{c}{Original, float32}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Edit & $nd$ & $nb$ & All & $nd$ & $nb$ & All & $nd$ & $nb$ & All\\
+\midrule
+\inputrows tables/links_first.tex
+\bottomrule
+\end{tabular}
+\caption{The first MLP and the later reads. Eligible counts are 2,204, 2,258 and 2,146. All counts $nd$ on the full 2,510. Restore M0 starts on the target equation and reinstates the recipient's write. This row reverses the first row in a panel with both directions, so these counts are dependent. All other interventions begin with the recipient's original input tokens.}
+\label{tab:first}
+\end{table*}
+
+\paragraph{Which input to M0?}
+Write $A_b$ for the block 0 attention output at $R$. To separate the effects of changing the digit embedding and changing the attention response, substitute the write $F_0(e_d+A_b)$ or $F_0(e_b+A_d)$. These yield 2,187 and zero target products (Table~\ref{tab:first}). Swapping the attention write alone also gives zero. Supplying M0's output from an isolated token gives 1,850. Computing $F_0(e_d)$ with no attention gives 2,166. Supplying the attention constant from the earlier construction inside $F_0$ gives 2,189. The last two use only $d$ to select a new write.
+
+\paragraph{Tracing the path.}
+Record the new block 16 value at $R$ resulting from the M0 intervention. In the value group for H7 and H8, the total squared distance between this value and the target equation's value is 0.014\% of the total squared distance between ordinary recipient and target values. During the M0 intervention, return that read to the original value for selected heads at all prediction queries. Doing this for H7 alone already lowers the count to 83. Restoring both gives one correct changed product, compared with 2,051 correct original products. All 14 together leave no changed products.
+
+In the other direction, use the new value at H7 and H8 in an otherwise ordinary recipient. This gives 2,049 correct products, including five successes missed by the original M0 edit. Let $\Delta$ be the change to M0's write at $R$, and let $r,r'$ denote the original and edited residuals there at the entrance to block 16. Project a value from $r+\Delta$ using the ordinary normalization and value matrix. Transferring this value to the two reads gives four successes. The analogous value from $r'-\Delta$ gives 1,544. Neither manipulation changes the residual stream directly at block 16. The transformation of the write between the two sites is important.
+
+\paragraph{Checks.}
+An exact self-copy of the attention write, MLP write and value reproduces the full baseline in every condition. Re-evaluating M0 on its original input using just the digit rows, a different matrix shape, changes at least one of the first four predicted tokens on seven original and 18 new-prefix cases. Reprojecting the original block 16 residual similarly changes zero and ten. The float32 run uses the math attention backend with TF32 disabled. It gives zero mismatches in each check and preserves the main interruption and transfer effects. All results use free generation and the ordinary full vocabulary.

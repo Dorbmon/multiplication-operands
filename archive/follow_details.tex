@@ -1,0 +1,214 @@
+\clearpage
+\subsection{Does a multiplier transfer need more than a derivative?}
+\label{app:follow}
+The approximation in Appendix~\ref{app:nonlinear}
+uses derivatives at a common input. Consider
+a different question in the original model.
+How far does the local response of each
+MLP on \emph{this} equation predict the
+effect of changing H7 and H8? This
+derivative depends on the equation. It may
+already reflect an interaction between the
+operands. The question concerns a finite
+displacement, separate from the use of a
+common linear transformation across inputs.
+
+\paragraph{One reference per trajectory.}
+Use all 2,510 directed changes of the earlier
+three-digit tests. Take the value from
+$n\times d$ at $R$ and apply Eq.~\eqref{eq:edge}
+to H7 and H8 at every query from $E$
+onward. Keep the residual at $R$ fixed
+and run all later queries on their actual
+histories. Each edited calculation has
+a separate unedited copy on $n\times b$
+using that edited branch's tokens. Both
+receive the same history including any
+errors. The copy never receives a changed
+read. At each query we work only on the
+activations at that position. Use the full
+vocabulary and require all three digits
+and newline. Repeat with the changed
+demonstrations. Neither endpoint is a
+demonstration under either set.
+
+\paragraph{A local expansion.}
+In each MLP, $g_0,u_0$ now come from the
+unedited copy at this layer and query.
+Use $g,u$ from the treated branch after any
+previous changes. Compute $L,A,B$ as
+in Appendix~\ref{app:nonlinear}, before the
+down projection. Let $z$ and $z_0$ be the
+two native activation vectors in bfloat16.
+In exact arithmetic $z-z_0=L+A+B$.
+Use float32 for these three terms applied
+to the measured gate and up projections.
+Round the result back at the down projection.
+
+\begin{itemize}
+\item Linear uses $z-A-B$, retaining the
+native rounding discrepancy. Explicit
+uses $z_0+L$. Rebuilt uses $z_0+L+A+B$.
+The implementation of the edit with zero
+change must reproduce every token and
+all digit and newline logits.
+\item Gate and Product subtract just $B$ or
+$A$, respectively. Quadratic adds the
+second-order terms to Linear. Hold sets
+$z$ to $z_0$. Every manipulation leaves
+the residual skip live.
+\item Selected retains the native $z$ on
+the 128 channels of each MLP from
+Appendix~\ref{app:nonlinear} and uses
+Linear on all other channels. Remove
+reverses the mask. Compare alternative
+sets defined in that appendix. None use
+the new interventions for selection.
+\end{itemize}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original demonstrations}&\multicolumn{6}{c}{New demonstrations}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Edit & First & Two & Exact & Kept & Same & Base & First & Two & Exact & Kept & Same & Base\\
+\midrule
+\inputrows tables/follow_total.tex
+\bottomrule
+\end{tabular}
+\caption{All 2,510 multiplier changes. Read is the native two-head change. Other rows modify MLPs 16 through 23. First and Two score the initial one and two digits. Kept counts exact transfers also given by Read. Same includes shared errors across four tokens. Base counts complete answers $nb$. First and Later as \emph{edits} linearize only at $E$ or only afterward. Through M20 and After M20 restrict Linear to blocks 16--20 or 21--23.}
+\label{tab:followtotal}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original demonstrations}&\multicolumn{5}{c}{New demonstrations}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Edit & Gain & Loss & Diff. & Low & High & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/follow_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes in exact transfers compared to Read. Differences and central 95\% intervals are in percentage points, using 10,000 resamples of left operands with all associated requests.}
+\label{tab:followpaired}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original demonstrations}&\multicolumn{6}{c}{New demonstrations}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+&\multicolumn{2}{c}{Lose}&\multicolumn{2}{c}{Keep}&\multicolumn{2}{c}{Hold}&\multicolumn{2}{c}{Lose}&\multicolumn{2}{c}{Keep}&\multicolumn{2}{c}{Hold}\\
+MLP & First & Exact & First & Exact & First & Exact & First & Exact & First & Exact & First & Exact\\
+\midrule
+\inputrows tables/follow_layers.tex
+\bottomrule
+\end{tabular}
+\caption{Lose removes the nonlinear remainder at just one layer, Keep leaves only this one, Hold holds this layer at the original activation and permits ordinary responses at all others. Counts out of 2,510.}
+\label{tab:followlayers}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{10}{r}@{}}
+\toprule
+Prefix & Panel & $N$ & Min & Max & Read & Linear & Gate & Prod. & Sel. & Lose20 & Hold20\\
+\midrule
+\inputrows tables/follow_parts.tex
+\bottomrule
+\end{tabular}
+\caption{Exact transfers within panels. Clean requires both ordinary answers correct. Same initial means $nb$ and $nd$ share a first digit. Distance is $|b-d|$. Min.\ in the panel labels means $\min(b,d)$. Q1--Q4 split changes by norm at the input of the attention output projection at $E$, in increasing order. Min and Max give its range within each panel.}
+\label{tab:followparts}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}rr*{7}{r}@{}}
+\toprule
+MLP & Step & Change & $L$ & $A$ & $B$ & $A+B$ & Error & Relative \%\\
+\midrule
+\inputrows tables/follow_norm.tex
+\bottomrule
+\end{tabular}
+\caption{Mean norms of the activation change, terms in the expansion and residual error on the native two-head intervention. Original prompts. The final column gives the ratio of root mean square error to root mean square change. Step zero is $E$. At later steps the reference has the actual history produced by Read.}
+\label{tab:follownorm}
+\end{table*}
+
+\paragraph{How much transfers?}
+With the original demonstrations,
+changing the two value reads gives
+2,220 exact products on 2,510 requests
+for 57 different left inputs.
+Linearizing the MLPs around the original
+at each step leaves 69. Only two of
+the 69 are new successes. The loss is
+85.7 percentage points (82.6 to 88.7).
+Building the derivative explicitly
+also gives 69. Adding the quadratic terms
+gives 1,059. Even among the 678 changes
+by one unit, Linear gives 46 of the
+requested answers against 626 with Read.
+These are finite changes of a digit.
+At the smallest measured displacement
+the change in head output still has
+norm 9.77. We have no evidence here
+about infinitesimal changes.
+
+Rebuilding all three terms changes
+19 completions out of 2,510, nine from
+errors to hits and three in the other
+direction. The algebra is exact before
+rounding. The measured norms in
+Table~\ref{tab:follownorm} put the
+rounding error in perspective. A
+different replay in the earlier path
+study gives different token sequences
+on 33 original equations, 32 targets,
+39 read changes and 114 restorations
+of M20, counting repetitions.
+All treatment contrasts here use the
+current layout.
+
+\paragraph{Which channels need the extra terms?}
+Keeping the nonlinear part in 128 of
+4,864 channels at each of the eight
+MLPs gives 1,651 exact answers. Of
+these, 1,576 also succeed with Read.
+The opposite edit, linearizing only
+these channels, leaves 95. The three
+random selections give 71 to 75 and
+the QR selection 1,536. With the new
+demonstrations Read gives 2,198, Linear
+76, Selected 1,601 and Remove 81.
+These selections were carried over
+from a different calculation centered
+at a common input. The comparisons
+concern which channels need nonlinear
+terms. All other channels can still
+transmit their linear responses.
+
+\paragraph{Removing a response or extrapolating it.}
+Of the eight MLPs, holding M20 at its
+original activation gives the fewest
+transfers, 118 and 125. Linearizing
+M20 alone leaves 1,567 and 1,576.
+At M22 the ordering reverses. Holding
+leaves 1,460 and 1,510, linearizing
+885 and 921. At $E$ in M22, the mean
+length of $L$ is 78.51, compared with
+56.14 for the observed change. A
+linear extrapolation can introduce
+a larger error than ignoring the response.
+Thus the strongest impairment need
+not locate the most important nonlinear
+operation. Keeping the nonlinear terms
+at any one layer alone gives at most
+159 of the 2,510 requested answers
+under either prefix.

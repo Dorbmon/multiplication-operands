@@ -1,0 +1,167 @@
+\clearpage
+\subsection{Supplying the operands from independent prefixes}
+\label{app:partition}
+The eight reads above reproduce many
+answers starting from one constant question
+and fewer starting from both. Even all 42
+read connections at block 16 show this
+pattern. We asked where else the two
+inputs need to be available. This analysis
+uses the same 539 equations, including
+ordinary errors.
+
+\paragraph{Separating the prefixes.}
+For each background first run a prefix
+ending in $n$ and the multiplication
+sign $O$. No right digit has appeared.
+Separately run the constant left number,
+the sign and $b$. Keep only the cache
+entries at $R$ from this second run.
+For instance, to form $34\times6$ from
+Small, take the left entries from
+\texttt{34*} and the right entry from
+\texttt{24*6}. A given $b$ supplies the
+same entries for all requested $n$.
+
+In the \emph{token} construction the two
+prefixes use ordinary tokens. In
+\emph{first}, change only the input to
+M0 as in Appendix~\ref{app:chain}.
+Begin the answer at $E$, with the prompt
+cache from the constant question. Allow
+keys and values to change at $T,U$ together
+and independently at $R$. Hold $O$ fixed
+unless stated. Within each block expose
+all heads to the chosen entries, at every
+answer query. Let $E$ and the generated
+positions respond without restriction.
+
+\paragraph{Interventions.}
+Permit the two reads independently in any
+subset of three groups of blocks, before
+16, at 16 and after 16. These six binary
+choices give 64 combinations. For each
+block separately, remove just that block
+from the full set or add it to block 16.
+Score greedily through the first newline
+within four tokens. We report joint success
+under both backgrounds as well as agreement
+on errors. In two controls we supply $R$
+from the actual joint question, which
+allows the left operand to influence its
+representation.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Exact products}&\multicolumn{2}{c}{S vs.\ L}&
+\multicolumn{2}{c}{S vs.\ ordinary}&\multicolumn{2}{c}{L vs.\ ordinary}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Examples & Input & Read & S & L & Both & Same & Err. & Same & Err. & Same & Err.\\
+\midrule
+\inputrows tables/partition_selected.tex
+\bottomrule
+\end{tabular}
+\caption{Depth and context controls on 539 equations. S and L denote the constant questions Small and Large. Err.\ counts shared incorrect sequences within Same. Early, 16 and Late expose both inputs only at those depths. Right 16 restricts the right input to that block, with the left available throughout. Left 16 reverses the restriction. Sign and R omits the left digits but supplies the sign from the left prefix. Plus sign adds it to All. Joint R and Joint and sign replace the independent $R$ with the joint entry without or with the new sign.}
+\label{tab:partition}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Left input}&\multicolumn{3}{c}{Right input}&&\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Examples & Input & Question & Early & 16 & Late & Early & 16 & Late & None & All\\
+\midrule
+\inputrows tables/partition_phi.tex
+\bottomrule
+\end{tabular}
+\caption{Average change in number correct over the $6!$ orders of exposure. The six contributions sum to All minus None before rounding. Both requires success for both backgrounds on the same equation.}
+\label{tab:partitionphi}
+\end{table*}
+
+\begin{table*}[p]
+\centering\small
+\begin{tabular}{@{}r*{8}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{Original demonstrations}&\multicolumn{4}{c}{New demonstrations}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+&\multicolumn{2}{c}{Token}&\multicolumn{2}{c}{First}&\multicolumn{2}{c}{Token}&\multicolumn{2}{c}{First}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Block & Add & Drop & Add & Drop & Add & Drop & Add & Drop\\
+\midrule
+\inputrows tables/partition_blocks.tex
+\bottomrule
+\end{tabular}
+\caption{Adding one block to 16 or dropping one block from all 24. At the named block both inputs change together. Every entry counts exact products under both backgrounds out of 539.}
+\label{tab:partitionblocks}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+Examples & Input & Question & Ordinary & Parsed & Four & Repeat & Check & Four\\
+\midrule
+\inputrows tables/partition_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Numerical checks. Ordinary counts successes without edits. The next pair of columns gives discrepancies with NumPy through the first newline and through all four tokens. Repeat counts disagreements on repeated masks over all four tokens. Check and Four give discrepancies with ordinary generation using the full joint entries for token, or with NumPy using all connections at block 16 for first.}
+\label{tab:partitionchecks}
+\end{table*}
+
+\newcommand{\depthchoices}[3]{%
+\begin{table*}[p]
+\centering\small
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{6}{c}{Original demonstrations}&\multicolumn{6}{c}{New demonstrations}\\
+\cmidrule(lr){3-8}\cmidrule(l){9-14}
+&&\multicolumn{3}{c}{Token}&\multicolumn{3}{c}{First}&\multicolumn{3}{c}{Token}&\multicolumn{3}{c}{First}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(l){12-14}
+Left & Right & S & L & Both & S & L & Both & S & L & Both & S & L & Both\\
+\midrule
+\inputrows #3
+\bottomrule
+\end{tabular}
+\caption{All combinations #2. E, M and L in the two left columns denote blocks 0--15, 16 and 17--23. A dash means no exposure. S, L and Both are correct products out of 539 as in Table~\ref{tab:partition}.}
+\label{tab:partition#1}
+\end{table*}}
+\depthchoices{early}{without late reads of the right digit}{tables/partition_early.tex}
+\depthchoices{late}{with late reads of the right digit}{tables/partition_late.tex}
+
+\paragraph{The role of early reads.}
+With the original examples, access at 16
+alone gives 262 joint successes under token
+and 253 under first. Giving the two inputs
+at all layers except 16 gives zero in both.
+Allowing both at 16 and earlier gives 467
+and 441, compared with 472 and 445 with
+all layers. When the left is already available
+at 16, giving the right at all layers raises
+the token count from 262 to 396.
+Reversing the roles gives 341.
+
+With the new examples, the corresponding
+token counts are 303 at 16, zero without
+16, 487 through 16 and 496 at all blocks.
+Also giving the sign from the left prefix
+raises the latter to 510, compared with
+517 correct answers under ordinary
+generation. Of the 23 individual blocks
+that can be added to 16, the largest gains
+come from 10 and 14 in both settings.
+
+Earlier access to both operands can
+therefore help even when the block 16
+keys and values at those operands stay
+fixed. This happens without making the
+multiplier's prefix depend on the new left
+number. The necessity of block 16 in this
+test concerns success under both fixed
+questions. One question alone sometimes
+gives the correct product by coincidence.

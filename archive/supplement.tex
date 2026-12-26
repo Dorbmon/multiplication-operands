@@ -1,0 +1,48 @@
+\section{Extension Methods}
+\label{app:extension}
+For the base models we chose a two-example format after a pilot on $31$ through $50$ multiplied by seven. The 160-case panel includes two of those queries, $37\times7$ and $43\times7$. Six of the 80 additional component-test recipients also appeared as clean prompts in that pilot. Excluding them leaves 64 eligible cases with 43 full-edit hits, two after restoring head 7 and zero after inserting it alone. We used the literal lines \texttt{23*4=92} and \texttt{67*5=335}, followed by the query, each separated by a newline. Addition replaces the two examples with \texttt{23+4=27} and \texttt{67+5=72}. No spaces, special prefix or chat template were added. We decoded greedily for up to five tokens and required an initial unsigned integer immediately followed by a newline. The same parser applies to all clean and intervened outputs. No digits are forced. The operand digit and equals sign are separate tokens in all three models. We aligned these final two positions even when earlier digits were grouped into one token. The block formulas are unchanged. The two chat runs retain the original templates, aligned suffixes, parsing rules and 12-token limit. The archive gives weight revisions and token IDs. All extension runs used bfloat16 on an RTX A6000.
+
+We cycled through the five products, randomly reversing each donor and shuffling candidate triples with seed 716. The two-digit panel retains distinct predictions for the original seven rules. Addition uses sums 11 through 15. For each checkpoint, clean eligibility requires all four answers. The sham adds zero to both suffix positions at the middle block. The base-model runs reuse repeated isolated interventions. In preliminary runs we observed that batching could change individual answers under bfloat16. We therefore also required a correct embedded baseline in exactly the same batch layout as the two donor trials, and verified that zero edits preserved these matched responses. The depth scan on Qwen caches the prefix and batches all donors together. We additionally require its own clean responses, excluding one further recipient. Compared with the smaller batches, five of 320 embedded answers differ at block 11 and eight at block 15. These runs are analyzed separately. We chose the two checkpoints and scan sizes for this exploratory analysis after the original study.
+
+\paragraph{Low-rank interventions.}
+We used three folds based on $(a+b)\bmod 3$. For each fold we removed all donor facts and all facts in that fold from the $9\times9$ positive single-digit table. The remaining 39, 44 or 43 isolated facts supply activation rows $X$ at one position and block. For a one-hot right operand matrix $Y$, let $Z$ be the one-hot left operand. For a one-hot product matrix $Y$, let $Z$ concatenate the two operand indicators. We form
+\[
+ C=X^\top (I-ZZ^+)Y
+\]
+where $Z^+$ is the Moore--Penrose inverse. The first four left singular vectors of $C$ define an orthonormal basis $Q$. We tested blocks 11 and 15, adding block 16 after seeing a transition in a CPU pilot. We replace $\Delta$ by $QQ^\top\Delta$ independently at each of the two positions. This design removes additive operand effects from the product contrasts. Interactions specific to factor pairs can remain, and removing operand effects can discard useful product information. A selective product code is therefore an empirical question. Three Gaussian QR bases (seeds 17, 29 and 53) serve as controls. We rescale each random projection to the corresponding fitted projection's norm for that donor and position.
+
+\paragraph{Restoring components.}
+We cached clean attention outputs before the output projection and clean MLP outputs before residual addition for the two prompt positions. We then applied the block 11 full edit and restored one downstream component at a time to its clean value. Each attention head occupies 64 consecutive coordinates before the output projection. We selected the attention block with the fewest remaining single-donor multiplier hits on eligible recipients among the first 40, breaking ties by earliest block. The remaining 120 recipients provided the head and MLP comparison used to select follow-up tests. The scan reuses the unchanged prefix key and value cache and intervenes only during prompt processing. Generated tokens remain free throughout.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+Block & Fit & Embedded M & Embedded P & Isolated M & Isolated P & Random M & Random P\\
+\midrule
+\inputrows tables/spaces.tex 
+\bottomrule
+\end{tabular}
+\caption{Paired hits for rank-four edits among 153 eligible Qwen2.5-0.5B recipients. Random columns give the maximum embedded count over three random projections matched in rank and perturbation norm to the fitted edit.}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}[t]{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Attention}&\multicolumn{2}{c}{MLP}\\
+Block & Single & Paired & Single & Paired\\
+\midrule
+\inputrows tables/components.tex 
+\bottomrule
+\end{tabular}
+\hspace{2em}
+\begin{tabular}[t]{@{}rrr@{}}
+\toprule
+Head in block 16 & Single & Paired\\
+\midrule
+\inputrows tables/heads.tex 
+\bottomrule
+\end{tabular}
+\caption{Restoring components after the block 11 edit. Single counts individual multiplier hits out of 228 donor trials. Paired counts recipients out of 114. Without restoration the corresponding counts are 188 and 77. These comparisons informed the component choices in Table~\ref{tab:confirm}.}
+\end{table*}

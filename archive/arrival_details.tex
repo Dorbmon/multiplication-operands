@@ -1,0 +1,241 @@
+\clearpage
+\subsection{Which heads read the two terms?}
+\label{app:arrival}
+The exchanges in Appendix~\ref{app:cuts}
+suggested two separate questions about
+Qwen2.5-0.5B. Why does the Inner pattern
+disappear between the inputs to blocks
+14 and 15? Why does the Outer pattern
+disappear two blocks later? We chose
+these locations based on the preceding
+depth profiles. We then measured which
+attention outputs at these blocks could
+transmit a change in either term.
+
+\paragraph{The four predictions.}
+Use $(a*b)+c$, $(e*f)+g$ and $(u+v)+g$,
+all with the same total $p+c=q+g$,
+where $p=ab$ and $q=ef=u+v$.
+In Inner give the first expression the
+states through the token \texttt{)+}
+from either of the other two at the
+input to block 14. The predicted total
+is $q+c$. In the two reverse tests
+expect $p+g$. For Outer exchange the
+state of the final addend $R$ at the
+input to block 16. Expect $p+g$ twice
+and then $q+c$ twice. Success requires
+all four answers through newline at
+each site separately. The four-way
+test removes a consistent preference for
+one of the two possible recombinations.
+
+\paragraph{Direct reads of the changed segment.}
+Call the input change Early. For Late
+give the corresponding positions their
+states from the ordinary donor at the
+output of the same block. Forced uses
+both assignments. For Inner, the state
+of the segment in Early already equals
+the one in Late by causality. In Outer
+it can differ because the two final
+addends were contextualized with
+different preceding terms.
+
+For each query following the changed
+segment, the inputs to that query are
+identical at the start of the block.
+Take specified head outputs from Early,
+just before the attention output
+projection. Use these in an otherwise
+ordinary recipient block. First restore
+the changed segment itself to the
+recipient's ordinary states. This
+prevents any subsequent reads of the
+changed segment. All takes all 14
+heads in this condition. Also compare
+leaving the donor's output states at
+the segment as in Late. With donor
+states and all heads this must reproduce
+Forced. With no heads it must reproduce
+Late. Check both identities as well as
+the unmodified recipient. In the
+position comparisons $R$ denotes a
+query at the outer addend, $E$ at the
+equals sign and $D$ at tokens of the
+answer.
+
+Score the target by its causal prefixes,
+checking the full vocabulary at each
+position through newline. Ignore
+predictions after divergence. We check
+that the first token and corresponding
+digit and newline logits are unchanged
+under a different supplied suffix or
+a change confined to $D$. Literal tests
+the four written recombinations without
+intervention. Strict requires the three
+original expressions and the three
+distinct literal recombinations to
+receive correct answers. Differences
+from the free runs in
+Appendix~\ref{app:cuts} may reflect
+numerics or the batch layout.
+
+\paragraph{Selecting heads.}
+Use all 186 sets for the screen.
+For each task rank the 14 heads and
+91 pairs separately by the number
+of four-answer successes with the
+original segment restored. Break ties
+by total individual successes and then
+lexicographically by head indices.
+Replay the selected subsets with fewer
+interventions in the batch. Include
+the pair selected for the other term
+as a control.
+
+\paragraph{Different triples of terms.}
+Keep digits 2--9 inside and 1--9
+outside the parentheses. To obtain
+new triples require distinct digits
+in each argument position across
+the three expressions, relaxing the
+earlier restriction on shared digits
+between positions. Exclude any inner
+pair with equal product and sum, and
+cases where $av=q$. Require $p\ne q$
+and two digits for all three totals.
+Exclude every $(p,q,c)$ and its
+reverse $(q,p,g)$ used in the screen.
+Select one realization per remaining
+triple uniformly with seed 67498. This
+gives 80 triples, but just 13 unordered
+pairs $\{p,q\}$, compared with 25 in
+the original screen. We therefore
+report counts without treating each
+triple as an independent replication.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll*{9}{r}@{}}
+\toprule
+&&&&&&&&&&\multicolumn{2}{c}{Strict}\\
+\cmidrule(lr){11-12}
+Set & Term & Change & $N$ & Total & Product & Sum & Forward & Reverse & Four & $N$ & Four\\
+\midrule
+\inputrows tables/arrival_positions.tex
+\bottomrule
+\end{tabular}
+\caption{Which attention outputs carry the change? Total counts correct transfers out of $4N$. Product and Sum require both directions for the indicated donor. Forward and Reverse require both donors for one direction. Four requires all answers. Base uses the unchanged recipient in each direction. Letters specify the receiving query positions with all heads supplied and the changed segment itself restored.}
+\label{tab:arrpos}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lr*{12}{r}@{}}
+\toprule
+&&\multicolumn{6}{c}{Restore original segment}&\multicolumn{6}{c}{Retain donor segment}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+&&\multicolumn{3}{c}{Only}&\multicolumn{3}{c}{All except}&\multicolumn{3}{c}{Only}&\multicolumn{3}{c}{All except}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Term & Head & Total & Four & Strict & Total & Four & Strict & Total & Four & Strict & Total & Four & Strict\\
+\midrule
+\inputrows tables/arrival_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Each of the 14 heads at block 14 for Inner or block 16 for Outer. Only supplies the changed output of this head. All except supplies the other 13. Total is out of 744 and Four out of 186. Strict counts four correct answers in the subset defined in Table~\ref{tab:arrpos}.}
+\label{tab:arrhead}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&&&&&&&\multicolumn{2}{c}{Shared with}&\multicolumn{2}{c}{Strict}\\
+\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+Set & Term & Edit & $N$ & Total & Forward & Reverse & Four & Pairs & Early & All & $N$ & Four\\
+\midrule
+\inputrows tables/arrival_selected.tex
+\bottomrule
+\end{tabular}
+\caption{Replaying the selected head and pair, omitting the pair, or using the pair selected for the other term. Pairs counts distinct unordered inner results $\{p,q\}$ among Four. Shared requires four answers on the same triples under both this edit and the specified reference condition. The 80 additional triples use the same demonstrations and a relaxed argument constraint.}
+\label{tab:arrsel}
+\end{table*}
+
+\paragraph{Reading the inner expression.}
+Changing the expression before block 14
+gives all four answers on 46 sets.
+Changing it after the block gives none.
+Changing only the attention outputs,
+then restoring the expression for later
+layers, also gives none. With the
+alternative expression still available
+to later blocks, giving the changed
+outputs of every head except H7, H13
+or H5 gives 20, 22 or 26 successes.
+In each case the count is lower than
+46. Omitting H8 gives 52. These are
+all block 14 heads.
+
+With no subsequent access, every
+single head and every pair ties at zero.
+H0 and the pair H7,H13 are selected
+only by the secondary criteria. For
+both selections two candidates also
+tie on the total score. A change in
+how often an individual direction
+works need not extend to all four
+answers.
+
+\paragraph{Reading the outer addend.}
+At block 16, the full early and late
+changes give 26 and zero sets. Giving
+just the changed attention outputs
+gives 16. For 14 of these, the full
+early change also works. Restricting
+the outputs to $E$ gives zero and to
+the generated digits gives eight.
+H8 wins among single heads with four
+and H7,H8 among pairs with nine. Both
+are unique maxima on this screen.
+Omitting H8 from the full set of heads
+leaves zero whether or not the donor
+addend remains available. These are
+the same two heads emphasized in
+Section~\ref{sec:read}, with a different
+order of individual effectiveness.
+
+\paragraph{Replaying the choices.}
+For the same 186 triples with the
+smaller set of interventions in a
+batch, the count for changing Inner
+before block 14 moves from 46 to 45
+and the number eligible for Strict
+from 29 to 26. The corresponding
+counts for Outer remain 26 and 29.
+All paired comparisons in
+Table~\ref{tab:arrsel} use the same
+batch layout within each task.
+
+\paragraph{Testing on other triples.}
+On the 80 additional triples the
+early change works on 17 for Inner
+and 12 for Outer. Neither late
+change works on any. Giving the
+block 14 outputs alone still gives
+zero. At block 16 giving H7,H8 alone
+works on six, as does giving all
+heads. Four cases are shared. H8
+alone gives one and omitting H7,H8
+gives zero. The six successes for
+the pair span just two different
+unordered pairs of inner results.
+Thus these heads can convey the
+outer addend in some expressions.
+Their involvement in both tasks
+cautions against labeling them
+as specialized for multiplication.

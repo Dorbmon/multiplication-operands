@@ -1,0 +1,168 @@
+\subsection{What attenuates the change at A38?}
+\label{app:recurrent}
+A38 is the last gated delta layer in Qwen4.
+We chose it after observing the increase from
+537 to 900 substitutions in the original test
+of Table~\ref{tab:q4paths}. We still use all
+659 pairs and both directions. We score only
+the first digit.
+
+\paragraph{Inputs to the update.}
+At $E$ there are 16 query and key heads
+and 32 value heads of dimension 128. Each
+query and key head serves two consecutive
+value heads. A depthwise convolution of
+width four followed by SiLU acts on the
+queries, keys and values. Each value head
+has two scalar inputs controlling decay and
+the strength of its update. Call the recurrent
+readout before normalization the core.
+Within each head, an RMS normalization
+and a vector of 128 sigmoid gates precede
+the output projection. Four injection
+coefficients control how the update enters the
+four residuals. We distinguish these coefficients
+from the sigmoid gates and from the two
+scalar inputs of the recurrent update.
+
+\paragraph{Selecting heads.}
+Form every ordered pair of the 215 development
+equations sharing a left operand with different
+leading digits. For each of the 32 value heads,
+restore just its vector entering the output
+projection at $E$ to its ordinary value in
+the run with the M32 exchange. Rank by
+the mean increase in the logit difference
+favoring the other multiplier, relative to
+the uninterrupted response, with ties broken
+by lower head index. Use this same order in
+the two evaluation conditions.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+Rank & Head & Hit & Pair & $\Delta$ & Change & Rank & Head & Hit & Pair & $\Delta$ & Change\\
+\midrule
+\inputrows tables/expert_delta_heads.tex
+\bottomrule
+\end{tabular}
+\caption{Restoring one value head in A38 at a time. All 1,128 development directions have correct clean endpoints. $\Delta$ is the mean change in margin relative to the ordinary prediction. Change compares to the uninterrupted expert exchange.}
+\label{tab:q4deltaheads}
+\end{table*}
+
+\newcommand{\deltaheader}{%
+&\multicolumn{7}{c}{Original}&\multicolumn{7}{c}{Fresh}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-15}
+& Hit & Pair & Win & Loss & $\Delta$ & Low & High & Hit & Pair & Win & Loss & $\Delta$ & Low & High\\
+\midrule}
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+\deltaheader
+\inputrows tables/expert_delta_groups.tex
+\bottomrule
+\end{tabular}
+\caption{Restoring groups in development order after the M32 exchange. Whole lets A38 respond, Original omits the exchange and Held restores A38. Head fixes the first $k$ heads. Only fixes their complement. Gate and Core fix only the corresponding inputs to the gated normalization of those $k$ heads. Win and Loss compare individual transfers with Whole. $\Delta$ is the change in donor minus recipient logits relative to Original. Low and High are the middle 95\% limits for the difference from Whole in logit units, resampling the 50 left inputs 10,000 times.}
+\label{tab:q4deltagroups}
+\end{table*}
+
+\paragraph{Component interventions.}
+Restore the input to a single computation at
+$E$, leaving all preceding states and the
+edited skip intact. Q, K and V restore values
+before convolution. Controls are the two
+scalar inputs, Core restores all five inputs
+to the recurrent computation and Raw
+additionally restores the output gate.
+Only reverses the set of fixed and responsive
+components, including injection weights. A
+separate restoration after the recurrence must
+match the core input restoration exactly.
+We check the corresponding equality for the
+gates and for the whole projected vector.
+The unchanged control, full exchange and full
+A38 restoration reproduce Table~\ref{tab:q4paths}
+including all ten digit logits.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+\deltaheader
+\inputrows tables/expert_delta_parts.tex
+\bottomrule
+\end{tabular}
+\caption{Individual responses in A38 on 1,318 directions per condition. The scoring and comparisons are the same as in Table~\ref{tab:q4deltagroups}.}
+\label{tab:q4deltaparts}
+\end{table*}
+
+\paragraph{The previous position.}
+To change the source at $R$, give only this
+attention computation the normalized input
+there from the other equation. Restore the
+attention output at $R$ itself. The change can
+still reach $E$ (i) through the recurrent state
+after $R$ or (ii) as an input to the convolution
+at $E$. Isolate (i) by changing convolved
+inputs and the two scalar controls at $R$ while
+retaining the current inputs at $E$ (Memory).
+Isolate (ii) by changing only the convolved
+inputs at $E$ that result from the alternative
+input at $R$ (Lag). We verify that allowing
+both effects matches the input substitution
+exactly. Equals instead substitutes the
+normalized input at $E$ and Prompt changes
+both normalized inputs. The skip and
+injection coefficients are untouched by
+these substitutions. Repeat with the earlier
+expert exchange absent (Base) and present
+(Edit).
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+\deltaheader
+\inputrows tables/expert_delta_history.tex
+\bottomrule
+\end{tabular}
+\caption{Changing which inputs A38 sees. Right uses the alternative at $R$ only. Every condition is compared to Whole in the Win, Loss, Low and High columns, including rows without the M32 exchange.}
+\label{tab:q4deltahistory}
+\end{table*}
+
+\paragraph{Results.}
+One head stands out on development data.
+Restoring head 2 increased the mean margin
+by 1.78 logits. The next largest increase
+was 0.19 (Table~\ref{tab:q4deltaheads}).
+With the order fixed, restoring head 2
+alone increased transfers from 537 to 811 on
+the original prompts and from 460 to 712
+on the fresh prompts. Restoring its recurrent
+readout gave 825 and 718, respectively, and
+restoring its gate gave 575 and 489. Among
+the inputs at $E$, fixing V alone gave
+879 and 780. Fixing Q, K and V together came
+within six hits of restoring the whole layer
+under either prefix.
+
+The preceding token has a conditional effect.
+Changing the right input in A38 alone
+moved the average logit margin by 1.64 and
+2.05, yet gave zero transfers in both tests.
+After the expert exchange the same change
+gave 1,225 and 1,237 hits, with both
+directions correct on 568 and 580 of the
+659 pairs. Keeping just the change through
+the convolution at $E$ gave 1,119 and 1,107.
+Updating only the preceding memory gave
+712 and 622. Changing both inputs at $R$
+and $E$ gave fewer hits than changing $R$
+alone. Thus the response of A38 depends on
+where the new information enters and on the
+earlier state of the calculation.

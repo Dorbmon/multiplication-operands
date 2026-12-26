@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.aux
+*.blg
+*.bbl
+*.log
+*.out
+*.synctex.gz

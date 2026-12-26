@@ -1,0 +1,123 @@
+\clearpage
+\subsection{Matching value coordinates without equations}
+\label{app:axes}
+Both larger Qwen3.5 checkpoints give
+similar values on unrelated alphabetic
+tokens. How much agreement is already
+visible in the weights? We examine the
+eight full attention blocks. Each model
+has 1,024 rows in its value projection
+at each block, four groups of 256 rows.
+The 4B has 2,560 columns and the
+9B-Base has 4,096.
+
+\paragraph{Matching on input embeddings.}
+Use the 1,024 shared alphabetic tokens
+of Appendix~\ref{app:bridge}. Center
+each input embedding column over those
+tokens and match each 4B column to the
+9B column with highest cosine similarity.
+Check on 256 more tokens, with centering
+fixed. Also fit after permuting the
+training tokens of one model, or take
+the first 2,560 columns in order. In
+the resulting common coordinates, for
+each row in the 4B value projection find
+the nearest of the 1,024 in the 9B
+projection by cosine. Use all eight
+layers on either side.
+
+The token matches use 1,700 distinct
+9B columns. The mean cosine falls
+from 0.127 on the matching set to
+0.029 on the remaining tokens. This
+provides little support for a simple
+one-to-one correspondence between
+embedding axes. Nevertheless, at block
+19 the correct row is closest 152
+times, against at most four for any
+pair of different layers.
+
+\paragraph{Matching by angles within each layer.}
+This led to a second comparison which
+does not require matching the axes
+of the residual streams. Normalize
+each weight row to length one. For
+each group $h$, collect its rows in
+$W_h$ and the remaining 768 rows in
+$W_{-h}$. Form the profiles
+\[
+ P_h=W_h W_{-h}^\top .
+\]
+Every entry is invariant to rotating
+all residual axes in one model. A row
+of $P_h$ contains no inner products
+with its own group. For each row in
+the 4B model choose the closest of the
+256 profiles in the same group of
+the 9B model by cosine similarity.
+This assumes correspondence in the
+other three groups. As a control,
+permute the 256 anchors within each
+of those groups independently in one
+model, retaining the test row labels.
+
+With the anchors in their given order
+the nearest profile has the correct
+index on 8,144 of 8,192 rows, including
+every row in block 19. The permutation
+control gives 76. No pairing of
+different layers gives more than nine
+of 1,024. The numerical agreement of
+value coordinates extends across the
+full attention layers, including ones
+with little effect on multiplication.
+It cautions against treating recurring
+head indices in these two checkpoints
+as independent discoveries. Neither
+test uses a digit label or determines
+how the weights were obtained.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+Map & Distinct & Mutual & Increasing & Fit & Original & More tokens & Above .5\\
+\midrule
+\inputrows tables/axes_embed.tex
+\bottomrule
+\end{tabular}
+\caption{Mapping 2,560 embedding axes. Mutual counts reciprocal nearest neighbors. Increasing counts increases in 2,559 adjacent index pairs. Fit gives mean cosine on the matching data. Original evaluates each map on the original token order. The last two columns give mean cosine on 256 additional tokens and the number of axes exceeding 0.5 there. Index uses identical column numbers.}
+\label{tab:axesemb}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{8}{r}@{}}
+\toprule
+&&&&\multicolumn{2}{c}{Other layers}&\multicolumn{4}{c}{Same layer by group}\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-10}
+Comparison & Block & Cosine & Hit & Min & Max & 0 & 1 & 2 & 3\\
+\midrule
+\inputrows tables/axes_layers.tex
+\bottomrule
+\end{tabular}
+\caption{Row comparisons at all full attention blocks. The first three comparisons use the embedding maps and 1,024 candidates per row. Profile and Shuffled compare the angles to the other three groups and use 256 candidates. Cosine measures average similarity to the corresponding row. Hit counts nearest matches with the correct index. Min and Max vary the block of the 9B model.}
+\label{tab:axesall}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lr*{12}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{Group 0}&\multicolumn{3}{c}{Group 1}&\multicolumn{3}{c}{Group 2}&\multicolumn{3}{c}{Group 3}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Comparison & Block & Cos & Hit & Max & Cos & Hit & Max & Cos & Hit & Max & Cos & Hit & Max\\
+\midrule
+\inputrows tables/axes_groups.tex
+\bottomrule
+\end{tabular}
+\caption{Cosines and counts by group at the intervention sites. Max gives the highest count obtained for any of the other seven layers. Group 3 contains H15 and group 2 contains H11.}
+\label{tab:axesgroups}
+\end{table*}

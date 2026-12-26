@@ -1,0 +1,196 @@
+\clearpage
+\subsection{Which earlier positions affect the units?}
+\label{app:historypaths}
+We can now hold both generated tokens
+constant and vary only how the model
+reads its own history. For example, in
+the first cell of the previous example
+the model reads the question and
+\texttt{12} in both runs. Where does it
+get the information that determines
+whether the next token is 8 or 3?
+
+\paragraph{Enumerating routes.}
+Take ME Keep and ME Reset. Retain the
+two tokens that the model actually
+generated. To choose the third token it
+uses the residual at the tens position
+$T$. At the input to block 33, the only
+position that differs is $E$. From block
+34 onward $H$ can also differ, having
+already had a chance to read $E$. There
+is no further input from the token
+lookup modules. Thus a change at $T$
+can enter from $E$ directly, or through
+$H$, at one or more of the remaining
+seven blocks.
+
+At the input to each block choose the
+states of $E$ and $H$ independently
+from Keep or Reset. This includes all
+residual streams of each position.
+Use the evolving state at $T$ throughout.
+Recompute attention or recurrence
+within each block. This gives
+$2^{7+6}=8{,}192$ choices. Index these
+by a bit mask starting at the low bit
+with $E33,E34,H34,E35,H35,\ldots,H39$.
+A set bit selects Reset. This enumerates
+inputs that the units calculation can
+read. It does not trace how an effect
+first reached $H$ or separate the
+individual interactions within a
+recurrent block.
+
+\paragraph{Checks on the computation.}
+Use the original native batch layout to
+recreate both trajectories. Share results
+at $T$ among interventions with identical
+choices so far. Pack independent vectors
+at $T$ for the positionwise feedforward
+layers. At the final attention layer,
+reuse keys and values before $T$ after
+checking that all causal positions are
+in the support of the indexer's mask.
+For every batch compare the new $T$
+residual against a whole layer call on
+both endpoint trajectories and a sample
+of mixed choices. Also check every
+endpoint winner and all ten digit and
+newline logits against the previous
+experiment. All checks require exact
+agreement at the stored precision.
+
+\paragraph{Scoring.}
+Use all 588 requests and separately
+the ones that passed the controls in
+Appendix~\ref{app:reset} and have both
+desired leading digits. We compare
+the next prediction with the requested
+units digit and the conflicting donor
+units digit. Each prediction competes
+against the full vocabulary. No newline
+is required here.
+
+\paragraph{Which position carries the effect?}
+In the original layout the two leading
+tokens and five controls are correct
+for 502 requests. Kept history gives
+112 desired units. Switching every
+input from $E$ gives 133, every input
+from $H$ gives 309 and both give 383.
+On fresh examples the counts are 129,
+140, 289 and 397 on 504 requests.
+Two of the 506 correct prefixes in
+Appendix~\ref{app:reset} belong to
+a group failing a control. The joint
+improvement exceeds the sum of
+the isolated gains by 10.6 and 19.2
+percentage points respectively
+(Table~\ref{tab:historypaths}).
+Much of the interference from a
+write originally applied at $E$
+reaches the units prediction via $H$.
+
+\paragraph{A fixed pair.}
+Among 78 pairs, switching $H$ in
+blocks 37 and 38 gives the most
+desired units on the original layout,
+313. The same choice also wins with
+fresh examples, giving 288. Adding
+$E$ at 34 and 38 gives the best set
+of four on the original layout, 375.
+It gives 369 with fresh examples.
+The best four there give 381. These
+comparisons reuse the questions, and
+the best scores for a given size
+include selection on those questions.
+Some mixtures even outperform Reset
+on this particular measure.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+& Clean & Prefix & Groups & Tokens & 33 & 34 & 35 & 36 & 37 & 38 & 39\\
+\midrule
+\inputrows tables/history_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Original and fresh examples. Clean counts groups passing arithmetic controls, Prefix counts their requests with the two correct initial digits and Groups counts those meeting both requirements on all four. Tokens counts digit or newline predictions over all $588\times8{,}192$ choices. The last seven columns count exact checks of the state at $T$.}
+\label{tab:historychecks}
+\end{table*}
+
+\newcommand{\historypositions}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{14}{r}@{}}
+\toprule
+&&\multicolumn{7}{c}{All requests}&\multicolumn{7}{c}{Correct prefix and controls}\\
+\cmidrule(lr){3-9}\cmidrule(l){10-16}
+& Reset at & Unit & Donor & Four & $+K$ & $-K$ & $+R$ & $-R$ & Unit & Donor & Four & $+K$ & $-K$ & $+R$ & $-R$\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Third token with #1 examples. Unit counts desired units and Donor counts conflicting units. Four requires all four desired units within a group. The signed columns compare with Keep and Reset, counting gains and losses. E and H switch every input of the stated position. A row beginning with no switches every input except the one specified.}
+\end{table*}}
+\historypositions{original}{tables/history_original.tex}
+\historypositions{fresh}{tables/history_fresh.tex}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llrrl*{5}{r}@{}}
+\toprule
+& Cases & $N$ & Left & Contrast & Positive & Negative & Points & Low & High\\
+\midrule
+\inputrows tables/history_paths.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes in success on the desired units digit. Interaction is Reset minus E minus H plus Keep. Positive and Negative count requests with differences of either sign. Points gives the mean difference in percentage points. Central 95\% intervals use 10,000 resamples of recipient left operands.}
+\label{tab:historypaths}
+\end{table*}
+
+\paragraph{Sharing the effect.}
+Let $f(S)$ be the number of successes
+when exactly the inputs in $S$ come from
+Reset. For a given input $i$, average
+the difference $f(S\cup\{i\})-f(S)$
+over all orders of changing the inputs,
+where $S$ contains the inputs preceding
+$i$. Each subset has weight
+$1/(13\binom{12}{|S|})$. Contributions
+can be negative. We check that they sum
+to the change from Keep to Reset. They
+depend on these endpoints and our choice
+of variables.
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{All requests}&\multicolumn{3}{c}{Correct prefix and controls}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+& Input & Unit & Donor & Four & Unit & Donor & Four\\
+\midrule
+\inputrows tables/history_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Change in counts assigned to each restored position and block, averaged over orders. Four counts groups. Contributions use all 8,192 interventions.}
+\label{tab:historyeffect}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+& Size & Sets & Min & Mean & Max & Best & Fixed & Unit & Donor & Four\\
+\midrule
+\inputrows tables/history_grid.tex
+\bottomrule
+\end{tabular}
+\caption{Number of states restored and units success on cases with correct first two tokens and successful controls. Best is the smallest mask index attaining the maximum for that layout and size. The last three columns use the mask selected on the original examples (Fixed). We reuse the same questions with new demonstrations.}
+\label{tab:historygrid}
+\end{table*}

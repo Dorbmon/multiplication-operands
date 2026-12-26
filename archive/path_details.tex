@@ -1,0 +1,260 @@
+\clearpage
+\section{From Qwen4 expert 135 to the first digit}
+\label{app:paths}
+Does the activation exchange in
+Appendix~\ref{app:expert} transfer a
+logit preference directly, or by changing
+later computations? We reuse all 659
+pairs under each set of examples. All
+1,318 directions have correct ordinary
+leading digits in both conditions. All
+experiments here concern the next token,
+without any answer prefix.
+
+\subsection{Holding individual updates fixed}
+The model carries four parallel residuals.
+Each attention or MLP update after M32
+forms a normalized input from the four and
+also computes weights for adding the result
+back into each residual. Hold both the input
+and these injection weights at their ordinary
+values, at $E$ only. The residual skip still
+carries the current value. We check the
+unweighted module output against its ordinary
+value exactly. The remaining updates, final
+mixer and vocabulary readout can respond.
+
+Let A$j$ denote the attention update of
+block $j$, including recurrent layers.
+Frozen holds all 14 later updates fixed.
+Attention and MLP allow just the named
+kind of update to respond. Hold fixes one
+response and Only allows just one. In all
+conditions every earlier token is untouched. For a second
+direct test, add the change in the four
+residuals after M32 to the ordinary final
+four residuals. Conversely subtract that
+change from the final four residuals in
+the full edit (Indirect). Do these additions
+in float32 and return to bfloat16 before
+the final mixer. These tests avoid repeated
+rounding of updates in the later layers.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original}&\multicolumn{5}{c}{Fresh}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Condition & Hit & Pair & Kept & Base & $\Delta$ & Hit & Pair & Kept & Base & $\Delta$\\
+\midrule
+\inputrows tables/expert_paths.tex
+\bottomrule
+\end{tabular}
+\caption{Exchanging a single activation vector in M32 and varying the response of the last seven blocks. Hit counts directions giving the donor digit, Pair reciprocal hits and Kept those directions also successful under Full. Base counts directions retaining the original digit. $\Delta$ is the mean change in donor minus recipient digit logits.}
+\label{tab:q4paths}
+\end{table*}
+
+\subsection{How much can a direct readout explain?}
+Write $x_s$ for the ordinary final residual in
+stream $s$, $c_s$ for its injection weight at
+M32, $t$ for the router weight of expert 135
+and $V$ for its down projection. Let $g_s$
+be the final mixer's vector of sigmoid gates
+and $r_s$ its learned coordinate gains divided
+by the RMS of $x_s$ including the model's
+stabilizer. All coefficients are measured in
+the recipient. For the centered digit rows
+$D$ of the unembedding, a conditional linear
+map from expert activation to relative digit
+scores is
+\[
+ B=\frac{t}{4}D\operatorname{diag}
+     \left(\sum_{s=1}^{4} c_s(g_s\odot r_s)\right)V .
+\]
+The factors in $B$ stay fixed as the expert
+changes. This is a direct contribution,
+ignoring any change to normalization or
+gates. Reconstructing the original mixer
+in its native arithmetic must reproduce
+all ten digit logits and the original choice
+over the vocabulary.
+
+For each direction and activation change
+$d_z$, use the donor entry of $Bd_z$ minus
+the recipient entry. Compare to the effect
+after rerunning the suffix and after allowing
+only direct transmission. The local map uses
+the recipient's coefficients. The mean map
+averages $B$ over the 215 original development
+equations and stays fixed across prompts.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Response & Estimate & Actual & Est. & RMSE & $r$ & Actual & Est. & RMSE & $r$\\
+\midrule
+\inputrows tables/expert_direct.tex
+\bottomrule
+\end{tabular}
+\caption{How well the conditional map predicts the change in logit difference. Actual and Est. report means. RMSE and $r$ are root mean squared error and Pearson correlation over 1,318 directions. The estimate called Direct uses the actual mixer on the changed final residual with only the M32 change added.}
+\label{tab:q4direct}
+\end{table*}
+
+\paragraph{Row space intervention.}
+The mean map has rank nine. Project $d_z$
+onto the row space (Span) or its complement
+(Rest). Split Span again into the projection
+onto the difference of target and source
+rows (Line), and the remainder (Side).
+Line uses both labels. We also use five
+random nine-dimensional subspaces.
+Add each piece alone to the original
+activation and rerun all later layers.
+Separately rescale each piece to the length
+of $d_z$. This can move far outside the
+range of measured components.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+&\multicolumn{7}{c}{Original}&\multicolumn{7}{c}{Fresh}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-15}
+& Energy & Hit & Pair & Kept & $\Delta$ & Scaled & Pair & Energy & Hit & Pair & Kept & $\Delta$ & Scaled & Pair\\
+\midrule
+\inputrows tables/expert_readout.tex
+\bottomrule
+\end{tabular}
+\caption{Directions read by the mean map. Energy is the fraction of summed squared change in the projection. Scaled and its Pair column follow length matching. Other columns have the same definitions as in Table~\ref{tab:q4paths}.}
+\label{tab:q4readout}
+\end{table*}
+
+\paragraph{A rare class.}
+The rank-seven class-mean space of
+Appendix~\ref{app:expert} uses one development
+example for leading digit 8. Test it after
+removing all comparisons involving that
+digit. Also fit the space anew with only
+the first seven classes. The resulting rank
+is six.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original}&\multicolumn{5}{c}{Fresh}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+& Hit & Pair & $\Delta$ & Scaled & Pair & Hit & Pair & $\Delta$ & Scaled & Pair\\
+\midrule
+\inputrows tables/expert_without8.tex
+\bottomrule
+\end{tabular}
+\caption{Sensitivity to excluding the rarest leading digit. The 606 remaining pairs yield 1,212 directions. Seven retains the original space, Six uses the refit. Omit takes the respective orthogonal complement.}
+\label{tab:q4noeight}
+\end{table*}
+
+\subsection{Where does the response become nonlinear?}
+Allow successive updates to respond, beginning
+just after M32. At each stopping point, apply
+all remaining ordinary writes with their
+original injection weights in native precision.
+Use the actual final mixer. Require exact
+agreement with Frozen at the beginning and
+Full at the end, including the ten digit scores.
+
+Let $m(x)$ be the donor logit minus the
+recipient logit with change $x$ in the expert.
+With $p$ the projection of $d_z$ into the
+rank-seven class-mean space and $q=d_z-p$,
+measure
+\[
+ I=m(d_z)+m(0)-m(p)-m(q).
+\]
+Length alone can change $I$. With
+$a=\|p\|^2/\|d_z\|^2$ compare the split
+$ad_z,(1-a)d_z$. Also use
+\[
+ p'=ad_z+\sqrt{a(1-a)}\,\|d_z\|\,r
+\]
+for a random unit vector $r$ perpendicular
+to $d_z$, and $q'=d_z-p'$. These vectors
+are orthogonal with the same respective
+lengths as $p,q$. Use five draws, reversing
+the sign of each draw in the opposite
+direction. All interventions feed the native
+expert projection, including rounding. A
+change in $I$ when one more update responds
+can involve every earlier change as well
+as the final mixer.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{8}{c}{Original}&\multicolumn{8}{c}{Fresh}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+Through & Hit & $\Delta$ & $I$ & Step & Low & High & Gain & Rand. & Hit & $\Delta$ & $I$ & Step & Low & High & Gain & Rand.\\
+\midrule
+\inputrows tables/expert_profile.tex
+\bottomrule
+\end{tabular}
+\caption{Allow later updates through the named site to respond. Hit and $\Delta$ use the whole activation exchange. Step is the change in $I$ relative to the preceding row (zero reference at M32). Low and High give the middle 95\% for Step under 10,000 resamples of left operands. Gain and Rand. give $I$ for the collinear split and the mean over five matched random splits.}
+\label{tab:q4profile}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+&\multicolumn{8}{c}{Original}&\multicolumn{8}{c}{Fresh}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+Gap & $N$ & Hit & Base & Mean & Local & Direct & Full & $I$ & $N$ & Hit & Base & Mean & Local & Direct & Full & $I$\\
+\midrule
+\inputrows tables/expert_gap.tex
+\bottomrule
+\end{tabular}
+\caption{Distance between leading digits. Base gives the original donor minus recipient margin, the following four columns give estimated and measured changes to it. Full allows all later responses. $I$ uses the class-mean split with all later responses. Digit distance also varies with product distance and multiplier differences.}
+\label{tab:q4distance}
+\end{table*}
+
+\paragraph{What the changes explain.}
+Across the two prompts the local map tracks
+the direct effect closely ($r=0.980$ and
+$0.973$). It tracks the full effect much less
+closely ($r=0.414$ and $0.298$). The rank-nine
+projection accounts for about four percent
+of squared change and gives no transfers
+alone. Rescaling this small component to the
+entire original length gives 850 and 655
+transfers. Such a result would substantially
+overstate the effect at its observed magnitude.
+
+No individual update allowed to respond
+alone yields a transfer. Holding just M33
+leaves 18 and 15, respectively, from 537
+and 460 with all updates active. Holding just
+A38 raises the counts to 900 and 818.
+With just the MLPs active there are 1,000
+and 947. These interventions jointly implicate
+multiple MLPs in amplifying the change and
+some attention updates in attenuating it.
+
+The mean $I$ for the class-mean split begins
+near zero and ends at 3.19 and 2.80 logit
+units. The largest increase occurs in the
+final MLP, with the largest decrease at A38.
+The matched random splits also give large
+positive final values, 2.39 and 2.06.
+Consequently a substantial part of the failure
+of additivity can be reproduced without
+using class information. Removing digit 8
+and refitting the class means changes neither
+of the individual hit counts for the unscaled
+class projection.

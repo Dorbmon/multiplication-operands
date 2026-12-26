@@ -1,0 +1,478 @@
+\clearpage
+\section{How two input digits meet}
+\label{app:inside}
+The two digits of the left operand share an important asymmetry.
+Before the model reads the operator, the units position $U$ has had
+access to the tens position $T$. The tens position cannot see $U$.
+So a value taken at $U$ could specify a digit, a two-digit number,
+or something in between. We distinguish three questions. What does
+the value do when read in a new equation? Which earlier layers form
+it? Which operations in those layers explain its behavior?
+
+\subsection{Interchanging digits within a number}
+For a common multiplier $b$ use the four possibilities
+\[
+\begin{array}{cl}
+ B=(10a+u)b & X=(10c+u)b\\
+ Y=(10a+w)b & J=(10c+w)b.
+\end{array}
+\]
+All four products have three digits and the four middle digits must
+be different. On test tens there are 2,239 unordered rectangles
+after dropping demonstrations. We sample 200 without replacement
+(seed 18701) and rotate the starting corner. We require the four
+clean equations to be correct for the eligible analysis. At the
+same read sites as Table~\ref{tab:fixed}, give the model values
+from the other corners, leaving the right operand unchanged.
+Earlier queries through $R$ keep their ordinary outputs.
+Decode the entire product freely and require the newline.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrlrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{5}{c}{Eligible} & \multicolumn{4}{c}{All 200}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-12}
+Model & $N$ & Positions & $B$ & $X$ & $Y$ & $J$ & Other & $B$ & $X$ & $Y$ & $J$\\
+\midrule
+\inputrows tables/series_left.tex
+\bottomrule
+\end{tabular}
+\caption{A change to the left operand. The default donor for $T$ or $U$ is the input for $J$. U-local uses the input for $Y$, changing only the units. U-context uses the input for $X$, changing only the tens even though the position being read is the units. Each row partitions the $N$ eligible generations, including those that give none of the four products.}
+\label{tab:leftdigits}
+\end{table*}
+
+In Qwen2.5 supplying $U$ from the input for $J$ gives 89 changes
+of just the units operand and zero changes of both digits
+(Table~\ref{tab:leftdigits}). Supplying $U$ from $Y$ instead
+gives 147 changes of the units. These two donors have the same
+units digit. Compatibility with $T$ matters. The converse control,
+which keeps the original units digit and supplies $U$ from $X$, gives
+only two changes of the tens. Including the $T$ value restores 135.
+
+In Qwen3.5-0.8B, $T$ alone leaves all 200 products unchanged.
+The $U$ value from $J$ gives 174 transfers of both digits.
+The $U$ value from $X$ gives 180 changes of the tens digit even
+though the token at $U$ is identical. Supplying $T$ from $J$
+and $U$ from $Y$ gives 197 changes of just the units.
+Table~\ref{tab:leftsite} checks how the result depends on each read.
+
+In 9B-Base a change to the tens digit
+provides a particularly direct check.
+The token at $U$ stays the same. Giving
+the model the new values at $T$ alone
+yields $X$ in 14 of 200 cases. Changing
+only the values read from that unchanged
+token at $U$ yields $X$ in 121, and
+changing both gives 200. Conversely,
+giving $T$ from $J$ and $U$ from $Y$
+gives $J$ only 20 times and $Y$ 175
+times. Each source token here has
+the right digit for $J$. Supplying $U$
+from the same context as $T$ raises
+the count for $J$ to 200. In 4B the
+corresponding increase is from one to 198.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrlrrrrrrrr@{}}
+\toprule
+& & & $T$ & \multicolumn{2}{c}{$U$} & $T,U$ & Local & Context & $T$, Local & $T$, Context\\
+\cmidrule(lr){4-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(lr){8-8}\cmidrule(lr){9-9}\cmidrule(lr){10-10}\cmidrule(lr){11-11}
+Model & $N$ & Site & $X$ & $Y$ & $J$ & $J$ & $Y$ & $X$ & $J$ & $X$\\
+\midrule
+\inputrows tables/series_left_site.tex
+\bottomrule
+\end{tabular}
+\caption{Contributions of the two reads in Qwen3.5. Only one read or both may receive the new values. Each column counts the indicated product among $N$ eligible cases. The source at $U$ is the only distinction between the last two columns.}
+\label{tab:leftsite}
+\end{table*}
+
+\subsection{Tracing a change before the operator}
+\label{app:traceleft}
+End each prompt at $U$. Collect all value coordinates for $U$
+at the first selected read. On the six test tens crossed with
+the ten units, decompose the centered values into row means
+(tens), column means (units) and the remainder. For example,
+in Qwen3.5-0.8B the tens contribution including the interaction
+accounts for 52.9\% of squared variation, compared with 19.2\%
+in Qwen2.5 (Table~\ref{tab:inside}). A large geometric contribution
+alone would leave open whether this variation matters downstream.
+
+For each directed change from $a$ to $c$ with $u$ held constant,
+call the two ordinary values $v$ and $v'$. At every preceding
+block choose the original or alternative block input at $T$.
+Use synchronized reference rows for both. The state at $U$ is
+always free to respond. Let $\hat v$ be the value produced under
+these choices. Report
+\[
+   D=\frac{\sum\|\hat v-v'\|^2}{\sum\|v-v'\|^2}.
+\]
+The sums cover 60 directed changes of the three development tens,
+or 300 of the six test tens. A score of one is the error from
+doing nothing. Smaller is better. In every batch switching no
+inputs and switching all inputs reproduce their respective reference
+values exactly. Pick the block with the smallest development error
+when it alone receives the new $T$ state. Also measure the effect
+of leaving out each block and changing all states up through
+each depth (Figure~\ref{fig:inside}).
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrlrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{3}{c}{Variation} & \multicolumn{2}{c}{Dev $D$} & \multicolumn{2}{c}{Test $D$}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & Read & Source & Type & Tens & Units & Joint & Only & Omit & Only & Omit\\
+\midrule
+\inputrows tables/series_inside.tex
+\bottomrule
+\end{tabular}
+\caption{Representing the left input at $U$. Source is the best individual block by development error. Joint is the fraction of variation beyond the two main effects. Only uses the alternative tens state at just the selected source. Omit uses it at all earlier blocks except that source, up to the read.}
+\label{tab:inside}
+\end{table*}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=.99\textwidth]{figures/inside.pdf}
+\caption{All earlier blocks as possible sources of a tens change at $U$. The curves give test error in the full value vector. Through includes the labeled block. Each panel ends just before the read.}
+\label{fig:inside}
+\end{figure*}
+
+The two larger models share a read
+at 19 but select different sources.
+Using only the new tens input at
+block 1 gives $D=0.671$ in 4B and
+$0.678$ in 9B-Base. At block 18 the
+errors are $0.730$ and $0.667$.
+The two source blocks are thus close
+in 9B-Base. In both models omitting
+just the selected source while changing
+all others leaves $D<0.14$. Selection
+by the best single exchange can obscure
+the contribution of other blocks.
+
+\subsection{Inside the recurrent blocks}
+\label{app:parts}
+In Qwen3.5 a recurrent block uses a causal depthwise convolution
+and a gated delta update \citep{yang2025delta}. An earlier token
+can affect its neighbor in two distinct ways. Its query, key and
+value projections enter the convolution at the next position.
+Its update to the recurrent state can also affect that position.
+Establishing that the source uses a recurrent block does not
+distinguish these routes.
+
+To vary the convolution route, replace the pre-convolution projections
+at $T$ separately for query, key and value. At the input to the
+recurrent update, override the resulting tensors at $T$ by those from
+the designated state donor, including decay and write strength.
+Thus a projection at $T$ can affect the convolution at $U$ without
+affecting the state update at $T$. At $U$ the entire computation,
+including its own recurrent update, runs normally. In a softmax block
+select the input at $T$ as before. Cross the five binary choices
+throughout the prefix. Check all 32 patterns and also repeat the
+most informative interventions at only the top one or two development
+blocks. Interchanging the direction of the contrast and complementing
+all five bits must reproduce exactly the same $U$ vector.
+
+Apply the resulting $U$ value at the first read in the 200 equations
+of Table~\ref{tab:leftdigits}. Here the desired product is $X$. The
+token at $U$ never changes. This checks the functional importance of
+the change before any operator, multiplier or output token is available
+in the source. Full prompts and truncated prefixes can give slightly
+different results in bfloat16. Include both the ordinary full-prompt
+donor and the all-routes truncated donor in the same generation batch.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{0.8B} & \multicolumn{4}{c}{4B} & \multicolumn{4}{c}{9B-Base}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Changed route & $D$ & $X$ & $B$ & Raw & $D$ & $X$ & $B$ & Raw & $D$ & $X$ & $B$ & Raw\\
+\midrule
+\inputrows tables/series_parts.tex
+\bottomrule
+\end{tabular}
+\caption{Tracing $T$ to $U$ in Qwen3.5. $X$ counts the product with substituted tens and $B$ the original product, among cases with all four equations correct. Raw counts $X$ among all 200. Natural uses a full donor prompt at the first read. All other rows use a reconstructed value at $U$ alone.}
+\label{tab:parts}
+\end{table*}
+
+In the 0.8B checkpoint the value projection alone gives
+$D=0.011$ and 183 exact products (Table~\ref{tab:parts}).
+Switching all four other routes while leaving that input alone
+preserves all 200 base answers. Restricting this projection to just
+the two strongest individual blocks gives 38 products. The result
+identifies an effective route across a series of layers. It leaves
+open how each recurrent layer processes the signal after its arrival.
+
+In 4B and 9B-Base, changing only the
+inputs to the value convolution gives
+$D=0.006$ and $0.004$. Changing every
+other route preserves all 200 original
+answers in each model. Here even a
+perfect reconstruction at the first
+read would have limited reach. Using
+the actual donor value at $U$ there
+gives just 12 and 29 transfers.
+Supplying the same source position
+at both reads gives 167 and 121
+(Table~\ref{tab:leftsite}).
+
+\subsection{Changing a single lag in the live network}
+\label{app:lag}
+A second experiment acts at the convolution itself. The two
+selected value reads are at $i,j$, with $i<j$. For each of the
+539 test equations change the tens digit to the next test tens
+in cyclic order $1,3,4,6,7,9,1$. The units digit, right digit
+and visible prompt stay unchanged. For each recurrent block before
+$j$, let $p_t$ denote the projected input to the depthwise
+value convolution at position $t$. Replace only $p_T$ in
+the calculation of the convolution output at $U$. For example,
+for a kernel with four lags the value becomes
+\[
+ v_U=\operatorname{SiLU}\!\left(
+       z+w_1\odot p'_T+w_0\odot p_U\right),
+\]
+where $z$ collects the earlier lags and any bias. The input at $U$
+is live, including responses to earlier changes. Compute all
+other positions with the original convolution inputs. In particular,
+nothing at $T$ sees the change. The recurrent update at $U$ can
+now affect that position and all later positions.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Swap at $i,j$}&\multicolumn{3}{c}{Lag}&
+\multicolumn{3}{c}{Layers}&\multicolumn{2}{c}{Read at $U$}& &\multicolumn{3}{c}{Channels}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-13}\cmidrule(l){15-17}
+Model & $N$ & $T$ & $U$ & Both & $V$ & $+T$ & $QK$ & Early & Mid & Late & Stop & Via & Rev. & Top & Rest & Rand.\\
+\midrule
+\inputrows tables/series_tap_live.tex
+\bottomrule
+\end{tabular}
+\caption{Changing just the tens digit in the intact network. Eligibility requires both endpoint answers correct. Counts refer to the entire new product except Rev., which counts the original product after a reverse edit. Top refers to the smallest set accounting for 95\% of the weighted input variance. Rand. gives the best of three size-matched random sets.}
+\label{tab:laglive}
+\end{table*}
+
+\paragraph{Where the change travels.}
+Compare the intervention with directly changing $T$, $U$ or
+both values at $i,j$ using the real donor. Also supply the
+new $T$ value along with the lag change. Repeat the lag change
+for the query and key inputs alone. Split recurrent layers into
+those before $i$, between $i$ and $j$ and after $j$. The full
+lag intervention uses the first two groups. To test mediation,
+restore the original value at $U$ in the two softmax reads
+during the lag intervention (Stop). In the converse test
+supply just the two altered values at $U$ to the original run
+(Via). Only the read from $E$ onwards changes. Earlier queries
+keep the output of the respective unedited or lag-altered branch.
+In the reverse test use the new prompt and supply its previous
+tens digit in the same lag.
+
+For Qwen3.5-0.8B, all 539 products change. The layers before
+block 15 alone also give 539. The later groups on their own
+each leave all 539 answers unchanged (Table~\ref{tab:laglive}).
+The reverse transfer restores 535 originals. Stop gives eight
+changed products and preserves 507 originals. Via gives 538
+new products. In contrast, the two natural value swaps together
+give 502. An internal change at the earlier point can preserve
+more of the necessary context than direct copying of the later
+values.
+
+For Qwen3.5-4B and 9B-Base the value
+convolution intervention changes 523
+and 471 of 539 products respectively.
+Adding the direct $T$ values gives 539
+in each. Restoring the original $U$
+values leaves eight and two transfers.
+Supplying the altered $U$ values on their
+own gives 512 and 384. In the larger
+model the interruption therefore has
+a strong effect even though the isolated
+change misses 155 products. The same
+lag intervention on queries and keys
+gives zero in all three models.
+
+\paragraph{Starting from independent digits.}
+We can remove even the alternative left prefix. At each recurrent
+block obtain $p_T$ from nine prefixes ending in a single tens
+digit. For fixed first digit 2 or 8, append the desired units
+digit. Use the appropriate one-digit entry for lag one only,
+collecting the resulting $U$ values at the two read sites.
+Give these values and the mean multiplier entries to the
+corresponding constant prompt of Table~\ref{tab:fixed}.
+The actual pair of input digits never occurs together in forming
+the lag-only inputs. As a diagnostic, also give $T$ from the
+one-digit entry, or use the wrong cyclic tens digit.
+The native $U$ and pair controls use the real two-digit prefix.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}llrrrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Native}&\multicolumn{4}{c}{Lag input}&
+\multicolumn{2}{c}{Other tens}&\multicolumn{6}{c}{Ranked channels}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}\cmidrule(lr){9-10}\cmidrule(l){11-16}
+Model & Prompt & Pair & $U$ & $+T$ & None & All & Both & True & Other & .1\% & 1\% & 5\% & Top & Rest & Rand.\\
+\midrule
+\inputrows tables/series_tap.tex
+\bottomrule
+\end{tabular}
+\caption{Complete products on all 539 inputs. None leaves the original tens in place. Both counts the successes of All common to both prompts. True and Other score the same deliberately wrong lag input against two different answers. The remaining columns restrict the lag change by the ranking in Table~\ref{tab:lagsets}.}
+\label{tab:lagfixed}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Top 0.1\%}&\multicolumn{2}{c}{Top 1\%}&\multicolumn{2}{c}{Top 5\%}&\multicolumn{2}{c}{95\% of variance}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Model & Channels & Count & Share & Count & Share & Count & Share & Count & Share\\
+\midrule
+\inputrows tables/series_tap_sets.tex
+\bottomrule
+\end{tabular}
+\caption{Ranking individual channel and layer combinations by their contribution to the variance of the preactivation from lag one. Share is the cumulative fraction of this variance.}
+\label{tab:lagsets}
+\end{table*}
+
+\paragraph{A magnitude control.}
+Rank the channels across layers by the variance of $w_1\odot p_T$
+over the nine digits. For the 0.8B model the independent inputs
+yield 386 and 439 correct products, 294 in common. Using just the
+1,467 channels accounting for 95\% of the variance gives zero on
+both prompts. Their complement gives 304 and 396
+(Tables~\ref{tab:lagfixed} and \ref{tab:lagsets}). The same
+complement gives 508 transfers in the intact model. This ranking
+measures the size of the input change. Subsequent nonlinearities
+and output projections can suppress a large change.
+
+In 4B the same ranking works substantially
+better. The lag inputs give 530 and 465
+products. The channels accounting for
+95\% of the variance give 529 and 452,
+the complementary channels none in
+either setting. Directional results in one
+model need checking even within a series.
+
+In 9B-Base the corresponding lag inputs
+give 498 and 279 products, 256 in common.
+Using the 12,607 channels accounting for
+95\% of the variance gives 485 and 264.
+Their complement gives zero. The top 74
+channels alone account for 52.6\% of
+the variance yet give zero products.
+Also giving $T$ from the separate
+one-digit prefix gives 536 and 527,
+matching the counts from using the
+actual two-digit prefix.
+
+\subsection{Which channels change the read?}
+\label{app:gradient}
+In Qwen3.5-0.8B we rank channels by their effect on the
+subsequent read, using integrated gradients
+\citep{sundararajan2017ig,hanna2024faith}. Use all recurrent layers
+before block 15. There are 24,576 value inputs, indexed jointly
+by layer and channel. Gate each replacement with a scalar
+$m_h$, substituting $p_{Th}+m_h(p'_{Th}-p_{Th})$ at lag one.
+Let $V(m)$ be the resulting block 15 value at $U$ and $V_0,V_1$
+the ordinary values of the two digit prefixes. The quantity
+whose derivative we use is
+\[
+ J(m)=
+ \frac{\sum\langle V(m)-V_0,V_1-V_0\rangle}
+      {\sum\|V_1-V_0\|^2}.
+\]
+Sum over calibration prefixes. Average the derivative with
+respect to $m_h$ at eight equally spaced midpoints along
+the diagonal from zero to one. The calculation uses the
+frozen model with gradients through the casts, with no update
+of model weights. Floating point rounding and quadrature mean
+the sum of the scores only approximates the actual change
+in $J$. For example the development sum is 1.004.
+
+\paragraph{Holding out tens.}
+Use 60 directed changes among the three development tens,
+ten possible units each. In descending order of signed
+contribution try powers of two and the full width. Select
+the first size with squared error relative to the natural
+contrast within 0.10 of the full intervention. The resulting
+64 channels include 23 in block 0 and 24 in block 1.
+Together they account for 6.1\% of lag variance but 0.781
+of integrated directional change. Error rises from 0.112
+on development to 0.389 for the 300 held-out contrasts.
+Giving just the resulting $U$ value to block 15 of the 200
+equations in Table~\ref{tab:parts} produces ten intended
+answers. The full set produces 180 in this layout.
+The 64 channels' complement also produces ten.
+Ratings based on an effect at one point in the network can
+generalize poorly to actual arithmetic behavior.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Mask & Channels & Variance & Score & $D_{\rm dev}$ & $D_{\rm test}$ & $X$ & Base & Raw $X$\\
+\midrule
+\inputrows tables/series_influence.tex
+\bottomrule
+\end{tabular}
+\caption{Gradient selection at the lag-one input. Absolute ranks by the unsigned score. Pooled and Balanced use the variance ranking, with equal total weight per layer in Balanced. Random matches the number of selected channels in each layer. Error $D$ refers to the squared value discrepancy in Appendix~\ref{app:traceleft}. $X$ changes just the tens digit of the left operand. All 200 qualify in this layout.}
+\label{tab:influence}
+\end{table*}
+
+\paragraph{Holding out units instead.}
+We next use all nine tens for calibration at just one fixed unit,
+giving 72 directed pairs. Calibrate on unit 0 for test units
+5 through 9, and on unit 5 for test units 0 through 4. No test
+prefix is used to form the mask applied to it. Each mask has
+seen all tens. Thus this is a different generalization question,
+and a separate mask is required for each half of the units.
+Recompute the ranking with only the three original development
+tens at that same fixed unit as a comparison. Use all nine
+sizes in Table~\ref{tab:unseen} without selecting a winner.
+Test the resulting $U$ value by itself at block 15 as above.
+Also intervene at lag one in the live network before block 15
+on the cyclic changes in Table~\ref{tab:laglive}.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrrrrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Nine tens}&\multicolumn{3}{c}{Complement}&\multicolumn{3}{c}{Matched random}&\multicolumn{3}{c}{Three tens}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(l){12-14}
+Size & Shared & $D$ & $X$ & Live & $D$ & $X$ & Live & $D$ & $X$ & Live & $D$ & $X$ & Live\\
+\midrule
+\inputrows tables/series_unseen.tex
+\bottomrule
+\end{tabular}
+\caption{Held-out units. Shared counts the channels selected by both nine-tens rankings. $D$ uses 300 contrasts. $X$ uses 200 freely decoded equations with only the resulting value supplied at $U$. Live uses 539 equations with all subsequent computations free to respond.}
+\label{tab:unseen}
+\end{table*}
+
+The two 512-channel sets share 340 entries. They produce 145
+of 200 transfers of $X$, compared with 106 from calibration on
+only three tens, zero for the complement and zero for a
+layer-matched random set. All channels together give 182
+transfers in this layout. Increasing the selected set to 4,096
+still gives 145. The masks are sensitive to calibration.
+At size 512 the normalized discrepancies are 0.132 and 0.047
+for the rankings based on unit 0 and unit 5, respectively.
+Tens coverage helps, while the receiving context still matters.
+
+In live generation, 512 channels produce 481 intended products
+out of 539. The remaining 24,064 channels alone give zero.
+A random set of the same size, matched for layer, also gives zero.
+Changing only 128 gives 249 successes, against 25 for the complement.
+The numbers at neighboring sizes show why we do not identify a
+minimal set. They also show that recovering behavior can be easier
+when later layers are free to respond than when the influence has
+to pass through just the first read at $U$.
+\input{formula_details}

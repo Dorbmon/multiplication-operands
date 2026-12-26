@@ -1,0 +1,185 @@
+\clearpage
+\section{Supplying a prediction just before M20}
+\label{app:cut}
+In Qwen2.5, applying the frozen formula up
+to M19 worked better than applying it through
+M20 in the original demonstrations. We had
+also seen the first 200 directions with the
+fresh examples when we planned these tests.
+We now compare explanations for this
+difference at the same sites.
+
+\paragraph{Sequential prediction.}
+Start with Later in Appendix~\ref{app:transport}.
+Use the frozen right code for both heads
+only at queries after $E$. At $E$ supply
+the changes $P_i$ predicted for the
+8, 7, 28 and 40 selected channels of M16 to
+M19. Early lets M20 respond to these changes.
+Through 20 supplies the prediction at the
+45 selected channels of M20 too. Through
+16, 17 or 18 stops supplying the prediction
+at that earlier layer. Observed supplies
+the measured activations from Read at the
+83 early channels. Hold early runs Read
+with these channels held at ordinary values.
+
+Use Add, Size, Mixed and Other as before
+on the 83 early channels. Reverse supplies
+$Q_i-(P_i-Q_i)$, reversing the interaction
+while retaining the additive term $Q_i$.
+We use the same recipient and histories as
+the corresponding control through each
+generation step. Several branches with
+exactly the same generated history share
+one reference in a batch. We check the
+ten common interventions against the earlier
+experiment, including every generated token
+and every first-step digit logit.
+
+\paragraph{Testing the response of M20.}
+In Early fix the response of the selected
+45 channels, their complement or the
+entire MLP at $E$ to the corresponding
+response in Later. Copy instead supplies
+just these Early activations to Later.
+Read last uses Early up to M19 and measured
+Read activations for the selected 45 in M20.
+
+\paragraph{Direct sum.}
+For the down-projection columns $W_i$
+of the selected channels form the change
+\[
+ D=\sum_{i=16}^{19} W_iP_i .
+\]
+Sum the projected predictions in single
+precision before adding them to the
+ordinary residual. In After 19, supply $D$
+to Later just after block 19. No later
+repeats this intervention without changing
+subsequent reads of the multiplier. In
+Both, supply $D$ after the attention addition
+in block 20. Writing $x$ for the ordinary
+pre-normalization residual there and $F$
+for M20 including its normalization, test
+the following variants.
+\begin{align*}
+ \mathrm{Both} &= (x+D)+F(x+D),\\
+ \mathrm{Norm} &= x+F(x+D),\\
+ \mathrm{Skip} &= (x+D)+F(x),\\
+ \mathrm{After\ 20} &= (x+F(x))+D .
+\end{align*}
+Skip and After 20 differ only in rounding
+order. We check the identity of the Norm
+and Both MLP responses and the recombination
+in Both. We repeat the four placements and
+After 19 with the additive prediction,
+its rescaling to the length of $D$, the
+difference of full and additive changes,
+and the prediction using $109-n$.
+Here Size matches a residual norm. In the
+sequential edits it matches activation norms
+separately by layer.
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{.91}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original}&\multicolumn{5}{c}{Fresh}&\multicolumn{5}{c}{Sign}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+&\multicolumn{2}{c}{200}&\multicolumn{3}{c}{1,318}&
+\multicolumn{2}{c}{200}&\multicolumn{3}{c}{1,318}&
+\multicolumn{2}{c}{200}&\multicolumn{3}{c}{1,318}\\
+Edit & E & All & E & All & Pair & E & All & E & All & Pair & E & All & E & All & Pair\\
+\midrule
+\inputrows tables/cut_all.tex
+\bottomrule
+\end{tabular}
+\caption{Predicting full products through M20 in Qwen2.5-0.5B. E
+requires both endpoints correct without intervention. All includes every
+direction. Pair requires two eligible, successful directions among the 659 pairs.
+Each success requires all three digits and the newline.}
+\label{tab:cutall}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}&\multicolumn{4}{c}{Sign}\\
+A & B & Win & Loss & Low & High & Win & Loss & Low & High & Win & Loss & Low & High\\
+\midrule
+\inputrows tables/cut_changes.tex
+\bottomrule
+\end{tabular}
+\caption{Contrasts on eligible directions among 1,318. Win and Loss
+count correct full products exclusive to A and B. Intervals in percentage
+points are the central 95\% over 10,000 resamples of recipient left operands.}
+\label{tab:cutchanges}
+\end{table*}
+
+\begin{table}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Set & Ref. & Test & Cos & Error & Size\\
+\midrule
+\inputrows tables/cut_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Cosine, relative error in norm and test to
+reference norm ratio over all 1,518 directions. Early
+and Read measure the displacement after M19, Estimate
+uses $D$. Last compares channel changes at M20 in Read
+to the prediction or to the measured response to Early.
+O, F and X denote original, fresh and sign.}
+\label{tab:cutgeometry}
+\end{table}
+
+\paragraph{Results with the original demonstrations.}
+On the 1,118 eligible directions out of
+1,318, changing the read gives 1,002 exact
+answers and keeping the 83 early channels
+fixed leaves ten. Supplying Early gives
+871 against 696 when extending the prediction
+through M20. Supplying the measured response
+of just the selected 45 at M20 on top of
+Early gives 936. Early followed by holding
+those 45 fixed instead leaves 106. When
+we insert just the M20 response to Early
+into Later, the selected channels alone
+give 583, their complement five and the
+entire MLP 655.
+
+Supplying the summed early change to
+both branches at M20 gives 668 exact
+answers, against 314 for the size control.
+Norm gives 564 and Skip 45, gaining 538
+and losing 19 cases. Resampling whole left
+operands puts the central 95\% of this
+difference at 42.3 to 50.7 percentage
+points. The direct sum falls short of Early
+even one block earlier (670 vs.\ 871).
+Without later reads it gives 109. M20 uses
+a substantial part of the predicted change,
+and the other paths contribute to completing
+the answer.
+
+\paragraph{Changing the prompt.}
+The fresh examples give 1,114 eligible
+directions, the multiplication sign 1,258.
+Early gives 840 and 967 exact products.
+Holding the 45 selected M20 responses
+fixed leaves 89 and 119. Copying those
+responses from the changed read on top of
+Early gives 912 and 1,048. In the test of
+the summed early contributions, Norm gives
+516 and 615, compared with 27 and 47 for
+Skip. The measured response of the late
+channels therefore helps even when the
+early changes come from a formula fixed
+under different demonstrations.

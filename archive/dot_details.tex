@@ -1,0 +1,199 @@
+\clearpage
+\subsection{Is the interaction already in the dot product?}
+\label{app:dot}
+In the five-part screen the effect of $Q$
+on transfer is negative when $Q$ changes
+first and positive when it changes last.
+Of ten pairs the largest second difference
+on that panel involves $Q$ and $K$.
+We designed this follow-up after seeing
+the screen and the attention weights in
+the key study. A positive second
+difference for complete products could
+arise in attention, later nonlinearities
+or even the final decision.
+
+\paragraph{A measurable prediction.}
+Use 0 for $a$ and 1 for $h$. Take one
+head and one query position. Use the
+same history for the two sources
+of query $q_i$ and key $k_j$ at $R$,
+with rotary positions applied. Hold
+the key and value entries of all other
+positions fixed. The attention log odds
+on $R$ are
+\[
+ u_{ij}=\frac{q_i^\top k_j}{8}
+ -\log\sum_{t\ne R}\exp(q_i^\top k_t^*/8),
+\]
+where $k_t^*$ is the key supplied
+at $t$. Head dimension is 64.
+Define $Df=f_{11}-f_{10}-f_{01}+f_{00}$.
+The sum over other keys depends only on
+the query, so
+\[
+ Du=(q_1-q_0)^\top(k_1-k_0)/8.
+\]
+With $p_{ij}=\sigma(u_{ij})$, where
+$\sigma$ is the logistic function,
+the output before projection is
+\[
+ z_{ij}=B_i+p_{ij}(v_d-B_i).
+\]
+Here $B_i$ renormalizes over all
+positions other than $R$. Both the
+probability and the mixture can
+introduce further interactions.
+
+\paragraph{Removing one interaction.}
+Use the two larger panels from
+Appendix~\ref{app:five}. Hold $C,S,L$
+all at $a$ or all at $h$. For each
+background run the four combinations
+of queries and keys. First change only
+the 11 combination. Subtract $Du$ from
+$u_{11}$, then recompute $p_{11}$ and
+$z_{11}$. Alternatively subtract $Dp$
+from $p_{11}$ and recompute $z_{11}$,
+or subtract $Dz$ directly from $z_{11}$.
+Repeat changing only 00, again
+subtracting the mixed term. Either
+edit sets the second difference to
+zero at the chosen scale on a fixed
+history. In each case add the predicted
+change in $z$ to the actual head output
+in float32, then cast to bfloat16. The
+calculation preserves the native numerical
+error in $z$. A change to $p$ can give
+a coefficient outside the probability
+range. We count these trials and treat
+the edit as one to a vector contribution.
+The log odds edit always yields a valid
+probability.
+
+Recompute the four combinations on
+each branch's current history at each
+step. The actual source runs follow
+this history through block 15. No
+source sees a supplied answer. Repeat
+in one head, the pair, its complement
+and all heads. Also test H11, chosen
+for its large mean $Du$ at $E$ in the
+earlier key study. Apply the intervention
+to only the initial or subsequent
+queries in additional controls. All
+sham corrections must reproduce the
+unedited combination's tokens and
+digit and newline logits at every step.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lllr*{7}{r}@{}}
+\toprule
+$a,h$ & Set & Background & $N$ & 00 & 01 & 10 & 11 & Diff. & Low & High\\
+\midrule
+\inputrows tables/dot_corners.tex
+\bottomrule
+\end{tabular}
+\caption{Number of exact transfers to $nd$ in each combination of query and key. The first bit chooses the query. Background specifies the source for $C,S,L$. Diff. gives the second difference in percentage points. All intervals here and below resample $n$ in 10,000 draws and use the 2.5th and 97.5th percentiles.}
+\label{tab:dotcorners}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{7}{r}@{}}
+\toprule
+&&&&&\multicolumn{2}{c}{Background $a$}&\multicolumn{2}{c}{Background $h$}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$a,h$ & Head & $Du$ & Positive & Error & $Dp$ & $\|Dz\|$ & $Dp$ & $\|Dz\|$\\
+\midrule
+\inputrows tables/dot_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Mean mixed differences at $E$ on 152 distinct left operands. Positive counts $Du>0$. Error is the norm of the difference between manual and actual preprojection head responses divided by the norm of the manual calculation over all questions, combinations and backgrounds.}
+\label{tab:dotgeometry}
+\end{table*}
+
+\newcommand{\dottest}[4]{
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&&&&\multicolumn{3}{c}{Removed}&\multicolumn{3}{c}{Remaining}&\\
+\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+Edit & Scale & Heads & Hit & Loss & Gain & Diff. & Low & High & Diff. & Low & High & Out\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Zeroing the interaction at one scale. Sources #2, with $C,S,L$ from #3. Odds, Prob and Write adjust $u,p,z$ respectively. First and later restrict the all-head change in time. Loss and Gain are relative to the unchanged 00 or 11 combination. Removed gives its decrease in exact success in percentage points. Remaining gives the new second difference in exact success. Out counts requests with a probability coefficient outside $[0,1]$ at any of the five steps.}
+\label{#4}
+\end{table*}}
+\dottest{tables/dot_test_a.tex}{1 and 2}{1}{tab:dota}
+\dottest{tables/dot_test_h.tex}{1 and 2}{2}{tab:doth}
+\dottest{tables/dot_control_a.tex}{2 and 3}{2}{tab:dotcontrola}
+\dottest{tables/dot_control_h.tex}{2 and 3}{3}{tab:dotcontrolh}
+
+\paragraph{Large changes in log odds need not drive transfer.}
+For every one of the 152 left operands,
+$Du$ at $E$ is positive in H7, H8 and
+H11 for $1$ versus $2$. The means are
+0.274, 0.235 and 0.310 respectively.
+With the other inputs from $1$, the
+mean $Dp$ values are 0.063, 0.033 and
+$-0.003$. The mean lengths of $Dz$
+are 0.877, 0.390 and 0.035, averaging
+over all seven requested multipliers.
+The formulas reproduce $Du$ within
+$0.000004$ at the initial query.
+Changing the value of $d$ leaves
+$Du$ and $Dp$ fixed. It can change
+$Dz$ through $v_d$.
+
+In the background of $2$, the second
+difference for exact transfer is 13.3
+points. Adjusting the 11 corner in log
+odds reduces this by 5.5 points (4.1 to
+7.0) across all heads. Restricting the
+edit to H7 and H8 reduces it by 5.2
+points (3.8 to 6.7), leaving 581
+transfers of 1,064, down from 636.
+Adjusting all other heads gives 640.
+Adjusting H11 by itself gives 632.
+The effect also depends on which
+corner is changed. With all heads in
+00 the reduction is 3.2 points.
+
+Subtracting $Dz$ at 11 in all heads
+still leaves a second difference of
+6.6 points (3.9 to 9.4). No single
+scale accounts for all of the observed
+interaction. The adjustment to $p$
+leaves its legal range at least once
+for 115 of the 1,064 requests in the
+corresponding condition. This caveat
+does not apply to the log odds edit.
+Earlier replays of the eight unadjusted
+combinations in Appendix~\ref{app:five}
+differ in 37 to 80 decoded responses,
+including 12 to 19 changes in exact
+transfer per combination. The paired
+treatments use the current replays.
+
+\paragraph{Changing 2 to 3.}
+For the 912 controls the second
+difference at the output is negative,
+$-3.7$ points in the background of 2
+and $-5.2$ in that of 3. Even so, $Du$
+in H7 remains positive on all 152 left
+operands, with mean 0.089. Its $Dp$
+averages $-0.037$ on both backgrounds.
+In the latter, adjusting all heads
+at 11 in log odds takes 706 transfers
+to 704. Applying the analogous edit
+to 00 changes 579 to 569. The sign of
+the dot product alone predicts neither
+the sign of the interaction in attention
+probability nor the sign for complete
+answers.

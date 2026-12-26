@@ -1,0 +1,2909 @@
+{
+  "original": {
+    "geometry": {
+      "early": {
+        "read": {
+          "scale": 0.8111510630496557,
+          "cosine": 0.8293449454969785,
+          "error": 0.5590330748150066
+        },
+        "estimate": {
+          "scale": 0.9076860288116618,
+          "cosine": 0.8510017602453651,
+          "error": 0.5282131296760675
+        },
+        "additive": {
+          "scale": 0.7629334426589749,
+          "cosine": 0.5812769691729747,
+          "error": 0.8337362649354114
+        },
+        "length": {
+          "scale": 0.9076860262027172,
+          "cosine": 0.5854775099014129,
+          "error": 0.8723728637324346
+        },
+        "centered": {
+          "scale": 0.6422876584403788,
+          "cosine": 0.5121798056639156,
+          "error": 0.86867709767449
+        },
+        "left_wrong": {
+          "scale": 1.081151988637875,
+          "cosine": 0.35398946873335707,
+          "error": 1.1846758148876697
+        }
+      },
+      "read": {
+        "early": {
+          "scale": 1.232815988972924,
+          "cosine": 0.8293449454969785,
+          "error": 0.6891849129966371
+        },
+        "estimate": {
+          "scale": 1.119009849286355,
+          "cosine": 0.6498869903061132,
+          "error": 0.8931534899717168
+        },
+        "additive": {
+          "scale": 0.9405565466321418,
+          "cosine": 0.46503934741855685,
+          "error": 1.0049154253470562
+        },
+        "length": {
+          "scale": 1.1190098460700064,
+          "cosine": 0.4698344845473755,
+          "error": 1.0957573669102756
+        },
+        "centered": {
+          "scale": 0.7918224948452793,
+          "cosine": 0.36603423280774805,
+          "error": 1.0233838891158022
+        },
+        "left_wrong": {
+          "scale": 1.3328614581026454,
+          "cosine": 0.2438965131507003,
+          "error": 1.4582040811241488
+        }
+      },
+      "last": {
+        "early": {
+          "scale": 1.123648131553809,
+          "cosine": 0.9282487004446276,
+          "error": 0.4201610260372229
+        },
+        "pred": {
+          "scale": 1.3993341009609501,
+          "cosine": 0.8214570384888225,
+          "error": 0.8118806767306316
+        }
+      }
+    },
+    "initial": {
+      "eligible": 178,
+      "size": 200,
+      "left": 50,
+      "results": {
+        "clean": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "target": {
+          "hits": 178,
+          "raw": 187,
+          "first": 178
+        },
+        "sham": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "natural": {
+          "hits": 168,
+          "raw": 178,
+          "first": 171
+        },
+        "read": {
+          "hits": 166,
+          "raw": 175,
+          "first": 170
+        },
+        "later": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "identity": {
+          "hits": 166,
+          "raw": 175,
+          "first": 170
+        },
+        "hold_union": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "estimate_selected": {
+          "hits": 128,
+          "raw": 140,
+          "first": 140
+        },
+        "estimate_early": {
+          "hits": 149,
+          "raw": 161,
+          "first": 157
+        },
+        "additive_early": {
+          "hits": 82,
+          "raw": 87,
+          "first": 90
+        },
+        "adjusted_early": {
+          "hits": 84,
+          "raw": 89,
+          "first": 94
+        },
+        "left_wrong_early": {
+          "hits": 50,
+          "raw": 51,
+          "first": 58
+        },
+        "centered_early": {
+          "hits": 56,
+          "raw": 59,
+          "first": 66
+        },
+        "opposite_early": {
+          "hits": 11,
+          "raw": 11,
+          "first": 17
+        },
+        "observed_early": {
+          "hits": 150,
+          "raw": 160,
+          "first": 158
+        },
+        "hold_early": {
+          "hits": 1,
+          "raw": 1,
+          "first": 3
+        },
+        "through16": {
+          "hits": 107,
+          "raw": 113,
+          "first": 119
+        },
+        "through17": {
+          "hits": 128,
+          "raw": 136,
+          "first": 136
+        },
+        "through18": {
+          "hits": 150,
+          "raw": 157,
+          "first": 157
+        },
+        "fix_all": {
+          "hits": 24,
+          "raw": 25,
+          "first": 28
+        },
+        "copy_all": {
+          "hits": 104,
+          "raw": 112,
+          "first": 123
+        },
+        "fix_selected": {
+          "hits": 40,
+          "raw": 42,
+          "first": 45
+        },
+        "copy_selected": {
+          "hits": 74,
+          "raw": 80,
+          "first": 96
+        },
+        "fix_rest": {
+          "hits": 139,
+          "raw": 149,
+          "first": 145
+        },
+        "copy_rest": {
+          "hits": 1,
+          "raw": 1,
+          "first": 2
+        },
+        "read_last": {
+          "hits": 162,
+          "raw": 177,
+          "first": 167
+        },
+        "after19_estimate": {
+          "hits": 117,
+          "raw": 127,
+          "first": 129
+        },
+        "both_estimate": {
+          "hits": 118,
+          "raw": 127,
+          "first": 130
+        },
+        "norm_estimate": {
+          "hits": 92,
+          "raw": 100,
+          "first": 102
+        },
+        "skip_estimate": {
+          "hits": 18,
+          "raw": 18,
+          "first": 23
+        },
+        "after20_estimate": {
+          "hits": 18,
+          "raw": 18,
+          "first": 23
+        },
+        "after19_additive": {
+          "hits": 45,
+          "raw": 47,
+          "first": 56
+        },
+        "both_additive": {
+          "hits": 46,
+          "raw": 48,
+          "first": 55
+        },
+        "norm_additive": {
+          "hits": 47,
+          "raw": 50,
+          "first": 59
+        },
+        "skip_additive": {
+          "hits": 3,
+          "raw": 3,
+          "first": 5
+        },
+        "after20_additive": {
+          "hits": 3,
+          "raw": 3,
+          "first": 5
+        },
+        "after19_length": {
+          "hits": 49,
+          "raw": 52,
+          "first": 61
+        },
+        "both_length": {
+          "hits": 51,
+          "raw": 55,
+          "first": 61
+        },
+        "norm_length": {
+          "hits": 58,
+          "raw": 63,
+          "first": 71
+        },
+        "skip_length": {
+          "hits": 3,
+          "raw": 3,
+          "first": 8
+        },
+        "after20_length": {
+          "hits": 3,
+          "raw": 3,
+          "first": 8
+        },
+        "after19_centered": {
+          "hits": 53,
+          "raw": 55,
+          "first": 62
+        },
+        "both_centered": {
+          "hits": 55,
+          "raw": 57,
+          "first": 63
+        },
+        "norm_centered": {
+          "hits": 9,
+          "raw": 10,
+          "first": 12
+        },
+        "skip_centered": {
+          "hits": 17,
+          "raw": 19,
+          "first": 25
+        },
+        "after20_centered": {
+          "hits": 17,
+          "raw": 19,
+          "first": 25
+        },
+        "after19_left_wrong": {
+          "hits": 25,
+          "raw": 26,
+          "first": 37
+        },
+        "both_left_wrong": {
+          "hits": 26,
+          "raw": 27,
+          "first": 38
+        },
+        "norm_left_wrong": {
+          "hits": 32,
+          "raw": 33,
+          "first": 43
+        },
+        "skip_left_wrong": {
+          "hits": 4,
+          "raw": 4,
+          "first": 7
+        },
+        "after20_left_wrong": {
+          "hits": 4,
+          "raw": 4,
+          "first": 7
+        },
+        "no_later": {
+          "hits": 20,
+          "raw": 20,
+          "first": 129
+        }
+      },
+      "contrasts": {
+        "estimate_early-estimate_selected": {
+          "wins": 34,
+          "losses": 13,
+          "difference": 0.11797752808988764,
+          "ci": [
+            0.03591751408425753,
+            0.2023121387283237
+          ]
+        },
+        "estimate_early-additive_early": {
+          "wins": 71,
+          "losses": 4,
+          "difference": 0.37640449438202245,
+          "ci": [
+            0.29585401157981805,
+            0.45454545454545453
+          ]
+        },
+        "estimate_early-adjusted_early": {
+          "wins": 70,
+          "losses": 5,
+          "difference": 0.3651685393258427,
+          "ci": [
+            0.2834202317290553,
+            0.44508670520231214
+          ]
+        },
+        "estimate_early-left_wrong_early": {
+          "wins": 102,
+          "losses": 3,
+          "difference": 0.5561797752808989,
+          "ci": [
+            0.4772727272727273,
+            0.6333333333333333
+          ]
+        },
+        "estimate_early-fix_selected": {
+          "wins": 110,
+          "losses": 1,
+          "difference": 0.6123595505617978,
+          "ci": [
+            0.5300546448087432,
+            0.6923184357541897
+          ]
+        },
+        "estimate_early-fix_all": {
+          "wins": 126,
+          "losses": 1,
+          "difference": 0.702247191011236,
+          "ci": [
+            0.6242774566473989,
+            0.776536312849162
+          ]
+        },
+        "estimate_early-read_last": {
+          "wins": 4,
+          "losses": 17,
+          "difference": -0.07303370786516854,
+          "ci": [
+            -0.12883435582822086,
+            -0.02185792349726776
+          ]
+        },
+        "estimate_early-after19_estimate": {
+          "wins": 35,
+          "losses": 3,
+          "difference": 0.1797752808988764,
+          "ci": [
+            0.11666666666666667,
+            0.2471264367816092
+          ]
+        },
+        "after19_estimate-after19_length": {
+          "wins": 73,
+          "losses": 5,
+          "difference": 0.38202247191011235,
+          "ci": [
+            0.2937853107344633,
+            0.46408839779005523
+          ]
+        },
+        "both_estimate-both_length": {
+          "wins": 74,
+          "losses": 7,
+          "difference": 0.37640449438202245,
+          "ci": [
+            0.27906976744186046,
+            0.4678362573099415
+          ]
+        },
+        "norm_estimate-skip_estimate": {
+          "wins": 78,
+          "losses": 4,
+          "difference": 0.4157303370786517,
+          "ci": [
+            0.32222222222222224,
+            0.5108725513616817
+          ]
+        },
+        "norm_estimate-norm_length": {
+          "wins": 43,
+          "losses": 9,
+          "difference": 0.19101123595505617,
+          "ci": [
+            0.11351351351351352,
+            0.2711864406779661
+          ]
+        },
+        "both_estimate-norm_estimate": {
+          "wins": 41,
+          "losses": 15,
+          "difference": 0.14606741573033707,
+          "ci": [
+            0.06076513265739786,
+            0.22950819672131148
+          ]
+        },
+        "both_estimate-skip_estimate": {
+          "wins": 100,
+          "losses": 0,
+          "difference": 0.5617977528089888,
+          "ci": [
+            0.47513812154696133,
+            0.6474070546505516
+          ]
+        },
+        "after19_estimate-both_estimate": {
+          "wins": 0,
+          "losses": 1,
+          "difference": -0.0056179775280898875,
+          "ci": [
+            -0.017341040462427744,
+            0.0
+          ]
+        },
+        "copy_all-copy_selected": {
+          "wins": 33,
+          "losses": 3,
+          "difference": 0.16853932584269662,
+          "ci": [
+            0.11046511627906977,
+            0.23369565217391305
+          ]
+        }
+      }
+    },
+    "extra": {
+      "eligible": 1118,
+      "size": 1318,
+      "left": 50,
+      "results": {
+        "clean": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "target": {
+          "hits": 1118,
+          "raw": 1210,
+          "first": 1118,
+          "pairs": 559
+        },
+        "sham": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "natural": {
+          "hits": 1006,
+          "raw": 1118,
+          "first": 1045,
+          "pairs": 454
+        },
+        "read": {
+          "hits": 1002,
+          "raw": 1116,
+          "first": 1049,
+          "pairs": 452
+        },
+        "later": {
+          "hits": 0,
+          "raw": 1,
+          "first": 0,
+          "pairs": 0
+        },
+        "identity": {
+          "hits": 1002,
+          "raw": 1116,
+          "first": 1049,
+          "pairs": 452
+        },
+        "hold_union": {
+          "hits": 4,
+          "raw": 5,
+          "first": 5,
+          "pairs": 0
+        },
+        "estimate_selected": {
+          "hits": 696,
+          "raw": 804,
+          "first": 797,
+          "pairs": 229
+        },
+        "estimate_early": {
+          "hits": 871,
+          "raw": 977,
+          "first": 919,
+          "pairs": 344
+        },
+        "additive_early": {
+          "hits": 480,
+          "raw": 537,
+          "first": 505,
+          "pairs": 124
+        },
+        "adjusted_early": {
+          "hits": 514,
+          "raw": 577,
+          "first": 546,
+          "pairs": 150
+        },
+        "left_wrong_early": {
+          "hits": 222,
+          "raw": 235,
+          "first": 255,
+          "pairs": 62
+        },
+        "centered_early": {
+          "hits": 249,
+          "raw": 290,
+          "first": 310,
+          "pairs": 29
+        },
+        "opposite_early": {
+          "hits": 87,
+          "raw": 100,
+          "first": 108,
+          "pairs": 12
+        },
+        "observed_early": {
+          "hits": 910,
+          "raw": 1009,
+          "first": 969,
+          "pairs": 370
+        },
+        "hold_early": {
+          "hits": 10,
+          "raw": 13,
+          "first": 15,
+          "pairs": 0
+        },
+        "through16": {
+          "hits": 686,
+          "raw": 758,
+          "first": 751,
+          "pairs": 225
+        },
+        "through17": {
+          "hits": 805,
+          "raw": 885,
+          "first": 858,
+          "pairs": 304
+        },
+        "through18": {
+          "hits": 916,
+          "raw": 1020,
+          "first": 973,
+          "pairs": 381
+        },
+        "fix_all": {
+          "hits": 68,
+          "raw": 84,
+          "first": 76,
+          "pairs": 3
+        },
+        "copy_all": {
+          "hits": 655,
+          "raw": 726,
+          "first": 777,
+          "pairs": 197
+        },
+        "fix_selected": {
+          "hits": 106,
+          "raw": 125,
+          "first": 117,
+          "pairs": 8
+        },
+        "copy_selected": {
+          "hits": 583,
+          "raw": 644,
+          "first": 708,
+          "pairs": 174
+        },
+        "fix_rest": {
+          "hits": 854,
+          "raw": 963,
+          "first": 890,
+          "pairs": 336
+        },
+        "copy_rest": {
+          "hits": 5,
+          "raw": 6,
+          "first": 7,
+          "pairs": 0
+        },
+        "read_last": {
+          "hits": 936,
+          "raw": 1047,
+          "first": 985,
+          "pairs": 394
+        },
+        "after19_estimate": {
+          "hits": 670,
+          "raw": 759,
+          "first": 767,
+          "pairs": 210
+        },
+        "both_estimate": {
+          "hits": 668,
+          "raw": 758,
+          "first": 767,
+          "pairs": 207
+        },
+        "norm_estimate": {
+          "hits": 564,
+          "raw": 630,
+          "first": 659,
+          "pairs": 158
+        },
+        "skip_estimate": {
+          "hits": 45,
+          "raw": 61,
+          "first": 55,
+          "pairs": 2
+        },
+        "after20_estimate": {
+          "hits": 45,
+          "raw": 61,
+          "first": 55,
+          "pairs": 2
+        },
+        "after19_additive": {
+          "hits": 292,
+          "raw": 337,
+          "first": 345,
+          "pairs": 49
+        },
+        "both_additive": {
+          "hits": 301,
+          "raw": 344,
+          "first": 353,
+          "pairs": 51
+        },
+        "norm_additive": {
+          "hits": 359,
+          "raw": 408,
+          "first": 433,
+          "pairs": 77
+        },
+        "skip_additive": {
+          "hits": 0,
+          "raw": 0,
+          "first": 1,
+          "pairs": 0
+        },
+        "after20_additive": {
+          "hits": 0,
+          "raw": 0,
+          "first": 1,
+          "pairs": 0
+        },
+        "after19_length": {
+          "hits": 303,
+          "raw": 358,
+          "first": 352,
+          "pairs": 57
+        },
+        "both_length": {
+          "hits": 314,
+          "raw": 372,
+          "first": 362,
+          "pairs": 60
+        },
+        "norm_length": {
+          "hits": 386,
+          "raw": 439,
+          "first": 465,
+          "pairs": 80
+        },
+        "skip_length": {
+          "hits": 1,
+          "raw": 1,
+          "first": 1,
+          "pairs": 0
+        },
+        "after20_length": {
+          "hits": 1,
+          "raw": 1,
+          "first": 1,
+          "pairs": 0
+        },
+        "after19_centered": {
+          "hits": 245,
+          "raw": 280,
+          "first": 309,
+          "pairs": 29
+        },
+        "both_centered": {
+          "hits": 249,
+          "raw": 284,
+          "first": 311,
+          "pairs": 30
+        },
+        "norm_centered": {
+          "hits": 36,
+          "raw": 41,
+          "first": 54,
+          "pairs": 3
+        },
+        "skip_centered": {
+          "hits": 77,
+          "raw": 85,
+          "first": 94,
+          "pairs": 3
+        },
+        "after20_centered": {
+          "hits": 75,
+          "raw": 83,
+          "first": 93,
+          "pairs": 3
+        },
+        "after19_left_wrong": {
+          "hits": 114,
+          "raw": 122,
+          "first": 153,
+          "pairs": 22
+        },
+        "both_left_wrong": {
+          "hits": 118,
+          "raw": 126,
+          "first": 156,
+          "pairs": 23
+        },
+        "norm_left_wrong": {
+          "hits": 228,
+          "raw": 249,
+          "first": 282,
+          "pairs": 31
+        },
+        "skip_left_wrong": {
+          "hits": 4,
+          "raw": 5,
+          "first": 5,
+          "pairs": 1
+        },
+        "after20_left_wrong": {
+          "hits": 4,
+          "raw": 5,
+          "first": 5,
+          "pairs": 1
+        },
+        "no_later": {
+          "hits": 109,
+          "raw": 115,
+          "first": 767,
+          "pairs": 17
+        }
+      },
+      "contrasts": {
+        "estimate_early-estimate_selected": {
+          "wins": 255,
+          "losses": 80,
+          "difference": 0.15652951699463327,
+          "ci": [
+            0.12136660143509459,
+            0.19507584078926346
+          ]
+        },
+        "estimate_early-additive_early": {
+          "wins": 423,
+          "losses": 32,
+          "difference": 0.34973166368515207,
+          "ci": [
+            0.31261753519784047,
+            0.3868078538788924
+          ]
+        },
+        "estimate_early-adjusted_early": {
+          "wins": 385,
+          "losses": 28,
+          "difference": 0.31932021466905186,
+          "ci": [
+            0.2820311401239236,
+            0.3559639897687397
+          ]
+        },
+        "estimate_early-left_wrong_early": {
+          "wins": 668,
+          "losses": 19,
+          "difference": 0.5805008944543828,
+          "ci": [
+            0.5255313721233175,
+            0.6306824892627059
+          ]
+        },
+        "estimate_early-fix_selected": {
+          "wins": 772,
+          "losses": 7,
+          "difference": 0.684257602862254,
+          "ci": [
+            0.6299170299993493,
+            0.7364878642916979
+          ]
+        },
+        "estimate_early-fix_all": {
+          "wins": 811,
+          "losses": 8,
+          "difference": 0.7182468694096601,
+          "ci": [
+            0.6625457358554397,
+            0.772480981236078
+          ]
+        },
+        "estimate_early-read_last": {
+          "wins": 34,
+          "losses": 99,
+          "difference": -0.05813953488372093,
+          "ci": [
+            -0.09232508397549892,
+            -0.025613589791356202
+          ]
+        },
+        "estimate_early-after19_estimate": {
+          "wins": 222,
+          "losses": 21,
+          "difference": 0.17978533094812166,
+          "ci": [
+            0.15175679112425094,
+            0.2089717898134186
+          ]
+        },
+        "after19_estimate-after19_length": {
+          "wins": 412,
+          "losses": 45,
+          "difference": 0.3282647584973166,
+          "ci": [
+            0.2868698979010136,
+            0.37272947925860545
+          ]
+        },
+        "both_estimate-both_length": {
+          "wins": 397,
+          "losses": 43,
+          "difference": 0.31663685152057247,
+          "ci": [
+            0.2781154252267428,
+            0.35862082736586975
+          ]
+        },
+        "norm_estimate-skip_estimate": {
+          "wins": 538,
+          "losses": 19,
+          "difference": 0.46422182468694095,
+          "ci": [
+            0.4226471037361295,
+            0.5071559355597689
+          ]
+        },
+        "norm_estimate-norm_length": {
+          "wins": 248,
+          "losses": 70,
+          "difference": 0.1592128801431127,
+          "ci": [
+            0.13070099818511796,
+            0.18839318064182195
+          ]
+        },
+        "both_estimate-norm_estimate": {
+          "wins": 225,
+          "losses": 121,
+          "difference": 0.09302325581395349,
+          "ci": [
+            0.044583705603750565,
+            0.14419527591303263
+          ]
+        },
+        "both_estimate-skip_estimate": {
+          "wins": 635,
+          "losses": 12,
+          "difference": 0.5572450805008945,
+          "ci": [
+            0.5101516999934562,
+            0.6058116275110657
+          ]
+        },
+        "after19_estimate-both_estimate": {
+          "wins": 14,
+          "losses": 12,
+          "difference": 0.0017889087656529517,
+          "ci": [
+            -0.005961793215891576,
+            0.009578627498097639
+          ]
+        },
+        "copy_all-copy_selected": {
+          "wins": 115,
+          "losses": 43,
+          "difference": 0.06440071556350627,
+          "ci": [
+            0.036035135135135135,
+            0.09684166648057578
+          ]
+        }
+      }
+    }
+  },
+  "fresh": {
+    "geometry": {
+      "early": {
+        "read": {
+          "scale": 0.835905547016312,
+          "cosine": 0.8307455084439259,
+          "error": 0.5566763208528915
+        },
+        "estimate": {
+          "scale": 0.9092167889031725,
+          "cosine": 0.8512368906566825,
+          "error": 0.5279748332883079
+        },
+        "additive": {
+          "scale": 0.7642200858697669,
+          "cosine": 0.5812568072535131,
+          "error": 0.8340360216102546
+        },
+        "length": {
+          "scale": 0.9092167862898279,
+          "cosine": 0.5854512697932938,
+          "error": 0.8729667349731532
+        },
+        "centered": {
+          "scale": 0.6433708395003512,
+          "cosine": 0.5125360440900908,
+          "error": 0.868576160850921
+        },
+        "left_wrong": {
+          "scale": 1.0829752890573283,
+          "cosine": 0.3535686762297097,
+          "error": 1.1861800866756405
+        }
+      },
+      "read": {
+        "early": {
+          "scale": 1.1963074100529756,
+          "cosine": 0.8307455084439259,
+          "error": 0.665956007637342
+        },
+        "estimate": {
+          "scale": 1.0877027819094374,
+          "cosine": 0.6485344077625839,
+          "error": 0.8787900675353728
+        },
+        "additive": {
+          "scale": 0.9142421516373234,
+          "cosine": 0.47262758213030076,
+          "error": 0.9857213585037805
+        },
+        "length": {
+          "scale": 1.087702778783074,
+          "cosine": 0.47627120256159766,
+          "error": 1.0709875414827235
+        },
+        "centered": {
+          "scale": 0.7696693027062739,
+          "cosine": 0.3551091650656549,
+          "error": 1.022622896578686
+        },
+        "left_wrong": {
+          "scale": 1.295571363203545,
+          "cosine": 0.24883494623790575,
+          "error": 1.4260919662254756
+        }
+      },
+      "last": {
+        "early": {
+          "scale": 1.0895599354174912,
+          "cosine": 0.9280717109972738,
+          "error": 0.4059080510078448
+        },
+        "pred": {
+          "scale": 1.37464513922062,
+          "cosine": 0.8286131536127954,
+          "error": 0.7820173725478742
+        }
+      }
+    },
+    "initial": {
+      "eligible": 178,
+      "size": 200,
+      "left": 50,
+      "results": {
+        "clean": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "target": {
+          "hits": 178,
+          "raw": 187,
+          "first": 178
+        },
+        "sham": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "natural": {
+          "hits": 166,
+          "raw": 176,
+          "first": 170
+        },
+        "read": {
+          "hits": 164,
+          "raw": 174,
+          "first": 169
+        },
+        "later": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "identity": {
+          "hits": 164,
+          "raw": 174,
+          "first": 169
+        },
+        "hold_union": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "estimate_selected": {
+          "hits": 130,
+          "raw": 139,
+          "first": 143
+        },
+        "estimate_early": {
+          "hits": 148,
+          "raw": 159,
+          "first": 153
+        },
+        "additive_early": {
+          "hits": 85,
+          "raw": 92,
+          "first": 94
+        },
+        "adjusted_early": {
+          "hits": 83,
+          "raw": 91,
+          "first": 98
+        },
+        "left_wrong_early": {
+          "hits": 53,
+          "raw": 53,
+          "first": 64
+        },
+        "centered_early": {
+          "hits": 54,
+          "raw": 59,
+          "first": 63
+        },
+        "opposite_early": {
+          "hits": 14,
+          "raw": 14,
+          "first": 16
+        },
+        "observed_early": {
+          "hits": 151,
+          "raw": 160,
+          "first": 157
+        },
+        "hold_early": {
+          "hits": 0,
+          "raw": 0,
+          "first": 2
+        },
+        "through16": {
+          "hits": 106,
+          "raw": 111,
+          "first": 115
+        },
+        "through17": {
+          "hits": 126,
+          "raw": 134,
+          "first": 135
+        },
+        "through18": {
+          "hits": 154,
+          "raw": 165,
+          "first": 160
+        },
+        "fix_all": {
+          "hits": 29,
+          "raw": 31,
+          "first": 31
+        },
+        "copy_all": {
+          "hits": 103,
+          "raw": 113,
+          "first": 124
+        },
+        "fix_selected": {
+          "hits": 41,
+          "raw": 44,
+          "first": 44
+        },
+        "copy_selected": {
+          "hits": 77,
+          "raw": 83,
+          "first": 99
+        },
+        "fix_rest": {
+          "hits": 137,
+          "raw": 148,
+          "first": 146
+        },
+        "copy_rest": {
+          "hits": 2,
+          "raw": 2,
+          "first": 4
+        },
+        "read_last": {
+          "hits": 159,
+          "raw": 174,
+          "first": 165
+        },
+        "after19_estimate": {
+          "hits": 119,
+          "raw": 129,
+          "first": 131
+        },
+        "both_estimate": {
+          "hits": 117,
+          "raw": 127,
+          "first": 129
+        },
+        "norm_estimate": {
+          "hits": 87,
+          "raw": 92,
+          "first": 101
+        },
+        "skip_estimate": {
+          "hits": 22,
+          "raw": 23,
+          "first": 24
+        },
+        "after20_estimate": {
+          "hits": 21,
+          "raw": 22,
+          "first": 23
+        },
+        "after19_additive": {
+          "hits": 44,
+          "raw": 50,
+          "first": 55
+        },
+        "both_additive": {
+          "hits": 43,
+          "raw": 49,
+          "first": 54
+        },
+        "norm_additive": {
+          "hits": 52,
+          "raw": 58,
+          "first": 64
+        },
+        "skip_additive": {
+          "hits": 2,
+          "raw": 2,
+          "first": 5
+        },
+        "after20_additive": {
+          "hits": 2,
+          "raw": 2,
+          "first": 5
+        },
+        "after19_length": {
+          "hits": 49,
+          "raw": 54,
+          "first": 61
+        },
+        "both_length": {
+          "hits": 49,
+          "raw": 54,
+          "first": 60
+        },
+        "norm_length": {
+          "hits": 57,
+          "raw": 65,
+          "first": 72
+        },
+        "skip_length": {
+          "hits": 3,
+          "raw": 3,
+          "first": 8
+        },
+        "after20_length": {
+          "hits": 3,
+          "raw": 3,
+          "first": 8
+        },
+        "after19_centered": {
+          "hits": 57,
+          "raw": 61,
+          "first": 64
+        },
+        "both_centered": {
+          "hits": 57,
+          "raw": 61,
+          "first": 65
+        },
+        "norm_centered": {
+          "hits": 8,
+          "raw": 8,
+          "first": 13
+        },
+        "skip_centered": {
+          "hits": 18,
+          "raw": 21,
+          "first": 23
+        },
+        "after20_centered": {
+          "hits": 18,
+          "raw": 21,
+          "first": 23
+        },
+        "after19_left_wrong": {
+          "hits": 26,
+          "raw": 26,
+          "first": 37
+        },
+        "both_left_wrong": {
+          "hits": 26,
+          "raw": 26,
+          "first": 38
+        },
+        "norm_left_wrong": {
+          "hits": 34,
+          "raw": 35,
+          "first": 39
+        },
+        "skip_left_wrong": {
+          "hits": 3,
+          "raw": 3,
+          "first": 7
+        },
+        "after20_left_wrong": {
+          "hits": 3,
+          "raw": 3,
+          "first": 7
+        },
+        "no_later": {
+          "hits": 15,
+          "raw": 18,
+          "first": 131
+        }
+      },
+      "contrasts": {
+        "estimate_early-estimate_selected": {
+          "wins": 32,
+          "losses": 14,
+          "difference": 0.10112359550561797,
+          "ci": [
+            0.022595696057893737,
+            0.1797752808988764
+          ]
+        },
+        "estimate_early-additive_early": {
+          "wins": 66,
+          "losses": 3,
+          "difference": 0.3539325842696629,
+          "ci": [
+            0.2826086956521739,
+            0.423728813559322
+          ]
+        },
+        "estimate_early-adjusted_early": {
+          "wins": 66,
+          "losses": 1,
+          "difference": 0.3651685393258427,
+          "ci": [
+            0.29444444444444445,
+            0.4375
+          ]
+        },
+        "estimate_early-left_wrong_early": {
+          "wins": 97,
+          "losses": 2,
+          "difference": 0.5337078651685393,
+          "ci": [
+            0.449438202247191,
+            0.6174863387978142
+          ]
+        },
+        "estimate_early-fix_selected": {
+          "wins": 107,
+          "losses": 0,
+          "difference": 0.601123595505618,
+          "ci": [
+            0.5164790372670808,
+            0.6853932584269663
+          ]
+        },
+        "estimate_early-fix_all": {
+          "wins": 119,
+          "losses": 0,
+          "difference": 0.6685393258426966,
+          "ci": [
+            0.5919540229885057,
+            0.7443181818181818
+          ]
+        },
+        "estimate_early-read_last": {
+          "wins": 2,
+          "losses": 13,
+          "difference": -0.06179775280898876,
+          "ci": [
+            -0.11049723756906077,
+            -0.021739130434782608
+          ]
+        },
+        "estimate_early-after19_estimate": {
+          "wins": 32,
+          "losses": 3,
+          "difference": 0.16292134831460675,
+          "ci": [
+            0.10614525139664804,
+            0.2215909090909091
+          ]
+        },
+        "after19_estimate-after19_length": {
+          "wins": 76,
+          "losses": 6,
+          "difference": 0.39325842696629215,
+          "ci": [
+            0.30434782608695654,
+            0.48108613961555136
+          ]
+        },
+        "both_estimate-both_length": {
+          "wins": 74,
+          "losses": 6,
+          "difference": 0.38202247191011235,
+          "ci": [
+            0.2937853107344633,
+            0.4692822309330534
+          ]
+        },
+        "norm_estimate-skip_estimate": {
+          "wins": 70,
+          "losses": 5,
+          "difference": 0.3651685393258427,
+          "ci": [
+            0.27071823204419887,
+            0.45930232558139533
+          ]
+        },
+        "norm_estimate-norm_length": {
+          "wins": 43,
+          "losses": 13,
+          "difference": 0.16853932584269662,
+          "ci": [
+            0.0810771754413373,
+            0.25555555555555554
+          ]
+        },
+        "both_estimate-norm_estimate": {
+          "wins": 45,
+          "losses": 15,
+          "difference": 0.16853932584269662,
+          "ci": [
+            0.08139534883720931,
+            0.2594594594594595
+          ]
+        },
+        "both_estimate-skip_estimate": {
+          "wins": 95,
+          "losses": 0,
+          "difference": 0.5337078651685393,
+          "ci": [
+            0.44508670520231214,
+            0.6257456140350875
+          ]
+        },
+        "after19_estimate-both_estimate": {
+          "wins": 3,
+          "losses": 1,
+          "difference": 0.011235955056179775,
+          "ci": [
+            -0.011049723756906077,
+            0.034482758620689655
+          ]
+        },
+        "copy_all-copy_selected": {
+          "wins": 28,
+          "losses": 2,
+          "difference": 0.14606741573033707,
+          "ci": [
+            0.0898876404494382,
+            0.20348837209302326
+          ]
+        }
+      }
+    },
+    "extra": {
+      "eligible": 1114,
+      "size": 1318,
+      "left": 49,
+      "results": {
+        "clean": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "target": {
+          "hits": 1114,
+          "raw": 1208,
+          "first": 1114,
+          "pairs": 557
+        },
+        "sham": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "natural": {
+          "hits": 988,
+          "raw": 1093,
+          "first": 1038,
+          "pairs": 445
+        },
+        "read": {
+          "hits": 978,
+          "raw": 1081,
+          "first": 1032,
+          "pairs": 434
+        },
+        "later": {
+          "hits": 0,
+          "raw": 1,
+          "first": 0,
+          "pairs": 0
+        },
+        "identity": {
+          "hits": 978,
+          "raw": 1081,
+          "first": 1032,
+          "pairs": 434
+        },
+        "hold_union": {
+          "hits": 2,
+          "raw": 5,
+          "first": 3,
+          "pairs": 0
+        },
+        "estimate_selected": {
+          "hits": 709,
+          "raw": 811,
+          "first": 824,
+          "pairs": 237
+        },
+        "estimate_early": {
+          "hits": 840,
+          "raw": 945,
+          "first": 918,
+          "pairs": 327
+        },
+        "additive_early": {
+          "hits": 469,
+          "raw": 531,
+          "first": 514,
+          "pairs": 127
+        },
+        "adjusted_early": {
+          "hits": 490,
+          "raw": 557,
+          "first": 545,
+          "pairs": 130
+        },
+        "left_wrong_early": {
+          "hits": 211,
+          "raw": 220,
+          "first": 266,
+          "pairs": 61
+        },
+        "centered_early": {
+          "hits": 237,
+          "raw": 276,
+          "first": 303,
+          "pairs": 36
+        },
+        "opposite_early": {
+          "hits": 78,
+          "raw": 88,
+          "first": 97,
+          "pairs": 8
+        },
+        "observed_early": {
+          "hits": 867,
+          "raw": 965,
+          "first": 946,
+          "pairs": 344
+        },
+        "hold_early": {
+          "hits": 7,
+          "raw": 17,
+          "first": 13,
+          "pairs": 0
+        },
+        "through16": {
+          "hits": 595,
+          "raw": 661,
+          "first": 669,
+          "pairs": 176
+        },
+        "through17": {
+          "hits": 737,
+          "raw": 818,
+          "first": 795,
+          "pairs": 258
+        },
+        "through18": {
+          "hits": 882,
+          "raw": 979,
+          "first": 964,
+          "pairs": 358
+        },
+        "fix_all": {
+          "hits": 55,
+          "raw": 79,
+          "first": 60,
+          "pairs": 1
+        },
+        "copy_all": {
+          "hits": 624,
+          "raw": 704,
+          "first": 781,
+          "pairs": 180
+        },
+        "fix_selected": {
+          "hits": 89,
+          "raw": 112,
+          "first": 100,
+          "pairs": 6
+        },
+        "copy_selected": {
+          "hits": 529,
+          "raw": 599,
+          "first": 684,
+          "pairs": 135
+        },
+        "fix_rest": {
+          "hits": 809,
+          "raw": 926,
+          "first": 881,
+          "pairs": 304
+        },
+        "copy_rest": {
+          "hits": 4,
+          "raw": 7,
+          "first": 5,
+          "pairs": 0
+        },
+        "read_last": {
+          "hits": 912,
+          "raw": 1034,
+          "first": 982,
+          "pairs": 380
+        },
+        "after19_estimate": {
+          "hits": 645,
+          "raw": 736,
+          "first": 766,
+          "pairs": 185
+        },
+        "both_estimate": {
+          "hits": 655,
+          "raw": 748,
+          "first": 772,
+          "pairs": 192
+        },
+        "norm_estimate": {
+          "hits": 516,
+          "raw": 585,
+          "first": 645,
+          "pairs": 130
+        },
+        "skip_estimate": {
+          "hits": 27,
+          "raw": 50,
+          "first": 34,
+          "pairs": 1
+        },
+        "after20_estimate": {
+          "hits": 28,
+          "raw": 51,
+          "first": 35,
+          "pairs": 1
+        },
+        "after19_additive": {
+          "hits": 260,
+          "raw": 306,
+          "first": 320,
+          "pairs": 41
+        },
+        "both_additive": {
+          "hits": 263,
+          "raw": 310,
+          "first": 323,
+          "pairs": 41
+        },
+        "norm_additive": {
+          "hits": 324,
+          "raw": 379,
+          "first": 414,
+          "pairs": 57
+        },
+        "skip_additive": {
+          "hits": 1,
+          "raw": 2,
+          "first": 1,
+          "pairs": 0
+        },
+        "after20_additive": {
+          "hits": 1,
+          "raw": 2,
+          "first": 1,
+          "pairs": 0
+        },
+        "after19_length": {
+          "hits": 283,
+          "raw": 332,
+          "first": 346,
+          "pairs": 52
+        },
+        "both_length": {
+          "hits": 290,
+          "raw": 339,
+          "first": 351,
+          "pairs": 55
+        },
+        "norm_length": {
+          "hits": 341,
+          "raw": 399,
+          "first": 431,
+          "pairs": 55
+        },
+        "skip_length": {
+          "hits": 1,
+          "raw": 2,
+          "first": 2,
+          "pairs": 0
+        },
+        "after20_length": {
+          "hits": 1,
+          "raw": 2,
+          "first": 2,
+          "pairs": 0
+        },
+        "after19_centered": {
+          "hits": 236,
+          "raw": 273,
+          "first": 308,
+          "pairs": 34
+        },
+        "both_centered": {
+          "hits": 240,
+          "raw": 279,
+          "first": 309,
+          "pairs": 34
+        },
+        "norm_centered": {
+          "hits": 32,
+          "raw": 39,
+          "first": 52,
+          "pairs": 4
+        },
+        "skip_centered": {
+          "hits": 55,
+          "raw": 78,
+          "first": 81,
+          "pairs": 2
+        },
+        "after20_centered": {
+          "hits": 57,
+          "raw": 81,
+          "first": 82,
+          "pairs": 2
+        },
+        "after19_left_wrong": {
+          "hits": 118,
+          "raw": 123,
+          "first": 170,
+          "pairs": 24
+        },
+        "both_left_wrong": {
+          "hits": 115,
+          "raw": 120,
+          "first": 169,
+          "pairs": 20
+        },
+        "norm_left_wrong": {
+          "hits": 199,
+          "raw": 222,
+          "first": 258,
+          "pairs": 23
+        },
+        "skip_left_wrong": {
+          "hits": 3,
+          "raw": 5,
+          "first": 3,
+          "pairs": 1
+        },
+        "after20_left_wrong": {
+          "hits": 3,
+          "raw": 5,
+          "first": 3,
+          "pairs": 1
+        },
+        "no_later": {
+          "hits": 92,
+          "raw": 102,
+          "first": 766,
+          "pairs": 16
+        }
+      },
+      "contrasts": {
+        "estimate_early-estimate_selected": {
+          "wins": 223,
+          "losses": 92,
+          "difference": 0.11759425493716337,
+          "ci": [
+            0.08453571503558906,
+            0.1505192595886739
+          ]
+        },
+        "estimate_early-additive_early": {
+          "wins": 410,
+          "losses": 39,
+          "difference": 0.33303411131059246,
+          "ci": [
+            0.29405154185022025,
+            0.37129679655097136
+          ]
+        },
+        "estimate_early-adjusted_early": {
+          "wins": 383,
+          "losses": 33,
+          "difference": 0.3141831238779174,
+          "ci": [
+            0.2779747680424418,
+            0.3495153868119316
+          ]
+        },
+        "estimate_early-left_wrong_early": {
+          "wins": 647,
+          "losses": 18,
+          "difference": 0.5646319569120287,
+          "ci": [
+            0.5136263958955974,
+            0.60953125
+          ]
+        },
+        "estimate_early-fix_selected": {
+          "wins": 754,
+          "losses": 3,
+          "difference": 0.6741472172351886,
+          "ci": [
+            0.6370652721314346,
+            0.7109670607108186
+          ]
+        },
+        "estimate_early-fix_all": {
+          "wins": 788,
+          "losses": 3,
+          "difference": 0.7046678635547576,
+          "ci": [
+            0.6642628205128205,
+            0.7452843389186145
+          ]
+        },
+        "estimate_early-read_last": {
+          "wins": 24,
+          "losses": 96,
+          "difference": -0.06463195691202872,
+          "ci": [
+            -0.08936966669622123,
+            -0.04027416603870066
+          ]
+        },
+        "estimate_early-after19_estimate": {
+          "wins": 217,
+          "losses": 22,
+          "difference": 0.17504488330341114,
+          "ci": [
+            0.14722091194968553,
+            0.20301433314293874
+          ]
+        },
+        "after19_estimate-after19_length": {
+          "wins": 411,
+          "losses": 49,
+          "difference": 0.3249551166965889,
+          "ci": [
+            0.28683618387194926,
+            0.36355833866837384
+          ]
+        },
+        "both_estimate-both_length": {
+          "wins": 412,
+          "losses": 47,
+          "difference": 0.3276481149012567,
+          "ci": [
+            0.2872698081734779,
+            0.3686601064997804
+          ]
+        },
+        "norm_estimate-skip_estimate": {
+          "wins": 499,
+          "losses": 10,
+          "difference": 0.43895870736086173,
+          "ci": [
+            0.39152822508331714,
+            0.4866272823081766
+          ]
+        },
+        "norm_estimate-norm_length": {
+          "wins": 247,
+          "losses": 72,
+          "difference": 0.1570915619389587,
+          "ci": [
+            0.12453522896565167,
+            0.18927125506072875
+          ]
+        },
+        "both_estimate-norm_estimate": {
+          "wins": 249,
+          "losses": 110,
+          "difference": 0.12477558348294435,
+          "ci": [
+            0.08188782408815874,
+            0.1677084971174004
+          ]
+        },
+        "both_estimate-skip_estimate": {
+          "wins": 632,
+          "losses": 4,
+          "difference": 0.5637342908438061,
+          "ci": [
+            0.5206895001240387,
+            0.6091191793634559
+          ]
+        },
+        "after19_estimate-both_estimate": {
+          "wins": 5,
+          "losses": 15,
+          "difference": -0.008976660682226212,
+          "ci": [
+            -0.018060875523672165,
+            0.0
+          ]
+        },
+        "copy_all-copy_selected": {
+          "wins": 137,
+          "losses": 42,
+          "difference": 0.08527827648114901,
+          "ci": [
+            0.058667938349071684,
+            0.11480236165957226
+          ]
+        }
+      }
+    }
+  },
+  "times": {
+    "geometry": {
+      "early": {
+        "read": {
+          "scale": 0.8321515431967657,
+          "cosine": 0.8356749594265122,
+          "error": 0.549235629442797
+        },
+        "estimate": {
+          "scale": 0.9121574018125129,
+          "cosine": 0.8545699972480417,
+          "error": 0.5225193096603743
+        },
+        "additive": {
+          "scale": 0.766691746619451,
+          "cosine": 0.5835922756308013,
+          "error": 0.8324334640680817
+        },
+        "length": {
+          "scale": 0.9121573991907164,
+          "cosine": 0.5877459677557979,
+          "error": 0.8716636130024319
+        },
+        "centered": {
+          "scale": 0.6454516464313476,
+          "cosine": 0.5144722589917613,
+          "error": 0.8674525316476766
+        },
+        "left_wrong": {
+          "scale": 1.0864778762888514,
+          "cosine": 0.35493897680353775,
+          "error": 1.187083604556074
+        }
+      },
+      "read": {
+        "early": {
+          "scale": 1.2017041945970963,
+          "cosine": 0.8356749594265122,
+          "error": 0.6600187597235855
+        },
+        "estimate": {
+          "scale": 1.0961433758908858,
+          "cosine": 0.6576830210147246,
+          "error": 0.8716080120484635
+        },
+        "additive": {
+          "scale": 0.9213366878755684,
+          "cosine": 0.48796651735096247,
+          "error": 0.9745246957593732
+        },
+        "length": {
+          "scale": 1.0961433727402616,
+          "cosine": 0.4909955185562274,
+          "error": 1.0607201922190614
+        },
+        "centered": {
+          "scale": 0.7756419509261523,
+          "cosine": 0.3498178907935027,
+          "error": 1.0290546989682519
+        },
+        "left_wrong": {
+          "scale": 1.3056250212732576,
+          "cosine": 0.25143117708218954,
+          "error": 1.4311208978704093
+        }
+      },
+      "last": {
+        "early": {
+          "scale": 1.0857060568090386,
+          "cosine": 0.931589865321367,
+          "error": 0.39483176583094526
+        },
+        "pred": {
+          "scale": 1.3938791858569402,
+          "cosine": 0.8351226652064068,
+          "error": 0.7840784293857579
+        }
+      }
+    },
+    "initial": {
+      "eligible": 191,
+      "size": 200,
+      "left": 50,
+      "results": {
+        "clean": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "target": {
+          "hits": 191,
+          "raw": 193,
+          "first": 191
+        },
+        "sham": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "natural": {
+          "hits": 176,
+          "raw": 180,
+          "first": 181
+        },
+        "read": {
+          "hits": 174,
+          "raw": 178,
+          "first": 181
+        },
+        "later": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "identity": {
+          "hits": 174,
+          "raw": 178,
+          "first": 181
+        },
+        "hold_union": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0
+        },
+        "estimate_selected": {
+          "hits": 138,
+          "raw": 140,
+          "first": 151
+        },
+        "estimate_early": {
+          "hits": 158,
+          "raw": 161,
+          "first": 165
+        },
+        "additive_early": {
+          "hits": 93,
+          "raw": 95,
+          "first": 100
+        },
+        "adjusted_early": {
+          "hits": 86,
+          "raw": 89,
+          "first": 99
+        },
+        "left_wrong_early": {
+          "hits": 50,
+          "raw": 51,
+          "first": 59
+        },
+        "centered_early": {
+          "hits": 59,
+          "raw": 60,
+          "first": 70
+        },
+        "opposite_early": {
+          "hits": 14,
+          "raw": 16,
+          "first": 16
+        },
+        "observed_early": {
+          "hits": 155,
+          "raw": 158,
+          "first": 162
+        },
+        "hold_early": {
+          "hits": 1,
+          "raw": 1,
+          "first": 2
+        },
+        "through16": {
+          "hits": 112,
+          "raw": 114,
+          "first": 122
+        },
+        "through17": {
+          "hits": 140,
+          "raw": 142,
+          "first": 146
+        },
+        "through18": {
+          "hits": 162,
+          "raw": 164,
+          "first": 170
+        },
+        "fix_all": {
+          "hits": 29,
+          "raw": 29,
+          "first": 32
+        },
+        "copy_all": {
+          "hits": 112,
+          "raw": 114,
+          "first": 133
+        },
+        "fix_selected": {
+          "hits": 46,
+          "raw": 47,
+          "first": 49
+        },
+        "copy_selected": {
+          "hits": 77,
+          "raw": 78,
+          "first": 100
+        },
+        "fix_rest": {
+          "hits": 139,
+          "raw": 141,
+          "first": 150
+        },
+        "copy_rest": {
+          "hits": 3,
+          "raw": 3,
+          "first": 4
+        },
+        "read_last": {
+          "hits": 172,
+          "raw": 177,
+          "first": 178
+        },
+        "after19_estimate": {
+          "hits": 126,
+          "raw": 129,
+          "first": 136
+        },
+        "both_estimate": {
+          "hits": 125,
+          "raw": 128,
+          "first": 135
+        },
+        "norm_estimate": {
+          "hits": 102,
+          "raw": 103,
+          "first": 112
+        },
+        "skip_estimate": {
+          "hits": 22,
+          "raw": 22,
+          "first": 27
+        },
+        "after20_estimate": {
+          "hits": 22,
+          "raw": 22,
+          "first": 27
+        },
+        "after19_additive": {
+          "hits": 52,
+          "raw": 53,
+          "first": 59
+        },
+        "both_additive": {
+          "hits": 50,
+          "raw": 50,
+          "first": 58
+        },
+        "norm_additive": {
+          "hits": 56,
+          "raw": 58,
+          "first": 68
+        },
+        "skip_additive": {
+          "hits": 5,
+          "raw": 5,
+          "first": 8
+        },
+        "after20_additive": {
+          "hits": 5,
+          "raw": 5,
+          "first": 8
+        },
+        "after19_length": {
+          "hits": 56,
+          "raw": 58,
+          "first": 69
+        },
+        "both_length": {
+          "hits": 58,
+          "raw": 60,
+          "first": 70
+        },
+        "norm_length": {
+          "hits": 71,
+          "raw": 72,
+          "first": 85
+        },
+        "skip_length": {
+          "hits": 5,
+          "raw": 5,
+          "first": 9
+        },
+        "after20_length": {
+          "hits": 5,
+          "raw": 5,
+          "first": 9
+        },
+        "after19_centered": {
+          "hits": 57,
+          "raw": 58,
+          "first": 71
+        },
+        "both_centered": {
+          "hits": 56,
+          "raw": 57,
+          "first": 70
+        },
+        "norm_centered": {
+          "hits": 7,
+          "raw": 7,
+          "first": 12
+        },
+        "skip_centered": {
+          "hits": 24,
+          "raw": 24,
+          "first": 27
+        },
+        "after20_centered": {
+          "hits": 24,
+          "raw": 24,
+          "first": 27
+        },
+        "after19_left_wrong": {
+          "hits": 27,
+          "raw": 27,
+          "first": 38
+        },
+        "both_left_wrong": {
+          "hits": 28,
+          "raw": 28,
+          "first": 39
+        },
+        "norm_left_wrong": {
+          "hits": 38,
+          "raw": 38,
+          "first": 45
+        },
+        "skip_left_wrong": {
+          "hits": 4,
+          "raw": 4,
+          "first": 7
+        },
+        "after20_left_wrong": {
+          "hits": 4,
+          "raw": 4,
+          "first": 7
+        },
+        "no_later": {
+          "hits": 18,
+          "raw": 18,
+          "first": 136
+        }
+      },
+      "contrasts": {
+        "estimate_early-estimate_selected": {
+          "wins": 37,
+          "losses": 17,
+          "difference": 0.10471204188481675,
+          "ci": [
+            0.026737967914438502,
+            0.18324607329842932
+          ]
+        },
+        "estimate_early-additive_early": {
+          "wins": 70,
+          "losses": 5,
+          "difference": 0.3403141361256545,
+          "ci": [
+            0.2656170280612245,
+            0.418848167539267
+          ]
+        },
+        "estimate_early-adjusted_early": {
+          "wins": 76,
+          "losses": 4,
+          "difference": 0.3769633507853403,
+          "ci": [
+            0.30319148936170215,
+            0.453125
+          ]
+        },
+        "estimate_early-left_wrong_early": {
+          "wins": 109,
+          "losses": 1,
+          "difference": 0.5654450261780105,
+          "ci": [
+            0.49222797927461137,
+            0.6368421052631579
+          ]
+        },
+        "estimate_early-fix_selected": {
+          "wins": 112,
+          "losses": 0,
+          "difference": 0.5863874345549738,
+          "ci": [
+            0.5129533678756477,
+            0.6596858638743456
+          ]
+        },
+        "estimate_early-fix_all": {
+          "wins": 129,
+          "losses": 0,
+          "difference": 0.675392670157068,
+          "ci": [
+            0.6010103626943005,
+            0.7486910994764397
+          ]
+        },
+        "estimate_early-read_last": {
+          "wins": 4,
+          "losses": 18,
+          "difference": -0.07329842931937172,
+          "ci": [
+            -0.12307692307692308,
+            -0.02617801047120419
+          ]
+        },
+        "estimate_early-after19_estimate": {
+          "wins": 34,
+          "losses": 2,
+          "difference": 0.16753926701570682,
+          "ci": [
+            0.10880829015544041,
+            0.2275132275132275
+          ]
+        },
+        "after19_estimate-after19_length": {
+          "wins": 74,
+          "losses": 4,
+          "difference": 0.36649214659685864,
+          "ci": [
+            0.29473684210526313,
+            0.441037234042553
+          ]
+        },
+        "both_estimate-both_length": {
+          "wins": 72,
+          "losses": 5,
+          "difference": 0.3507853403141361,
+          "ci": [
+            0.2760416666666667,
+            0.4270833333333333
+          ]
+        },
+        "norm_estimate-skip_estimate": {
+          "wins": 83,
+          "losses": 3,
+          "difference": 0.418848167539267,
+          "ci": [
+            0.34196891191709844,
+            0.5
+          ]
+        },
+        "norm_estimate-norm_length": {
+          "wins": 41,
+          "losses": 10,
+          "difference": 0.16230366492146597,
+          "ci": [
+            0.09375,
+            0.2328042328042328
+          ]
+        },
+        "both_estimate-norm_estimate": {
+          "wins": 39,
+          "losses": 16,
+          "difference": 0.12041884816753927,
+          "ci": [
+            0.04639175257731959,
+            0.19565504945939724
+          ]
+        },
+        "both_estimate-skip_estimate": {
+          "wins": 104,
+          "losses": 1,
+          "difference": 0.5392670157068062,
+          "ci": [
+            0.455026455026455,
+            0.6230366492146597
+          ]
+        },
+        "after19_estimate-both_estimate": {
+          "wins": 2,
+          "losses": 1,
+          "difference": 0.005235602094240838,
+          "ci": [
+            -0.0106951871657754,
+            0.021621621621621623
+          ]
+        },
+        "copy_all-copy_selected": {
+          "wins": 38,
+          "losses": 3,
+          "difference": 0.18324607329842932,
+          "ci": [
+            0.11979166666666667,
+            0.24598930481283424
+          ]
+        }
+      }
+    },
+    "extra": {
+      "eligible": 1258,
+      "size": 1318,
+      "left": 50,
+      "results": {
+        "clean": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "target": {
+          "hits": 1258,
+          "raw": 1287,
+          "first": 1258,
+          "pairs": 629
+        },
+        "sham": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "natural": {
+          "hits": 1126,
+          "raw": 1161,
+          "first": 1184,
+          "pairs": 512
+        },
+        "read": {
+          "hits": 1122,
+          "raw": 1157,
+          "first": 1183,
+          "pairs": 505
+        },
+        "later": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "identity": {
+          "hits": 1122,
+          "raw": 1157,
+          "first": 1183,
+          "pairs": 505
+        },
+        "hold_union": {
+          "hits": 0,
+          "raw": 1,
+          "first": 0,
+          "pairs": 0
+        },
+        "estimate_selected": {
+          "hits": 808,
+          "raw": 840,
+          "first": 907,
+          "pairs": 277
+        },
+        "estimate_early": {
+          "hits": 967,
+          "raw": 999,
+          "first": 1031,
+          "pairs": 374
+        },
+        "additive_early": {
+          "hits": 509,
+          "raw": 527,
+          "first": 554,
+          "pairs": 135
+        },
+        "adjusted_early": {
+          "hits": 563,
+          "raw": 583,
+          "first": 610,
+          "pairs": 163
+        },
+        "left_wrong_early": {
+          "hits": 233,
+          "raw": 237,
+          "first": 279,
+          "pairs": 63
+        },
+        "centered_early": {
+          "hits": 292,
+          "raw": 305,
+          "first": 354,
+          "pairs": 48
+        },
+        "opposite_early": {
+          "hits": 93,
+          "raw": 99,
+          "first": 107,
+          "pairs": 7
+        },
+        "observed_early": {
+          "hits": 983,
+          "raw": 1013,
+          "first": 1056,
+          "pairs": 390
+        },
+        "hold_early": {
+          "hits": 16,
+          "raw": 17,
+          "first": 21,
+          "pairs": 0
+        },
+        "through16": {
+          "hits": 671,
+          "raw": 694,
+          "first": 742,
+          "pairs": 200
+        },
+        "through17": {
+          "hits": 827,
+          "raw": 852,
+          "first": 891,
+          "pairs": 288
+        },
+        "through18": {
+          "hits": 996,
+          "raw": 1026,
+          "first": 1071,
+          "pairs": 401
+        },
+        "fix_all": {
+          "hits": 70,
+          "raw": 73,
+          "first": 79,
+          "pairs": 4
+        },
+        "copy_all": {
+          "hits": 738,
+          "raw": 760,
+          "first": 881,
+          "pairs": 230
+        },
+        "fix_selected": {
+          "hits": 119,
+          "raw": 123,
+          "first": 131,
+          "pairs": 10
+        },
+        "copy_selected": {
+          "hits": 627,
+          "raw": 648,
+          "first": 755,
+          "pairs": 171
+        },
+        "fix_rest": {
+          "hits": 931,
+          "raw": 967,
+          "first": 988,
+          "pairs": 349
+        },
+        "copy_rest": {
+          "hits": 4,
+          "raw": 5,
+          "first": 5,
+          "pairs": 0
+        },
+        "read_last": {
+          "hits": 1048,
+          "raw": 1084,
+          "first": 1110,
+          "pairs": 437
+        },
+        "after19_estimate": {
+          "hits": 774,
+          "raw": 802,
+          "first": 875,
+          "pairs": 237
+        },
+        "both_estimate": {
+          "hits": 769,
+          "raw": 796,
+          "first": 864,
+          "pairs": 234
+        },
+        "norm_estimate": {
+          "hits": 615,
+          "raw": 635,
+          "first": 719,
+          "pairs": 154
+        },
+        "skip_estimate": {
+          "hits": 47,
+          "raw": 52,
+          "first": 59,
+          "pairs": 2
+        },
+        "after20_estimate": {
+          "hits": 47,
+          "raw": 52,
+          "first": 59,
+          "pairs": 2
+        },
+        "after19_additive": {
+          "hits": 325,
+          "raw": 337,
+          "first": 378,
+          "pairs": 49
+        },
+        "both_additive": {
+          "hits": 328,
+          "raw": 341,
+          "first": 379,
+          "pairs": 48
+        },
+        "norm_additive": {
+          "hits": 427,
+          "raw": 441,
+          "first": 504,
+          "pairs": 80
+        },
+        "skip_additive": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "after20_additive": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "after19_length": {
+          "hits": 345,
+          "raw": 358,
+          "first": 400,
+          "pairs": 51
+        },
+        "both_length": {
+          "hits": 355,
+          "raw": 368,
+          "first": 405,
+          "pairs": 53
+        },
+        "norm_length": {
+          "hits": 456,
+          "raw": 470,
+          "first": 534,
+          "pairs": 80
+        },
+        "skip_length": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "after20_length": {
+          "hits": 0,
+          "raw": 0,
+          "first": 0,
+          "pairs": 0
+        },
+        "after19_centered": {
+          "hits": 285,
+          "raw": 297,
+          "first": 353,
+          "pairs": 45
+        },
+        "both_centered": {
+          "hits": 286,
+          "raw": 297,
+          "first": 351,
+          "pairs": 45
+        },
+        "norm_centered": {
+          "hits": 43,
+          "raw": 44,
+          "first": 61,
+          "pairs": 6
+        },
+        "skip_centered": {
+          "hits": 88,
+          "raw": 91,
+          "first": 115,
+          "pairs": 5
+        },
+        "after20_centered": {
+          "hits": 86,
+          "raw": 89,
+          "first": 114,
+          "pairs": 5
+        },
+        "after19_left_wrong": {
+          "hits": 142,
+          "raw": 144,
+          "first": 182,
+          "pairs": 28
+        },
+        "both_left_wrong": {
+          "hits": 141,
+          "raw": 143,
+          "first": 181,
+          "pairs": 28
+        },
+        "norm_left_wrong": {
+          "hits": 255,
+          "raw": 260,
+          "first": 307,
+          "pairs": 33
+        },
+        "skip_left_wrong": {
+          "hits": 5,
+          "raw": 6,
+          "first": 6,
+          "pairs": 1
+        },
+        "after20_left_wrong": {
+          "hits": 5,
+          "raw": 6,
+          "first": 6,
+          "pairs": 1
+        },
+        "no_later": {
+          "hits": 117,
+          "raw": 118,
+          "first": 875,
+          "pairs": 18
+        }
+      },
+      "contrasts": {
+        "estimate_early-estimate_selected": {
+          "wins": 256,
+          "losses": 97,
+          "difference": 0.12639109697933226,
+          "ci": [
+            0.09255778440480664,
+            0.16161711095921621
+          ]
+        },
+        "estimate_early-additive_early": {
+          "wins": 498,
+          "losses": 40,
+          "difference": 0.3640699523052464,
+          "ci": [
+            0.3310810810810811,
+            0.39672215774457176
+          ]
+        },
+        "estimate_early-adjusted_early": {
+          "wins": 445,
+          "losses": 41,
+          "difference": 0.32114467408585057,
+          "ci": [
+            0.28745602518136987,
+            0.352125123061777
+          ]
+        },
+        "estimate_early-left_wrong_early": {
+          "wins": 758,
+          "losses": 24,
+          "difference": 0.5834658187599364,
+          "ci": [
+            0.5410111195608724,
+            0.6185499284703422
+          ]
+        },
+        "estimate_early-fix_selected": {
+          "wins": 854,
+          "losses": 6,
+          "difference": 0.6740858505564388,
+          "ci": [
+            0.6348037294855245,
+            0.7144026525292377
+          ]
+        },
+        "estimate_early-fix_all": {
+          "wins": 907,
+          "losses": 10,
+          "difference": 0.7130365659777425,
+          "ci": [
+            0.6736468503352009,
+            0.7547044161827474
+          ]
+        },
+        "estimate_early-read_last": {
+          "wins": 34,
+          "losses": 115,
+          "difference": -0.0643879173290938,
+          "ci": [
+            -0.09136212624584718,
+            -0.03498234551458143
+          ]
+        },
+        "estimate_early-after19_estimate": {
+          "wins": 223,
+          "losses": 30,
+          "difference": 0.1534181240063593,
+          "ci": [
+            0.12741919915307012,
+            0.18241069354638317
+          ]
+        },
+        "after19_estimate-after19_length": {
+          "wins": 470,
+          "losses": 41,
+          "difference": 0.3410174880763116,
+          "ci": [
+            0.3076923076923077,
+            0.37357436422727214
+          ]
+        },
+        "both_estimate-both_length": {
+          "wins": 460,
+          "losses": 46,
+          "difference": 0.32909379968203495,
+          "ci": [
+            0.2991323028488852,
+            0.35951154542199343
+          ]
+        },
+        "norm_estimate-skip_estimate": {
+          "wins": 586,
+          "losses": 18,
+          "difference": 0.45151033386327505,
+          "ci": [
+            0.4147808332471829,
+            0.4880382775119617
+          ]
+        },
+        "norm_estimate-norm_length": {
+          "wins": 248,
+          "losses": 89,
+          "difference": 0.12639109697933226,
+          "ci": [
+            0.09453402591018535,
+            0.15901645829010166
+          ]
+        },
+        "both_estimate-norm_estimate": {
+          "wins": 274,
+          "losses": 120,
+          "difference": 0.12241653418124006,
+          "ci": [
+            0.08741076631701632,
+            0.1578512396694215
+          ]
+        },
+        "both_estimate-skip_estimate": {
+          "wins": 730,
+          "losses": 8,
+          "difference": 0.5739268680445151,
+          "ci": [
+            0.5367638790898668,
+            0.6123854225866688
+          ]
+        },
+        "after19_estimate-both_estimate": {
+          "wins": 12,
+          "losses": 7,
+          "difference": 0.00397456279809221,
+          "ci": [
+            -0.0030959752321981426,
+            0.01138546954486233
+          ]
+        },
+        "copy_all-copy_selected": {
+          "wins": 148,
+          "losses": 37,
+          "difference": 0.08823529411764706,
+          "ci": [
+            0.06313070020594293,
+            0.11482392303488512
+          ]
+        }
+      }
+    }
+  }
+}

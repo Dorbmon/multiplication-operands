@@ -1,0 +1,213 @@
+\clearpage
+\section{Testing predicted channel changes in the model}
+\label{app:ruleedits}
+
+The preceding calculation uses a fixed direct
+readout of a hypothetical change. Here we ask
+whether it predicts what would happen in a
+full forward pass. We use the same ordering
+of channels. This test followed the promising
+32- and 128-channel results in Qwen2.5.
+
+\paragraph{Panels.}
+Take the 659 previously defined pairs of
+Appendix~\ref{app:expert} in both directions.
+Score only the first token, and require both
+ordinary prompts to produce that token
+correctly for eligibility. Also take the 200
+directed contrasts of Table~\ref{tab:series}.
+Here require correct free generation of
+both complete products including newline.
+Re-evaluate eligibility separately in each
+batch layout and demonstration condition.
+In all these contrasts the leading digit
+changes. We retain all outputs including
+ineligible cases.
+
+\paragraph{Reference computations.}
+At the right value read supply the value from
+$n\times d$ in place of that from $n\times b$
+for the chosen two heads, at $E$ and every
+later query. Call this condition Read. As in
+Appendix~\ref{app:bounded}, we synchronize
+the other heads at this layer with a branch
+that sees the same generated tokens and the
+ordinary right operand. Original and Alternative
+run on their own generations. Later omits the
+two-head change at $E$. Sham replaces the
+whole head output at the read by its synchronized
+ordinary counterpart and must agree exactly
+with the original generation and digit logits.
+
+At $E$ gather activations immediately before
+the down projection of each MLP from the
+read through M20 or M17. Let $A_t$ be the
+ordinary activation and $B_t$ its value in
+Read. By causality these two references at
+$E$ do not depend on subsequent output
+tokens. In another branch use the following
+interventions at $E$ only, keeping the two-head
+change at all later queries.
+
+\begin{itemize}
+\item Hold sets selected channels to $A_t$ in
+Read, allowing the other channels to respond.
+Last, Previous and Earlier affect only the
+selected members of the final layer, preceding
+layer or all still earlier layers of the extraction.
+\item Allow fixes all channels in these MLPs
+except the selected ones to $A_t$. The selected
+ones see their own intervened inputs. Copy
+also fixes the remaining channels, but gives
+the selected ones $B_t$.
+\item Give starts from Later and gives the
+selected channels $B_t$. Other channels are
+free to respond.
+\end{itemize}
+
+\paragraph{Controls for selection.}
+For the top 128 we draw five random sets
+matching the selected count in every MLP.
+We also rank by the variance of ordinary
+activations across the 270 development
+equations and by this variance times
+$\|w_t\|_2^2$. These two alternatives match
+the count by layer too. The selection uses
+the original demonstrations throughout.
+
+\paragraph{Proposed changes.}
+We now give the channels $A_t$ plus
+a predicted change, without using $B_t$.
+Use the $24\times5$ background and refresh
+single-input tables for each demonstration
+set. Let $Z_t(b)$ be the gate times up value
+in the right-only run with the left held at its
+mean input. For a change $b\to d$ write
+\begin{align*}
+ U_t&=Z_t(d)-Z_t(b),\\
+ H_t(n)&=K_t(n,d)-K_t(n,b),\\
+ P_t(n)&=U_t+H_t(n),\\
+ Q_t&=\mathbb{E}_{n\in\mathrm{dev}} P_t(n).
+\end{align*}
+Here $K_t$ uses the separate changes before
+the second centering in Appendix~\ref{app:rule}.
+Thus $P_t$ includes both an additive and a
+mixed response. This prediction uses the
+identity of $d$. The true joint activation
+for $n\times d$ enters neither term. The
+full-answer experiment still provides the
+natural right value to later queries.
+
+Use $P_t(n)$ in Full, $P_t(109-n)$ in Other,
+$U_t$ in Right, $Q_t$ in Add, $P_t(n)-Q_t$
+in Mixed and $2Q_t-P_t(n)$ in Reverse. Size
+rescales the vector of additive changes to
+the length of the vector of full predictions
+within each MLP. Apply the predictions in
+Later (P) or in Read (R). In the latter case
+the remaining computation has access to the
+intervention at the equals sign.
+
+\newcommand{\editheader}{%
+&\multicolumn{8}{c}{Qwen2.5-0.5B}&\multicolumn{8}{c}{Qwen3.5-0.8B}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}\\}
+\newcommand{\editcols}[2]{& #1 & #2 & Raw & $\Delta$ & #1 & #2 & Raw & $\Delta$ & #1 & #2 & Raw & $\Delta$ & #1 & #2 & Raw & $\Delta$\\}
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\editheader
+Arm \editcols{Digit}{Pair}
+\midrule
+\inputrows tables/rule_native_first.tex
+\bottomrule
+\end{tabular}
+\caption{First-digit substitutions, with both directions scored for each of 659 pairs. Digit counts successful directions and Pair counts reciprocal successes on eligible pairs. Raw uses all directions. $\Delta$ is the mean change in logit difference between alternative and original leading digit relative to the unmodified prompt, on eligible directions.}
+\label{tab:editsfirst}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\editheader
+Arm \editcols{Digit}{Exact}
+\midrule
+\inputrows tables/rule_native_free.tex
+\bottomrule
+\end{tabular}
+\caption{Greedy generation on the original panel of 200 contrasts. Digit and Exact count correct leading digits and complete products among eligible contrasts. Raw counts complete products on all 200. $\Delta$ uses the first prediction as in Table~\ref{tab:editsfirst}.}
+\label{tab:editsfree}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ll*{16}{r}@{}}
+\toprule
+&&\multicolumn{8}{c}{Qwen2.5-0.5B}&\multicolumn{8}{c}{Qwen3.5-0.8B}\\
+\cmidrule(lr){3-10}\cmidrule(l){11-18}
+&&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}\\
+Test & Effect & \multicolumn{4}{c}{Win, loss, low, high}&\multicolumn{4}{c}{Win, loss, low, high}&\multicolumn{4}{c}{Win, loss, low, high}&\multicolumn{4}{c}{Win, loss, low, high}\\
+\midrule
+\inputrows tables/rule_native_contrasts.tex
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons for the 128 selected channels. Hold compares Read with holding them fixed. Predict compares Full with Add in Later. Restore compares Full in Read with holding the channels fixed. Low and high give the middle 95\% in percentage points over 10,000 resamples of whole left operands.}
+\label{tab:editci}
+\end{table*}
+
+\paragraph{What the controls show.}
+The 128 selected channels in Qwen2.5
+overlap the high-variance set by 84 channels
+and the weighted set by 99. The five random
+sets share one to three. Holding the high-variance
+set also eliminates every full transfer on
+eligible cases. The selected set has a large
+causal effect but the holding test is weak
+evidence for the specificity of our ranking.
+
+Allowing the 128 channels to respond in
+isolation gives 91 and 92 complete transfers,
+with the original and fresh demonstrations
+respectively. Copying their measured responses
+gives 135 in both conditions. Giving these
+responses to Later gives 162 and 161.
+The predicted changes reach 127 and 136
+against 14 and 13 with Add. These results
+distinguish the ability to predict a subset
+of responses from the stronger requirement
+that the subset can compute those responses
+on its own.
+
+\paragraph{Qwen3.5-0.8B.}
+All 1,318 directions qualify for first-token
+scoring. Read gives 1,262 and 1,290 hits
+in the two settings. Holding the selected
+channels leaves four and three. Giving the
+predicted changes at $E$ to Later yields
+1,069 and 1,221 hits, versus 28 and 17
+with the additive control, or 87 and 86
+with its magnitude adjusted.
+
+All 200 contrasts qualify in free generation.
+Read changes 189 and 194 complete products.
+Allow gives 177 in each setting, Copy gives
+181 and 185, and Give gives 164 in each.
+The predicted changes in Later give 142
+and 165 against two and three with Add
+and eight and six with matched lengths.
+Holding either the selected channels or
+the variance set in Read leaves zero exact
+answers. The two sets share 79 channels.
+The direct rule in Appendix~\ref{app:rule}
+scores poorly on the first digit in this
+model even though its predicted changes
+can strongly affect generation. This motivates
+testing what the later layers do with those
+changes.

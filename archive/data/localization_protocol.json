@@ -1,0 +1,10 @@
+{
+  "main_protocol_sha256": "9ff9d2b9bdc25cb78847c72dc191ade09658227852742d8106a47872d4912bf7",
+  "conditions": [
+    "mid_rhs_only",
+    "mid_after_rhs"
+  ],
+  "timing": "Follow-up motivated by Qwen4 primary mid-span outputs, before any localization outputs. All three models get exactly the same two conditions.",
+  "design": "Partition the primary mid-span into two non-overlapping token sets: RHS alone and all remaining prompt tokens strictly after RHS. Same layer, delta, clean eligibility, 40 donor trials, model revisions and exact-match scoring.",
+  "outcome": "Count paired right-only recomputation, partial transfer and unchanged. Report a within-case paired cross-tab across the two arms. This exploratory comparison tests each set's sufficiency conditional on all other activations remaining native at this block. It cannot determine unique mediation; effects of the two arms need not add."
+}

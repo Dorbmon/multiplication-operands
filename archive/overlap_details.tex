@@ -1,0 +1,153 @@
+\clearpage
+\subsection{When the first digit stays the same}
+\label{app:overlap}
+The free experiment with expert 135
+requires a different first digit on
+every contrast. Does restoring its input
+at $E$ still matter when both products
+start with the same digit? In this
+follow-up, take all 300 test directions
+in which the two products have the same
+hundreds and different tens and units.
+Also repeat the original 200. Use the
+two-site read with four heads at 27
+and all at 31 throughout. Keep the same
+expert, timing and skip controls as in
+Table~\ref{tab:q4expertfree}.
+
+Use causal prefix scoring. The ordinary
+recipient is evaluated on its own answer
+and separately on the target digits.
+Require its first predictions to agree
+between suffixes. With a shared leading
+digit the second predictions must agree
+as well. Check both gold questions and
+the identities. For each intervention
+test all three digits and newline in
+order. After the first disagreement no
+further predictions are interpreted.
+This permits many contrasts while testing
+a specific predicted sequence. We
+compare with the earlier free results
+on the same 200 inputs, allowing for
+batch and sequence length differences.
+
+The two layouts give 173 and 180 hits on
+the original 200. They disagree on 11
+individual success indicators. With
+shared hundreds, 299 of 300 requests
+succeed. Restoring just the input to
+expert 135 at $E$ leaves 299 correct
+first digits, yet no correct two-digit
+prefixes. In 287 cases we recover the
+ordinary first two digits. Restoring it
+only at later positions preserves the
+same 299 exact products. Conversely,
+inserting the new input to this one
+expert into the ordinary MLP at $E$
+while retaining the changed residual
+skip gives 269 hits. With an ordinary
+skip and all other states from the
+ordinary run up to the intervention,
+inserting the expert's inputs across
+positions gives 76. Thus the dependence
+at $E$ extends to the tens even when
+the hundreds remain correct.
+
+\paragraph{Matching one or both remaining digits.}
+For $nb$ and $nd$ with the same hundreds,
+seek donors $me$ with $m\ne n$ and $e\ne b$.
+Require the same hundreds, and tens and
+units both different from those of $nb$.
+Exclude the demonstrations. Consider
+five types of agreement with the
+requested product $nd$.
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\item Neither suffix digit, $e\ne d$.
+\item The units only, $e\ne d$.
+\item The tens only, $e\ne d$.
+\item Both digits, $e\ne d$.
+\item Neither digit, $e=d$.
+\end{enumerate}
+Use all 215 directions with all five
+types available, sampling one donor of
+each type uniformly with a fixed seed.
+For example, start with $13\times8=104$
+and request $13\times9=117$. In order,
+the five donors are $76\times2=152$,
+$21\times7=147$, $29\times4=116$,
+$39\times3=117$ and $17\times9=153$.
+The sixth donor is the target question
+itself. Change only the input to expert
+135 at $E$, keeping the recipient's
+routing, shared pathway and skip. Do
+this either with no prior edit or after
+the two-site intervention. As a control,
+also use the donor's whole M32 response
+at $E$ in the ordinary run. The operation
+cannot see any answer tokens at $E$.
+Donor types can differ in other respects,
+including operand sizes and multiplicity
+of possible factorizations.
+
+In the example, with the early reads
+changed, the source for 116 gives 117.
+The sources for 147 and 153 give prefixes
+14 and 15. We stop scoring at the tens
+in these two cases. Both ordinary products
+and all donors are correct throughout
+the 215 directions (38 recipient left
+inputs). With the early reads changed,
+the source matching just the tens gives
+214 requested two-digit prefixes and
+205 exact products. Matching only the
+units yields 12 of each. There are 194
+gains and one loss in exact answers,
+an advantage of 89.8 percentage points
+(95\% interval 85.6 to 93.8). Matching
+the multiplier with neither digit gives
+22. A different factorization of the
+target gives all 215.
+
+Even with the early reads untouched,
+giving 135 the input from a donor
+matching the tens alone yields 144
+correct prefixes, against two for
+units alone. Few of these extend to
+the complete product (25 and one).
+These tests ask what helps a particular
+requested continuation. The role of
+the rest of the computation is evident
+in the difference between giving and
+replacing the same expert input.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+Set & Condition & $N$ & Clean & Raw & First & Two & Orig. & Three & End & Kept & Free & Diff.\\
+\midrule
+\inputrows tables/overlap_end.tex
+\bottomrule
+\end{tabular}
+\caption{Controlling for the first digit in Qwen4. Clean requires both ordinary answers and, in Matched, all five donors too. Plain and Edited are the reference and two-site interventions. First, Two, Three and End require successively longer correct prefixes through the newline. Orig.\ counts original two-digit prefixes with shared hundreds, and is undefined otherwise. Kept also requires an exact hit in Edited. Raw uses all cases. On Change, Free repeats the free counts and Diff. counts different success indicators. In Matched, Give and Replace supply one expert input at $E$ in Plain and Edited respectively. Whole uses the entire M32 write in Plain.}
+\label{tab:overlap}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{First two digits}&\multicolumn{5}{c}{Through newline}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+Set & A & B & Gain & Loss & Diff. & Low & High & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/overlap_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired changes in Qwen4 on the eligible cases in Table~\ref{tab:overlap}, A minus B in percentage points. Gain and Loss are counts. Limits give the 2.5th and 97.5th percentiles of 10,000 bootstrap draws of recipient left operands, retaining all their requests.}
+\label{tab:overlappair}
+\end{table*}

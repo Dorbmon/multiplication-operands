@@ -1,0 +1,3585 @@
+{
+  "different": {
+    "n": 200,
+    "baseline": 200,
+    "target": 200,
+    "donors": {},
+    "panels": {
+      "raw": {
+        "n": 200,
+        "inputs": 50,
+        "arms": {
+          "plain": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "edited": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "read": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "sham": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "hold_all": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_135": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_e": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_later": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_63": {
+            "first": 172,
+            "two": 169,
+            "original_two": null,
+            "three": 168,
+            "exact": 168,
+            "kept": 166,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_86": {
+            "first": 170,
+            "two": 170,
+            "original_two": null,
+            "three": 170,
+            "exact": 170,
+            "kept": 170,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_135": {
+            "first": 157,
+            "two": 152,
+            "original_two": null,
+            "three": 150,
+            "exact": 150,
+            "kept": 148,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_e": {
+            "first": 157,
+            "two": 151,
+            "original_two": null,
+            "three": 148,
+            "exact": 148,
+            "kept": 146,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_later": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "insert_all": {
+            "first": 116,
+            "two": 113,
+            "original_two": null,
+            "three": 94,
+            "exact": 94,
+            "kept": 94,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "insert_135": {
+            "first": 91,
+            "two": 74,
+            "original_two": null,
+            "three": 48,
+            "exact": 48,
+            "kept": 48,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 150,
+            "loss": 0,
+            "points": 75.0,
+            "low": 68.0,
+            "high": 81.5
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 148,
+            "loss": 0,
+            "points": 74.0,
+            "low": 67.0,
+            "high": 80.50000000000001
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 2,
+            "loss": 48,
+            "points": -23.0,
+            "low": -30.0,
+            "high": -16.499999999999996
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 152,
+            "loss": 0,
+            "points": 76.0,
+            "low": 69.0,
+            "high": 82.5
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 151,
+            "loss": 0,
+            "points": 75.5,
+            "low": 68.5,
+            "high": 82.01249999999983
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 1,
+            "loss": 40,
+            "points": -19.5,
+            "low": -26.0,
+            "high": -13.5
+          }
+        ]
+      },
+      "clean": {
+        "n": 200,
+        "inputs": 50,
+        "arms": {
+          "plain": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "edited": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "read": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "sham": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "hold_all": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_135": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_e": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_later": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_63": {
+            "first": 172,
+            "two": 169,
+            "original_two": null,
+            "three": 168,
+            "exact": 168,
+            "kept": 166,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_86": {
+            "first": 170,
+            "two": 170,
+            "original_two": null,
+            "three": 170,
+            "exact": 170,
+            "kept": 170,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_135": {
+            "first": 157,
+            "two": 152,
+            "original_two": null,
+            "three": 150,
+            "exact": 150,
+            "kept": 148,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_e": {
+            "first": 157,
+            "two": 151,
+            "original_two": null,
+            "three": 148,
+            "exact": 148,
+            "kept": 146,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_later": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "insert_all": {
+            "first": 116,
+            "two": 113,
+            "original_two": null,
+            "three": 94,
+            "exact": 94,
+            "kept": 94,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "insert_135": {
+            "first": 91,
+            "two": 74,
+            "original_two": null,
+            "three": 48,
+            "exact": 48,
+            "kept": 48,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 150,
+            "loss": 0,
+            "points": 75.0,
+            "low": 68.0,
+            "high": 81.5
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 148,
+            "loss": 0,
+            "points": 74.0,
+            "low": 67.0,
+            "high": 80.50000000000001
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 2,
+            "loss": 48,
+            "points": -23.0,
+            "low": -30.0,
+            "high": -16.499999999999996
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 152,
+            "loss": 0,
+            "points": 76.0,
+            "low": 69.0,
+            "high": 82.5
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 151,
+            "loss": 0,
+            "points": 75.5,
+            "low": 68.5,
+            "high": 82.01249999999983
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 1,
+            "loss": 40,
+            "points": -19.5,
+            "low": -26.0,
+            "high": -13.5
+          }
+        ]
+      },
+      "strict": {
+        "n": 200,
+        "inputs": 50,
+        "arms": {
+          "plain": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "edited": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "read": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "sham": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "hold_all": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_135": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_e": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_later": {
+            "first": 173,
+            "two": 173,
+            "original_two": null,
+            "three": 173,
+            "exact": 173,
+            "kept": 173,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_63": {
+            "first": 172,
+            "two": 169,
+            "original_two": null,
+            "three": 168,
+            "exact": 168,
+            "kept": 166,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "hold_86": {
+            "first": 170,
+            "two": 170,
+            "original_two": null,
+            "three": 170,
+            "exact": 170,
+            "kept": 170,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_135": {
+            "first": 157,
+            "two": 152,
+            "original_two": null,
+            "three": 150,
+            "exact": 150,
+            "kept": 148,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_e": {
+            "first": 157,
+            "two": 151,
+            "original_two": null,
+            "three": 148,
+            "exact": 148,
+            "kept": 146,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "only_later": {
+            "first": 0,
+            "two": 0,
+            "original_two": null,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              200,
+              72,
+              22,
+              111
+            ]
+          },
+          "insert_all": {
+            "first": 116,
+            "two": 113,
+            "original_two": null,
+            "three": 94,
+            "exact": 94,
+            "kept": 94,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          },
+          "insert_135": {
+            "first": 91,
+            "two": 74,
+            "original_two": null,
+            "three": 48,
+            "exact": 48,
+            "kept": 48,
+            "used": [
+              200,
+              72,
+              37,
+              120
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 150,
+            "loss": 0,
+            "points": 75.0,
+            "low": 68.0,
+            "high": 81.5
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 148,
+            "loss": 0,
+            "points": 74.0,
+            "low": 67.0,
+            "high": 80.50000000000001
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 2,
+            "loss": 48,
+            "points": -23.0,
+            "low": -30.0,
+            "high": -16.499999999999996
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 173,
+            "loss": 0,
+            "points": 86.5,
+            "low": 80.5,
+            "high": 92.0
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 152,
+            "loss": 0,
+            "points": 76.0,
+            "low": 69.0,
+            "high": 82.5
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 151,
+            "loss": 0,
+            "points": 75.5,
+            "low": 68.5,
+            "high": 82.01249999999983
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 1,
+            "loss": 40,
+            "points": -19.5,
+            "low": -26.0,
+            "high": -13.5
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "read": {
+        "first": 11,
+        "free": 180,
+        "changed": 11
+      },
+      "sham": {
+        "first": 0,
+        "free": 0,
+        "changed": 0
+      },
+      "hold_all": {
+        "first": 0,
+        "free": 0,
+        "changed": 0
+      },
+      "hold_135": {
+        "first": 0,
+        "free": 0,
+        "changed": 0
+      },
+      "hold_e": {
+        "first": 0,
+        "free": 0,
+        "changed": 0
+      },
+      "hold_later": {
+        "first": 11,
+        "free": 180,
+        "changed": 11
+      },
+      "hold_63": {
+        "first": 13,
+        "free": 167,
+        "changed": 17
+      },
+      "hold_86": {
+        "first": 12,
+        "free": 178,
+        "changed": 12
+      },
+      "only_135": {
+        "first": 13,
+        "free": 159,
+        "changed": 17
+      },
+      "only_e": {
+        "first": 13,
+        "free": 158,
+        "changed": 18
+      },
+      "only_later": {
+        "first": 0,
+        "free": 0,
+        "changed": 0
+      },
+      "insert_all": {
+        "first": 14,
+        "free": 91,
+        "changed": 15
+      },
+      "insert_135": {
+        "first": 18,
+        "free": 51,
+        "changed": 23
+      }
+    }
+  },
+  "shared": {
+    "n": 300,
+    "baseline": 300,
+    "target": 300,
+    "donors": {},
+    "panels": {
+      "raw": {
+        "n": 300,
+        "inputs": 43,
+        "arms": {
+          "plain": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "edited": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "read": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "sham": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "hold_all": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_135": {
+            "first": 299,
+            "two": 0,
+            "original_two": 288,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_e": {
+            "first": 299,
+            "two": 0,
+            "original_two": 287,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_later": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_63": {
+            "first": 299,
+            "two": 286,
+            "original_two": 5,
+            "three": 275,
+            "exact": 275,
+            "kept": 275,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_86": {
+            "first": 300,
+            "two": 298,
+            "original_two": 2,
+            "three": 298,
+            "exact": 298,
+            "kept": 298,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_135": {
+            "first": 299,
+            "two": 282,
+            "original_two": 9,
+            "three": 271,
+            "exact": 271,
+            "kept": 271,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_e": {
+            "first": 299,
+            "two": 281,
+            "original_two": 10,
+            "three": 269,
+            "exact": 269,
+            "kept": 269,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_later": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "insert_all": {
+            "first": 300,
+            "two": 250,
+            "original_two": 50,
+            "three": 194,
+            "exact": 194,
+            "kept": 194,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "insert_135": {
+            "first": 298,
+            "two": 185,
+            "original_two": 90,
+            "three": 76,
+            "exact": 76,
+            "kept": 76,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 271,
+            "loss": 0,
+            "points": 90.33333333333333,
+            "low": 85.8426792275485,
+            "high": 94.36619718309859
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 269,
+            "loss": 0,
+            "points": 89.66666666666666,
+            "low": 85.08739198743126,
+            "high": 93.79090601757946
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 0,
+            "loss": 118,
+            "points": -39.33333333333333,
+            "low": -45.00000000000001,
+            "high": -33.56643356643357
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 282,
+            "loss": 0,
+            "points": 94.0,
+            "low": 91.02564102564102,
+            "high": 96.68874172185431
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 281,
+            "loss": 0,
+            "points": 93.66666666666667,
+            "low": 90.66666666666666,
+            "high": 96.36396574440053
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 3,
+            "loss": 68,
+            "points": -21.666666666666668,
+            "low": -28.3219696969697,
+            "high": -15.697389420884637
+          }
+        ]
+      },
+      "clean": {
+        "n": 300,
+        "inputs": 43,
+        "arms": {
+          "plain": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "edited": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "read": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "sham": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "hold_all": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_135": {
+            "first": 299,
+            "two": 0,
+            "original_two": 288,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_e": {
+            "first": 299,
+            "two": 0,
+            "original_two": 287,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_later": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_63": {
+            "first": 299,
+            "two": 286,
+            "original_two": 5,
+            "three": 275,
+            "exact": 275,
+            "kept": 275,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_86": {
+            "first": 300,
+            "two": 298,
+            "original_two": 2,
+            "three": 298,
+            "exact": 298,
+            "kept": 298,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_135": {
+            "first": 299,
+            "two": 282,
+            "original_two": 9,
+            "three": 271,
+            "exact": 271,
+            "kept": 271,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_e": {
+            "first": 299,
+            "two": 281,
+            "original_two": 10,
+            "three": 269,
+            "exact": 269,
+            "kept": 269,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_later": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "insert_all": {
+            "first": 300,
+            "two": 250,
+            "original_two": 50,
+            "three": 194,
+            "exact": 194,
+            "kept": 194,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "insert_135": {
+            "first": 298,
+            "two": 185,
+            "original_two": 90,
+            "three": 76,
+            "exact": 76,
+            "kept": 76,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 271,
+            "loss": 0,
+            "points": 90.33333333333333,
+            "low": 85.8426792275485,
+            "high": 94.36619718309859
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 269,
+            "loss": 0,
+            "points": 89.66666666666666,
+            "low": 85.08739198743126,
+            "high": 93.79090601757946
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 0,
+            "loss": 118,
+            "points": -39.33333333333333,
+            "low": -45.00000000000001,
+            "high": -33.56643356643357
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 282,
+            "loss": 0,
+            "points": 94.0,
+            "low": 91.02564102564102,
+            "high": 96.68874172185431
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 281,
+            "loss": 0,
+            "points": 93.66666666666667,
+            "low": 90.66666666666666,
+            "high": 96.36396574440053
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 3,
+            "loss": 68,
+            "points": -21.666666666666668,
+            "low": -28.3219696969697,
+            "high": -15.697389420884637
+          }
+        ]
+      },
+      "strict": {
+        "n": 300,
+        "inputs": 43,
+        "arms": {
+          "plain": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "edited": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "read": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "sham": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "hold_all": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_135": {
+            "first": 299,
+            "two": 0,
+            "original_two": 288,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_e": {
+            "first": 299,
+            "two": 0,
+            "original_two": 287,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_later": {
+            "first": 300,
+            "two": 299,
+            "original_two": 1,
+            "three": 299,
+            "exact": 299,
+            "kept": 299,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_63": {
+            "first": 299,
+            "two": 286,
+            "original_two": 5,
+            "three": 275,
+            "exact": 275,
+            "kept": 275,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "hold_86": {
+            "first": 300,
+            "two": 298,
+            "original_two": 2,
+            "three": 298,
+            "exact": 298,
+            "kept": 298,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_135": {
+            "first": 299,
+            "two": 282,
+            "original_two": 9,
+            "three": 271,
+            "exact": 271,
+            "kept": 271,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_e": {
+            "first": 299,
+            "two": 281,
+            "original_two": 10,
+            "three": 269,
+            "exact": 269,
+            "kept": 269,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "only_later": {
+            "first": 300,
+            "two": 0,
+            "original_two": 300,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              300,
+              66,
+              13,
+              151
+            ]
+          },
+          "insert_all": {
+            "first": 300,
+            "two": 250,
+            "original_two": 50,
+            "three": 194,
+            "exact": 194,
+            "kept": 194,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          },
+          "insert_135": {
+            "first": 298,
+            "two": 185,
+            "original_two": 90,
+            "three": 76,
+            "exact": 76,
+            "kept": 76,
+            "used": [
+              300,
+              69,
+              19,
+              170
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 271,
+            "loss": 0,
+            "points": 90.33333333333333,
+            "low": 85.8426792275485,
+            "high": 94.36619718309859
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 269,
+            "loss": 0,
+            "points": 89.66666666666666,
+            "low": 85.08739198743126,
+            "high": 93.79090601757946
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 0,
+            "loss": 118,
+            "points": -39.33333333333333,
+            "low": -45.00000000000001,
+            "high": -33.56643356643357
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "edited",
+            "b": "hold_135",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_e",
+            "gain": 299,
+            "loss": 0,
+            "points": 99.66666666666667,
+            "low": 98.91304347826087,
+            "high": 100.00000000000003
+          },
+          {
+            "a": "edited",
+            "b": "hold_later",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "only_135",
+            "b": "hold_all",
+            "gain": 282,
+            "loss": 0,
+            "points": 94.0,
+            "low": 91.02564102564102,
+            "high": 96.68874172185431
+          },
+          {
+            "a": "only_e",
+            "b": "only_later",
+            "gain": 281,
+            "loss": 0,
+            "points": 93.66666666666667,
+            "low": 90.66666666666666,
+            "high": 96.36396574440053
+          },
+          {
+            "a": "insert_135",
+            "b": "insert_all",
+            "gain": 3,
+            "loss": 68,
+            "points": -21.666666666666668,
+            "low": -28.3219696969697,
+            "high": -15.697389420884637
+          }
+        ]
+      }
+    }
+  },
+  "donors": {
+    "n": 215,
+    "baseline": 215,
+    "target": 215,
+    "donors": {
+      "0": 215,
+      "1": 215,
+      "2": 215,
+      "3": 215,
+      "4": 215
+    },
+    "panels": {
+      "raw": {
+        "n": 215,
+        "inputs": 38,
+        "arms": {
+          "plain": {
+            "first": 215,
+            "two": 0,
+            "original_two": 215,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "edited": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "give_0": {
+            "first": 214,
+            "two": 3,
+            "original_two": 90,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_1": {
+            "first": 214,
+            "two": 2,
+            "original_two": 94,
+            "three": 1,
+            "exact": 1,
+            "kept": 1,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_2": {
+            "first": 214,
+            "two": 144,
+            "original_two": 52,
+            "three": 25,
+            "exact": 25,
+            "kept": 25,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_3": {
+            "first": 215,
+            "two": 155,
+            "original_two": 43,
+            "three": 77,
+            "exact": 77,
+            "kept": 77,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_4": {
+            "first": 213,
+            "two": 4,
+            "original_two": 89,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_target": {
+            "first": 215,
+            "two": 159,
+            "original_two": 42,
+            "three": 73,
+            "exact": 73,
+            "kept": 73,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "replace_0": {
+            "first": 213,
+            "two": 28,
+            "original_two": 31,
+            "three": 28,
+            "exact": 28,
+            "kept": 28,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_1": {
+            "first": 214,
+            "two": 12,
+            "original_two": 21,
+            "three": 12,
+            "exact": 12,
+            "kept": 12,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_2": {
+            "first": 215,
+            "two": 214,
+            "original_two": 0,
+            "three": 205,
+            "exact": 205,
+            "kept": 205,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_3": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_4": {
+            "first": 215,
+            "two": 22,
+            "original_two": 33,
+            "three": 22,
+            "exact": 22,
+            "kept": 22,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_target": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "whole_0": {
+            "first": 215,
+            "two": 0,
+            "original_two": 35,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_1": {
+            "first": 215,
+            "two": 0,
+            "original_two": 34,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_2": {
+            "first": 215,
+            "two": 187,
+            "original_two": 21,
+            "three": 15,
+            "exact": 15,
+            "kept": 15,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_3": {
+            "first": 215,
+            "two": 196,
+            "original_two": 19,
+            "three": 154,
+            "exact": 154,
+            "kept": 154,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_4": {
+            "first": 214,
+            "two": 3,
+            "original_two": 33,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_target": {
+            "first": 215,
+            "two": 197,
+            "original_two": 18,
+            "three": 166,
+            "exact": 166,
+            "kept": 166,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "give_3",
+            "b": "give_4",
+            "gain": 77,
+            "loss": 0,
+            "points": 35.81395348837209,
+            "low": 28.44434250764526,
+            "high": 43.21608040201005
+          },
+          {
+            "a": "give_3",
+            "b": "give_0",
+            "gain": 77,
+            "loss": 0,
+            "points": 35.81395348837209,
+            "low": 28.44434250764526,
+            "high": 43.21608040201005
+          },
+          {
+            "a": "give_2",
+            "b": "give_1",
+            "gain": 25,
+            "loss": 1,
+            "points": 11.162790697674419,
+            "low": 6.511627906976744,
+            "high": 16.146117631004362
+          },
+          {
+            "a": "give_target",
+            "b": "give_3",
+            "gain": 13,
+            "loss": 17,
+            "points": -1.8604651162790697,
+            "low": -6.862745098039216,
+            "high": 2.5975716991341966
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.42713567839196,
+            "high": 93.27354260089685
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_0",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.67517452006979,
+            "high": 91.70305676855894
+          },
+          {
+            "a": "replace_2",
+            "b": "replace_1",
+            "gain": 194,
+            "loss": 1,
+            "points": 89.76744186046511,
+            "low": 85.55110174538459,
+            "high": 93.75000000000001
+          },
+          {
+            "a": "replace_target",
+            "b": "replace_3",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_4",
+            "gain": 154,
+            "loss": 0,
+            "points": 71.62790697674419,
+            "low": 62.68656716417911,
+            "high": 80.20304568527918
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_0",
+            "gain": 154,
+            "loss": 0,
+            "points": 71.62790697674419,
+            "low": 62.68656716417911,
+            "high": 80.20304568527918
+          },
+          {
+            "a": "whole_2",
+            "b": "whole_1",
+            "gain": 15,
+            "loss": 0,
+            "points": 6.976744186046512,
+            "low": 3.896103896103896,
+            "high": 10.731707317073171
+          },
+          {
+            "a": "whole_target",
+            "b": "whole_3",
+            "gain": 24,
+            "loss": 12,
+            "points": 5.5813953488372094,
+            "low": -1.734723475976807e-16,
+            "high": 11.340206185567009
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "give_3",
+            "b": "give_4",
+            "gain": 151,
+            "loss": 0,
+            "points": 70.23255813953489,
+            "low": 62.7775974025974,
+            "high": 76.95326000864056
+          },
+          {
+            "a": "give_3",
+            "b": "give_0",
+            "gain": 152,
+            "loss": 0,
+            "points": 70.69767441860465,
+            "low": 62.870933521923625,
+            "high": 77.94871794871796
+          },
+          {
+            "a": "give_2",
+            "b": "give_1",
+            "gain": 142,
+            "loss": 0,
+            "points": 66.04651162790698,
+            "low": 57.91611842105262,
+            "high": 73.76237623762376
+          },
+          {
+            "a": "give_target",
+            "b": "give_3",
+            "gain": 18,
+            "loss": 14,
+            "points": 1.8604651162790697,
+            "low": -3.7209302325581395,
+            "high": 6.792544422055321
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.42713567839196,
+            "high": 93.27354260089685
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_0",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.67517452006979,
+            "high": 91.70305676855894
+          },
+          {
+            "a": "replace_2",
+            "b": "replace_1",
+            "gain": 202,
+            "loss": 0,
+            "points": 93.95348837209302,
+            "low": 90.740561990562,
+            "high": 96.98492462311557
+          },
+          {
+            "a": "replace_target",
+            "b": "replace_3",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.0622406639004,
+            "high": 94.28571428571429
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_0",
+            "gain": 196,
+            "loss": 0,
+            "points": 91.16279069767442,
+            "low": 86.55443343256586,
+            "high": 95.60975609756099
+          },
+          {
+            "a": "whole_2",
+            "b": "whole_1",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.72043010752688,
+            "high": 91.96428571428571
+          },
+          {
+            "a": "whole_target",
+            "b": "whole_3",
+            "gain": 7,
+            "loss": 6,
+            "points": 0.46511627906976744,
+            "low": -3.2086174753471033,
+            "high": 3.4783690244430017
+          }
+        ]
+      },
+      "clean": {
+        "n": 215,
+        "inputs": 38,
+        "arms": {
+          "plain": {
+            "first": 215,
+            "two": 0,
+            "original_two": 215,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "edited": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "give_0": {
+            "first": 214,
+            "two": 3,
+            "original_two": 90,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_1": {
+            "first": 214,
+            "two": 2,
+            "original_two": 94,
+            "three": 1,
+            "exact": 1,
+            "kept": 1,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_2": {
+            "first": 214,
+            "two": 144,
+            "original_two": 52,
+            "three": 25,
+            "exact": 25,
+            "kept": 25,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_3": {
+            "first": 215,
+            "two": 155,
+            "original_two": 43,
+            "three": 77,
+            "exact": 77,
+            "kept": 77,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_4": {
+            "first": 213,
+            "two": 4,
+            "original_two": 89,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_target": {
+            "first": 215,
+            "two": 159,
+            "original_two": 42,
+            "three": 73,
+            "exact": 73,
+            "kept": 73,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "replace_0": {
+            "first": 213,
+            "two": 28,
+            "original_two": 31,
+            "three": 28,
+            "exact": 28,
+            "kept": 28,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_1": {
+            "first": 214,
+            "two": 12,
+            "original_two": 21,
+            "three": 12,
+            "exact": 12,
+            "kept": 12,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_2": {
+            "first": 215,
+            "two": 214,
+            "original_two": 0,
+            "three": 205,
+            "exact": 205,
+            "kept": 205,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_3": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_4": {
+            "first": 215,
+            "two": 22,
+            "original_two": 33,
+            "three": 22,
+            "exact": 22,
+            "kept": 22,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_target": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "whole_0": {
+            "first": 215,
+            "two": 0,
+            "original_two": 35,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_1": {
+            "first": 215,
+            "two": 0,
+            "original_two": 34,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_2": {
+            "first": 215,
+            "two": 187,
+            "original_two": 21,
+            "three": 15,
+            "exact": 15,
+            "kept": 15,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_3": {
+            "first": 215,
+            "two": 196,
+            "original_two": 19,
+            "three": 154,
+            "exact": 154,
+            "kept": 154,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_4": {
+            "first": 214,
+            "two": 3,
+            "original_two": 33,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_target": {
+            "first": 215,
+            "two": 197,
+            "original_two": 18,
+            "three": 166,
+            "exact": 166,
+            "kept": 166,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "give_3",
+            "b": "give_4",
+            "gain": 77,
+            "loss": 0,
+            "points": 35.81395348837209,
+            "low": 28.44434250764526,
+            "high": 43.21608040201005
+          },
+          {
+            "a": "give_3",
+            "b": "give_0",
+            "gain": 77,
+            "loss": 0,
+            "points": 35.81395348837209,
+            "low": 28.44434250764526,
+            "high": 43.21608040201005
+          },
+          {
+            "a": "give_2",
+            "b": "give_1",
+            "gain": 25,
+            "loss": 1,
+            "points": 11.162790697674419,
+            "low": 6.511627906976744,
+            "high": 16.146117631004362
+          },
+          {
+            "a": "give_target",
+            "b": "give_3",
+            "gain": 13,
+            "loss": 17,
+            "points": -1.8604651162790697,
+            "low": -6.862745098039216,
+            "high": 2.5975716991341966
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.42713567839196,
+            "high": 93.27354260089685
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_0",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.67517452006979,
+            "high": 91.70305676855894
+          },
+          {
+            "a": "replace_2",
+            "b": "replace_1",
+            "gain": 194,
+            "loss": 1,
+            "points": 89.76744186046511,
+            "low": 85.55110174538459,
+            "high": 93.75000000000001
+          },
+          {
+            "a": "replace_target",
+            "b": "replace_3",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_4",
+            "gain": 154,
+            "loss": 0,
+            "points": 71.62790697674419,
+            "low": 62.68656716417911,
+            "high": 80.20304568527918
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_0",
+            "gain": 154,
+            "loss": 0,
+            "points": 71.62790697674419,
+            "low": 62.68656716417911,
+            "high": 80.20304568527918
+          },
+          {
+            "a": "whole_2",
+            "b": "whole_1",
+            "gain": 15,
+            "loss": 0,
+            "points": 6.976744186046512,
+            "low": 3.896103896103896,
+            "high": 10.731707317073171
+          },
+          {
+            "a": "whole_target",
+            "b": "whole_3",
+            "gain": 24,
+            "loss": 12,
+            "points": 5.5813953488372094,
+            "low": -1.734723475976807e-16,
+            "high": 11.340206185567009
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "give_3",
+            "b": "give_4",
+            "gain": 151,
+            "loss": 0,
+            "points": 70.23255813953489,
+            "low": 62.7775974025974,
+            "high": 76.95326000864056
+          },
+          {
+            "a": "give_3",
+            "b": "give_0",
+            "gain": 152,
+            "loss": 0,
+            "points": 70.69767441860465,
+            "low": 62.870933521923625,
+            "high": 77.94871794871796
+          },
+          {
+            "a": "give_2",
+            "b": "give_1",
+            "gain": 142,
+            "loss": 0,
+            "points": 66.04651162790698,
+            "low": 57.91611842105262,
+            "high": 73.76237623762376
+          },
+          {
+            "a": "give_target",
+            "b": "give_3",
+            "gain": 18,
+            "loss": 14,
+            "points": 1.8604651162790697,
+            "low": -3.7209302325581395,
+            "high": 6.792544422055321
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.42713567839196,
+            "high": 93.27354260089685
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_0",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.67517452006979,
+            "high": 91.70305676855894
+          },
+          {
+            "a": "replace_2",
+            "b": "replace_1",
+            "gain": 202,
+            "loss": 0,
+            "points": 93.95348837209302,
+            "low": 90.740561990562,
+            "high": 96.98492462311557
+          },
+          {
+            "a": "replace_target",
+            "b": "replace_3",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.0622406639004,
+            "high": 94.28571428571429
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_0",
+            "gain": 196,
+            "loss": 0,
+            "points": 91.16279069767442,
+            "low": 86.55443343256586,
+            "high": 95.60975609756099
+          },
+          {
+            "a": "whole_2",
+            "b": "whole_1",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.72043010752688,
+            "high": 91.96428571428571
+          },
+          {
+            "a": "whole_target",
+            "b": "whole_3",
+            "gain": 7,
+            "loss": 6,
+            "points": 0.46511627906976744,
+            "low": -3.2086174753471033,
+            "high": 3.4783690244430017
+          }
+        ]
+      },
+      "strict": {
+        "n": 215,
+        "inputs": 38,
+        "arms": {
+          "plain": {
+            "first": 215,
+            "two": 0,
+            "original_two": 215,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "edited": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "give_0": {
+            "first": 214,
+            "two": 3,
+            "original_two": 90,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_1": {
+            "first": 214,
+            "two": 2,
+            "original_two": 94,
+            "three": 1,
+            "exact": 1,
+            "kept": 1,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_2": {
+            "first": 214,
+            "two": 144,
+            "original_two": 52,
+            "three": 25,
+            "exact": 25,
+            "kept": 25,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_3": {
+            "first": 215,
+            "two": 155,
+            "original_two": 43,
+            "three": 77,
+            "exact": 77,
+            "kept": 77,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_4": {
+            "first": 213,
+            "two": 4,
+            "original_two": 89,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "give_target": {
+            "first": 215,
+            "two": 159,
+            "original_two": 42,
+            "three": 73,
+            "exact": 73,
+            "kept": 73,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "replace_0": {
+            "first": 213,
+            "two": 28,
+            "original_two": 31,
+            "three": 28,
+            "exact": 28,
+            "kept": 28,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_1": {
+            "first": 214,
+            "two": 12,
+            "original_two": 21,
+            "three": 12,
+            "exact": 12,
+            "kept": 12,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_2": {
+            "first": 215,
+            "two": 214,
+            "original_two": 0,
+            "three": 205,
+            "exact": 205,
+            "kept": 205,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_3": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_4": {
+            "first": 215,
+            "two": 22,
+            "original_two": 33,
+            "three": 22,
+            "exact": 22,
+            "kept": 22,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "replace_target": {
+            "first": 215,
+            "two": 215,
+            "original_two": 0,
+            "three": 215,
+            "exact": 215,
+            "kept": 215,
+            "used": [
+              215,
+              15,
+              6,
+              133
+            ]
+          },
+          "whole_0": {
+            "first": 215,
+            "two": 0,
+            "original_two": 35,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_1": {
+            "first": 215,
+            "two": 0,
+            "original_two": 34,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_2": {
+            "first": 215,
+            "two": 187,
+            "original_two": 21,
+            "three": 15,
+            "exact": 15,
+            "kept": 15,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_3": {
+            "first": 215,
+            "two": 196,
+            "original_two": 19,
+            "three": 154,
+            "exact": 154,
+            "kept": 154,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_4": {
+            "first": 214,
+            "two": 3,
+            "original_two": 33,
+            "three": 0,
+            "exact": 0,
+            "kept": 0,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          },
+          "whole_target": {
+            "first": 215,
+            "two": 197,
+            "original_two": 18,
+            "three": 166,
+            "exact": 166,
+            "kept": 166,
+            "used": [
+              215,
+              19,
+              6,
+              142
+            ]
+          }
+        },
+        "paired": [
+          {
+            "a": "give_3",
+            "b": "give_4",
+            "gain": 77,
+            "loss": 0,
+            "points": 35.81395348837209,
+            "low": 28.44434250764526,
+            "high": 43.21608040201005
+          },
+          {
+            "a": "give_3",
+            "b": "give_0",
+            "gain": 77,
+            "loss": 0,
+            "points": 35.81395348837209,
+            "low": 28.44434250764526,
+            "high": 43.21608040201005
+          },
+          {
+            "a": "give_2",
+            "b": "give_1",
+            "gain": 25,
+            "loss": 1,
+            "points": 11.162790697674419,
+            "low": 6.511627906976744,
+            "high": 16.146117631004362
+          },
+          {
+            "a": "give_target",
+            "b": "give_3",
+            "gain": 13,
+            "loss": 17,
+            "points": -1.8604651162790697,
+            "low": -6.862745098039216,
+            "high": 2.5975716991341966
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.42713567839196,
+            "high": 93.27354260089685
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_0",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.67517452006979,
+            "high": 91.70305676855894
+          },
+          {
+            "a": "replace_2",
+            "b": "replace_1",
+            "gain": 194,
+            "loss": 1,
+            "points": 89.76744186046511,
+            "low": 85.55110174538459,
+            "high": 93.75000000000001
+          },
+          {
+            "a": "replace_target",
+            "b": "replace_3",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_4",
+            "gain": 154,
+            "loss": 0,
+            "points": 71.62790697674419,
+            "low": 62.68656716417911,
+            "high": 80.20304568527918
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_0",
+            "gain": 154,
+            "loss": 0,
+            "points": 71.62790697674419,
+            "low": 62.68656716417911,
+            "high": 80.20304568527918
+          },
+          {
+            "a": "whole_2",
+            "b": "whole_1",
+            "gain": 15,
+            "loss": 0,
+            "points": 6.976744186046512,
+            "low": 3.896103896103896,
+            "high": 10.731707317073171
+          },
+          {
+            "a": "whole_target",
+            "b": "whole_3",
+            "gain": 24,
+            "loss": 12,
+            "points": 5.5813953488372094,
+            "low": -1.734723475976807e-16,
+            "high": 11.340206185567009
+          }
+        ],
+        "paired_two": [
+          {
+            "a": "give_3",
+            "b": "give_4",
+            "gain": 151,
+            "loss": 0,
+            "points": 70.23255813953489,
+            "low": 62.7775974025974,
+            "high": 76.95326000864056
+          },
+          {
+            "a": "give_3",
+            "b": "give_0",
+            "gain": 152,
+            "loss": 0,
+            "points": 70.69767441860465,
+            "low": 62.870933521923625,
+            "high": 77.94871794871796
+          },
+          {
+            "a": "give_2",
+            "b": "give_1",
+            "gain": 142,
+            "loss": 0,
+            "points": 66.04651162790698,
+            "low": 57.91611842105262,
+            "high": 73.76237623762376
+          },
+          {
+            "a": "give_target",
+            "b": "give_3",
+            "gain": 18,
+            "loss": 14,
+            "points": 1.8604651162790697,
+            "low": -3.7209302325581395,
+            "high": 6.792544422055321
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.42713567839196,
+            "high": 93.27354260089685
+          },
+          {
+            "a": "replace_3",
+            "b": "replace_0",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.67517452006979,
+            "high": 91.70305676855894
+          },
+          {
+            "a": "replace_2",
+            "b": "replace_1",
+            "gain": 202,
+            "loss": 0,
+            "points": 93.95348837209302,
+            "low": 90.740561990562,
+            "high": 96.98492462311557
+          },
+          {
+            "a": "replace_target",
+            "b": "replace_3",
+            "gain": 0,
+            "loss": 0,
+            "points": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_4",
+            "gain": 193,
+            "loss": 0,
+            "points": 89.76744186046511,
+            "low": 85.0622406639004,
+            "high": 94.28571428571429
+          },
+          {
+            "a": "whole_3",
+            "b": "whole_0",
+            "gain": 196,
+            "loss": 0,
+            "points": 91.16279069767442,
+            "low": 86.55443343256586,
+            "high": 95.60975609756099
+          },
+          {
+            "a": "whole_2",
+            "b": "whole_1",
+            "gain": 187,
+            "loss": 0,
+            "points": 86.9767441860465,
+            "low": 81.72043010752688,
+            "high": 91.96428571428571
+          },
+          {
+            "a": "whole_target",
+            "b": "whole_3",
+            "gain": 7,
+            "loss": 6,
+            "points": 0.46511627906976744,
+            "low": -3.2086174753471033,
+            "high": 3.4783690244430017
+          }
+        ]
+      }
+    }
+  }
+}

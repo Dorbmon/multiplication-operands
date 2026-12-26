@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{amsmath,amssymb,booktabs,graphicx,alphalph}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{times}
+\fi
+\usepackage{microtype}
+% Read generated alignment rows without adding tokens after their last row.
+\makeatletter\let\inputrows\@@input\makeatother
+% Preserve large math delimiters when copying or searching PDF text.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+\fi
+\hypersetup{pdftitle={How Language Models Read and Combine the Operands of Multiplication},
+            pdfsubject={Causal tests of arithmetic in language models},
+            pdfkeywords={mechanistic interpretability, multiplication, attention, causal intervention}}
+\title{How Language Models Read and Combine the Operands of Multiplication}
+\author{Anonymous ACL submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+Both $34\times6$ and $68\times3$ equal 204. Transferring a signal from the second equation to the first makes Qwen2.5-0.5B answer 102, the product of 34 and 3. Two heads read the multiplier at block 16 and revisit it during generation. Changing the first MLP's output at the multiplier gives 2,189 of 2,204 eligible substitutions. Restoring those reads leaves one. With separate inputs and other reads held at their means, access at block 16 alone gives 483 of 539 products. Access everywhere else gives 11. We trace the effect through interacting MLPs to a channel affecting the tens digit. A timing test locates the strongest multiplier read in thirteen checkpoints including Qwen4, Gemma 4 and Granite 4.2. Failed partial-product transfers leave open whether models use those intermediates.
+\end{abstract}
+\section{Introduction}
+Two facts with the same answer can have very different effects inside a language model. Consider $37\times9=10(3\times9)+7\times9$. If a model used 16 in place of the tens partial product $3\times9$, the new answer would be 223. Suppose we try to make it do so using hidden states from $2\times8$ or $4\times4$. Both donors give 16. But if the model takes the donor's right operand and uses it throughout, the respective answers will be 296 and 148.
+
+In an initial study, six chat models all give the latter pair after an intervention at middle depth (Appendix~\ref{sec:design}). A smaller base model presents a puzzle. In Qwen2.5-0.5B, editing the residual stream after block 15 gives both multiplier predictions on 99 of 153 problems. One block later it gives that pair on none. Restoring one head largely removes the effect, yet copying that head in the prompt rarely reproduces it. What happens in this block?
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.985\columnwidth]{figures/timeline.pdf}
+\caption{A missed read. Each cell gives the effective multiplier for that digit. $R$ is the right digit. The first cell after a transplant reflects the copied state. Later cells show what H7 and H8 read. Copying the $34\times3$ prompt states after block 16 fixes the first digit but leaves the old value available for later queries. Updating those reads completes the substitution.}
+\label{fig:timeline}
+\end{figure}
+
+A model can revisit the input as it generates each digit. A transplant after a read can correct the next prediction while leaving later queries with the old operand (Figure~\ref{fig:timeline}). We isolate what crosses this boundary, follow its path to the answer digits and ask whether timing identifies a multiplier read in other architectures.
+
+\section{Related Work}
+Interventions have localized operand and result information \citep{stolfo2023arithmetic}, overlapping heuristics \citep{nikankin2025heuristics} and MLP components specialized by decimal position \citep{baeumel2025modular}. Mixed expressions can depend on intermediate results at the final position \citep{li2025mixed}. For Qwen2.5-0.5B, \citet{hinh2025} proposes that the residual stream stores partial products. Given shared responses across formats \citep{naganna2026invariant}, we ask about reuse across \emph{roles}. Can an isolated answer serve as a partial product?
+
+Models trained for multiplication can divide the work across heads \citep{qiu2024dissecting}, retrieve pairwise products \citep{bai2025multiplication} or encode carries \citep{satariyan2026carry}. Errors in small pretrained models vary with output position \citep{bolton2026close}. Fourier features in addition \citep{zhou2024fourier} and residue factors in modular exponentiation \citep{nguyen2026factorization} motivate our tests of compression.
+
+We use activation addition \citep{rimsky2024steering}, interchange interventions \citep{geiger2024alignments} and path patching \citep{goldowsky2023path}. A rescue can depend on other components \citep{vaidyanathan2026mediators} and need not predict transfer \citep{quirke2026stress}. We test both. Inspired by analyses of bilinear layers \citep{sharkey2023bilinear,pearce2025bilinear}, we expand a product of measured gate and up responses, retaining the nonlinear gate.
+
+\input{mechanism}
+\input{arithmetic}
+\input{series}
+
+\section{Discussion and conclusion}
+H7 and H8 read the multiplier. M20 combines inputs and responds to earlier interactions. These three components alone explain few substitutions. In Qwen4 an edit useful for one digit can disrupt the next.
+
+Multiplier information transfers more reliably across roles. Failure to transfer $ab$ could reflect layer, position, subspace, changes to $ub$ or conflict with other features. Even producing $10cd+ub$ could reflect recomputation. Internal use of partial products remains open.
+
+\clearpage
+\section*{Limitations}
+The arithmetic panels exhaust or sample small domains of digit strings. Many contrasts reuse the same facts, multipliers and prefixes. Eligibility selects problems the model can solve at both endpoints. We provide unfiltered results and paired comparisons, and do not interpret the number of contrasts as a count of independent replications. The earliest paired study uses five donor products. Additional operations, lengths and families have substantially less coverage.
+
+The studies were sequential. The original scans informed head selection, several exploratory analyses reuse test inputs, and the units table covers a domain already used to choose heads. The development splits constrain individual design choices. They do not make the entire investigation confirmatory. The main prompts bypass chat templates. We test one direct-answer chat format separately (Appendix~\ref{app:turn}). Precision, attention kernels and batch layouts affect some answers.
+
+A restricted graph retains background computations from the recipient. A reconstruction using fixed constants removes that dependence but still reflects development examples and model weights. Neither procedure determines a unique multiplication algorithm. We have yet to explain every digit, all computation upstream of the value reads, or the internal organization of every downstream MLP. Similar timing can arise from different algorithms. Qwen3.5-4B and 9B-Base also have similar value projections even without arithmetic inputs (Appendix~\ref{app:axes}). Their agreement provides correlated evidence.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with experimental design and implementation, execution of the model comparisons, analysis of recorded generations, literature search, figure preparation, and drafting of the manuscript.
+
+\bibliography{references}
+\clearpage
+\appendix
+% Keep the four- and five-digit appendix line numbers inside the printable page.
+\ifdefined\linenumbersep\setlength{\linenumbersep}{1.1cm}\fi
+\renewcommand{\thesection}{\AlphAlph{\value{section}}}
+\renewcommand{\theHsection}{appendix.\arabic{section}}
+\input{guide}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{.85}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\dblfloatpagefraction}{.66}
+\input{mechanism_details}
+\input{competition_details}
+\input{source_details}
+\input{sender_details}
+\input{timed_details}
+\input{digit_space_details}
+\input{after_m20_details}
+\input{trace_details}
+\input{order_details}
+\input{envelope_details}
+\input{early_details}
+\input{input_details}
+\input{routing_details}
+\input{residue_details}
+\input{calculator_details}
+\input{weights_details}
+\input{chain_details}
+\input{partition_details}
+\input{access_details}
+\input{conflict_details}
+\input{before_details}
+\input{cutset_details}
+\input{eight_details}
+\input{neutral_details}
+\input{decoder_details}
+\input{nonlinear_details}
+\input{follow_details}
+\input{ranges_details}
+\input{intact_details}
+\input{series_details}
+\clearpage
+\input{experiment}
+\input{findings}
+\input{extension}
+\input{appendix}
+\input{supplement}
+\end{document}

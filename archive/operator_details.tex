@@ -1,0 +1,232 @@
+\clearpage
+\subsection{Does the equals sign select the operation?}
+\label{app:opvalue}
+In the exchanges of Appendix~\ref{app:cuts},
+the equals sign $E$ helps more for addition
+donors than for multiplication donors.
+One possibility is that $E$ tells the model
+which operation to apply to the arguments
+at $I$. We first rescore the outputs for
+the sum donor from that study.
+
+\paragraph{A prediction on the earlier cases.}
+Use $(a*b)+c$ and $(u+v)+g$, with
+$ab+c=u+v+g$. Changing $I$ alone
+would give $uv+c$ in one direction and
+$a+b+g$ in the other if the operation
+followed $E$. Exchanging only $E$
+would give $a+b+c$ and $uv+g$.
+At the input to block 13 of Qwen3.5-0.8B,
+the two predictions for $I$ both hold
+13 times in 186 cases, and the two for
+$E$ just once. At block 14 the corresponding
+counts are 16 and 11. This pattern
+explains few complete transfers.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}*{13}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Qwen2.5-0.5B}&\multicolumn{6}{c}{Qwen3.5-0.8B}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+&\multicolumn{3}{c}{Exchange $I$}&\multicolumn{3}{c}{Exchange $E$}&\multicolumn{3}{c}{Exchange $I$}&\multicolumn{3}{c}{Exchange $E$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+$i$ & Fwd & Rev & Both & Fwd & Rev & Both & Fwd & Rev & Both & Fwd & Rev & Both\\
+\midrule
+\inputrows tables/cuts_switch.tex
+\bottomrule
+\end{tabular}
+\caption{Operation from $E$, arguments from $I$, final addend from its own position. Each column scores all 186 cases before block $i$ or before the final normalization for $i=24$. Both requires the forward and reverse predictions in the same case.}
+\label{tab:cutsoperator}
+\end{table*}
+
+\paragraph{A new test with the arguments fixed.}
+For example, $(3*8)+6=30$ and
+$(3+8)+6=17$. Can we switch
+between 30 and 17 just at $E$?
+Take $(2*7)+9$ and $(5+9)+9$.
+Their inner terms both give 14 and
+their final answers both equal 23.
+Take a second pair, $(4*4)+8$ and
+$(7+9)+8$, both giving 24. Within
+each pair the operation changes, the
+subtotal stays constant and the
+arguments change. The desired reply
+requires reusing the original 3, 8 and
+6 with a changed operation.
+
+Require two different digits in the
+two receiver answers. Each donor uses
+inner digits disjoint from the receiver's
+inner digits and from those of the
+other donor in its pair. Its answer
+differs from both receiver answers in
+both decimal positions. With the same
+outer addend $h$ within a pair, require
+$h\ne c$ and require the pair's subtotal
+$q$ plus $c$ to be a two-digit number
+distinct from both receiver answers.
+Using $h$ with either receiver operation
+must not yield either receiver answer.
+Require different subtotals and answers
+between source pairs.
+
+Use digits 2 through 9 inside the
+parentheses and 1 through 9 outside.
+Exclude inner pairs with equal product
+and sum. Take all 144 qualifying triples
+of unordered arguments and final addend.
+Choose one orientation and two source
+pairs per triple with a fixed seed.
+There are 20 distinct argument pairs.
+Recompute every branch on its own
+generated history. Change only $E$ at
+one entrance throughout. All answers
+require the newline. The primary
+follow-up locations in Qwen3.5 are
+13 and 14. We chose them after seeing
+Table~\ref{tab:cutsoperator}.
+
+For Qwen3.5 the states at $E$ in
+the pilot differed at finite precision
+as the input length grew. We therefore
+hold the tensor length fixed, filling
+future slots with newline and replacing
+each with the actual greedy token.
+On the final step we check that every
+earlier prediction and all digit and
+newline scores agree exactly, as do the
+states and edits at $E$ across steps.
+
+\paragraph{A single direction.}
+Use $s_j,m_j$ for the $E$ states of
+the sum and product in donor pair $j$.
+Write
+\[
+ w=\tfrac12[(s_1-m_1)+(s_2-m_2)] .
+\]
+Add $w$ in a multiplication question
+and subtract it in an addition question.
+Compare the opposite sign and
+$(s_1+m_1)-(s_2+m_2)$ scaled to
+$\|w\|$. Also change $E$ directly
+to each donor, and as a reference
+give the state from the actual opposite
+receiver. Only this last reference has
+access to the desired equation.
+
+Separately compute $u$ from 59 pairs
+at outer digit zero. Use every ordered
+argument combination with equal subtotal
+and disjoint arguments. Average the
+sum minus product changes within
+each of eight subtotals and then weight
+the subtotals equally. Give this fixed $u$
+or split $w$ into
+\[
+  w_\parallel = u\frac{u^\top w}{u^\top u}
+  \quad\text{and}\quad w-w_\parallel.
+\]
+Set both to zero at the embedding.
+No scaling is used for these two
+changes. We record the vectors and
+check the projections independently,
+allowing for roundoff.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+&\multicolumn{2}{c}{Receiver}&\multicolumn{4}{c}{Donors}&\multicolumn{2}{c}{Receivers}&\multicolumn{2}{c}{Strict}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Qwen & M & S & M1 & S1 & M2 & S2 & $N$ & Pairs & $N$ & Pairs\\
+\midrule
+\inputrows tables/operator_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Ordinary answers correct out of 144 in the operator test. M denotes product and S sum. Receivers requires both receiver equations correct. Strict requires all six. Pairs counts unordered pairs of receiver arguments.}
+\label{tab:opcontrols}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}ll*{14}{r}@{}}
+\toprule
+&&&&\multicolumn{5}{c}{Direct donor at $E$}&\multicolumn{7}{c}{Reference and changes}\\
+\cmidrule(lr){5-9}\cmidrule(lr){10-16}
+Qwen & Set & $i$ & $N$ & 1 & 2 & Both & Keep & All & Ref & $w$ & Line & Rest & $u$ & $-w$ & Ctrl\\
+\midrule
+\inputrows tables/operator_change.tex
+\bottomrule
+\end{tabular}
+\caption{Switching operations in both directions at entrance $i$. Columns 1 and 2 each require both changes using the respective donor pair. Both requires both pairs. Keep requires all four direct donors with unchanged operation to preserve the correct receiver answer. All requires Both and Keep. Ref supplies $E$ from the other receiver, Line is $w_\parallel$, Rest is its complement and Ctrl changes the donor context while averaging over operations.}
+\label{tab:opchange}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{17}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{Both}&\multicolumn{2}{c}{Ref}&\multicolumn{2}{c}{$w$}&\multicolumn{2}{c}{Line}&\multicolumn{2}{c}{Rest}&\multicolumn{2}{c}{$u$}&\multicolumn{2}{c}{$-w$}&\multicolumn{2}{c}{Ctrl}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}\cmidrule(lr){15-16}\cmidrule(lr){17-18}
+Qwen & $i$ & S & M & S & M & S & M & S & M & S & M & S & M & S & M & S & M\\
+\midrule
+\inputrows tables/operator_detail.tex
+\bottomrule
+\end{tabular}
+\caption{Separate transfers to a sum (S) and to a product (M) on the Receivers subset. Both requires both donors of the desired operation.}
+\label{tab:opdetail}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+Qwen & $i$ & $\|u\|$ & $\|w\|$ & Low & Avg & High & Pos & Energy & State & Output & Pair & Max\\
+\midrule
+\inputrows tables/operator_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{Length of $u$, mean length of $w$ and cosine between them, counting positive values on all 144 cases. At the embedding use zero for the cosine. Energy is the percentage of summed squared length in the projection. Reconstructing $w$ from its two components, State and Output count differences in the edited state and predicted tokens out of 288 directions. Pair counts changes to the joint success indicator out of 144. Max is the largest absolute change in recorded digit or newline logits on the respective histories.}
+\label{tab:opgeometry}
+\end{table*}
+
+\paragraph{High alignment with few switches.}
+In Qwen2.5 the projection at block 16
+retains 75.1\% of the squared length of
+$w$. The cosine of $w$ with $u$
+is positive on every case. Yet on the
+73 questions with both receiver answers
+correct, the full difference switches
+both answers twice. Its projection does
+so once and its remainder never does.
+Even giving the state of the opposite
+receiver switches both just twice.
+Reconstructing $w$ at this site changes
+the rounded state in 80 of 288 directions
+and the output tokens once, with no
+change to paired success.
+
+\paragraph{Switches on the new model.}
+In Qwen3.5-0.8B there are 94 cases
+with both receivers correct.
+At input 13 only one passes both direct
+donor tests. The projection retains
+78.1\% of squared length but neither
+the projected change nor the complete
+difference switches both answers
+in a single case. At input 14 three
+pass with both donors, five with
+the difference and one with its
+projection. The opposite receiver
+itself now gives 22 successes, up
+from two. This last intervention
+also supplies information about the
+arguments and the desired answer.
+The dependence on $E$ in the joint
+test does not by itself license an
+interpretation as an operation switch.

@@ -1,0 +1,88 @@
+\section{Replication and numerical checks}
+\label{app:implementation}
+All checkpoints are public releases. The replication package lists full revision identifiers in \texttt{recent/checkpoints.py} and carries a manifest of the 33 Qwen4 weight files. The standalone calculations include selected weights, measured constants and fitted reductions from two small checkpoints with source and license notices. The archive omits full checkpoints. Our inference runs used one RTX A6000 with 48\,GB of memory. We use separate software environments for the detailed Qwen2.5 study (Transformers 4.57.1) and the six-checkpoint comparison (Transformers 5.27.1). The latter uses PyTorch 2.14.0 and bfloat16 with scaled dot-product attention. Weights are frozen. For the four dense Qwen models the archived attention field describes the configuration passed into the loader. It is unset there. We separately checked that the instantiated softmax attention modules all select the requested scaled dot-product backend. The primary interventions use the library's PyTorch gated delta implementation. In the cross-series comparison there is no persistent cache across steps. Reprocessing the entire history makes every intervention on earlier reads explicit.
+
+\paragraph{Short histories in 9B follow-ups.}
+For secondary runs in Qwen3.5-9B-Base
+we also use a direct calculation of the
+gated delta output. Each history fits
+in one chunk. The initial state is zero
+and no later chunk reads the final
+state. Let $Q,K$ be the normalized
+queries and keys in one head, with
+the head scale included in $Q$. Let
+$B$ be diagonal with the update rates,
+and $G_{ij}$ the cumulative decay
+from $j$ to $i$, zero for $j>i$.
+The required output is
+\[
+ (QK^\top\odot G)\,
+ [I+\operatorname{tril}_{-1}
+  ((BK)K^\top\odot G)]^{-1} BV.
+\]
+Here $\operatorname{tril}_{-1}$ keeps the
+strict lower triangle. We use one
+triangular solve. The second solve in
+the reference implementation multiplies
+the incoming zero state, so its result
+is unnecessary. Pad to 32 or 64
+positions and discard padding after
+the computation. All operations inside
+this recurrence use single precision.
+
+The development sweep, free test,
+opposed donors, matching-product pairs
+and main joint edits use the reference.
+We separately repeated three batches of
+the free test with the direct calculation
+(24 directions, 23 simultaneous histories,
+four steps and 24 recurrent blocks).
+Every one of the 5,100,797,952 output
+elements of these 288 calls agreed at
+bfloat16 precision. All generated tokens
+also matched. Further runs with this
+calculation check the first 24 calls,
+the first call for each tensor shape and
+every 1,024th index against the reference.
+The software guide identifies the runs.
+These checks concern a specific
+configuration and sampled calls.
+
+\paragraph{Large checkpoints.}
+When memory is limited, we stage one decoder block at a time. Both the original and the modified examples use the same weights in the same precision. For the two multimodal releases we map the text parameters into their corresponding causal text model and check the required keys and shapes. For Qwen4 the n-gram table stays on the host. The lookup gathers the requested rows directly from the released shards. We verified all 256 first and last shard rows against the concatenated native table. The original token inputs to the n-gram pathway stay fixed during hidden-state interventions.
+
+\paragraph{Model checks.}
+For each of Gemma 4 and Qwen4 we independently load the standard conditional generation model. On ten equations with answer suffixes, check all vocabulary logits for the four predictions per example. In Gemma 4 the directly loaded text computation agrees exactly with the text tower from the full checkpoint. The multimodal wrapper produces the same 40 argmax tokens, with a maximum absolute logit difference of 0.875. Giving the text tower the two explicit attention masks recorded from the wrapper removes every logit discrepancy on this batch. We use the text path with its own default masks throughout the experiments. In Qwen4 the mapped model agrees exactly with the standard loader, including all logits and the registered text buffers. We repeat this check with both expert implementations below. A ten-prompt check establishes agreement on that batch only.
+
+\paragraph{Expert arithmetic.}
+In an early Qwen4 development run we observed differences even on unchanged rows in mixed batches with the stock grouped matrix multiplication. The number of tokens routed to each expert can change across otherwise matched passes. We use the same expert weights, routing, input precision and top-eight selection, with a fixed tiled reduction for each expert matrix product. It uses float32 accumulation and bfloat16 output. The included Triton 3.8.0 check compares with float32 matrix products, duplicates each input row across two batch layouts and tests empty groups. We reran development, head selection and test comparisons with this implementation and checked all identity rows. We exclude earlier runs with the stock implementation from the primary estimates. In the 54-contrast development scan, copying the original residual back to its own position gave at least one different predicted token in 17 cases with the stock implementation and none with the fixed reduction. Copying the original value at the middle layer gave nine differences and none, respectively. The maximum absolute discrepancies in the digit scores were 0.8125 and 0.5 with the stock implementation. With fixed reduction both were zero.
+
+\paragraph{What the checks do and do not guarantee.}
+We match the shapes of the reference and intervention passes within a scan, including the final group of edited states. We require identity and designated sham controls to reproduce the comparison outputs. A separate free run has different sequence lengths and typically a different number of rows. Table~\ref{tab:rawseries} reports disagreements in exact-hit decisions across procedures. For example, in Qwen4 there are 75 differences in 3,200 comparisons. The free results take precedence for the primary test. We retain the candidate checks for site selection and the larger suites of internal interventions, with free checks on the main comparisons.
+
+\paragraph{Separate comparison with stock kernels.}
+We repeated the 16 primary free conditions
+with the stock expert implementation, retaining
+the exact same head choices and batches.
+All 200 clean pairs remain eligible. Across
+3,200 comparisons between implementations,
+92 generations differ in at least one token
+and 83 differ in hit status. The block-27 value
+effect, the weakness of individual heads and the
+importance of M32 persist. Counts depend on
+the implementation (Table~\ref{tab:q4precision}).
+These comparisons are separate from the
+free versus candidate comparison above.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Qwen4 & Fixed & Stock & Fixed only & Stock only & Different\\
+\midrule
+\inputrows tables/q4_precision.tex
+\bottomrule
+\end{tabular}
+\caption{Effect of the expert matrix multiplication implementation on the same 200 contrasts. Counts are of exact alternative answers except that Original requires the original answer. Different counts any token difference. Both copies $R$ and $E$ together. Rescue also changes the value read at block 27. The last eight rows intervene on the value read.}
+\label{tab:q4precision}
+\end{table*}

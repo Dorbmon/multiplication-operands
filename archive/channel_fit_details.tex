@@ -1,0 +1,202 @@
+\clearpage
+\subsection{Learning which channels should use each multiplier}
+\label{app:channelfit}
+The activation statistic could miss a set
+of channels important for the arithmetic.
+We now choose the assignment $m$ to make
+both requested answers likely. The weights
+of the model are frozen. A single mask
+specifies which channels see which read
+at each of three queries, shared across all
+inputs. We keep the two residuals, their
+common updates and the right value means
+of Appendix~\ref{app:channelroutes}.
+
+\paragraph{Two accounts.}
+Fit two masks separately. Let $k$ be 0 or 1,
+$p=10(a-k)$ and $q=u+10k$. For a
+request $(n,b,d)$ we want
+\[
+ H_k=pd+qb,\qquad L_k=pb+qd.
+\]
+The loss for $H_k$ uses $m$, the loss
+for $L_k$ uses $1-m$. Rule 0 is the
+decimal decomposition. Rule 1 borrows
+a ten from $p$. All six candidate answers
+including $nb$ and $nd$ have different
+tens digits. The two rules need not be
+equally difficult. Borrowing changes the
+distance of each hybrid from both ordinary
+products.
+
+\paragraph{Optimization.}
+Use all 382 directed development contrasts
+with the original demonstrations. At each
+of 192 updates sample 24 contrasts with
+replacement. Average the cross-entropies
+of all six predictions, using the requested
+preceding digits and a choice among ten
+digits. Initialize scores from independent
+normal draws with mean zero and standard
+deviation .1. Use Adam at .08 with decay
+coefficients .9 and .98. Map scores to
+weights by a sigmoid, decreasing its
+temperature exponentially from 1 to .2
+in 144 steps. For the last 48 updates
+threshold at zero in the forward pass and
+keep the sigmoid derivative. Test the
+final binary mask without selecting a
+checkpoint. We also fit one continuous
+weight per layer and query, using the same
+schedule without thresholding (Scalar).
+
+Use float32. During fitting we cache the
+two inputs to the first affected MLP.
+Qwen3.5 uses a triangular solve for the
+gated recurrence with zero initial state.
+Compare the digit logits at both endpoints
+against ordinary library computation and
+check a directional derivative at $m=1/2$.
+Use the direction of the gradient divided
+by its largest absolute coordinate, with
+central differences at distance .002.
+Free generation uses the library with
+its ordinary cache.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrl*{9}{r}@{}}
+\toprule
+Model & Rule & Seed & Mode & Hundreds & Tens & Units & Pair & $E$ & H & T & Start & End\\
+\midrule
+\inputrows tables/channel_fit_quality.tex
+\bottomrule
+\end{tabular}
+\caption{In-sample fits. Correct digits out of 764 with supplied histories. Pair requires all six digits on a development contrast, out of 382. $E$, H and T give mean assignment weights in percent at the three queries. Start and End average the loss over the first and last 16 updates.}
+\label{tab:chfittrain}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+&&&&\multicolumn{3}{c}{Observed}&\multicolumn{3}{c}{Independent}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Model & Rule & Seed & Seed & $E$ & H & T & $E$ & H & T\\
+\midrule
+\inputrows tables/channel_fit_stability.tex
+\bottomrule
+\end{tabular}
+\caption{Percentage of binary choices that agree between seeds. Independent gives the expectation if the two fits assign channels independently conditional on the number assigned to each side at each layer and query.}
+\label{tab:chfitstability}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+Model & Prefix & $N$ & Lefts & Base & Full & Real & Prior & Check & $e_0$ & $e_1$ & Diff. & $g_0$ & $g_1$\\
+\midrule
+\inputrows tables/channel_fit_info.tex
+\bottomrule
+\end{tabular}
+\caption{Free controls as in Table~\ref{tab:channelcontrol}. Prior and Check count disagreements in the three repeated controls and the five internal comparisons. The remaining columns describe fitting under the original prefix, repeated across the two rows. $e_k$ is the maximum digit logit error at the two endpoints of rule $k$, in millionths. Diff.\ counts changes in winning digit and $g_k$ gives relative derivative error in percent.}
+\label{tab:chfitverify}
+\end{table*}
+
+\paragraph{Testing without supplied histories.}
+Keep the 672 test contrasts. For each
+intervention generate four tokens over the
+whole vocabulary. The primary outcome
+requires two correct three-digit answers
+with newline, one from each complementary
+assignment. Shuffle channels within each
+layer, keeping the permutation the same
+across the three queries. Also replace the
+binary assignments with their means within
+each layer and query.
+
+In Qwen2.5 the three binary fits to rule 0
+agree on over 90\% of their assignments
+at each query. They give all six digits
+in 299 to 308 of 382 training contrasts.
+On the original test they give both free
+answers in 21 to 27 of 550 eligible cases,
+compared with 12 to 18 under Scalar.
+With new demonstrations the counts are
+29 to 36 of 556 and 16 to 19. Requiring
+the same success under both prefixes
+leaves 14 to 15 of 514. When fitted to
+rule 1, the binary masks give both answers
+for that rule on two cases under both
+prefixes for each seed. Reproducible
+assignments alone say little about whether
+they generalize.
+
+In Qwen3.5-0.8B all 672 test contrasts
+pass the two ordinary checks under
+both prefixes. The binary fits to
+rule 0 give 190 to 206 of 382 complete
+digit pairs with supplied histories on
+development. On test the free answers
+give 59 to 65 pairs with the original
+examples and 53 to 58 with new ones.
+Shuffling the fitted masks gives at
+most two pairs in any of these six
+evaluations. Keeping the cases with
+both answers under both prefixes gives
+38 to 47 successes, against 21 to 30
+under Scalar. Fits to rule 1 yield four
+to 17 such successes for rule 1. The
+choices for individual channels matter,
+although the intervention rarely
+succeeds on a new left tens digit.
+
+\newcommand{\channelfitscores}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{.94}
+\begin{tabular}{@{}llrrl*{10}{r}@{}}
+\toprule
+&&&&&\multicolumn{5}{c}{Score rule 0}&\multicolumn{5}{c}{Score rule 1}\\
+\cmidrule(lr){6-10}\cmidrule(l){11-15}
+Model & Prefix & Fit & Seed & Mode & High & Low & Tens & Pair & Raw & High & Low & Tens & Pair & Raw\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Free generation in #1. Fit is the rule used for training. High, Low and Pair score the requested answers singly and together. Tens requires both tens tokens even after a wrong first digit. These four columns use the eligible set of Table~\ref{tab:chfitverify}. Raw counts paired hits out of all 672 cases.}
+\end{table*}}
+\channelfitscores{Qwen2.5-0.5B}{tables/channel_fit_test_q25.tex}
+\channelfitscores{Qwen3.5-0.8B}{tables/channel_fit_test_q35s.tex}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrr*{8}{r}@{}}
+\toprule
+&&&&\multicolumn{2}{c}{Scalar}&\multicolumn{2}{c}{Average}&\multicolumn{2}{c}{Shuffled}&\multicolumn{2}{c}{Other rule}\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Model & Prefix & Rule & Seed & Gain & Loss & Gain & Loss & Gain & Loss & Gain & Loss\\
+\midrule
+\inputrows tables/channel_fit_compare.tex
+\bottomrule
+\end{tabular}
+\caption{Gains and losses from the binary fit relative to each control on eligible cases. The last comparison scores both binary fits against the indicated rule.}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lrrl*{4}{r}@{}}
+\toprule
+Model & Fit & Seed & Mode & Eligible & Original & New & Both\\
+\midrule
+\inputrows tables/channel_fit_common.tex
+\bottomrule
+\end{tabular}
+\caption{Both ordinary endpoints correct under both sets of demonstrations. On this common set, count both requested combinations for the fitted rule. The last column requires all four combinations across prefixes.}
+\label{tab:chfitboth}
+\end{table*}

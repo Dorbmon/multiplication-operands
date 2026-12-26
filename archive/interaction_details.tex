@@ -1,0 +1,368 @@
+\section{Testing a gated interaction}
+\label{app:products}
+The dense Qwen checkpoints allow a more specific experiment inside a single MLP. Let $x$ be the residual at the input to the normalization after attention and $z=\mathrm{RMSNorm}(x)$. The MLP write is
+\[
+ F(z)=W\big[g(z)\odot v(z)\big],
+\]
+where $g(z)$ is the SiLU-activated gate and $v(z)$ is the up projection. The latter is distinct from a value in attention. For any collection $f$ of four corresponding activations write $f_+=f_L+f_R-f_B$. The cross term in Eq.~\ref{eq:cross} comes from expanding the product $g_+\odot v_+$. It uses the two observed gate changes, with their nonlinearities intact.
+
+\subsection{Three interventions and one exact decomposition}
+For the writes $F_i=F(z_i)$ and their additive prediction $O=F_+$ define
+\[
+ G=F(z_+), \qquad
+ N=F\big(\mathrm{RMSNorm}(x_+)\big).
+\]
+Then the difference between the actual joint write and the additive prediction telescopes as
+\begin{align}
+ F_J-O={}&C+\big[G-(O+C)\big]\nonumber\\
+           &+(N-G)+(F_J-N).
+ \label{eq:telescope}
+\end{align}
+In order, these terms measure the interaction between the two gate and up changes, curvature of the activated gate, the effect of normalization, and sensitivity to an interaction already present in $x_J$. In particular, a large effect of replacing $F_J$ by $O$ can arise from the last term even when the MLP forms almost no interaction on additive inputs. In the experiment we either substitute a candidate write or subtract one bracketed term from $F_J$. The residual skip remains $x_J$, and the entire subsequent model runs on the new state. The attribution depends on the order in Eq.~\ref{eq:telescope}. It is descriptive and is not a unique decomposition of causation.
+
+\paragraph{Numerics.}
+We record the model's actual inputs and outputs in bfloat16. We evaluate the mixed products from the observed $z$ and projection weights in float32. For $G$ and $N$ we evaluate the original modules with rounded inputs. The differences therefore include rounding. We verify the algebraic sum before rounding an intervention, the unchanged residual after re-adding the original write, and agreement with the entire original suffix on identity replay. We use each layer's own position and mask arguments. The first query has no answer tokens available to it. At later queries the candidate test measures a specific target trajectory.
+
+\paragraph{Sites and chronology.}
+In the edited runs we evaluate every dense MLP from the selected read onwards. We present the receiver identified by single-operand development and, for Qwen3.5-0.8B, M17. The latter stood out in the first pass through the decomposition, before tests with unedited equations. Its selection on the 200 rectangles makes the in-sample effect exploratory. We retain M19 to show what is lost by choosing solely on the single-input intervention. The release comparison does not assume that all MLPs, particularly mixtures of experts, admit this single dense formula.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Model & MLP & $N$ & J & $O$ & $O+C$ & $N_x$ & No local & No $C$ & No gate & No norm\\
+\midrule
+\inputrows tables/series_gate.tex
+\bottomrule
+\end{tabular}
+\caption{Joint value edits at a single read. $N$ counts eligible rectangles and $N_x$ denotes using the additive-input write $N$ in Eq.~\ref{eq:telescope}. No local removes $N-O$. The last three columns remove individual terms. Counts require all three target digits and newline in a candidate test.}
+\label{tab:gate}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & MLP & Losses & Gains & No left gate & No right gate & Size & Signs & Other & Noise\\
+\midrule
+\inputrows tables/series_bilinear.tex
+\bottomrule
+\end{tabular}
+\caption{Single-read controls, same cases as Table~\ref{tab:gate}. Losses and gains compare removing $C$ with J. The next two conditions remove only the summand involving the corresponding gate change. Other subtracts a size-matched cross term from a different batch row.}
+\label{tab:gatecontrols}
+\end{table*}
+
+For Size we match the norm of $F_J-F_B$ after removing $C$, separately at every query. For the other perturbation controls we match the norm of the subtracted term to $\|C\|$. Signs independently flips channel signs before the down projection. Noise draws an isotropic Gaussian vector. Other cycles through batch rows, so later steps can depend on another equation's supplied prefix. It serves as a trajectory perturbation control. These controls themselves cause errors, especially at late MLPs. For example, in Qwen3.5-0.8B removing $C$ at M23 leaves ten successes, but matching the size of the remaining change brings the count back to 174. At M17 the corresponding counts are seven and fifteen.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Positive}&\multicolumn{3}{c}{Mean cosine}&\multicolumn{3}{c}{Fraction along $D$}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Model & MLP & H & T & U & H & T & U & H & T & U\\
+\midrule
+\inputrows tables/series_pos.tex
+\bottomrule
+\end{tabular}
+\caption{Positions in Table~\ref{tab:gate}. H, T, U denote hundreds, tens and units. Positive counts positive cosines with the correct diagonal contrast in the vocabulary readout. With $D=F_J-O$, the last three entries are $\sum C^\top D/\sum \|D\|^2$ across eligible cases. This ratio can exceed one when terms cancel.}
+\label{tab:interactionpos}
+\end{table*}
+
+\subsection{Natural equations without input edits}
+\label{app:ordinary}
+For the next tests use four unmodified equations, in order $nb,mb,nd,md$, as B, L, R, J. This changes what the contrast measures. For instance, $F_L-F_B$ now includes the full effect of changing the left prompt, including how that affects the representation at the multiplier. No activation from the fourth equation enters the formula for $O$ or $C$.
+
+\paragraph{Readout.}
+Let $u_i$ be the model's unembedding row for digit $i$, multiplied coordinatewise by the gain of the final normalization. The common positive normalization scale can be omitted in this diagnostic. With $l_B,l_L,l_R,l_J$ the four correct digits in the column being scored, use the contrast
+\[
+  v=u_{l_B}+u_{l_J}-u_{l_L}-u_{l_R}.
+\]
+A positive $v^\top C$ could arise just by promoting the base digit or suppressing the two single changes. We therefore also compare the missing digit with the other three and take the highest-scoring digit out of ten. These are direct projections of one MLP write through the unembedding. They exclude the residual skip and later blocks. They have no generative interpretation on their own.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & MLP & Positive & All four & Above both & Above base & $O$ & $O+C$ & $F_J$\\
+\midrule
+\inputrows tables/series_unmodified.tex
+\bottomrule
+\end{tabular}
+\caption{Leading-digit readout from ordinary equations. Use the 3,672 orientations of 918 additional rectangles without a clean filter. All four counts rectangles with a positive sign for every orientation. Above both compares the missing digit score in $C$ with both single-change digits. The final three columns count correct ten-way choices. $F_J$ uses the actual fourth equation.}
+\label{tab:ordinary}
+\end{table*}
+
+\paragraph{Holding three observed leading digits fixed.}
+Pair two orientations with the same $(l_B,l_L,l_R)$ and different missing digits $i,j$. For scores $s$ from the first and $t$ from the second, ask whether $s_i-s_j>t_i-t_j$. A fixed preference for either answer cancels. Ties earn half credit. This yields 34,436 comparisons involving 1,721 orientations, with 51 different triples and 117 combinations of a triple and an unordered pair of missing digits. We first average within each such group and then across groups. The comparisons reuse equations heavily.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & MLP & $O$ & $C$ & $O+C$ & $F_J$ & Ordered & Ties & Groups\\
+\midrule
+\inputrows tables/series_matched.tex
+\bottomrule
+\end{tabular}
+\caption{Matched leading-digit readout. The first four entries give equally weighted group percentages. Ordered and Ties count individual comparisons for $C$. Groups counts positive mean score differences for $C$ out of 117.}
+\label{tab:conditional}
+\end{table*}
+
+\paragraph{A less selected grid.}
+For each of 531 equations with test left tens excluding $n=67$, approximate each of $g,v,g\odot v$ by a row mean plus a column mean minus a background mean. The row is that multiplicand with the other eight multipliers. The column is that multiplier with the 29 development left numbers excluding 23. The background uses those left numbers and other multipliers. No term uses the missing input. Compare the projection of the estimated $g\odot v$ (Add) with the projection of the product of the separate estimates (Mix). Long uses the 391 three-digit answers. At the third prediction position we instead use the same fixed answer prefix 12 on every equation, and pool the development left operands by units digit. The row uses that unit and the other eight multipliers. The column and background exclude that unit. Native at this position is the average of actual writes for the indicated units and multiplier. The resulting weak last-digit predictions illustrate a consequence of the artificial prefix.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{First, 531}&\multicolumn{3}{c}{Long, 391}&\multicolumn{3}{c}{Last, 90}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Model & MLP & Add & Mix & Native & Add & Mix & Native & Add & Mix & Native\\
+\midrule
+\inputrows tables/series_marginal.tex
+\bottomrule
+\end{tabular}
+\caption{Digit choices from three means. The vocabulary is restricted to digit rows for this readout diagnostic only.}
+\label{tab:marginal}
+\end{table*}
+
+\subsection{Manipulating the MLP in ordinary equations}
+\label{app:naturalproducts}
+Consider the actual target $m\times d$. Run B, L and R as three separate prompts with the same history of answer tokens as the target. At each prediction query form $O$ and $C$ from these comparisons. Now substitute $O$, $O+C$, or $F_J-C$ for the target MLP response. The fourth prompt is present in the residual skip and everywhere else in the target run. Its activations enter $F_J-C$, but do not enter the calculation of $O+C$. A success tests an approximation to \emph{one write}. The test does not ask the MLP to generate an answer without the rest of the target computation. Moreover, there are many ways to choose the other three equations for one target. Hence $C$ is a contrast defined by the four corners, with no claim that a single native activation stores this contrast explicitly.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+Model & MLP & Pool & $N$ & $O$ & $O+C$ & $N_x$ & No $C$ & No local & No gate & No norm & First & Later\\
+\midrule
+\inputrows tables/product_ordinary.tex
+\bottomrule
+\end{tabular}
+\caption{Exact ordinary products in the causal candidate test. The unmodified target gets all $N$ by construction. First and Later remove $C$ only at the equals sign or only at subsequent queries. Table~\ref{tab:gate} defines the other column names. We keep the original demonstrations on both pools for this test.}
+\label{tab:naturalproducts}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{4}{c}{Subtract from $F_J$} & \multicolumn{5}{c}{Start from $O$}\\
+\cmidrule(lr){5-8}\cmidrule(l){9-13}
+Model & MLP & Pool & $N$ & $C$ & Size & Noise & Signs & $-C$ & Noise & Signs & Scale & Mix size\\
+\midrule
+\inputrows tables/product_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Controls for Table~\ref{tab:naturalproducts}. Starting at $O$, subtract $C$, add a matched Gaussian or randomized channel signs, rescale $O-F_B$ to the norm of $O+C-F_B$, or rescale $O+C-F_B$ to the norm of $F_J-F_B$. Rescaling always adds $F_B$ back.}
+\label{tab:naturalctrl}
+\end{table*}
+
+\paragraph{What happens in the digit readout space?}
+Take the nine-dimensional span of the ten centered $u_i$. Write $C_D$ for the orthogonal projection of $C$ and $C_\perp$ for the remainder. The latter term makes exactly zero contribution to pairwise differences of digit scores under the linear readout. It may still change the final normalization scale, a comparison with non-digit tokens, or the inputs to later modules. As a control project onto an independent Gaussian space of the same dimension and match the norm to $\|C_D\|$ separately at each query.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{Subtract from $F_J$} & \multicolumn{3}{c}{Add to $O$} & \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & MLP & Pool & $N$ & $C_D$ & $C_\perp$ & Random & $C_D$ & $C_\perp$ & Random & Energy\\
+\midrule
+\inputrows tables/product_space.tex
+\bottomrule
+\end{tabular}
+\caption{Changing the component visible to a direct digit readout. Energy gives $100\sum\|C_D\|^2/\sum\|C\|^2$ at $E$. All other measurements require the entire product.}
+\label{tab:productspace}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{First digit, counts} & \multicolumn{3}{c}{Exact, by target (\%)}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Model & MLP & $N$ & Targets & $O$ & $O+C$ & No $C$ & $O$ & $O+C$ & No $C$\\
+\midrule
+\inputrows tables/product_first.tex
+\bottomrule
+\end{tabular}
+\caption{Additional 918 orientations only. Targets counts distinct eligible $(m,d)$. The last columns average first over orientations for that target equation, then over distinct targets.}
+\label{tab:productfirst}
+\end{table*}
+
+\paragraph{M23 in Qwen3.5-9B-Base.}
+On the 918 additional rectangles, $O$ gives
+415 exact ordinary products and $O+C$
+gives 908. Adjusting the length of the
+additive change gives 628. Adding only
+$C_D$ gives 528, adding only $C_\perp$
+gives 910. In the opposite direction,
+subtracting $C_D$ from the true write
+preserves all 918. Subtracting $C_\perp$
+leaves 554 and subtracting $C$ leaves 432.
+Subtracting matched noise leaves 916.
+Only 4.8\% of the squared norm of $C$
+at $E$ lies in the digit readout space.
+The two subspaces differ greatly in
+size. These tests show that much of
+the effect can reach the answer by
+routes invisible to the direct linear
+comparison of digit logits.
+
+\paragraph{Replaying the two-site intervention.}
+We also apply this decomposition to the repeated value reads in the two larger dense Qwen models. Here $x_B,x_L,x_R,x_J$ come from running the starting equation with neither, one or both inputs changed at blocks 19 and 23. The interventions are at M23. Separate ordinary runs on the four corner equations determine eligibility. As in the free two-site test, the additional 918 rectangles use the three-example prefix.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Model & Pool & $N$ & Joint & $O$ & $O+C$ & No $C$ & Size & Noise & Signs & $N_x$ & No local\\
+\midrule
+\inputrows tables/product_joint.tex
+\bottomrule
+\end{tabular}
+\caption{Causal candidate test of M23 after the repeated value changes. Joint gives the ordinary effect of the two-site joint change before modifying the MLP.}
+\label{tab:productjoint}
+\end{table*}
+
+In Qwen3.5-4B, with the new demonstrations on the 918 additional rectangles, the joint value changes produce 917 products. The additive response gives 59. Adding $C$ raises this to 889, and removing $C$ from the actual write leaves 56 (Table~\ref{tab:productjoint}). Matched Gaussian noise leaves 894. This test uses the new prefix length explicitly at all read and replacement positions. We detected and discarded an earlier replay that reused the positions of the shorter prefix. Repeating the original condition reproduced all recorded predictions and diagnostics exactly.
+
+In Qwen3.5-9B-Base all 918 joint edits
+succeed. The additive response gives 121.
+Adding $C$ raises this to 901, while
+matching the length of the change gives
+199 and adding matched noise gives 115.
+Removing $C$ from the joint write
+leaves 140. Even after restoring the
+length of that change, only 233 succeed.
+Adding $C_\perp$ to the additive response
+recovers 888. Adding $C_D$ gives 209.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+&&&\multicolumn{7}{c}{Start from $O$}&\multicolumn{3}{c}{Subtract from joint write}&\\
+\cmidrule(lr){4-10}\cmidrule(lr){11-13}
+Model & Pool & $N$ & Noise & Signs & Scale & Mix size & $C_D$ & $C_\perp$ & Random & $C_D$ & $C_\perp$ & Random & Energy\\
+\midrule
+\inputrows tables/product_joint_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Controls at M23 under repeated reads. The first four interventions are defined in Table~\ref{tab:naturalctrl}. For the remaining interventions use the same subspaces and conventions as in Table~\ref{tab:productspace}.}
+\label{tab:jointproductcontrols}
+\end{table*}
+
+\paragraph{Free decoding.}
+An independent implementation starts each comparison with an unfinished prompt and advances all four histories using the greedy prediction of the evaluated computation. In particular the comparison equations cannot read the desired product's true digits. We rerun eligibility in this layout. Cases can enter or leave because the matrix shapes and sequence lengths have changed. Diff counts disagreements in exact-hit indicators between the candidate and greedy procedures across the five columns and all 200 cases, before filtering.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrlrrrrrrrrr@{}}
+\toprule
+Model & MLP & Inputs & $N$ & Joint & $O$ & $O+C$ & No $C$ & Size & Gain & Loss & Diff\\
+\midrule
+\inputrows tables/product_free.tex
+\bottomrule
+\end{tabular}
+\caption{Free decoding on the initial 200 rectangles. Natural uses ordinary equations and repeat uses the two value edits. Gain and Loss compare $O+C$ with $O$ on the same inputs.}
+\label{tab:productfree}
+\end{table*}
+
+In Qwen3.5-9B-Base, $O+C$ improves
+on $O$ by 108 cases in ordinary
+multiplication and 178 under the
+repeated reads, with no losses in
+either test. Only three and one of
+the 1,000 respective decisions change
+between candidate and free scoring.
+The exact success counts with $O$
+differ by two and one from those on
+the supplied prefixes. We keep each
+comparison within its own run.
+
+\subsection{Making two products predict each other's leading digits}
+\label{app:exchanges}
+We pair two oriented rectangles A and B from the 918 additional ones. The first three leading digits must coincide in order, while the fourth differs. Both operands of the fourth prompt must change. For each side require another rectangle sharing all four leading digits with a different fourth equation. Sample up to five pairs per combination of observed triple and unordered target digits, with seed 869193. Sample one admissible control per direction. These restrictions leave 431 pairs in 87 groups. In total 293 distinct equations appear. No model output enters this construction.
+
+Let $C_A,C_B$ be computed from the three ordinary input equations on each side. In A's target equation, change the actual MLP output at $E$ by $C_B-C_A$. Ask whether the highest logit in the full vocabulary is B's true first digit. Repeat with A and B interchanged. A paired hit requires both. There are no answer tokens on the input. Every comparison uses the same frozen weights, layer and input layout. A paired case is eligible when the two ordinary targets have their correct first digits. The stricter condition checks all eight first digits. This test can distinguish specific transfer from a generic tendency to disturb an already correct computation.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Model & MLP & $N$ & One way & Swap & Whole & Delete & Control & Matched & Additive & Reverse\\
+\midrule
+\inputrows tables/product_swap.tex
+\bottomrule
+\end{tabular}
+\caption{Exchanging the mixed term. One way counts successes out of $2N$. All following columns count reciprocal successes out of $N$. Whole exchanges the entire fourth write. Delete removes each side's own $C$. Control exchanges with the same-four-digit rectangle, Matched scales that shift to $\|C_B-C_A\|$, Additive uses $O_B-O_A$ scaled to the same length, and Reverse negates the swap.}
+\label{tab:swap}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & MLP & Strict $N$ & Strict hits & Swap & Size & Digit & Other & Random & Add only\\
+\midrule
+\inputrows tables/product_swap_ctrl.tex
+\bottomrule
+\end{tabular}
+\caption{Paired leading digits. After the strict check, we return to the two-target eligibility rule. Size scales the incoming $C$ to the length of the outgoing one. Digit and Other split the shift into the digit readout space and its orthogonal complement. Random uses a length-matched Gaussian shift. Add only adds the other $C$ without first removing the original.}
+\label{tab:swapctrl}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & MLP & Groups & Macro & All & Positive & Swap & Control & Matched & Additive\\
+\midrule
+\inputrows tables/product_swap_extra.tex
+\bottomrule
+\end{tabular}
+\caption{Macro averages the hit percentage over eligible groups. All uses all 431 pairs. Positive requires an increase in the other digit's logit relative to the original digit in both directions. The last four entries give the mean change in this difference over eligible directions.}
+\label{tab:swapextra}
+\end{table*}
+
+\paragraph{Logit change and answer change.}
+In Qwen3.5-9B-Base, exchanging $C$ at M23
+improves the target digit's logit relative
+to the old digit in \emph{both} equations
+on 415 of the 431 pairs. It swaps both
+predicted digits in just 33 pairs. There
+are two reciprocal hits for the size-matched
+control. Exchanging the whole fourth write
+gives 45. In the 4B model the corresponding
+counts are 385 favorable pairs, 53 swaps,
+four control swaps and 167 whole-write
+swaps. All eight ordinary leading digits
+are correct on every pair in both models.
+The difference between these measures
+persists on this common set. The direction
+of a logit change gives limited information
+about whether it will override the existing
+prediction (Tables~\ref{tab:swap}--\ref{tab:swapextra}).
+
+\paragraph{Following the exchange downstream.}
+Let $\Delta$ be the observed change in the residual immediately after the exchanged MLP at $E$. At a later MLP with input $r$, changed input $r'$, and write $F$ including normalization, compare four interventions. Hold fixes its output to $F(r)$ in the changed run. Only inserts $F(r')$ in the original. Direct inserts $F(r+\Delta)$ in the original, and Indirect inserts $F(r'-\Delta)$ there. Cut uses the latter write in the changed run. These conditions keep the skip connection of the named run. Rounding is applied at each original precision boundary. We verify the logits of the unchanged and exchanged runs against the initial experiment.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+Model & From & To & $N$ & Swap & Hold & Only & Direct & Indirect & Cut & D & H & Drop D & In H & In D\\
+\midrule
+\inputrows tables/product_transport.tex
+\bottomrule
+\end{tabular}
+\caption{Paired hits when following the mixed term. D and H split the write change of the destination into its digit projection and complement and add each in the original run. Drop D removes the projected part in the changed run. In H and In D use only the corresponding part of $\Delta$ in Direct.}
+\label{tab:transport}
+\end{table*}
+
+The Qwen3.5-0.8B results are consistent with a path from M17 to M19 via the residual skip. Giving M19 only the direct change reproduces 57 reciprocal changes, compared with 62 when it sees the entire changed input. Removing the direct change while retaining other routes leaves 15, compared with 116 for the unrestricted swap. In Qwen2.5 the analogous exchange at M20 yields 68 paired changes, but the entire M21 response alone gives two. The strong effect of M21 on later queries in Appendix~\ref{app:bounded} does not imply the same role in the leading-digit test.

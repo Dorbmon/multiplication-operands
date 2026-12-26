@@ -1,0 +1,164 @@
+\clearpage
+\subsubsection{Moving the same write by one query}
+\label{app:tens}
+After seeing the Qwen2.5 results for
+both demonstration sets we moved the
+intervention at M20 to the position
+which predicts the tens. Keep the same
+147 groups, the same $S(u,v)$ target,
+and the read setting for $v=b,d$.
+The recipient input is still $nb$ in
+all four runs. Compare copying M20's
+write at $E$ with copying it at $H$.
+For $H$ the donor and recipient each
+receive their own greedily generated
+first token. This token must agree if
+they both get it right.
+
+\paragraph{Separating the digits.}
+The baseline read makes H7 and H8
+take the value for $d$ from $E$ onward
+in the $d$ runs only. We now limit
+this read to the query at $T$, the
+position of the generated tens digit.
+This can change the units. We also try
+H7 and H8 separately at $T$, and change
+both heads everywhere from $E$ except at
+$T$. All $b$ runs remain unmodified
+at the read across these comparisons.
+We check the identity of their tokens
+and scores and verify that differences
+first applied at $T$ cannot affect the
+first two predictions. As before,
+unseen future slots retain fixed fills
+and the final state determining each
+past decision must stay identical.
+
+\paragraph{A copying control.}
+Replace the entire state at $H$ leaving
+block 23, the final block, with that of
+the donor. The donor tens prediction
+is now guaranteed, including any errors
+the donor makes. Check equality of the
+full logit vectors. The only way for this
+late change to affect subsequent queries
+is through the emitted token. Try
+the same timing changes as for M20.
+The question here is whether a new
+multiplier read can give the requested
+units even after an inconsistent tens
+digit. This test provides no evidence
+about how the model computes the tens.
+
+\paragraph{Alternative sites.}
+Test the MLP write at $H$ in every
+block from 16 to 23 separately. In
+another test, take several writes from
+the same donor, retaining the recipient's
+skip at each site. Early takes M16
+through M20, late M21 through M23 and
+every takes all eight. Post20 gives
+the donor's entire state after block
+20. A22 gives the three head outputs
+H0,H4,H6 before the attention output
+projection. Channel replaces only M22
+channel 3533 before its down projection.
+These additional sites test the scope
+of the initial result. The experiment
+was designed using the earlier read
+and circuit results.
+
+\paragraph{Moving M20.}
+With the original demonstrations,
+the two positions give 14 and 67
+requested combinations out of 588 in
+the same batch. There are 66 gains
+and 13 losses ($+9.0$ percentage points,
+interval 6.0 to 12.2). These are
+individual outputs. Neither position
+produces all four in any group.
+Giving all eight MLP writes at $H$
+gives 364 combinations including
+38 complete groups. The entire
+state after block 20 gives 263
+including ten groups.
+
+With the new demonstrations M20
+goes from 11 to 74 combinations
+with 72 gains and nine losses
+($+10.7$ percentage points, interval
+7.4 to 14.0). No single MLP tested
+at $H$ gives a complete group in
+either demonstration set. All eight
+together give 377 combinations and
+43 complete groups on the new prompts.
+
+In the copying control on the $d$
+column alone, H7 at $T$ gives 148
+of 294 requested combinations and
+H8 gives 21. Giving the two reads at
+$T$ gives 174. Giving them at the
+other queries gives 23. The printed
+tens digit can conflict with the
+result implied by the multiplier, yet
+the units often follow this later read.
+On the new demonstrations the same
+four counts are 143, 23, 168 and 26.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Set & $nb$ & $nd$ & $me$ & $re$ & Edited & Clean & Read & Changed\\
+\midrule
+\inputrows tables/tens_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Unedited answers and multiplier change as in Table~\ref{tab:columnschecks}. Changed counts differences in the four-token outputs of the M20 exchange at $E$ compared with the previous batch layout out of 588. All comparisons in this experiment use a common layout within each demonstration set.}
+\label{tab:tenscheck}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{11}{r}@{}}
+\toprule
+Set & Site & Two & $b$ & $d$ & Exact & Both $v$ & Both $u$ & All 4 & $ue$ & $nv$ & Swap $u$ & Swap $v$\\
+\midrule
+\inputrows tables/tens_raw.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5. E uses M20 at the equals sign. All other rows use $H$. Two, Exact, Both and All 4 match Table~\ref{tab:columnscounts}. Columns $b,d$ separate the 294 trials per read setting. The last four columns count alternative answers through newline. Swap exchanges the indicated argument of $S$ in scoring. In the bottom eight rows per demonstration set T gives both reads only at $T$, H7 and H8 give only that head at $T$ and omit excludes $T$ from the usual intervention. These restrictions only change the $d$ column.}
+\label{tab:tensraw}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\begin{tabular}{@{}ll*{10}{r}@{}}
+\toprule
+&&\multicolumn{5}{c}{Clean}&\multicolumn{5}{c}{Read}\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Set & Site & $N$ & $b$ & $d$ & Exact & All 4 & $N$ & $b$ & $d$ & Exact & All 4\\
+\midrule
+\inputrows tables/tens_eligible.tex
+\bottomrule
+\end{tabular}
+\caption{The two eligibility panels of Table~\ref{tab:tenscheck}. $N$ groups, $2N$ trials per read setting, $4N$ trials to score Exact.}
+\label{tab:tensboth}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&\multicolumn{5}{c}{Individual answers}&\multicolumn{5}{c}{All four}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+Set & A & B & Gain & Loss & Diff. & Low & High & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows tables/tens_paired.tex
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons for the same 588 requests and 147 groups as in Table~\ref{tab:columnspaired}. Each read restriction applies only to the $d$ column. The differences still use all 588 trials.}
+\label{tab:tenspair}
+\end{table*}

@@ -1,0 +1,159 @@
+\clearpage
+\subsection{What follows an imposed first digit?}
+\label{app:tail}
+An internal edit that changes the leading
+digit also changes what the model sees at
+the next step. How often would the ensuing
+answer have been different had we supplied
+just that token? For the same 2,786 requests
+per prefix, start four runs with the
+\emph{actual} first prediction of Both,
+including failures to emit the requested
+digit. One is the continuation of the joint
+assignment, freely generated from the start.
+Three controls receive that token. Text
+makes no internal intervention. X and V
+make only the indicated change at $E$. No
+arm intervenes at the new positions. Each
+run then generates its own continuation
+greedily for three more tokens, sufficient
+to score a three-digit answer with newline.
+
+\paragraph{Computation.}
+In a pilot the output of block 32
+at $E$ changed when recomputed with one
+answer token appended. An equality check
+stopped that run before we scored answers.
+We therefore recompute from the embeddings
+on each history, grouping identical inputs
+only through block 31. We apply X to the
+current expert response with the current
+routing and V to the current convolution.
+
+For the initial prompt we require exact
+agreement with the archived X and V inputs,
+the first prediction of each branch and
+all ten digit logits. Subsequent steps
+may change earlier activations through
+numerical variation. We measure this effect
+at each length (Table~\ref{tab:tailprec}).
+We compare the grouped calculation to
+independent forward passes for each length
+on a batch covering all four arms.
+On 398 extra unmodified prompts all four
+branches must agree, and Text with the
+original first digit must reproduce this
+baseline.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Readout at $E$}&\multicolumn{2}{c}{Expert input}&\multicolumn{2}{c}{Lag input}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+& Added & Rows & Winner & Scores & Max & Changed & Max & Changed & Max\\
+\midrule
+\inputrows tables/tail_precision.tex
+\bottomrule
+\end{tabular}
+\caption{Numerical checks during free continuation. Added counts tokens appended to the prompt. Rows includes all four branches and the 398 unmodified controls. Winner and Scores count changes in the earlier prediction or its ten digit logits compared with the first pass for that branch. Changed counts changes in the expert response before assignment and in the value at $R$. Max is the largest absolute coordinate difference.}
+\label{tab:tailprec}
+\end{table*}
+
+\paragraph{Scoring.}
+Count two- and three-digit integers with no
+leading zero and an immediate newline.
+For comparisons between continuations,
+stop at the first newline, or after the
+fourth token if none occurred.
+A valid product for $n$ is $nd$ for some
+$1\le d\le9$. Preserving the last two digits
+of $nb$ can itself yield a valid product
+for a different $d$. We therefore include
+a diagnostic subset of the Possible panel.
+For 1,580 of the 1,598 requests, no valid
+three-digit answer beginning with $g$ ends
+in the original two digits. We call this
+subset Distinct. The 370 Short only requests
+allow $g$ solely as the start of a two-digit
+product. Old groups the requests on which
+the joint intervention kept the first digit
+of $nb$. Stable restricts to cases in which
+recomputing on each longer history preserves
+the initial predictions of all four arms
+at $E$. We added this check after seeing
+disagreements in the pilot. Old and Stable
+are both outcome-selected.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{13}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{First}&\multicolumn{6}{c}{All requests}&\multicolumn{4}{c}{First digit is $g$}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-11}\cmidrule(lr){12-15}
+& Panel & $N$ & $g$ & $f$ & Two & Three & End & Valid & New & Move & End & Valid & Move & Same\\
+\midrule
+\inputrows tables/tail_scores.tex
+\bottomrule
+\end{tabular}
+\caption{Free answers after the joint assignment. End counts three-digit answers ending in the original tens and units. New counts valid products other than $nb$. Move counts valid products that have two digits or different final digits. Same counts continuations equal to Text among hits for $g$. O and F denote original and fresh demonstrations. Rows overlap.}
+\label{tab:tailscores}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lll*{15}{r}@{}}
+\toprule
+&&&\multicolumn{4}{c}{First disagreement}&\multicolumn{3}{c}{Any, \%}&&
+\multicolumn{2}{c}{Control}&\multicolumn{5}{c}{End, Both vs.\ control}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-10}\cmidrule(lr){12-13}\cmidrule(lr){14-18}
+& Panel & Arm & 2 & 3 & 4 & None & Mean & Low & High & RMS & End & Valid & Gain & Loss & Diff & Low & High\\
+\midrule
+\inputrows tables/tail_contrast.tex
+\bottomrule
+\end{tabular}
+\caption{The three controls with the joint run's first token. Any gives the percentage of requests with a different continuation from Both. RMS is the mean root mean square change from Both in the ten mean-centered digit logits for the second prediction. Gain and Loss count switches in preservation of the original ending. Diff gives the net change in percentage points. Intervals resample left operands as in Table~\ref{tab:mixedinterval}.}
+\label{tab:tailcontrast}
+\end{table*}
+
+\paragraph{The same first token can lead to different continuations.}
+With the original demonstrations Text
+agrees with Both through the end of
+the answer on 1,282 of 2,786 requests.
+They diverge on the very next token in
+1,300 cases. With X alone the corresponding
+counts are 2,698 and 58. With V alone
+they are 1,297 and 1,278. Thus the
+intervention at $E$ can change the next
+prediction even when its visible effect
+on the previous token is held fixed.
+X accounts for much of this dependence.
+Under the fresh demonstrations, the
+counts of identical continuations are
+1,224 for Text, 2,659 for X, and 1,232
+for V. The comparison persists in Stable.
+Text differs from Both on 55.0 and
+55.2 percent of those continuations,
+compared to 3.0 and 4.3 percent for X.
+On trials where the first token remains
+the original one, Text rarely differs
+from Both (two and five cases).
+
+\paragraph{Is there a new multiplier?}
+On the 1,598 Possible requests, Both
+gives the desired first digit 1,063
+and 1,115 times. Of these successes,
+only 223 and 181 finish with a valid
+product of $n$. Restricting to Distinct
+leaves 217 of 1,054 and 174 of 1,107.
+For example, a failure to change the
+ending after changing the first digit
+would preclude a valid product on
+this subset. In fact 238 and 291
+preserve the ending. Many other errors
+involve changing it. These assignments
+can influence more than the first
+prediction without consistently giving
+answers compatible with a new multiplier.

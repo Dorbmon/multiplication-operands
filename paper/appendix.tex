@@ -1,0 +1,184 @@
+\section{Experimental design and scoring}
+\label{app:design}
+
+\paragraph{Prompt.}
+The following is the complete input for the example in Figure~\ref{fig:timeline}. Each of the first two lines ends with a newline. Generation starts immediately after the final equals sign.
+\begin{verbatim}
+23*4=92
+67*5=335
+34*6=
+\end{verbatim}
+For an isolated fact we replace just the last line, for example with \texttt{6*3=}. The right operand and equals sign then have the same offsets from the end of the prompt as in a two-digit problem. We align these positions by their roles. We use zero-based indices for blocks and heads throughout.
+
+\subsection{Choosing two donors}
+The timing experiment in Section~\ref{sec:timing} uses five products. For each we start with two factorizations:
+\[
+\begin{array}{r@{\quad}ll}
+12 & 2\times6 & 3\times4\\
+16 & 2\times8 & 4\times4\\
+18 & 2\times9 & 3\times6\\
+24 & 3\times8 & 4\times6\\
+36 & 4\times9 & 6\times6 .
+\end{array}
+\]
+We randomize the order of the two factors within each donor and draw 32 distinct recipients per product. The sampler uses Python's random number generator with seed 716. It excludes both demonstrations and the 20 recipients of an earlier pilot.
+
+For $n=10a+u$, we draw $a,b$ from 2 through 9 and $u$ from 1 through 9. We require $ub\geq10$ so that the units calculation contributes a carry. We also require $ab\geq10$ and different tens digits for $ab$ and the donor product $p$. Each donor changes both factors of the local fact $a\times b$. The three operand substitutions in Table~\ref{tab:predictions} must give three-digit products.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Edit to $37\times9$ & $2\times8$ & $4\times4$\\
+\midrule
+Tens partial product & 223 & 223\\
+Left tens digit & 243 & 423\\
+Multiplier & 296 & 148\\
+Both operand digits & 216 & 188\\
+Keep original answer & 333 & 333\\
+Copy donor answer & 16 & 16\\
+Copy last two digits & 316 & 316\\
+\bottomrule
+\end{tabular}
+\caption{Seven predictions for the motivating example. Copying the last two digits replaces the suffix of 333 with 16. The carry from $7\times9$ distinguishes this operation from substituting the tens partial product.}
+\label{tab:predictions}
+\end{table}
+
+All seven integers must be distinct within each donor column. This matters because if $d=b$, replacing $a$ by $c$ gives $(10c+u)b=10cd+ub$. Even an exact answer would then leave the two interpretations indistinguishable.
+
+\paragraph{Eligibility.}
+We check the ordinary answers to the recipient, its local fact and both donors. For each donor we also run the unchanged recipient in the intervention batch and add a zero difference obtained by subtracting the local state from itself. The two controls must agree and give the correct recipient answer. The timing analysis retains 153 recipients. Each contributes one paired outcome. A recipient that follows the multiplier rule for only one donor contributes zero to the multiplier count.
+
+\subsection{Directed changes and independent inputs}
+For Table~\ref{tab:values} the unit of analysis is an ordered triple $(n,b,d)$. We enumerate two-digit $n$ and distinct nonzero digits $b,d$, exclude the demonstrations at either endpoint and require $nb,nd\geq100$. Reversing a change creates another trial. We reserve left tens digits 2, 5 and 8 for development. Among the 2,510 remaining trials, the model answers both endpoints correctly on 2,204. The bootstrap draws the 57 eligible left operands with replacement and keeps all directed trials for each sampled operand together. This preserves the dependence between directions sharing a left input.
+
+The independent-input experiment asks a different question. It scores individual equations and includes shorter products and ordinary model errors. The 60 test multiplicands and nine multipliers give 540 equations. Removing the worked example $67\times5$ leaves 539. For the development averages we exclude the entire left operand 23, leaving 29 left operands and 261 equations.
+
+\section{Implementing the interventions}
+\label{app:implementation}
+
+\subsection{Changing a read during generation}
+For the detailed Qwen2.5 runs we use Transformers 4.57.1 and PyTorch 2.14.0 with CUDA 13.0 in evaluation mode. The baseline uses bfloat16 weights. We reuse only unmodified prefix caches and initialize the suffix anew for each edit. We add residual differences in float32 at $R$ and $E$, then round back to model precision.
+
+Equation~\ref{eq:edge} changes a single summand of the head output. At each query $q$ we recover the recipient's weight on $R$ from its rotated query and cached rotated keys, using the model's scaling and causal mask. We multiply the difference between the donor and recipient values by this weight and add it before the output projection. This lets us change H7 alone even though other heads use the same value vector.
+
+\paragraph{What a late transplant leaves behind.}
+Suppose the recipient is $34\times6$ and the target is $34\times3$. We copy the target residuals at $R,E$ after block 16. Block 17 now sees the target prompt states. The key and value for $R$ in block 16 were stored before the transplant. When the model uses its first generated digit to predict the second, it can still read the value for 6. The rescue applies Eq.~\ref{eq:edge} at these later queries only. It leaves the already generated first token untouched.
+
+\paragraph{Matching the history.}
+When restoring an MLP input, we run a second copy of the recipient on the tokens generated by the edited branch. If the edited branch emits a different first digit, both branches receive that digit at the next step. We can then replace the input to the MLP while preserving the edited residual skip. Otherwise the comparison would also change the token history seen by the MLP.
+
+\subsection{Measuring local interactions}
+The seven-read experiment changes selected keys as well as values. We recompute the attention sum and its normalizer with the current query. All four branches share the recipient's prompt history before $E$. At $E$, let $x_B,x_L,x_R,x_J$ be the inputs to a subsequent sublayer in the original, left-only, right-only and joint branches. Here the subscript $R$ denotes the right-only branch. Define
+\begin{align*}
+x_+ &= x_L+x_R-x_B,\\
+f_+ &= f(x_L)+f(x_R)-f(x_B),\\
+h &= x_J-x_+ .
+\end{align*}
+The function $f$ includes the sublayer's input normalization. Its local contribution is $s=f(x_+)-f_+$ and its response to earlier interactions is $D=f(x_++h)-f(x_+)$. Thus the output residual equals
+\[
+ x_+ + f_+ + h + s + D .
+\]
+Deleting $s$ lets the MLP respond to the incoming interaction. Deleting $D$ retains its local contribution. Both interventions preserve $h$ through the residual skip. This distinction explains why restoring the entire MLP output alone cannot locate where an interaction originated.
+
+\subsection{Selecting four input reads}
+At each head $i$ we consider all subsets $S$ of the four positions $A$ containing the two left digits, asterisk and multiplier. A disabled position receives its mean key and value across development equations. Let $z_i(S)$ be the resulting attention output and $W_i$ the head's output projection. We minimize the sum of local errors
+\[
+ d_i(S)=\sum_{x,t}\|W_i[z_i(S)-z_i(A)]\|_2^2
+\]
+over development equations $x$ and four prediction steps $t$. During selection we hold the queries and generated histories fixed at their unrestricted values. A dynamic program allocates a budget of four reads across heads, charging $|S|$ for each choice. At evaluation we freeze the selected positions, recompute attention at every step and generate freely. The objective measures local changes, so it can miss cancellation between heads or amplification downstream.
+
+\section{Robustness and negative results}
+\label{app:controls}
+
+\paragraph{Precision.}
+We rerun the timing experiment in float32 with TF32 disabled and the mathematical attention implementation. On the original 153 recipients, early delivery, delayed delivery and delayed delivery with the two reads restored yield 98, 0 and 97 paired multiplier matches. Restricting the comparison to the 152 recipients still answered correctly in this precision gives 98, 0 and 96. The corresponding baseline counts are 99, 0 and 94. Converting the weights cannot recover precision lost before checkpoint release.
+
+\paragraph{Independent implementation.}
+A second implementation expands the shared values, changes the selected entries and reruns the attention kernel. Both implementations yield 2,048 successful substitutions. Their parsed integers agree on 2,192 of 2,204 trials, and all five recorded tokens agree on 2,112. The difference arises in part because the parser stops at the first newline. An identity edit preserves all 2,204 clean answers. The agreement in aggregate therefore coexists with differences on individual trials.
+
+\paragraph{Background dependence.}
+Under a second demonstration layout, the independent inputs give 517 of 539 correct products with all reads available, 492 with only block 16 and six with every block except 16. The original counts are 519, 483 and 11. The four selected reads are more sensitive to background choice. Their 442 correct answers with mean replacements fall to an average of 184 when disabled positions instead come from one of 261 development questions. A small set of reads can suffice under a particular background without overriding competing evidence in another prompt.
+
+\subsection{Does a partial-product hit identify the computation?}
+The prediction $10p+ub$ also equals $nb+10(p-ab)$. The observed answer could arise by shifting the total according to the isolated fact subtracted in the edit. To separate the predictions, we choose two equations with a common total $y$ and different high terms $a_i b_i$. For recipient $i$, we vary which local fact $j$ supplies the subtracted state:
+\[
+ \Delta_j=h(c,d)-h(a_j,b_j).
+\]
+Replacing the recipient's own high term predicts $y+10(p-a_i b_i)$. Shifting the total by the supplied difference predicts $y+10(p-a_j b_j)$.
+
+For example, $27\times5=45\times3=135$. A donor product of 24 yields either 275 or 255. With recipients as rows and subtracted facts as columns, the two predictions are
+\[
+ \begin{pmatrix}275&275\\255&255\end{pmatrix}
+ \quad\text{and}\quad
+ \begin{pmatrix}275&255\\275&255\end{pmatrix}.
+\]
+Both agree on the diagonal. We require the same prediction for two factorizations of the donor product in each cell.
+
+In Qwen2.5-0.5B, we edit $R,E$ immediately after block 16. The clean set contains 243 comparisons, each with two recipients. Of 486 diagonal cells, 54 give the partial-product prediction for both donors. Only one of those successes persists when we subtract the other recipient's fact and require the original row prediction. Neither complete matrix occurs in any clean comparison. The mismatch may disrupt a representation the model normally uses. These results limit the interpretation of a successful transfer without ruling out an internal partial-product calculation.
+
+\section{Cross-model results and reproduction}
+\label{app:models}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/series.pdf}
+\caption{Development scans for the six checkpoints. Each point intervenes at the input to one block. A residual replacement can affect every later block. The one-block condition restores the original multiplier state at the block output. The value intervention changes the multiplier value in that block alone. Parentheses give eligible counts out of 54.}
+\label{fig:devscan}
+\end{figure*}
+
+\paragraph{Selection and scoring.}
+Figure~\ref{fig:devscan} shows the two searches underlying Table~\ref{tab:series}. On development inputs we append the proposed target digits and check the vocabulary argmax at the equals sign and after each digit. A match requires the entire target and a newline. Once a prediction differs, later predictions are conditional on the supplied prefix. On the test set we instead append the model's own argmax at each step. We check that changing the supplied suffix leaves the first prediction unchanged and that identity edits preserve the predictions.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & $N$ & Pre & Post & Value & Fixed\\
+\midrule
+\inputrows tables/series_dev.tex
+\bottomrule
+\end{tabular}
+\caption{Development counts on $N$ eligible cases. Pre and Post bracket the largest drop. Value changes all heads at the strongest value site. Fixed also restores the selected MLP. Model numbers denote Qwen versions unless prefixed by G for Gemma.}
+\label{tab:devcounts}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Original & Pre & Post & Pair & All heads & Fixed & Disagreements\\
+\midrule
+\inputrows tables/series_raw.tex
+\bottomrule
+\end{tabular}
+\caption{Free generation on all 200 test contrasts per checkpoint, including clean failures. Original scores the recipient answer. The next five columns score the target under the interventions in Table~\ref{tab:series}. The final column counts differences in binary success between candidate scoring and free generation across 16 conditions and 200 contrasts.}
+\label{tab:unfiltered}
+\end{table*}
+
+\paragraph{Why report unfiltered results?}
+Table~\ref{tab:devcounts} records the counts used to choose sites. Table~\ref{tab:unfiltered} includes every test contrast. For example, Gemma answers 188 original questions correctly, but only 179 contrasts have two correct endpoints. The two selected heads produce 188 target answers on the full set and 172 on the eligible subset. The first count alone conceals the difference in eligibility. Qwen4 also has the largest number of disagreements between candidate scoring and free generation, 75 of 3,200 comparisons.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & $N$ & $E$ & Later & Pre & Post & Rescue\\
+\midrule
+\inputrows tables/series_timing.tex
+\bottomrule
+\end{tabular}
+\caption{Timing in free generation. The first two edits change values only at $E$ or only at later queries. Pre and Post transfer both $R,E$ states immediately before or after the selected block. Rescue adds the later value reads to Post.}
+\label{tab:later}
+\end{table}
+
+\paragraph{When are later reads necessary?}
+In Table~\ref{tab:later} the two prompt positions move together. In Table~\ref{tab:series} only the multiplier state moves. This distinction matters most in Qwen4. Moving both positions after the selected block gives all 200 target answers, whereas moving only the multiplier gives 24. In Qwen2.5-0.5B, moving both positions after the block gives 46 of 178 products and updating later reads raises the count to 176. All test contrasts here require a change in the first digit. A later-only edit cannot repair that digit once emitted.
+
+\paragraph{Can other blocks compensate?}
+We also score the target under its supplied prefix while changing the multiplier value in every block except the selected one. Of the six checkpoints, only Gemma produces any exact target sequences in this condition, with two of 179. Changing the value everywhere gives 179 of 179 in Gemma and 176 of 178 in Qwen2.5-0.5B. The latter drops to zero when we omit block 16. These tests change a single operand in an otherwise intact prompt. The separate-input test in Appendix~\ref{app:implementation} instead restricts access to both operands and recomputes attention with replacement keys and values.
+
+\paragraph{Reproduction.}
+From the research archive directory, run \texttt{python audit/core.py} to recount the principal token outcomes and \texttt{python audit/reads.py} to check the input selection analysis. Both use only the standard library. For the full analysis, install the packages listed in \texttt{reproducibility/analysis.txt} under Python 3.13 and run \texttt{python reproduce.py}. This checks observation digests and rebuilds the exhibits in a temporary directory. The inference guide lists checkpoint revisions, batch layouts and software environments for generating new observations.

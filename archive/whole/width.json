@@ -1,0 +1,398 @@
+{
+  "g41": {
+    "counts": {
+      "tokens": {
+        "n": 95,
+        "left": 19,
+        "base": 98,
+        "target": 96,
+        "arms": {
+          "base": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "target": {
+            "all": 96,
+            "eligible": 95,
+            "unchanged": 0
+          },
+          "identity": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "sham": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "before": {
+            "all": 91,
+            "eligible": 88,
+            "unchanged": 0
+          },
+          "after": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 93
+          },
+          "v": {
+            "all": 90,
+            "eligible": 87,
+            "unchanged": 0
+          },
+          "pair": {
+            "all": 35,
+            "eligible": 35,
+            "unchanged": 3
+          },
+          "held": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 51
+          }
+        }
+      },
+      "newline": {
+        "n": 95,
+        "left": 19,
+        "base": 98,
+        "target": 96,
+        "arms": {
+          "base": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "target": {
+            "all": 96,
+            "eligible": 95,
+            "unchanged": 0
+          },
+          "identity": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "sham": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "before": {
+            "all": 91,
+            "eligible": 88,
+            "unchanged": 0
+          },
+          "after": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 93
+          },
+          "v": {
+            "all": 90,
+            "eligible": 87,
+            "unchanged": 0
+          },
+          "pair": {
+            "all": 35,
+            "eligible": 35,
+            "unchanged": 3
+          },
+          "held": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 51
+          }
+        }
+      },
+      "numeral": {
+        "n": 95,
+        "left": 19,
+        "base": 98,
+        "target": 96,
+        "arms": {
+          "base": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "target": {
+            "all": 96,
+            "eligible": 95,
+            "unchanged": 0
+          },
+          "identity": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "sham": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 95
+          },
+          "before": {
+            "all": 91,
+            "eligible": 88,
+            "unchanged": 0
+          },
+          "after": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 93
+          },
+          "v": {
+            "all": 90,
+            "eligible": 87,
+            "unchanged": 0
+          },
+          "pair": {
+            "all": 35,
+            "eligible": 35,
+            "unchanged": 3
+          },
+          "held": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 51
+          }
+        }
+      }
+    },
+    "suffix": {
+      "base": {
+        "\n": 98
+      },
+      "target": {
+        "\n": 96
+      },
+      "identity": {
+        "\n": 98
+      },
+      "sham": {
+        "\n": 98
+      },
+      "before": {
+        "\n": 91
+      },
+      "after": {},
+      "v": {
+        "\n": 90
+      },
+      "pair": {
+        "\n": 35
+      },
+      "held": {}
+    },
+    "noncanonical": []
+  },
+  "g42": {
+    "counts": {
+      "tokens": {
+        "n": 45,
+        "left": 15,
+        "base": 70,
+        "target": 60,
+        "arms": {
+          "base": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 45
+          },
+          "target": {
+            "all": 60,
+            "eligible": 45,
+            "unchanged": 0
+          },
+          "identity": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 45
+          },
+          "sham": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 45
+          },
+          "before": {
+            "all": 56,
+            "eligible": 37,
+            "unchanged": 1
+          },
+          "after": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 42
+          },
+          "v": {
+            "all": 53,
+            "eligible": 36,
+            "unchanged": 0
+          },
+          "pair": {
+            "all": 14,
+            "eligible": 11,
+            "unchanged": 3
+          },
+          "held": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 23
+          }
+        }
+      },
+      "newline": {
+        "n": 45,
+        "left": 15,
+        "base": 70,
+        "target": 60,
+        "arms": {
+          "base": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 45
+          },
+          "target": {
+            "all": 60,
+            "eligible": 45,
+            "unchanged": 0
+          },
+          "identity": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 45
+          },
+          "sham": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 45
+          },
+          "before": {
+            "all": 56,
+            "eligible": 37,
+            "unchanged": 1
+          },
+          "after": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 42
+          },
+          "v": {
+            "all": 53,
+            "eligible": 36,
+            "unchanged": 0
+          },
+          "pair": {
+            "all": 15,
+            "eligible": 12,
+            "unchanged": 3
+          },
+          "held": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 24
+          }
+        }
+      },
+      "numeral": {
+        "n": 98,
+        "left": 19,
+        "base": 99,
+        "target": 98,
+        "arms": {
+          "base": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 98
+          },
+          "target": {
+            "all": 98,
+            "eligible": 98,
+            "unchanged": 0
+          },
+          "identity": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 98
+          },
+          "sham": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 98
+          },
+          "before": {
+            "all": 92,
+            "eligible": 92,
+            "unchanged": 1
+          },
+          "after": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 98
+          },
+          "v": {
+            "all": 91,
+            "eligible": 91,
+            "unchanged": 0
+          },
+          "pair": {
+            "all": 23,
+            "eligible": 23,
+            "unchanged": 3
+          },
+          "held": {
+            "all": 0,
+            "eligible": 0,
+            "unchanged": 49
+          }
+        }
+      }
+    },
+    "suffix": {
+      "base": {
+        "?": 29,
+        "\n": 70
+      },
+      "target": {
+        "\n": 60,
+        "?": 38
+      },
+      "identity": {
+        "?": 29,
+        "\n": 70
+      },
+      "sham": {
+        "?": 29,
+        "\n": 70
+      },
+      "before": {
+        "\n": 56,
+        "?": 36
+      },
+      "after": {},
+      "v": {
+        "\n": 53,
+        "?": 38
+      },
+      "pair": {
+        "\n": 15,
+        "?": 8
+      },
+      "held": {}
+    },
+    "noncanonical": [
+      {
+        "row": 50,
+        "arm": "pair",
+        "question": [
+          65,
+          2,
+          8
+        ],
+        "text": "3120\n65+"
+      }
+    ]
+  }
+}

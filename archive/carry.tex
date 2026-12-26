@@ -1,0 +1,15 @@
+\subsection{Separating a partial product and a carry}
+\label{sec:carry}
+Write the tens digit as $(T+K)\bmod10$ with $T=ab$ and $K=\lfloor ub/10\rfloor$. Choose $T',K'$ from another equation so all four combinations have the same hundreds digit and different tens digits. Fit two orthogonal rank-eight residual subspaces to swap these terms at the tens query.
+
+At the input to block 19, $T$ and $K$ swaps give 1,309 and 1,355 correct tens digits on 1,384 development contrasts. With both left tens held out, these fall to 548 and 1,234 of 4,234. Requiring original units and newline in free replay gives 472 and 825.
+
+Now keep the product fixed. Both $15\times8$ and $24\times5$ give 120. Changing $T$ alone predicts 140, $K$ alone 100. We refit holding out all equations sharing the first two answer digits. On 97 pairs a linear probe orders all carries correctly, input digits alone 93. Adding the state to the digits improves exact carry differences from 51 to 79. Yet only 3 of 194 directions give both predicted tens digits under intervention and only one gives both complete answers (Appendix~\ref{app:terms}).
+
+In Qwen3.5-0.8B the block 17 state improves exact carry differences from 56 to 97 of 102 pairs. Neither direction gives both predicted swaps on any pair.
+
+In Qwen2.5, transferring an isolated product difference after block 16 gives the partial-product prediction for both donors in 54 of 486 trials. Changing which equal-answer recipient supplies the subtracted fact preserves one success (Appendix~\ref{app:baseline}).
+
+Can equal $ab$ predict M20 at $E$? Withhold both orders of $(a,b)$ at all $u$. Fitting $L(a,u)+R(u,b)$ gives 143 complete products on 320 identifiable cases. Adding $P(ab)$ gives 234. Keeping only the part of the correction that cancels every function of the final answer gives 133. The fit can recover a table storing only $nb$ (Appendices~\ref{app:factors}--\ref{app:balance}).
+
+In $(a\times b)+c$, swapping the inner expression before block 14 gives all four sums across two donors and both directions on 18 of 29 eligible cases, versus zero one block later. This swap can enable recomputation (Appendix~\ref{app:cuts}).

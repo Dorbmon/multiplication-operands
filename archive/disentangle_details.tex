@@ -1,0 +1,331 @@
+\clearpage
+\section{Separating multiplier and answer at A38}
+\label{app:disentangle}
+The constant-product donors in
+Appendix~\ref{app:lag38} both gave leading
+digits different from the original and
+target answers. They could reveal a
+difference due to the multiplier but
+could not test whether the expert
+exchange benefits from a source that
+already predicts the target digit.
+We designed the following study after
+seeing the original lag experiments.
+Both prompt settings use the same
+arithmetic inputs.
+
+\subsection{A factorial test}
+For the change $n\times b\to n\times d$,
+let $f$ be the leading digit of $nb$ and
+$g$ that of $nd$. Seek a product beginning
+with $f$ that can be written using either
+$b$ or $d$ as its right operand. Seek a
+second such product beginning with $g$.
+Use the original three-digit grid excluding
+both sets of demonstrations. Require both
+digits of each auxiliary left input to differ
+in position from the corresponding digits
+of $n$. Among the contrasts on the six
+test tens, 247 unordered pairs on 39 left
+inputs permit this comparison. Sample
+one product for each of $f,g$ uniformly
+(seed 32138) and reuse both in the reverse
+direction.
+
+The four labels $fb,fd,gb,gd$ give the
+leading digit and right operand of the
+source. For example, changing
+$30\times4$ toward $30\times8$ gives
+$f=1$ and $g=2$. The auxiliary products
+are the same within each row.
+\[
+\begin{array}{c|cc}
+ & b=4 & d=8\\\hline
+ f=1 & 42\times4=168 & 21\times8=168\\
+ g=2 & 58\times4=232 & 29\times8=232
+\end{array}
+\]
+
+Keep the M32 expert exchange from
+$n\times d$. Use each auxiliary donor
+in turn just for the preceding value
+input to the convolution at $E$. Leave
+all states at $R$ unchanged. This is V.
+Repeat using V only in head 2, all QKV
+channels or V with the expert left intact.
+In Expert, take the expert activation at
+$E$ from the auxiliary donor with the
+lag unchanged. With V adds the lag value
+from the actual alternative $n\times d$
+to this Expert condition.
+
+\paragraph{Within-direction differences.}
+Score the first digit over the whole
+vocabulary and the logit margin of $g$
+over $f$. For either measure $s$ write
+\begin{align*}
+ A_b &= s_{gb}-s_{fb}, & A_d &= s_{gd}-s_{fd},\\
+ R_f &= s_{fd}-s_{fb}, & R_g &= s_{gd}-s_{gb}.
+\end{align*}
+The digit contrast is $(A_b+A_d)/2$,
+the right contrast $(R_f+R_g)/2$, and
+the interaction $A_d-A_b=R_g-R_f$.
+The first contrast changes the left
+operand and may change the rest of
+the product too. Even the right contrast
+at fixed product involves a new left
+operand. Both can therefore reflect
+information other than the named variable.
+The opposed comparison $s_{gb}-s_{fd}$
+puts the two interpretations in conflict.
+
+The 494 directions include 58 of the
+earlier 1,318. We report the remaining
+436 separately as a sensitivity check.
+Individual equations can still recur.
+All 613 equations in the source grid
+have the correct first digit under both
+sets of demonstrations. There is no
+clean-answer filter in these tests.
+
+\subsection{Which subspace of the value input?}
+Before the convolution, denote the
+4,096 value coordinates of $R$ by $v$.
+Use the 213 development equations with
+three-digit products after excluding both
+sets of examples. With the original
+demonstrations, fit by ordinary least squares
+\[
+ v(n,b)=L_n+B_b+H_{\lfloor nb/100\rfloor}
+          +\epsilon(n,b).
+\]
+Here $L_n$ is a separate fixed effect for
+each whole left operand. The fitted right
+effects have indices 2 through 9, and the
+hundreds effects 1 through 8. Omit one
+level of each in the fit and center each
+coefficient table afterwards. The design
+has full column rank. The mean-adjusted
+effects define two seven-dimensional
+subspaces. Pure B projects the B columns
+off H before orthonormalizing, Pure H
+does the converse. Mean B and Mean H use
+centered group averages without adjusting
+for the other variables. PC uses the top
+seven principal components of $v$ on
+the same inputs. R1 through R5 use
+orthonormalized Gaussian matrices of
+the same size.
+
+Freeze the directions and coefficients
+across prompts. For each pair of test
+equations let $u=v(n,d)-v(n,b)$. For
+projector $P$ give $Pu$, its rescaling to
+the length of $u$, or $u-Pu$ at the input
+to the convolution, always adding the
+change to the original value. Coef B and
+Coef H instead supply $B_d-B_b$ or
+$H_g-H_f$. These require just two indices.
+Using the hundreds coefficients specifically
+assumes access to the target digit. This
+tests a feature's influence once supplied,
+without explaining how that digit is first
+computed. Keep the expert exchange except
+in Alone. The initial multipliers are
+different in every pair. We test both
+the original 1,318 directions and the
+494 matched directions, comparing the
+unchanged and exchanged baselines in
+the overlap at the token and logit levels.
+
+\subsection{Two tests favor the leading digit}
+With the expert change held fixed,
+matching the desired first digit while
+retaining the original multiplier ($gb$)
+yields 473 transfers out of 494. Matching
+the desired multiplier and retaining the
+old first digit ($fd$) yields 322.
+Changing the examples gives 479 and 310.
+At fixed multiplier, changing the leading
+digit of the source increases success by
+30.0 and 33.7 percentage points, averaging
+over $b,d$. The central 95\% ranges over
+resampled left operands are 24.3 to 35.5
+and 28.7 to 38.8. The corresponding effects
+of changing the multiplier at fixed product
+are $-0.6$ and $-0.5$ points. Their ranges
+contain zero. The continuous measure
+reveals a small effect in the opposite
+direction to multiplier substitution, a
+change of $-0.04$ and $-0.03$ logit units.
+The opposed comparison also holds on
+the 436 directions outside the previous
+study (Table~\ref{tab:distfixed}).
+
+The comparison is conditional on the
+expert exchange. Supplying the actual
+alternative lag value alone or any of the
+four auxiliary values alone gives zero
+transfers in either setting. Conversely,
+the expert change without the shift in V
+gives 285 or 263 transfers. Taking the
+expert activation from $gb$ instead gives
+266 or 253, against zero from $fd$.
+With the real alternative value at A38,
+the two expert sources give 469 versus
+one and 478 versus one
+(Table~\ref{tab:distsources}).
+
+\paragraph{Which changes have the greatest influence?}
+In the original 1,318 directions the B
+projection accounts for 31.3\% of the
+squared value change and H for 19.1\%.
+Nevertheless supplying only B in addition
+to the expert exchange raises hits from 537
+to 551, supplying H to 898. Matching their
+norms to the full change gives 567 and
+1,174. Five size-matched random projections
+give 563 to 580, and the first seven
+principal components give 1,030. Removing
+B from the full change gives 1,100
+hits versus 1,121 with all coordinates.
+Removing H leaves 757. Neither B nor H is isolated
+by this comparison, as their subspaces
+overlap. The largest cosine between
+principal vectors is 0.776. Supplying
+the part of H orthogonalized against B
+gives 1,002 successes.
+
+The same ranking of B and H holds for
+the unscaled projection, norm-matched
+projection and removal under the other
+demonstrations. Simply adding the difference
+of the two H coefficients yields 1,032 and
+998 transfers with the expert exchange, zero
+without it. These tests provide evidence for
+a late signal related to the desired leading
+digit. They do not show that the signal
+encodes exclusively that digit. The number
+of leading digits is small, the right operand
+and digit covary, and the conditioning
+expert receives the alternative input.
+% Tables
+\newcommand{\sourcecolumns}{%
+&\multicolumn{8}{c}{Original}&\multicolumn{8}{c}{Fresh}\\
+\cmidrule(lr){2-9}\cmidrule(l){10-17}
+Condition & Hit & Pair & Old & Gap & Win & Loss & Low & High &
+Hit & Pair & Old & Gap & Win & Loss & Low & High\\
+\midrule}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\sourcecolumns
+\inputrows tables/disentangle_sources.tex
+\bottomrule
+\end{tabular}
+\caption{Four auxiliary sources for 494
+directions. Exchange uses the actual target expert activation. Plus
+V gives it the actual alternative V at the preceding position, V alone
+changes just that value. Each source label specifies which of the four
+donors is used in that condition. Hit and Old count predictions of the
+target or original digit, Pair counts bidirectional hits on 247 pairs.
+Win and Loss compare to Exchange. Gap gives the mean change in target
+minus original logit margin over Exchange. Low and High are the central
+95\% of this difference under 10,000 resamples of the left operand.}
+\label{tab:distsources}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\sourcecolumns
+\inputrows tables/disentangle_prior.tex
+\bottomrule
+\end{tabular}
+\caption{Seven-dimensional projections and coefficient
+differences in the earlier 1,318 directions. Pair counts successes
+in both directions among 659 pairs. Give supplies a change, Size
+matches its norm to that of the entire alternative change, Omit
+projects it out. Alone omits the expert exchange. Columns as
+in Table~\ref{tab:distsources}.}
+\label{tab:distprior}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+\sourcecolumns
+\inputrows tables/disentangle_matched.tex
+\bottomrule
+\end{tabular}
+\caption{Repeating the projection and coefficient tests
+on the 494 directions with four matched auxiliary donors. Columns
+as in Table~\ref{tab:distsources}.}
+\label{tab:distmatched}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lll*{6}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Transfer, points}&\multicolumn{3}{c}{Logit margin}\\
+Set & Panel & Contrast & Diff & Low & High & Diff & Low & High\\
+\midrule
+\inputrows tables/disentangle_fixed.tex
+\bottomrule
+\end{tabular}
+\caption{V sources. B and D change the leading digit at fixed $b$
+and $d$ respectively. F and G change the multiplier at fixed products
+beginning with $f$ and $g$. Digit and Right average the first two and
+the next two contrasts. Oppose compares $gb$ with $fd$. Original (O)
+and fresh (F) demonstrations use the same comparisons. Other omits
+58 directions also in the 1,318-direction test. Limits resample whole
+left operands.}
+\label{tab:distfixed}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lllrr*{9}{r}@{}}
+\toprule
+&&&&&\multicolumn{3}{c}{Digit}&\multicolumn{3}{c}{Right}&\multicolumn{3}{c}{Interaction}\\
+Set & Panel & Site & $N$ & Left & Diff & Low & High & Diff & Low & High & Diff & Low & High\\
+\midrule
+\inputrows tables/disentangle_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Factorial effects in logit units on the source comparisons.
+$N$ counts directions, Left distinct recipient left operands.
+Other omits the directions shared with the previous study.
+Conventions as in Table~\ref{tab:distfixed}.}
+\label{tab:disteffects}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{6}{c}{Original}&\multicolumn{6}{c}{Fresh}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+&\multicolumn{3}{c}{1,318}&\multicolumn{3}{c}{494}&
+\multicolumn{3}{c}{1,318}&\multicolumn{3}{c}{494}\\
+Direction & Size & Cos & Fit & Size & Cos & Fit & Size & Cos & Fit & Size & Cos & Fit\\
+\midrule
+\inputrows tables/disentangle_geometry.tex
+\bottomrule
+\end{tabular}
+\caption{How closely do the supplied changes match the actual value
+changes at $R$? Norm ratio, cosine and one minus relative squared error
+compare the unrescaled changes to $u$, stacking all value coordinates
+and examples. For orthogonal projections, Fit equals the squared norm ratio.}
+\label{tab:distgeometry}
+\end{table*}

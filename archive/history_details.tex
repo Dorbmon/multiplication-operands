@@ -1,0 +1,169 @@
+\subsection{What if the first digit is already wrong?}
+\label{app:history}
+We noticed that some large positive activations of M22
+channel 3533 occur just below a multiple of 100, where
+one might expect a preference for large tens digits and
+a negative activation. In these cases the model has
+already written too large a hundreds digit. We use this
+observation to test whether the token already on the
+page helps determine the channel response. This is an
+exploratory use of the same equations.
+
+\paragraph{Natural errors.}
+Write $h=\lfloor nb/100\rfloor$ for the true first digit.
+Of 398 equations, 15 get this digit wrong. Each error is
+an overshoot by one and all 15 have higher activation
+$z$ than when supplied with $h$. We score only the
+remaining two digits and newline here. One suffix is
+correct. Supplying $h$ gives all 15. Supplying $h$ and
+holding $z$ at the activation observed with the wrong
+first digit gives nine. Conversely, leaving the wrong
+digit in place and changing just $z$ to the value it
+would have had with $h$ gives 13. For example, the
+model gives 208 for $64\times3$. Supplying 1 makes it
+finish with 92. Changing only $z$ from $6.8125$ to
+$-24.25$ gives 292. The suffix has been repaired but
+the integer is still wrong. With the second and third
+prefixes this last test yields 12 of 15 and 11 of 14
+correct suffixes, respectively, up from one each.
+These small sets contain overlapping equations.
+
+\paragraph{Controlling the first token.}
+On originally correct equations with $2\le h\le7$,
+supply $h+1$ or $h-1$ and compare the two runs.
+The signed remainder $nb-100h'$ falls by 200 as the
+supplied digit $h'$ increases. The true tens digit of
+$nb$ is fixed. A dependence on this history can thus
+distinguish an ordering signal conditioned on earlier
+digits from a direct readout of the tens digit alone.
+These inconsistent histories give a sensitivity test,
+not a measure of multiplication accuracy.
+
+We measure the change in $z$ and in the slope of the
+digit logits, $c^\top l/(c^\top c)$ with $c_i=i-4.5$.
+We then repeat the comparison by putting selected
+components from the two runs into a recipient supplied
+with the true $h$, or by changing the token and holding
+these components at their values for $h$.
+The components are the outputs before the attention
+output projection for H0,H4,H6 or all heads in block 22,
+or just $z$ before the down projection. A swap with
+itself preserves activations, logits and tokens exactly.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+Prefix & Intervention & $N$ & Rise & $\Delta z$ & Fall & $\Delta$ slope & Down & Up & Same & Other\\
+\midrule
+\inputrows tables/coord_history.tex
+\bottomrule
+\end{tabular}
+\caption{Changing the supplied first digit from one below to one above the true digit. Rise counts increases in channel 3533, Fall counts decreases in the slope of the ten digit logits. Changes are means. Down, Up and Same compare the two greedy tens predictions. Other indicates a non-digit. Give changes only the stated component, Hold changes everything else. Dashes omit the directly manipulated scalar.}
+\label{tab:history}
+\end{table*}
+
+The response is consistent in sign. Increasing the
+supplied digit raises $z$ on 258 of 259 comparisons and
+depresses the logit slope on 254. The chosen digit
+falls in 196 and rises in 26. With only the scalar
+changed it falls in 56 and rises in none
+(Table~\ref{tab:history}). Holding the scalar removes
+the average slope decrease, although individual
+decisions still change. Holding all attention outputs
+in block 22 removes the mean rise in $z$. Holding
+only the three heads sensitive to edits at $E$ leaves
+a large mean rise. Which parts of attention are
+sensitive to changes in the first digit?
+
+\subsection{A query determined by the first digit}
+\label{app:query}
+Let $r$ be the residual before normalization for M22
+at the position of the first answer digit $F$. Fold the
+learned normalization gains into the up and gate
+weights $w_u,w_g$ of channel 3533. Write $\rho$ for
+the inverse RMS divisor. Then
+\begin{align*}
+ A &= w_u^\top r, \qquad
+ B=\rho\,\mathrm{SiLU}(\rho\,w_g^\top r),\\
+ z &= AB,\qquad
+ \Delta z = \overline B\Delta A+\overline A\Delta B .
+\end{align*}
+Bars average the two histories. This symmetric identity
+includes the interaction exactly. The first term splits
+linearly into the skip and the contribution of every
+source position $s$ in every head $j$,
+$\overline B\Delta(\alpha_{jFs} w_u^\top W_j v_s)$.
+The value belongs to the group of head $j$.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}r*{9}{r}@{}}
+\toprule
+Head & Dev & Examples & $T$ & $U$ & $*$ & $R$ & $E$ & $F$ & Total\\
+\midrule
+\inputrows tables/coord_q_source.tex
+\bottomrule
+\end{tabular}
+\caption{Mean signed contributions of block 22 attention to the up term in the change of channel 3533. Dev is the total over positions on the 142 development equations. Remaining columns use the 259 original test comparisons. Examples pools the demonstration tokens, $T,U$ are the two left digits and $F$ is the supplied first digit. Values rounded to zero can have either sign.}
+\label{tab:qsource}
+\end{table*}
+
+Of the mean activation change 15.75, the up term
+accounts for 15.68 and the term containing the gate
+and normalization scale for 0.08. The remaining
+numerical discrepancy has RMS 0.061. Attention
+contributes 15.94 and the skip $-0.26$. The source
+decomposition has RMS discrepancy 0.010 against the
+up term. The contribution from $E$ alone is 16.42.
+All these means are signed and allow cancellation.
+In particular, the gate and normalization term has
+RMS 1.99 despite its small mean.
+
+\paragraph{Query interchange.}
+We selected H3,H6,H4, the three largest signed mean
+contributors on all 142 development equations with
+$2\le h\le7$ (Table~\ref{tab:qsource}). These share
+two heads with H0,H4,H6, chosen earlier for sensitivity
+to a different intervention. At $F$, supply the true
+token and copy the queries, keys or values computed
+at this position from the runs with $h-1$ and $h+1$.
+The skip and all earlier positions remain intact.
+Replacing all three projections jointly reproduces
+the attention head outputs of the donor exactly.
+Giving just the queries makes $z$ rise on 256 of 259
+comparisons. Giving just keys and values makes it rise
+on 96 with mean change $-0.05$. The three selected
+queries alone give a rise on all 259
+(Table~\ref{tab:qhundreds}). The response exceeds the
+effect of changing all queries, consistent with the
+nonlinear gate and normalization.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+&\multicolumn{5}{c}{Original ($N=259$)}&\multicolumn{5}{c}{New ($N=261$)}&\multicolumn{5}{c}{Fresh ($N=259$)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+At $F$ & Rise & $\Delta z$ & Fall & Down & Ref & Rise & $\Delta z$ & Fall & Down & Ref & Rise & $\Delta z$ & Fall & Down & Ref\\
+\midrule
+\inputrows tables/coord_q_hundreds.tex
+\bottomrule
+\end{tabular}
+\caption{Effects of changing the first answer token at individual projections. Rise, Fall and Down are as in Table~\ref{tab:history}. Ref counts correct tens digits with the corresponding projections for the true first digit. Selected means H3,H6,H4, remaining is their complement and earlier means H0,H4,H6. Other rows change the stated projections for all heads. Mean rows use a lookup table indexed only by the supplied digit.}
+\label{tab:qhundreds}
+\end{table*}
+
+\paragraph{Can the queries be looked up?}
+Supply each possible first digit from 1 to 8 on all 215
+development equations independently of its correctness.
+Average each projection separately for each supplied
+digit, using only the original prefix. Using the three
+mean queries in place of the actual queries of the
+donor still raises $z$ on every comparison in each of
+the three prefixes. With the table indexed by the true
+first digit, the model retains 256 of 259, 260 of 261
+and 258 of 259 tens predictions. This motivates a
+direct prediction of the scalar.

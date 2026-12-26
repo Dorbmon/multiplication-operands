@@ -1,0 +1,92 @@
+\section{Exchanging terms at a shared prefix}
+\label{app:carry}
+The partial-product hypothesis of \citet{hinh2025} concerns longer equations, including multiplication of two five-digit numbers. We study a smaller case in which each of two partial products has only one pair of factors to track. We ask whether two terms can be changed independently in the same computation. This asks more of the representation than storage alone. Even a model that computes both terms can combine them before a particular intervention site, or encode them jointly in a way that resists a linear swap.
+
+For a recipient $(10a+u)b$ and donor $(10c+w)d$ require $a\ne c$, $u\ne w$ and $b\ne d$. We exclude the demonstration equations. Both products must be three digits. Form the four numbers $T+K,T'+K,T+K',T'+K'$, using $T=ab$, $K=\lfloor ub/10\rfloor$ and the corresponding donor terms. All four numbers must share their first digit and differ in their second. Thus the same hundreds token is present at both endpoints, and the tens query has four distinct predictions. All directions are retained. We use 1,384 of 1,636 development pairs and 4,234 of 4,900 test pairs after clean checks. The latter involve 325 equations as recipients. Of the 613 three-digit equations in this experiment the intact model solves 576.
+
+For the input to block $i$, let $r$ and $s$ be the two residuals at the tens query. Given $Q\in\mathbb{R}^{896\times16}$ with orthonormal columns, let $Q_T,Q_K$ be its two eight-column halves. For each $U\in\{Q_T,Q_K,Q\}$ the intervention is
+\[
+                 r+UU^\top(s-r).
+\]
+The cached prefix belongs to the recipient. Only the current query changes. All model parameters are frozen. We fit bases separately by site, minimizing cross-entropy over the ten digit logits for each of the three substitutions with equal weight. Adam uses 192 updates with replacement, batches of 128 directed pairs, learning rate 0.009 reduced fivefold after 144 steps, seed 760 and differentiable Cholesky orthogonalization. We choose the site maximizing the sum of the two single-swap development counts. Test scoring includes the whole vocabulary. At position 24 the edit is immediately before the final normalization.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Fit}&\multicolumn{3}{c}{Test}&\multicolumn{2}{c}{Alternative}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-8}
+In & $T$ & $K$ & $T$ & $K$ & Both & $T^*$ & $K^*$\\
+\midrule
+\inputrows tables/exchange.tex
+\bottomrule
+\end{tabular}
+\caption{Numbers of correct tens tokens on 1,384 fit and 4,234 test cases. Both replaces the two projections simultaneously. The last two columns use a separately optimized decomposition.}
+\label{tab:exchanges}
+\end{table}
+
+\paragraph{A competing decomposition.}
+The terms $T^*=(a-1)b$ and $K^*=K+b$ give the identical unedited sum. Their individual swaps generally make different predictions. They also fit less well on development data. Their own site choice is block 20, with 565 and 380 test hits. For a matched comparison we refit both at the original block 19. We include a version in which all six predictions, including both alternative single changes, differ. On 2,338 such eligible test pairs the ordinary counts are 248 and 624 versus 53 and 89. The more selective result suggests some preference for the ordinary decomposition alongside substantial failure to transport it.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Held out & $N$ & $T$ & $K$ & $T^*$ & $K^*$\\
+\midrule
+\inputrows tables/splits.tex
+\bottomrule
+\end{tabular}
+\caption{Sensitivity to the development split at block 19. Each row fits the projections afresh. The last two rows restrict both fitting and evaluation to six distinct outcomes.}
+\label{tab:decomposition}
+\end{table}
+
+\paragraph{What was held out?}
+In Table~\ref{tab:decomposition}, the first row uses the primary left-tens split. Separate checks withhold units 0, 3, 6, 9 or multipliers 3, 6, 8. The equation split holds out a fact if the sum of all three digits is divisible by three. The high and low pair splits apply this rule to $(a,b)$ and $(u,b)$ respectively. Both endpoints belong to the same split. These comparisons reuse the same small arithmetic domain.
+
+For the original split, seeds 760--762 give 506--548 hits for $T$ and 1,217--1,312 for $K$. Ranks 1, 4 and 16 per term give 119, 302 and 660 for $T$, and 781, 1,094 and 1,392 for $K$. The untrained rank-eight bases give zero and four. Whole residual replacement gives the donor tens digit 2,923 times. Among 240 recipient--donor-product groups with two or more high factorizations, none has the right $T$ prediction for every eligible donor in the group. This strict grouping can include several low digits for each factorization.
+
+We also intervene in a fresh greedy run after the common first token. For block 19 the tens-token counts are 542 and 1,229 in that layout. The corresponding predictions agree with the cached single-query runs on 4,164 and 4,165 of 4,234. Requiring the original units digit and newline yields the lower whole-answer counts in Section~\ref{sec:carry}.
+
+\input{term_details}
+
+\section{Full-width donor controls}
+\label{app:aligned}
+The isolated facts in the initial paired study differ in length from the recipient. We therefore create an aligned pair of controls with zero units, $10c\times d$ and $10a\times b$. Here $10c$ and $10a$ mean decimal multiples of ten. After a chosen block, add the difference of the two controls at $E$ and at the query predicting the tens digit. At the second query, both control prefixes receive the first token actually produced by the intervened run. A malformed first token already precludes success. No activation at the units prediction is edited. Calibration repeats the procedure with the local zero-ended problem as the recipient and requires the answer $10cd$ for both donors.
+
+We require $ab,cd\ge10$, $ub\ge10$, a nonzero last digit and a change of both leading and tens digits under P. The eight predictions per donor are $10cd+ub$, $nd$, $(10c+u)d$, $(10c+u)b$, $nb$, $10cd+(ub\bmod 10)$, $10cd$ and $cd$. They must all differ. We sample up to 64 recipients per donor product without replacement, with one pair of donors per recipient and product (seed 68123). Eligibility requires clean correctness on the recipient and the three zero-ended controls. Adding clean checks on all isolated and one-ended controls leaves the same eligible sets.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Block & M & P & Calibration & Joint\\
+\midrule
+\inputrows tables/alignscan.tex
+\bottomrule
+\end{tabular}
+\caption{Choosing a site on 287 of 315 eligible development cases. The two-query intervention uses zero-ended controls. Joint requires P and calibration. We maximize P, selecting block 17.}
+\label{tab:alignscan}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{New products}&\multicolumn{2}{c}{Earlier products}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Delivery & M & P & M & P\\
+\midrule
+\inputrows tables/anchors.tex
+\bottomrule
+\end{tabular}
+\caption{Aligned controls on unseen left tens. Denominators are 1,028 and 282. B15 edits occur after block 15. Other rows use block 17. Both refers to the equals and next queries. The last two rows use units fixed to one and the original single-digit facts.}
+\label{tab:aligned}
+\end{table}
+
+The development cases use the original five products. On the other left tens, 282 of 320 cases for those products qualify, spanning 161 distinct recipient equations. The two donors have different unordered factorizations. Both zero-ended controls succeed on 258 cases and 20 also match P. The 18 other two-digit products with at least two ordered factorizations in 2 through 9 admit only order reversals. This second group gives 1,028 eligible cases of 1,130, spanning 214 distinct recipient equations. Calibration succeeds on 990. Of those, 60 match P. One further P hit fails calibration. Without eligibility filtering, the two P counts are 22 of 320 and 68 of 1,130.
+
+The equals-only version on the new products gives more P hits (97) than the two-query intervention (61) but far fewer calibrated pairs (352 versus 990). Only 32 of those 352 are also P hits. The additional edit can disrupt useful information while improving calibration. The same effect cautions against ranking methods solely by their isolated performance.

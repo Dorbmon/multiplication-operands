@@ -1,0 +1,157 @@
+\subsection{Which writes at the equals sign supply the ordering signal?}
+\label{app:upper}
+Now trace the signal in the other direction. Which
+of the channels used at $E$ in Eq.~\ref{eq:graph}
+help determine the message read at the tens query?
+We use the same 26 connections up to M21. This
+analysis is conditional on the selected graph.
+
+\paragraph{A scalar target.}
+Let $f$ be the unrounded coordinate of the estimate
+of the key and value, after the actual input RMSNorm
+and affine projections in block 22. Include both
+key groups before rotation and the value group of
+H0,H4,H6. We evaluate this part in float32. The
+four-symbol message agrees with the bfloat16
+reconstruction on 295, 298 and 300 of 300 examples
+across the three prompts. For each test contrast
+we evaluate each possible symbol once. This gives
+exact lookups both for the free response to the
+message and for the calculation in
+Appendix~\ref{app:short}. Choosing the bfloat16
+symbol reproduces every previous generation.
+
+\paragraph{Ranking scalar changes.}
+Place a multiplier $\lambda_{ji}$ on each change
+in channel $i$ before the down projection in MLP
+$j$. Recompute the graph when the multipliers
+change. For development example $s$ calculate
+integrated gradients \citep{sundararajan2017ig}
+\[
+ I_{sji}=\int_0^1
+ \frac{\partial f_s}{\partial\lambda_{ji}}
+        (t\mathbf 1)\,dt .
+\]
+The changes of H7 and H8 are present throughout.
+Use 16-point Gauss--Legendre quadrature. Over all
+208 development contrasts the relative norm of
+the discrepancy between $\sum_{ji} I_{sji}$ and
+$f_s(\mathbf1)-f_s(\mathbf0)$ is
+$3.1\times10^{-7}$ or less. Rank by RMS across
+contrasts (Table~\ref{tab:upperscores}). These
+scores measure contribution along the specified
+path. They can include cancelling terms.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+MLP & First & Second & Third & Fourth & Top 1 & Top 4 & Top 32 & Global & Overlap\\
+\midrule
+\inputrows tables/coord_channels.tex
+\bottomrule
+\end{tabular}
+\caption{Ranking the channels at $E$. First through Fourth are zero-based channel indices. Top columns give fractions of the layer's sum of squared scores. Global gives the layer allocation of the best 1,536 across layers. Overlap counts the channels common to the top 256 within each layer by integral and by RMS norm of the changed channel write.}
+\label{tab:upperscores}
+\end{table*}
+
+\paragraph{Selection and transfer.}
+Search powers of two per layer and the full width.
+Select the smallest width giving relative error at
+most 0.25 on development. Here relative error is
+$\|f(\lambda)-f(\mathbf 1)\|_2/
+  \|f(\mathbf1)-f_{\rm orig}\|_2$ across cases,
+where $f_{\rm orig}$ uses the original $E$ state
+before either head is changed. The chosen width is
+256. Test error rises from 0.248 to 0.357 on the
+original prompt. Only 174 of the 300 messages match,
+yet 196 of 268 eligible completions are correct
+under the free response to these messages
+(Table~\ref{tab:upperwidth}). The separate calculation
+using 17 channels gives 171, compared with 96 for
+the complement. This represents 75 gains without
+a loss. Across 10,000 resamples of left inputs the
+central 95\% interval for the difference is 23.5
+to 32.7 percentage points.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}r*{16}{r}@{}}
+\toprule
+&&\multicolumn{5}{c}{Original ($N=268$)}&\multicolumn{5}{c}{New ($N=270$)}&\multicolumn{5}{c}{Fresh ($N=280$)}\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}\cmidrule(l){13-17}
+Width & Dev & Err. & Same & Free & 17 & Rest & Err. & Same & Free & 17 & Rest & Err. & Same & Free & 17 & Rest\\
+\midrule
+\inputrows tables/coord_capacity.tex
+\bottomrule
+\end{tabular}
+\caption{Restricting all six earlier MLPs at $E$. Dev and Err.\ give relative coordinate error. Same counts agreements with the float32 message on all 300 cases. Free and 17 count exact eligible answers with all downstream responses and the restricted 17-channel response. Rest uses the complement at $E$ and the 17 channels downstream.}
+\label{tab:upperwidth}
+\end{table*}
+
+\paragraph{What does M20 contribute?}
+Once the graph has run, adding just the change of
+M20 to the original state at $E$ gives 128 answers.
+The change of M21 gives 210. Adding both gives 219.
+In contrast, allowing only M20 and M21 to respond
+to the heads gives 114. Their writes depend on
+computation upstream (Table~\ref{tab:upper}).
+Restricting the input change to M21 to the M20
+contribution and sending just the M21 change gives
+168. Deleting the M20 to M21 connection gives 183.
+Deleting only the final contribution of M20 to the
+residual sum gives 211. Thus some of the effect of
+M20 travels through M21.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{.96}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{Original ($N=268$)}&\multicolumn{4}{c}{New ($N=270$)}&\multicolumn{4}{c}{Fresh ($N=280$)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Change & Same & Free & 17 & Raw & Same & Free & 17 & Raw & Same & Free & 17 & Raw\\
+\midrule
+\inputrows tables/coord_upper.tex
+\bottomrule
+\end{tabular}
+\caption{Which writes at $E$ suffice? Columns as in Table~\ref{tab:upperwidth}. Raw is the 17-channel count on all 300. Original scalar uses the unchanged $E$ state, projected and rounded. Global and Norm retain the same total number of channels as Selected. Only M20 write, Only M21 write and Only both writes apply after computing all changes. The last ten rows allow or suppress the responses of pairs of MLPs during computation.}
+\label{tab:upper}
+\end{table*}
+
+\paragraph{Two different projections of a write.}
+The earlier leading-digit ranking gives a separate
+choice of 32 channels in M20. Keeping their changes
+at $E$ gives 212 products here, close to the 213
+given by ranking for the coordinate. For M21 four
+channels, 97, 3665, 3397 and 588, already give 212
+and their complement gives 153. Holding the gate
+at its reference value and allowing the up projection
+to change gives 210, while allowing only the gate to
+change gives 157. Finally, split each changed write
+by orthogonal projection onto the nine digit readout
+differences $B_i-B_0$ for $i=1,\ldots,9$. The
+orthogonal complement of this span at M21 yields
+218 and the projection yields 146. A write with no
+direct effect on digit differences before the common
+RMS divisor can still communicate through subsequent
+attention (Table~\ref{tab:uppermlp}).
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{.96}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+&\multicolumn{4}{c}{Original ($N=268$)}&\multicolumn{4}{c}{New ($N=270$)}&\multicolumn{4}{c}{Fresh ($N=280$)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Change & Same & Free & 17 & Raw & Same & Free & 17 & Raw & Same & Free & 17 & Raw\\
+\midrule
+\inputrows tables/coord_upper_mlp.tex
+\bottomrule
+\end{tabular}
+\caption{Restricting one MLP's changed write at $E$. Columns as in Table~\ref{tab:upper}. Direct retains only the contribution to the residual sum. Indirect retains only paths through other MLPs. For M20 these reproduce the cut and drop controls. M21 has no outgoing MLP connection here. Visible and hidden use the projection onto the digit differences and its orthogonal complement.}
+\label{tab:uppermlp}
+\end{table*}

@@ -1,0 +1,131 @@
+\subsection{Changing the reference and the first point of contact}
+\label{app:merge}
+
+At the read, the choice of origin for each
+input table is arbitrary. The sum supplied to
+the model can stay fixed while the single-input
+runs take very different values. To test how
+this affects the proposed mechanism, let $a$
+be the uniform mean of $L$ over 90 left
+operands and $c$ the uniform mean of $R$ over
+nine multipliers. Now use
+\begin{align*}
+ A'&=A+a+c,\\
+ L'(n)&=L(n)-a,\\
+ R'(b)&=R(b)-c .
+\end{align*}
+By construction $A'+L'(n)+R'(b)$ gives
+the same vector as before. We verify this in
+float32, before rounding the separate runs.
+The nonvarying input is now at its mean on
+both sides, even for multipliers that match
+the constant prompt. Use all 398 three-digit
+problems to compare these two choices of
+origin on the same examples.
+
+We compute $S$ and $WK$ separately at each
+MLP from the read block onward. We let
+the two signals meet at different stages
+and then let the suffix respond as usual.
+In the earliest version at block $j$, sum the
+independent changes in $x$ before applying
+the original normalization and MLP (Before).
+For the latest version, let each run complete
+that block independently and supply $S$ alone
+(Add). Mix adds $W_jK_j$ to $S$. Pre merges
+the gate preactivations and the up projections.
+Finally Cum adds to $S$ the cumulative sum
+\[
+ \sum_{i=\mathrm{read}}^j W_i K_i.
+\]
+Every term here comes from independent
+passes. Earlier mixed terms travel only
+through skips and cannot change the factors
+used to calculate any later term.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+Qwen & Set & Prompt & Native & Joint & Ref. & Before & Add & Mix & Pre & Cum & Wins & Losses & Low & High\\
+\midrule
+\inputrows tables/merge_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Changing the reference at the read. Hits out of 398 after a merge at M20 or M17. A uses the actual prompt as the reference and M uses mean inputs. Wins and losses compare Mix with Add. Low and High are limits in percentage points from the same resampling procedure as Table~\ref{tab:isolated}. Native and Joint are common to the two rows of each pair.}
+\label{tab:merge}
+\end{table*}
+
+\newcommand{\delayheader}{%
+&&\multicolumn{7}{c}{Background $24\times5$}&\multicolumn{7}{c}{Background $86\times9$}\\
+\cmidrule(lr){3-9}\cmidrule(l){10-16}
+&&\multicolumn{5}{c}{Suffix active}&\multicolumn{2}{c}{Fixed}
+&\multicolumn{5}{c}{Suffix active}&\multicolumn{2}{c}{Fixed}\\
+Set & MLP & Before & Add & Mix & Pre & Cum & Add & Mix & Before & Add & Mix & Pre & Cum & Add & Mix\\
+\midrule}
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\delayheader
+\inputrows tables/merge_q25.tex
+\bottomrule
+\end{tabular}
+\caption{Delaying interaction in Qwen2.5-0.5B. Both inputs are centered on their means at the read. All columns use the 398 three-digit problems. Fixed columns carry the change through skip connections alone.}
+\label{tab:delay25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+\delayheader
+\inputrows tables/merge_q35s.tex
+\bottomrule
+\end{tabular}
+\caption{Delaying interaction in Qwen3.5-0.8B with the same design as Table~\ref{tab:delay25}.}
+\label{tab:delay35}
+\end{table*}
+
+\paragraph{Two adjacent MLPs.}
+With mean inputs in Qwen2.5, merging before
+M19 gives 332 to 339 correct first digits.
+Waiting until just before M20 gives 261 to
+280. Waiting another block gives 85 to 140.
+Explicitly adding the mixed term at M20
+alone gives 265 to 275, against 85 to 139
+without it. Accumulating all mixed terms
+through M20 yields 323 to 334. The original
+joint read gives 337 to 359 under the same
+four conditions. Thus the timing and the form
+of the interaction both matter. The calculation
+works better near the mean than at the two
+individual anchors we tested.
+
+This experiment followed the results at the
+two original anchors in Qwen2.5. Individual
+layer comparisons in Tables~\ref{tab:delay25}
+and~\ref{tab:delay35} are exploratory. A large
+drop between neighboring layers could reflect
+a failure of the additive approximation at
+either layer.
+
+\paragraph{An earlier interaction in Qwen3.5.}
+With mean inputs in Qwen3.5-0.8B, merging
+just before M17 gives 391 to 398 correct first
+digits in four prompt settings. Waiting until
+just before M18 gives 184 to 297. Merging
+after M17 with the additive change gives
+183 to 295. Adding its mixed term gives
+391, 398, 396 and 398, respectively. Across
+the four settings this corrects 208, 146,
+187 and 103 predictions and spoils zero,
+zero, one and zero. The same change with
+no subsequent responses gives only 153 to
+271. This is strong reconstruction of one
+digit in a specific downstream context.
+It leaves open how the later layers use
+the reconstructed signal.

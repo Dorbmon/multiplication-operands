@@ -1,0 +1,309 @@
+\clearpage
+\section{Running a circuit in 236 coordinates}
+\label{app:coordinates236}
+The score in Appendix~\ref{app:rule} uses
+measurements at several depths. It cannot
+tell us whether the channels selected at early
+layers can produce the responses used later.
+We now build an executable circuit in which
+those connections can be tested individually.
+This is an explanatory follow-up. We keep
+the previous choice of channels throughout.
+
+\subsection{Inputs and weights}
+Use the two demonstration sets and two
+backgrounds of Appendix~\ref{app:isolated}.
+Set both reads to their means for the
+reference run. At $E$ let $A$ have the
+following columns in residual space.
+\begin{enumerate}
+\item The 90 possible changes to the left
+read after the attention output projection.
+These use both left positions in all heads.
+\item Nine changes to the right read for
+each of two heads, with the attention
+pattern held fixed. These are H7 and H8
+in Qwen2.5 or H0 and H3 in Qwen3.5.
+\item The 128 down-projection columns of
+the selected channels. In Qwen2.5 they
+number 8, 7, 28, 40 and 45 in M16 to M20.
+In Qwen3.5 the counts are 39, 43 and 46
+in M15 to M17.
+\end{enumerate}
+Each read is relative to its own mean.
+The state change is $Ac$. To evaluate $n,b$
+initialize three entries of $c$ to one, one
+for $n$ and two for $b$, and the rest to
+zero. Freeze all other writes, including
+subsequent attention, at their reference values.
+There are no fitted connections or stored
+joint answers.
+
+\paragraph{Computing a layer.}
+Let $x_i$ be the reference residual before
+the normalization feeding MLP $i$, and
+$d$ its width. Include the normalization
+gain in the rows of the selected gate and
+up matrices $G_i,U_i$. The normalizing
+denominator is the positive square root of
+\[
+ r_i^2(c)=
+ \epsilon_i+\frac{\|x_i\|^2}{d}
+ +\frac{2x_i^\top A c+c^\top A^\top A c}{d}.
+\]
+For $V=G_i,U_i$ compute
+\[
+ p_V(c)=\frac{Vx_i+(VA)c}{r_i(c)}.
+\]
+Set the coordinates of this layer to
+$t_i(c)-t_i(0)$, where
+\[
+ t_i(c)=\operatorname{SiLU}(p_{G_i}(c))
+             \odot p_{U_i}(c).
+\]
+Preserve earlier coordinates. The final
+scores are $Dz+(DA)c$, for the reference
+final residual $z$ and centered digit map
+$D$ in Appendix~\ref{app:rule}. All matrix
+products in parentheses, the Gram matrix,
+the inner products with $x_i$ and the
+constant terms are computed once. The files
+in \texttt{compact/data} with extension
+\texttt{npz} suffice for \texttt{program.py}
+to evaluate this recurrence using NumPy.
+The 236 columns can be linearly dependent.
+This count describes storage of the state
+and does not estimate intrinsic dimension.
+
+\paragraph{Checking the calculation.}
+Compare against a second implementation
+with the full residual width and uncontracted
+weights. All 810 equations in each of eight
+settings agree in the winning digit. The
+largest absolute error across all channel
+changes, residual coordinates and scores is
+below $10^{-12}$ in double precision. This
+is a check on the reduction. Accuracy of
+the restricted computation relative to the
+model is a separate question.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{Double, $10^{-13}$}&Single&
+ \multicolumn{2}{c}{Direct}&\multicolumn{2}{c}{Live}\\
+Model & Set & Base & Units & State & Score & $10^{-5}$ &
+ Reduced & Module & Reduced & Module\\
+\midrule
+\inputrows tables/compact_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Numerical checks. O and F use original and fresh examples.
+24 and 86 denote the two backgrounds. The four error columns give
+maximum absolute errors in units of the indicated power of ten on
+all 810 inputs. Single uses the single-precision width sweep for the scores.
+The remaining columns count agreement with the standalone digit choice
+on 398 three-digit products, using the whole vocabulary in the model.
+Module uses the checkpoint MLPs in their native precision.
+Direct holds subsequent writes fixed. Live lets later blocks respond.}
+\label{tab:compactchecks}
+\end{table*}
+
+\paragraph{Two comparisons to the network.}
+In Module, add the accumulated change to each
+reference MLP input and execute the native
+normalization, gate and up projections.
+Project changes in the selected activations
+through the down weights. In Reduced, use
+the continuous displacement just checked.
+In both cases add the displacement to the
+reference and use the model's own final
+normalization and unembedding. We either
+hold all later writes fixed or let the layers
+above M20 or M17 respond. A separate Joint
+reference runs the model with both reads and
+no restrictions on subsequent computation.
+No Joint responses enter the recurrence.
+Table~\ref{tab:compactchecks} shows that
+the direct model calculation agrees with the
+reduced program on 378 to 392 of 398
+leading digits. Agreement can fall to 161
+when later layers respond.
+
+\subsection{Which connections matter?}
+\paragraph{Direct paths.}
+Cut first removes the coordinates of the
+first MLP from the input to the final MLP
+only. This leaves the residual skip and the
+paths via intermediate MLPs available. Cut
+all removes all preceding MLP changes at
+that input. Relay deletes the right input
+coordinates just after the first MLP. Two,
+relay also omits all intermediate MLPs. In
+each relay, subsequent access to the right
+input depends on changes in the first MLP.
+For the associated cut we additionally
+remove those changes at the final MLP input.
+
+\paragraph{Other controls.}
+First head and Second head retain the left
+input with one right head. Skip permits
+only the input columns. No input skip drops
+those columns at the final digit map only.
+Add evaluates the two single-input runs,
+sums their scores and subtracts the reference.
+Tangent uses the derivative of each entire
+normalized step at zero. In Flags, a one
+enables, in order, variation of the RMS
+denominator, gate curvature beyond its
+tangent and the product of gate and up
+changes. Suppressing the last keeps both
+single-change terms within each channel.
+All eight settings recompute all downstream
+changes. We check that the double-centered
+score of Flags 000, Tangent and Add vanishes
+up to numerical precision.
+
+\paragraph{The first MLP contributes by several routes.}
+In Qwen2.5 the program scores 198 to 242
+correct first digits of 398 across settings,
+against 76 to 111 with Add. Cutting the
+direct M16 to M20 connection costs 29 to
+73 hits. The program with only M16 and M20
+responding gives 50 to 71. Retaining all
+the intervening MLPs and removing direct
+access to the right read after M16 instead
+gives 196 to 220. Thus information can pass
+through M16 and affect M20, with a large
+additional contribution from the intervening
+computation.
+
+\paragraph{A different reliance on later reads.}
+Removing direct access to the right input
+after M15 in Qwen3.5 leaves 97 to 116 hits,
+compared to 167 to 252 with that input
+available. Cutting the direct M15 to M17
+connection costs 46 to 74. The live suffix
+with the reduced change gives 377 to 393
+correct first digits. This suggests that
+the direct readout misses useful information.
+Appendix~\ref{app:suffix} tests whether
+the live suffix could do as well with the
+sum of the two single-input changes.
+
+\paragraph{Interaction and fidelity.}
+Dropping the within-channel product of
+changes (Flags 110) reduces accuracy in all
+eight settings, but fixing the denominator
+(011) improves it in all eight. The selected
+channels explain 0.74 to 0.75 of the squared
+change of these same channels in Joint for
+Qwen2.5 and 0.91 to 0.92 in Qwen3.5.
+The corresponding fits after the digit map
+are lower. Most of the gain over matched
+random channels also appears in the
+intersection with the high-variance set.
+These conclusions concern the restricted
+calculation. The same cuts in ordinary
+contexts are tested in Appendix~\ref{app:graphinside}.
+
+% Tables
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+ & \multicolumn{4}{c}{O, 24} & \multicolumn{4}{c}{O, 86} &
+   \multicolumn{4}{c}{F, 24} & \multicolumn{4}{c}{F, 86}\\
+Condition & H & R & J & S & H & R & J & S & H & R & J & S & H & R & J & S\\
+\midrule
+\inputrows tables/compact_q25.tex
+\bottomrule
+\end{tabular}
+\caption{Running the Qwen2.5-0.5B circuit. H counts correct first digits,
+R agreement with the reduced rule, J agreement with the unrestricted joint
+read, all on 398 three-digit products. S gives correct first digits on the
+other 141 test equations. The Joint, Module and Reduced with vocabulary
+or live suffix rows use the full vocabulary. All others choose among ten
+digits. Shared uses the channels common to the selection and the
+variance control, S only the channels exclusive to the selection.}
+\label{tab:compq25}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+ & \multicolumn{4}{c}{O, 24} & \multicolumn{4}{c}{O, 86} &
+   \multicolumn{4}{c}{F, 24} & \multicolumn{4}{c}{F, 86}\\
+Condition & H & R & J & S & H & R & J & S & H & R & J & S & H & R & J & S\\
+\midrule
+\inputrows tables/compact_q35s.tex
+\bottomrule
+\end{tabular}
+\caption{Running the Qwen3.5-0.8B circuit. H counts correct first digits,
+R agreement with the reduced rule, J agreement with the unrestricted joint
+read, all on 398 three-digit products. S gives correct first digits on the
+other 141 test equations. The Joint, Module and Reduced with vocabulary
+or live suffix rows use the full vocabulary. All others choose among ten
+digits. Shared uses the channels common to the selection and the
+variance control, S only the channels exclusive to the selection.}
+\label{tab:compq35s}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{15}{r}@{}}
+\toprule
+Model & Set & Base & 8 & 32 & 128 & 512 & 2048 & All & V & Both & S only & V only & R1 & R2 & R3 & R4 & R5\\
+\midrule
+\inputrows tables/compact_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Width sweep in the full residual space, choosing a digit from ten on the 398 longer products.
+All includes every channel in the same MLPs with subsequent attention and all other layers still fixed.
+S is the selection of size 128. V uses variance, R1 to R5 random selections with the same per-layer counts.}
+\label{tab:compwidth}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lll*{10}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Reduced}&\multicolumn{2}{c}{Add}&
+\multicolumn{2}{c}{Cut first}&\multicolumn{2}{c}{Two, relay}&\multicolumn{2}{c}{Joint}\\
+Model & Set & Base & Hit & Tie & Hit & Tie & Hit & Tie & Hit & Tie & Hit & Tie\\
+\midrule
+\inputrows tables/compact_pairs.tex
+\bottomrule
+\end{tabular}
+\caption{The 185 unordered pairs of different factorizations of the same three-digit
+product among the test inputs. Hit requires the correct leading digit on both
+equations. Tie requires only the same prediction. Pairs can share equations.}
+\label{tab:compequal}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}llll*{8}{r}@{}}
+\toprule
+&&&&\multicolumn{4}{c}{Raw}&\multicolumn{4}{c}{Mixed}\\
+Model & Set & Base & Comparison & Fit & Score & Cos & Ratio & Fit & Score & Cos & Ratio\\
+\midrule
+\inputrows tables/compact_channels.tex
+\bottomrule
+\end{tabular}
+\caption{Predicting the 128 activation changes on the 398 longer products.
+Full compares the reduced program with Joint. Module compares the restricted
+MLP execution with Joint. Rounding compares the program with Module.
+Fit is one minus squared error divided by target energy. Score repeats the
+calculation with the channel contributions projected to ten digits.
+Cos and Ratio give the cosine and predicted to target norm ratio after
+stacking all examples. Mixed subtracts the column mean across development
+left inputs and then the row mean over multipliers before selecting test rows.}
+\label{tab:compchanges}
+\end{table*}

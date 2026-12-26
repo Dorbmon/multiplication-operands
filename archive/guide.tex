@@ -1,0 +1,203 @@
+\phantomsection
+\pdfbookmark[1]{Guide to additional experiments}{experiments}
+\section*{Guide to additional experiments}
+Each entry links to the methods and results.
+Unless otherwise specified, the circuit tests
+use Qwen2.5-0.5B.
+\newcommand{\experimentlink}[2]{\noindent\hyperref[#1]{#2}\nobreak\dotfill\hyperref[#1]{\pageref*{#1}}\par}
+\begingroup
+\small\raggedright
+\subsection*{What do heads 7 and 8 read?}
+Start with the donors and the first MLP.\par\smallskip
+\experimentlink{app:procedures}{Positions, scoring and development sets}
+\experimentlink{app:roles}{Donors that predict different answers}
+\experimentlink{app:gain}{Amplifying one head}
+\experimentlink{app:common}{Identical contributions from H7 and H8}
+\experimentlink{app:redirect}{Giving other heads the same read}
+\experimentlink{app:competition}{H8 reads both operands}
+\experimentlink{app:early}{Tracing the multiplier from its embedding}
+\experimentlink{app:first}{Intervening at the first block}
+\experimentlink{app:allinput}{Changing any input digit at M0}
+\experimentlink{app:offset}{A common shift or different roles?}
+\experimentlink{app:mirror}{Reversing the equation}
+\experimentlink{app:operator}{Operands across operations}
+\experimentlink{app:switch}{Addition, subtraction and multiplication}
+\experimentlink{app:operatorswap}{Swapping the operation}
+\experimentlink{app:crossoperation}{Separating operation and right digit}
+\subsection*{Can the network start with separate inputs?}
+\experimentlink{app:calculator}{Full answers from separate inputs}
+\experimentlink{app:compact}{Selecting fewer input reads}
+\experimentlink{app:pruned}{Holding later heads fixed}
+\experimentlink{app:uppercpu}{Replaying the top eight blocks}
+\experimentlink{app:weights}{Independent replay from model weights}
+\experimentlink{app:chain}{Generating from a constant question}
+\experimentlink{app:partition}{Inputs from separate questions}
+\experimentlink{app:access}{Earlier reads reaching block 16}
+\experimentlink{app:conflict}{Two competing multiplier inputs}
+\experimentlink{app:before}{Earlier heads, keys and values}
+\experimentlink{app:cutset}{Finding block 16 among 1,344 reads}
+\experimentlink{app:eight}{Trying all subsets of eight reads}
+\experimentlink{app:neutral}{Replacing a mean by a real question}
+\subsection*{Where do the operands interact?}
+\experimentlink{app:interactions}{Interrupting later paths}
+\experimentlink{app:detached}{Reconstructing the digit independently}
+\experimentlink{app:sources}{Where the operands interact}
+\experimentlink{app:senders}{Which heads supply M20?}
+\experimentlink{app:timed}{Interactions at the three digit queries}
+\experimentlink{app:dial}{Where in a digit interval is the product?}
+\experimentlink{app:digitspace}{Eight directions through M20}
+\experimentlink{app:afterm}{Reading M20 after the first digit}
+\experimentlink{app:scalarm}{Following the effect to channel 3533}
+\experimentlink{app:order}{Swaps with opposing operand changes}
+\experimentlink{app:envelope}{Which digits can one channel select?}
+\experimentlink{app:mod}{Parity and residues modulo five}
+\experimentlink{app:modmixed}{Predicting interactions from other cells}
+\subsection*{Which connections affect the full answer?}
+\experimentlink{app:decoder}{A smaller free decoder}
+\experimentlink{app:decoderchannel}{A scalar in the smaller decoder}
+\experimentlink{app:nonlinear}{Nonlinear responses in the decoder}
+\experimentlink{app:follow}{Linearizing an actual head intervention}
+\experimentlink{app:ranges}{Clipping MLPs to observed ranges}
+\experimentlink{app:sparse}{Channel selection across eight MLPs}
+\experimentlink{app:fit}{Joint mask optimization}
+\experimentlink{app:stop}{When to stop generating digits}
+\newpage
+\subsection*{How does the model predict later digits?}
+The first group follows the signal at the equals sign into the tens prediction. Later interventions on generated digits test what happens after an error.\par\smallskip
+\experimentlink{app:cache}{Revisiting the prompt during decoding}
+\experimentlink{app:timing}{Timing two prompt changes}
+\experimentlink{app:relay}{Reconstructing the equals state}
+\experimentlink{app:bounded}{Restricting the response at every query}
+\experimentlink{app:coord}{The block 22 key and value}
+\experimentlink{app:onebit}{How few messages suffice?}
+\experimentlink{app:depth}{From the equals sign to the tens logits}
+\experimentlink{app:mix}{Digit order and choice of digit}
+\experimentlink{app:short}{A calculation through 17 activations}
+\experimentlink{app:history}{Incorrect first digits}
+\experimentlink{app:query}{Changing only the query}
+\experimentlink{app:template}{Predicting channel 3533}
+\experimentlink{app:upper}{Tracing the state of the equals sign}
+\experimentlink{app:intact}{A test of every M22 channel}
+\experimentlink{app:units}{Paths to the units digit in six models}
+\subsection*{Is a partial product reusable?}
+\experimentlink{app:carry}{Separating partial products and carries}
+\experimentlink{app:terms}{Equal-product donors and carry probes}
+\experimentlink{app:aligned}{Matching donor and recipient roles}
+\experimentlink{app:baseline}{Varying the fact subtracted from a donor}
+\experimentlink{app:fixed}{Testing two constant prompts}
+\experimentlink{app:divide}{Reading two multipliers in one equation}
+\experimentlink{app:split}{Splitting a read into two subspaces}
+\experimentlink{app:channelroutes}{Sending changes to different channels}
+\experimentlink{app:channelfit}{Learning channel assignments}
+\experimentlink{app:channelsplits}{Varying what the assignment has seen}
+\experimentlink{app:agreement}{Two routes to a partial-product edit}
+\experimentlink{app:factors}{Predicting a withheld factorization}
+\experimentlink{app:witness}{Changing the source of the prediction}
+\experimentlink{app:balance}{Canceling every answer-only code}
+\subsection*{What predicts the mixed response?}
+\experimentlink{app:rect}{Recombining two operands}
+\experimentlink{app:products}{Expanding the local interaction}
+\experimentlink{app:ordinary}{Ordinary equations}
+\experimentlink{app:naturalproducts}{Changing a single MLP write}
+\experimentlink{app:exchanges}{Reciprocal tests of the mixed term}
+\experimentlink{app:separate}{Building the interaction from tables}
+\experimentlink{app:isolated}{Combining independent reads}
+\experimentlink{app:merge}{Delaying the interaction}
+\experimentlink{app:rule}{An explicit leading-digit score}
+\experimentlink{app:ruleedits}{Channel edits during generation}
+\subsection*{How far can a smaller circuit go?}
+\experimentlink{app:transport}{Reusing the same formula}
+\experimentlink{app:algebra}{Testing mathematical alternatives}
+\experimentlink{app:native}{Withholding the actual multiplier}
+\experimentlink{app:scale}{Predicting activations and answers}
+\experimentlink{app:cut}{Testing the input and skip at M20}
+\experimentlink{app:coordinates236}{An executable circuit in 236 coordinates}
+\experimentlink{app:suffix}{Releasing subsequent layers}
+\experimentlink{app:late384}{A 384-channel calculation}
+\experimentlink{app:graphinside}{Cutting the same paths in the model}
+\clearpage
+\phantomsection
+\pdfbookmark[1]{More experiments and checks}{checks}
+\section*{More experiments and checks}
+\subsection*{How stable is the transition?}
+These tests vary the model, prompt or equation. A read can occur at the same depth and still serve different roles when the surrounding computation changes.\par\smallskip
+\experimentlink{app:recent}{Cross-series methods and full scans}
+\experimentlink{app:stability}{Stability of site selection}
+\experimentlink{app:shift}{Changing notation, task and length}
+\experimentlink{app:width}{Number accuracy and termination}
+\experimentlink{app:turn}{Queries in assistant turns}
+\experimentlink{app:newline}{Moving two newlines separately}
+\experimentlink{app:symbol}{Different ways to write the multiplier}
+\experimentlink{app:steps}{Combining three other digit values}
+\experimentlink{app:reversal}{Operand order in each model}
+\experimentlink{app:across}{A longer equation with the same answer}
+\experimentlink{app:tworeads}{Changing two keys in Qwen4}
+\experimentlink{app:one}{Starting from one}
+\experimentlink{app:key}{Weight on the multiplier}
+\experimentlink{app:adjacent}{Reading the operator next to the digit}
+\subsection*{What about longer expressions?}
+\experimentlink{app:subtotal}{A product followed by addition}
+\experimentlink{app:cuts}{Exchanging terms in both directions}
+\experimentlink{app:channels}{Two sources of a subtotal}
+\experimentlink{app:arrival}{Which heads read the two terms?}
+\experimentlink{app:operation}{Operation and arguments}
+\experimentlink{app:opvalue}{Operation at the equals sign}
+\experimentlink{app:compatibility}{Repairing a mismatch between sources}
+\subsection*{How do the newer models read the inputs?}
+\experimentlink{app:firstseries}{Early attention and the first MLP}
+\experimentlink{app:entry}{Separating the first block's three inputs}
+\experimentlink{app:five}{Five routes into and past block 16}
+\experimentlink{app:dot}{How queries and keys interact}
+\experimentlink{app:recursource}{Earlier routes in Qwen3.5}
+\experimentlink{app:inside}{Left operands in Qwen3.5}
+\experimentlink{app:traceleft}{Effects before the operator}
+\experimentlink{app:parts}{Recurrent layers and convolutions}
+\experimentlink{app:lag}{Intervening on one lag}
+\experimentlink{app:gradient}{Channels that contribute to a read}
+\experimentlink{app:formula}{An explicit calculation of the change}
+\subsection*{Can values cross model boundaries?}
+\experimentlink{app:bridge}{Values from another checkpoint}
+\experimentlink{app:level}{The effect of changing their scale}
+\experimentlink{app:axes}{Comparing weights without equations}
+\experimentlink{app:words}{Number words from another model}
+\newpage
+\subsection*{How does Qwen4 predict the first digit?}
+The path through expert 135 concerns the first prediction. The next group follows the consequences of changing it for the rest of the answer.\par\smallskip
+\experimentlink{app:q4}{Head groups and routing in Qwen4}
+\experimentlink{app:consensus}{Contributions of individual experts}
+\experimentlink{app:overlap}{When the leading digit stays the same}
+\experimentlink{app:expert}{Inside Qwen4 expert 135}
+\experimentlink{app:expertlocal}{Interactions within expert 135}
+\experimentlink{app:paths}{From one expert to the first digit}
+\experimentlink{app:recurrent}{The recurrent response at block 38}
+\experimentlink{app:lag38}{A second source for the first digit}
+\experimentlink{app:disentangle}{Four matched sources at block 38}
+\experimentlink{app:joint}{Asking for an impossible digit}
+\experimentlink{app:mixed}{The interaction in the last two blocks}
+\experimentlink{app:actual}{Real donors and the final readout}
+\subsection*{Can two edits control separate digits?}
+\experimentlink{app:tail}{The rest of the answer}
+\experimentlink{app:second}{The route to the second digit}
+\experimentlink{app:columns}{Setting two answer digits separately}
+\experimentlink{app:tens}{Moving a write by one query}
+\experimentlink{app:reset}{Removing a write after predicting tens}
+\experimentlink{app:historypaths}{Routes from earlier positions to units}
+\experimentlink{app:signals}{Convolution or recurrent memory?}
+\subsection*{What carries over to other families?}
+\experimentlink{app:whole}{SmolLM, OLMo and Granite}
+\experimentlink{app:forecast}{Forecasts from output weights}
+\experimentlink{app:granite}{Predicting the block in Granite}
+\experimentlink{app:granitemix}{M34 and M36 in Granite}
+\experimentlink{app:graniteroles}{Shared values in different tasks}
+\experimentlink{app:samewidth}{Matching answer lengths and write sizes}
+\subsection*{Where did the paired study start?}
+The original six-model comparison asks what an isolated fact can change. Its interventions act during prompt processing. The later circuit experiments also intervene during generation.\par\smallskip
+\experimentlink{sec:design}{Testing a product against its factors}
+\experimentlink{sec:extension}{Larger panels and additional tasks}
+\experimentlink{app:panel}{Counterfactual construction}
+\experimentlink{app:controls}{Controls and matched comparisons}
+\experimentlink{app:ablation}{Feature ablations}
+\experimentlink{app:extension}{Methods for the extension}
+\experimentlink{app:implementation}{Implementation and precision}
+\endgroup
+\clearpage

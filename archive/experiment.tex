@@ -1,0 +1,48 @@
+\section{The original paired experiment}
+A feature that matters for an isolated fact can also matter where that fact occurs inside a larger expression. We first establish this connection with a feature ablation on Gemma 3 4B. Using Gemma Scope 2 transcoders \citep{scope2}, we ranked features by their contribution to the correct digits of each isolated answer. For $4\times8$, removing the top 64 features changes 32 to 40. The joint margin for the two correct digits drops by 51 logits. The same intervention causes a drop of at most 7.25 on the seven comparison facts that share neither operand. Across 16 isolated facts, eight meet the criterion for a selective change (Appendix~\ref{app:ablation}).
+
+Do these features also matter when a local fact contributes to a larger answer? For each of the eight selected facts, we remove its top 64 features and compare larger problems. For example, $41\times8=328$ and $38\times8=304$ have the same multiplier and hundreds digit, but only the first uses $4\times8$ in the tens contribution. Across 42 matched pairs, ablation reduces the margin of the correct hundreds digit more on problems containing the fact. The mean difference, weighting the eight facts equally, is 10.61 logits, with a positive difference for every fact. A corresponding tens-digit comparison yields weaker evidence (Appendix~\ref{app:ablation}).
+
+The ablation identifies a causal overlap. It leaves open what these features contribute to the larger problem. Damage to a product, to an operand, or to a computation shared by the two prompts can all reduce a digit's margin. To distinguish these possibilities, we need an intervention for which each account predicts an actual integer.
+
+\subsection{Separating a product from its factors}
+\label{sec:design}
+Write the recipient as $n\times b$, with $n=10a+u$. Its answer can be decomposed as $10(ab)+ub$. We refer to $a\times b$ as the \emph{local fact}. A donor $c\times d$ supplies the numerical product $p=cd$. Substituting $p$ for $ab$ in this decomposition predicts $10p+ub$. Substituting $d$ for the right operand predicts $nd$. The former changes only the tens contribution. The latter changes the multiplier shared by the tens and units digits.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Recipient $37\times9$ & $2\times8$ & $4\times4$\\
+\midrule
+Set tens partial product, $10cd+ub$ & 223 & 223\\
+Replace left tens digit, $(10c+u)b$ & 243 & 423\\
+Replace multiplier, $nd$ & 296 & 148\\
+Replace both factors, $(10c+u)d$ & 216 & 188\\
+Keep recipient answer, $nb$ & 333 & 333\\
+Copy donor answer, $cd$ & 16 & 16\\
+Replace final two digits of $nb$ & 316 & 316\\
+\bottomrule
+\end{tabular}
+\caption{Predictions for one recipient. Only multiplier replacement predicts the ordered pair $(296,148)$. The two donors have the same product, so partial-product transfer predicts $(223,223)$.}
+\label{tab:example}
+\end{table}
+
+Choosing donors requires care. If we held the multiplier fixed ($d=b$), changing the tens digit to $c$ would give $(10c+u)b=10cd+ub$, exactly the partial-product prediction. An experiment using only such donors could mistake an operand change for a product change on every trial. Instead we use two distinct factorizations of the same product whose factors do not overlap. We retain a recipient only when the seven predictions in Table~\ref{tab:example} are distinct within each donor and the three operand substitutions each predict different answers across donors. This ensures that a match to either operand or product transfer has an unambiguous numerical interpretation within the alternatives considered.
+
+\paragraph{Problems and models.}
+We use four recipient contexts for each of five donor products (12, 16, 18, 24, and 36), yielding 20 cases with unique recipients and local facts. We vary the order of the factors in each donor across contexts where possible (Appendix~\ref{app:panel}). We evaluate three recent checkpoints, Qwen3.5-4B, Qwen3.5-9B, and Gemma 4 12B-IT, alongside Qwen3-4B, Gemma 3 4B-IT, and Gemma 3 12B-IT \citep{qwen35,gemma4,qwen3,gemma3}. Each model receives its native chat template and a request for the integer answer. We keep model weights fixed throughout.
+
+\paragraph{Moving the same difference between contexts.}
+At a post-block residual stream, let $h(x,s)$ denote the vector at prompt position $s$ for expression $x$. For each donor we extract a difference on the isolated problems,
+\begin{equation}
+  \Delta_s=h(c\times d,s)-h(a\times b,s).
+  \label{eq:delta}
+\end{equation}
+We add $\Delta_s$ once to the recipient's state at the corresponding position during prompt processing. In the primary condition, we align the suffix from the right operand through the final prompt token. Thus the intervention sees the same suffix layout in a single-digit and a two-digit problem. We use the middle block and repeat at a later block two thirds through the network. Relative depths are fixed across models. No direction or site is fitted to the answers. Like contrastive activation addition \citep{rimsky2024steering}, the intervention is additive. Each difference here comes from a particular donor and its matched local fact.
+
+The \emph{isolated} recipient is $a\times b$ itself. Adding Eq.~\ref{eq:delta} restores the donor state at the aligned positions up to numerical precision. The preceding prompt positions and the computation outside the intervention retain their normal dependencies, so successful donor-answer generation is an empirical test. The \emph{embedded} recipient is $n\times b$. We apply the identical difference there and measure whether the answer respects place value. Both tests use greedy generation without an answer menu or interventions during decoding.
+
+\paragraph{Unit of analysis.}
+One case consists of a recipient, its local fact, and both donors. A case is eligible for a model if that model answers all four clean prompts correctly. For a given hypothesis, a paired hit requires the model to generate its prescribed integer for \emph{each} donor separately. For example, $(296,148)$ counts as one multiplier hit and $(296,223)$ counts as neither a multiplier hit nor a partial-product hit. An invalid generation is a miss. This pairing holds the larger problem fixed, so the donor comparison is within the same computation. The advance criteria and complete list of problems appear in Appendix~\ref{app:panel}.

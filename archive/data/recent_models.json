@@ -1,0 +1,19 @@
+{
+  "parent_sha256": "9ff9d2b9bdc25cb78847c72dc191ade09658227852742d8106a47872d4912bf7",
+  "models": {
+    "qwen35_4": [
+      "Qwen/Qwen3.5-4B",
+      "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    ],
+    "qwen35_9": [
+      "Qwen/Qwen3.5-9B",
+      "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    ],
+    "gemma4_12": [
+      "google/gemma-4-12B-it",
+      "43c9d014b231474fa7212dbb48a762566c2b255d"
+    ]
+  },
+  "inclusion": "User requested newer generations. Fixed before querying any of these checkpoints. No changes to the panel, estimands, arithmetic eligibility, layers or positions. Run both the primary and token-localization experiments.",
+  "decoding": "Native non-thinking chat, greedy first direct integer, unchanged 12-token cap. Inspect native role/channel control tokens in baseline audit."
+}

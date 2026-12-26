@@ -1,0 +1,852 @@
+{
+  "models": {
+    "qwen4": [
+      "Qwen/Qwen3-4B",
+      "1cfa9a7208912126459214e8b04321603b3df60c"
+    ],
+    "gemma4": [
+      "google/gemma-3-4b-it",
+      "093f9f388b31de276ce2de164bdc2081324b9767"
+    ],
+    "gemma12": [
+      "google/gemma-3-12b-it",
+      "96b6f1eccf38110c56df3a15bffe176da04bfd80"
+    ]
+  },
+  "seed": 49137,
+  "panel": [
+    {
+      "id": 0,
+      "base": [
+        48,
+        8
+      ],
+      "local": [
+        4,
+        8
+      ],
+      "donors": [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 184,
+          "left": 224,
+          "right": 288,
+          "both": 168,
+          "unchanged": 384,
+          "donor": 12,
+          "write_suffix": 312
+        },
+        {
+          "partial": 184,
+          "left": 304,
+          "right": 192,
+          "both": 152,
+          "unchanged": 384,
+          "donor": 12,
+          "write_suffix": 312
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "base": [
+        37,
+        9
+      ],
+      "local": [
+        3,
+        9
+      ],
+      "donors": [
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 223,
+          "left": 243,
+          "right": 296,
+          "both": 216,
+          "unchanged": 333,
+          "donor": 16,
+          "write_suffix": 316
+        },
+        {
+          "partial": 223,
+          "left": 423,
+          "right": 148,
+          "both": 188,
+          "unchanged": 333,
+          "donor": 16,
+          "write_suffix": 316
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "base": [
+        75,
+        5
+      ],
+      "local": [
+        7,
+        5
+      ],
+      "donors": [
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 205,
+          "left": 125,
+          "right": 675,
+          "both": 225,
+          "unchanged": 375,
+          "donor": 18,
+          "write_suffix": 318
+        },
+        {
+          "partial": 205,
+          "left": 175,
+          "right": 450,
+          "both": 210,
+          "unchanged": 375,
+          "donor": 18,
+          "write_suffix": 318
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "base": [
+        87,
+        9
+      ],
+      "local": [
+        8,
+        9
+      ],
+      "donors": [
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 303,
+          "left": 333,
+          "right": 696,
+          "both": 296,
+          "unchanged": 783,
+          "donor": 24,
+          "write_suffix": 724
+        },
+        {
+          "partial": 303,
+          "left": 423,
+          "right": 522,
+          "both": 282,
+          "unchanged": 783,
+          "donor": 24,
+          "write_suffix": 724
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "base": [
+        27,
+        5
+      ],
+      "local": [
+        2,
+        5
+      ],
+      "donors": [
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 395,
+          "left": 235,
+          "right": 243,
+          "both": 423,
+          "unchanged": 135,
+          "donor": 36,
+          "write_suffix": 136
+        },
+        {
+          "partial": 395,
+          "left": 335,
+          "right": 162,
+          "both": 402,
+          "unchanged": 135,
+          "donor": 36,
+          "write_suffix": 136
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "base": [
+        72,
+        6
+      ],
+      "local": [
+        7,
+        6
+      ],
+      "donors": [
+        [
+          6,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 132,
+          "left": 372,
+          "right": 144,
+          "both": 124,
+          "unchanged": 432,
+          "donor": 12,
+          "write_suffix": 412
+        },
+        {
+          "partial": 132,
+          "left": 192,
+          "right": 288,
+          "both": 128,
+          "unchanged": 432,
+          "donor": 12,
+          "write_suffix": 412
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "base": [
+        73,
+        9
+      ],
+      "local": [
+        7,
+        9
+      ],
+      "donors": [
+        [
+          8,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 187,
+          "left": 747,
+          "right": 146,
+          "both": 166,
+          "unchanged": 657,
+          "donor": 16,
+          "write_suffix": 616
+        },
+        {
+          "partial": 187,
+          "left": 387,
+          "right": 292,
+          "both": 172,
+          "unchanged": 657,
+          "donor": 16,
+          "write_suffix": 616
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "base": [
+        84,
+        8
+      ],
+      "local": [
+        8,
+        8
+      ],
+      "donors": [
+        [
+          9,
+          2
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 212,
+          "left": 752,
+          "right": 168,
+          "both": 188,
+          "unchanged": 672,
+          "donor": 18,
+          "write_suffix": 618
+        },
+        {
+          "partial": 212,
+          "left": 272,
+          "right": 504,
+          "both": 204,
+          "unchanged": 672,
+          "donor": 18,
+          "write_suffix": 618
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "base": [
+        92,
+        8
+      ],
+      "local": [
+        9,
+        8
+      ],
+      "donors": [
+        [
+          8,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 256,
+          "left": 656,
+          "right": 276,
+          "both": 246,
+          "unchanged": 736,
+          "donor": 24,
+          "write_suffix": 724
+        },
+        {
+          "partial": 256,
+          "left": 336,
+          "right": 552,
+          "both": 252,
+          "unchanged": 736,
+          "donor": 24,
+          "write_suffix": 724
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "base": [
+        54,
+        5
+      ],
+      "local": [
+        5,
+        5
+      ],
+      "donors": [
+        [
+          9,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 380,
+          "left": 470,
+          "right": 216,
+          "both": 376,
+          "unchanged": 270,
+          "donor": 36,
+          "write_suffix": 236
+        },
+        {
+          "partial": 380,
+          "left": 320,
+          "right": 324,
+          "both": 384,
+          "unchanged": 270,
+          "donor": 36,
+          "write_suffix": 236
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "base": [
+        91,
+        7
+      ],
+      "local": [
+        9,
+        7
+      ],
+      "donors": [
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 127,
+          "left": 147,
+          "right": 546,
+          "both": 126,
+          "unchanged": 637,
+          "donor": 12,
+          "write_suffix": 612
+        },
+        {
+          "partial": 127,
+          "left": 287,
+          "right": 273,
+          "both": 123,
+          "unchanged": 637,
+          "donor": 12,
+          "write_suffix": 612
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "base": [
+        57,
+        7
+      ],
+      "local": [
+        5,
+        7
+      ],
+      "donors": [
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 209,
+          "left": 189,
+          "right": 456,
+          "both": 216,
+          "unchanged": 399,
+          "donor": 16,
+          "write_suffix": 316
+        },
+        {
+          "partial": 209,
+          "left": 329,
+          "right": 228,
+          "both": 188,
+          "unchanged": 399,
+          "donor": 16,
+          "write_suffix": 316
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "base": [
+        85,
+        5
+      ],
+      "local": [
+        8,
+        5
+      ],
+      "donors": [
+        [
+          2,
+          9
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 205,
+          "left": 125,
+          "right": 765,
+          "both": 225,
+          "unchanged": 425,
+          "donor": 18,
+          "write_suffix": 418
+        },
+        {
+          "partial": 205,
+          "left": 325,
+          "right": 255,
+          "both": 195,
+          "unchanged": 425,
+          "donor": 18,
+          "write_suffix": 418
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "base": [
+        48,
+        9
+      ],
+      "local": [
+        4,
+        9
+      ],
+      "donors": [
+        [
+          3,
+          8
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 312,
+          "left": 342,
+          "right": 384,
+          "both": 304,
+          "unchanged": 432,
+          "donor": 24,
+          "write_suffix": 424
+        },
+        {
+          "partial": 312,
+          "left": 612,
+          "right": 192,
+          "both": 272,
+          "unchanged": 432,
+          "donor": 24,
+          "write_suffix": 424
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "base": [
+        54,
+        4
+      ],
+      "local": [
+        5,
+        4
+      ],
+      "donors": [
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 376,
+          "left": 176,
+          "right": 486,
+          "both": 396,
+          "unchanged": 216,
+          "donor": 36,
+          "write_suffix": 236
+        },
+        {
+          "partial": 376,
+          "left": 256,
+          "right": 324,
+          "both": 384,
+          "unchanged": 216,
+          "donor": 36,
+          "write_suffix": 236
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "base": [
+        52,
+        8
+      ],
+      "local": [
+        5,
+        8
+      ],
+      "donors": [
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 136,
+          "left": 496,
+          "right": 104,
+          "both": 124,
+          "unchanged": 416,
+          "donor": 12,
+          "write_suffix": 412
+        },
+        {
+          "partial": 136,
+          "left": 336,
+          "right": 156,
+          "both": 126,
+          "unchanged": 416,
+          "donor": 12,
+          "write_suffix": 412
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "base": [
+        62,
+        5
+      ],
+      "local": [
+        6,
+        5
+      ],
+      "donors": [
+        [
+          8,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 170,
+          "left": 410,
+          "right": 124,
+          "both": 164,
+          "unchanged": 310,
+          "donor": 16,
+          "write_suffix": 316
+        },
+        {
+          "partial": 170,
+          "left": 210,
+          "right": 248,
+          "both": 168,
+          "unchanged": 310,
+          "donor": 16,
+          "write_suffix": 316
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "base": [
+        52,
+        6
+      ],
+      "local": [
+        5,
+        6
+      ],
+      "donors": [
+        [
+          9,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 192,
+          "left": 552,
+          "right": 104,
+          "both": 184,
+          "unchanged": 312,
+          "donor": 18,
+          "write_suffix": 318
+        },
+        {
+          "partial": 192,
+          "left": 372,
+          "right": 156,
+          "both": 186,
+          "unchanged": 312,
+          "donor": 18,
+          "write_suffix": 318
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "base": [
+        57,
+        2
+      ],
+      "local": [
+        5,
+        2
+      ],
+      "donors": [
+        [
+          8,
+          3
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 254,
+          "left": 174,
+          "right": 171,
+          "both": 261,
+          "unchanged": 114,
+          "donor": 24,
+          "write_suffix": 124
+        },
+        {
+          "partial": 254,
+          "left": 134,
+          "right": 228,
+          "both": 268,
+          "unchanged": 114,
+          "donor": 24,
+          "write_suffix": 124
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "base": [
+        29,
+        8
+      ],
+      "local": [
+        2,
+        8
+      ],
+      "donors": [
+        [
+          9,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "predictions": [
+        {
+          "partial": 432,
+          "left": 792,
+          "right": 116,
+          "both": 396,
+          "unchanged": 232,
+          "donor": 36,
+          "write_suffix": 236
+        },
+        {
+          "partial": 432,
+          "left": 552,
+          "right": 174,
+          "both": 414,
+          "unchanged": 232,
+          "donor": 36,
+          "write_suffix": 236
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    "mid_span",
+    "late_span",
+    "early_rhs",
+    "unit_mid",
+    "unit_late",
+    "zero_mid"
+  ],
+  "scope": "New fixed-panel intervention following the earlier 4B stop. No model or site fitting. Original sealed prompts excluded. Individual arithmetic items may have old baselines.",
+  "design": "Twenty distinct base/local facts. Four recipient contexts per donor product. Two distinct non-commuted factorizations per target. All seven outcomes distinct within donor.",
+  "patch": "Add unit donor minus clean unit-local residual (float32 delta, cast once) on the multidigit prefill only. Align suffix from RHS through final prompt token. Primary post-block index floor(depth/2)-1, sensitivity floor(2*depth/3)-1. Early positive control uses block 0 at RHS alone. Unit controls apply the same contrast to its own isolated local fact. Sham is local minus itself on multidigit base.",
+  "metric": "Greedy full integer. Each quartet requires clean base, local and both donors correct. Invalid outputs count as misses. Primary success requires BOTH different-factor donors yield the same prescribed partial answer. Report paired left/right/both separately, including unchanged, and all raw trials. Single-donor hits are descriptive.",
+  "interpretation": "Assess each model separately. Require >=16/20 clean quartets, perfect sham on eligible cases, >=80% paired unit donor-copy calibration at a site and >=80% paired partial hits for reliable transfer there. Late is sensitivity only. A null with weak unit calibration is uninformative about storage. These outcomes cannot distinguish an intact product from recalculating both factors locally without changing the higher-level multiplier. No population significance test."
+}

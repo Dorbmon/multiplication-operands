@@ -1,0 +1,234 @@
+\clearpage
+\subsection{When two reads disagree about the multiplier}
+\label{app:conflict}
+Suppose the model should produce $nb$.
+At block 16 it can read $n$ and $b$ from
+the independent prefixes. The answer
+residual entering that block could already
+contain evidence for a different multiplier.
+We vary which digit is available through
+the residual, holding fixed the question
+and both operand entries at 16.
+
+\paragraph{Two sources for the multiplier.}
+Use the Skip condition with ordinary token
+entry in Appendix~\ref{app:access}. For each
+new token run a separate calculation up
+through block 15 for each candidate
+$c\in\{1,\ldots,9\}$. The earlier blocks
+can read $n$ on the left and $c$ on the
+right. As before each operand comes from
+its own prefix with the other input set to
+the constant question. Write $x_c(t)$ for
+the resulting residual on the tokens
+actually generated so far. In particular,
+all nine versions used in a mean have
+exactly the same answer history.
+
+Use $x_c(t)$ on the skip around attention
+16. Hold that attention's query and answer
+memory at the computation using the
+constant earlier inputs. Block 16 still has
+the requested entries for both $n$ and $b$.
+From block 17 onward the input prefix
+is constant and the answer computation
+is free to respond. Compare $x_b(t)$ with
+each of the other eight choices. We count
+answers equal to $nb$, $nc$ and the product
+of $n$ with some third digit from 1 to 9.
+All require a newline. On joint scores the
+two backgrounds must give the same integer.
+
+Include three controls. Fixed means that
+the earlier right input remains at the
+multiplier of the constant question, which
+differs between backgrounds. Mean gives
+each $x_c(t)$ a weight of $1/9$. Omit
+averages over just the eight other digits.
+We compare the matched and fixed calculations
+with the earlier Skip and left-only skip
+arms respectively.
+
+\paragraph{Which product wins?}
+Matching the requested multiplier gives
+444 of 539 joint successes with the
+original examples and 460 with the new
+examples. A different early digit costs
+19.2 and 20.1 percentage points on
+average. The mean over all nine digits
+costs 10.6 and 8.9 points. Even after
+this averaging we recover 387 and 412
+answers, compared with 319 and 337
+when each background keeps its own
+earlier multiplier. Thus part of the
+gain is available without knowing the
+correct multiplier on the skip.
+
+Under a mismatch the requested product
+wins in both backgrounds 2,725 and
+2,813 times in 4,312 trials. The
+earlier digit's product wins just 22
+and 32 times. In an exploratory check
+every joint win for the early digit
+involved a one in either slot
+(Table~\ref{tab:conflictone}).
+For instance, request $70\times7$.
+An earlier 1 changes 490 to 70. An
+earlier 2 changes $18\times1$ from
+18 to 36. But an earlier 4 changes
+$14\times2$ from 28 to 308. These
+examples repeat in both backgrounds
+and layouts. Removing every one still
+leaves a cost of 10.5 and 10.7 points
+for a mismatch. In this setting
+agreement matters even where the early
+multiplier almost never determines the
+answer on its own.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{2}{c}{Matched}&\multicolumn{3}{c}{Different earlier digit}&\multicolumn{3}{c}{Controls}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Examples & Background & $N$ & $nb$ & $nb$ & $nc$ & Other & Mean & Omit & Fixed\\
+\midrule
+\inputrows tables/conflict_summary.tex
+\bottomrule
+\end{tabular}
+\caption{Varying which digit the skip brings to block 16. Mismatches use $8N$ trials. Matched and each control use $N$ trials. Other counts a third product with the same left operand. The controls score $nb$. Both requires agreement under two constant questions.}
+\label{tab:conflicttotal}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{8}{r}@{}}
+\toprule
+Examples & $b$ & $N$ & Match & $nb$ & $nc$ & Other & Mean & Omit & Fixed\\
+\midrule
+\inputrows tables/conflict_digit.tex
+\bottomrule
+\end{tabular}
+\caption{Joint success by requested multiplier $b$. Columns $nb$, $nc$ and Other use all eight mismatches and the definitions of Table~\ref{tab:conflicttotal}.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lr*{9}{r}@{}}
+\toprule
+Examples & $b$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+\inputrows tables/conflict_grid.tex
+\bottomrule
+\end{tabular}
+\caption{Joint success in producing the requested product $nb$. Each column fixes $c$ in both earlier calculations. The diagonal corresponds to matching.}
+\label{tab:conflictgrid}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Examples & Background & Compare & Difference & Low & High\\
+\midrule
+\inputrows tables/conflict_effects.tex
+\bottomrule
+\end{tabular}
+\caption{Matched minus comparison success in percentage points. Other here means the mean rate of reaching $nb$ over the eight mismatching $c$ for each question. Intervals resample left operands 10,000 times, keeping all $b,c$ choices together.}
+\label{tab:conflicteffects}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+Examples & Background & $N$ & Match & $nb$ & $nc$ & $b{=}1$ & $c{=}1$ & Copy test & Mean & Fixed & Points & Low & High\\
+\midrule
+\inputrows tables/conflict_one.tex
+\bottomrule
+\end{tabular}
+\caption{Separate out multiplication by one. For $b>1$, Match, Mean and Fixed score the requested product over $N$ questions. Columns $nb$ and $nc$ count the two outcomes with $b,c>1$ and $b\ne c$ over $7N$ conflicts. The next two columns count earlier product wins when just $b$ or just $c$ is one. Copy test counts $nb$ with $c=1,b>1$. Points compares Match with the mean success on $nb$ across the seven conflicts per question. Intervals as in Table~\ref{tab:conflicteffects}.}
+\label{tab:conflictone}
+\end{table*}
+
+\paragraph{When and where.}
+Give the skip the requested $x_b(t)$
+only at a specified subset of the first
+three queries. Use the mean at all other
+times, including the fourth query. For
+two-digit products the third query should
+already give the newline.
+Separately, expose the requested right
+digit throughout generation but only in
+selected earlier blocks. Test each of 0
+through 15 alone, all except each one,
+and the pair 10 and 14 chosen from
+Appendix~\ref{app:partition}. In this
+block comparison the earlier left input
+always remains available.
+
+Restricting the requested earlier input
+to queries one and three yields 448
+and 466 joint successes. Full access
+throughout generation gives four and
+six fewer, with changes in both directions.
+Among earlier blocks, 14 and 10 give
+the two largest counts when used alone
+in either layout. Together they give
+394 and 407. With all the other earlier
+blocks we get 364 and 400. Both sets of
+reads can help.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{5}{r}@{}}
+\toprule
+Examples & Queries & Small & Large & Both & Gain & Loss\\
+\midrule
+\inputrows tables/conflict_time.tex
+\bottomrule
+\end{tabular}
+\caption{Supply the requested early calculation on the indicated queries and the mean elsewhere. Query 1 is at the equals sign. Gain and Loss compare joint success with the match row, which supplies the early calculation at all four queries.}
+\label{tab:conflicttime}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}ll*{10}{r}@{}}
+\toprule
+&&\multicolumn{5}{c}{Only this block}&\multicolumn{5}{c}{Every earlier block except this one}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Examples & Block & Small & Large & Both & Gain & Loss & Small & Large & Both & Gain & Loss\\
+\midrule
+\inputrows tables/conflict_depth.tex
+\bottomrule
+\end{tabular}
+\caption{Which earlier blocks need access to $b$? Gains and losses as in Table~\ref{tab:conflicttime}. Pair refers to blocks 10 and 14. The remaining blocks in 0 through 15 read the multiplier of the constant question.}
+\label{tab:conflictdepth}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{5}{r}@{}}
+\toprule
+Examples & Background & Position & Present & $nb$ & $nc$ & Both & Invalid\\
+\midrule
+\inputrows tables/conflict_errors.tex
+\bottomrule
+\end{tabular}
+\caption{Among failed $nb$ answers when $c\ne b$, count canonical numeric answers with a digit at each position. Count matches at that position with each product and with both. Invalid counts responses other than one to three digits without leading zero followed by a newline, repeated for the three positions.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{6}{r}@{}}
+\toprule
+Examples & Background & Match & Fixed & Same $b$ & Constant & Mean & Parsed\\
+\midrule
+\inputrows tables/conflict_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Disagreements through four tokens. Compare Match and Fixed with the two earlier skip arms. Compare individual $c$ runs at $b$ and at the constant input with the respective repeats. Compare Mean with the empty subset of queries. Parsed counts disagreements in the accepted integer or failure status across all five checks.}
+\end{table*}

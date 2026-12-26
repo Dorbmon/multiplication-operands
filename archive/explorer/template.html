@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Operand transfer • Evidence explorer</title>
+<style>
+:root{--paper:#faf9f6;--surface:white;--ink:#142c42;--rule:#ced9da;--faint:#516574;--wash:#e8f1ef;--right:#006956;--wrong:#963f1b;--focus:#b03f00;--track:#e3ebee;--bar:#187b73}
+@media(prefers-color-scheme:dark){:root{--paper:#111b21;--surface:#172731;--ink:#eff7f9;--rule:#38515e;--faint:#b3c5cf;--wash:#173934;--right:#8bebcd;--wrong:#ffb087;--focus:#ffc091;--track:#354852;--bar:#77d4c2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:32px clamp(12px,4vw,44px)}
+header{display:flex;align-items:center;gap:1.5em;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.eyebrow{font-size:.74rem;font-weight:700;color:var(--right);text-transform:uppercase;letter-spacing:.12em}
+h1,h2,p,output{margin:0}
+h1,h2,.equation{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.022em}
+h1{font-size:clamp(1.6rem,4.5vw,2.65rem);line-height:1.22}
+.version{font-size:.8rem;color:var(--faint);text-align:right}
+.choose{display:grid;grid-template-columns:1.1fr 1.24fr 1fr;gap:1em;margin:18px 0 8px}
+label,.key{display:block;font-size:.84rem;font-weight:600}
+button,select{font:inherit;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:5px;padding:8px 10px;min-height:44px;max-width:100%}
+button{font-size:1.05rem;min-width:44px}
+select{font-size:1rem;width:100%;margin-top:3px;font-weight:400}
+button:hover:not(:disabled){background:var(--wash)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.subtle{color:var(--faint);font-size:.91rem}
+#note{min-height:3em}
+.case{margin:14px 0 20px;padding:16px 18px;background:var(--wash);border-radius:9px}
+.case-head,.picker{display:flex;justify-content:space-between;align-items:center;gap:.5em;flex-wrap:wrap}
+.picker{flex-wrap:nowrap;max-width:100%}
+.picker select{min-width:100px;width:199px;margin:0}
+#picked{font-size:.88rem;color:var(--faint);font-weight:500}
+#equations{display:flex;flex-wrap:wrap;gap:1em 2em;padding-top:8px}
+.equation{font-size:clamp(1.32rem,2.8vw,1.75rem);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#equations .goal{color:var(--right);font-weight:600}
+#equations small{display:block;color:var(--wrong);font-weight:500;font-size:.83rem}
+#equations div{flex:1 0 auto}
+.results{margin:1.7em 0 1em;display:flex;gap:5px 20px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+h2{font-size:1.58rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem;table-layout:fixed}
+th,td{text-align:right;padding:.62em .4em;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:.86rem;color:var(--faint);font-weight:500}
+td:nth-child(1),th:first-child{width:39%;text-align:left;padding-left:0}
+th:nth-child(2),th:nth-child(3){width:12%}
+th:nth-child(4){width:37%;padding-right:0}
+td:last-child{padding-right:0}
+td.hit,.good{color:var(--right);font-weight:700}
+td.miss,.bad{color:var(--wrong)}
+.rate{display:grid;grid-template-columns:1fr 4.5em 4em;gap:.7em;align-items:center}
+.track{display:block;background:var(--track);border-radius:2px;overflow:hidden;height:9px}
+.track i{display:block;height:100%;background:var(--bar)}
+.legend{display:flex;gap:1em;align-items:baseline;margin-top:12px;font-size:.82rem;flex-wrap:wrap}
+details{margin-top:1.6em;padding:.9em 0;font-size:.89rem;color:var(--faint);border-top:1px solid var(--rule)}
+details p{margin-top:8px}code{overflow-wrap:anywhere}
+
+#context{margin-top:10px}
+#limits{min-inline-size:0;padding:0;border:0;margin:1rem 0 0}
+#limits legend{font-size:1.02em;padding:0;font-weight:600}
+#limit-choices{display:flex;gap:.7rem;align-items:end;flex-wrap:wrap;margin:.7rem 0 .3rem}
+#limit-choices label{flex:1 0 8rem;min-width:0}
+#limit-choices label:first-child{flex:3 0 min(15rem,100%)}
+#limit-choices button{font-size:.95rem}
+#amplitude{width:100%;accent-color:var(--bar);margin:.25rem 0;min-height:36px}
+#limit-read{display:block;background:var(--wash);border-radius:6px;padding:.65rem 1rem;line-height:1.55}
+#limit-note{line-height:1.5;margin:.65rem 0}
+#read-example{margin:14px 0 10px;min-width:0;border:0;padding:14px 16px;background:var(--wash);border-radius:9px}
+#read-example legend{font-size:1.13em;font-weight:600;float:left;width:100%;margin-bottom:.55em;padding:0}
+#read-example p{clear:both}
+#step-options{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.7em 1em;margin:.75em 0}
+#step-options label{flex:1;min-width:97px}
+#step-options output{align-self:center;flex:1.4;min-width:136px;font-weight:600}
+#step-options .equation{display:block;color:var(--right)}
+#extra-result{padding:17px 0;border-bottom:1px solid var(--rule)}
+#extra-result h2{margin-bottom:.15em}
+#extra-result p{margin:4px 0 8px}
+.rank-controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;margin:12px 0}
+.rank-controls input{font:inherit;width:88px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:5px;padding:8px;min-height:44px}
+.rank-controls button{font-size:.9em}
+#rank-table td:first-child,#rank-table th:first-child{width:32%}
+#rank-table td:not(:first-child),#rank-table th:not(:first-child){width:17%}
+#rank-table td,#rank-table th{padding-right:4px}
+#rank-table th:last-child{padding-right:0}
+#suffix-values{display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));margin:14px 0}
+#suffix-values strong{font:normal 1.58em Georgia,serif}
+#suffix-values .key{color:var(--faint)}
+.eqnote{padding-top:4px;color:var(--faint)}
+table[hidden],[hidden]{display:none!important}
+@media(max-width:940px){.choose{grid-template-columns:1.1fr 1fr;gap:.6em} .choose label:first-child{grid-column:1/-1}}
+@media(max-width:740px){
+.version{display:none} #equations{gap:12px}.case{padding:13px}.case-head{row-gap:10px}
+#equations div{flex:1 1 45%}.track{display:none}.rate{grid-template-columns:1fr;gap:0}
+.rate span:last-child{font-size:.82rem;color:var(--faint)}.results{margin:1em 0 .2em} th:nth-child(4){width:25%}
+th:nth-child(2),th:nth-child(3){width:17%}td:nth-child(1),th:first-child{width:41%}
+td{font-size:.88rem}th{font-size:.78rem}td,th{padding:.65em .18em}}
+@media(max-width:635px){.choose{display:flex;flex-direction:column}}
+@media(max-width:440px){.case-head{flex-direction:column;align-items:start}
+.picker,.picker select{width:100%}#equations div{flex-basis:100%}.equation{font-size:1.32rem}main{padding-top:18px}}
+.switches{border:0;padding:0;margin:1.2rem 0}
+.switches legend{font-weight:600;padding:0;margin-bottom:.5rem}
+.switches .parts{display:flex;flex-wrap:wrap;gap:.5rem}
+.switches .parts label{display:flex;align-items:center;gap:.5rem;background:var(--surface);color:var(--ink);border:1px solid var(--rule);padding:.5rem .8rem;border-radius:7px;min-height:44px;cursor:pointer}
+.switches .parts label:has(:checked){background:var(--wash);color:var(--right);border-color:var(--right)}
+.switches input{accent-color:var(--right);width:18px;height:18px;margin:0;padding:0}
+.switches input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#matrix{min-inline-size:0}
+#matrix-presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.55rem}
+#matrix-bits label{padding:.4rem .62rem}
+#matrix-bits[data-count="11"]{gap:.38rem}
+#matrix-bits[data-count="11"] label{padding:.4rem .47rem}
+#matrix-bits[data-count="10"] label{padding:.4rem .54rem}
+@media(max-width:940px){
+  #matrix-bits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #matrix-bits label{overflow-wrap:anywhere}
+  #matrix-bits input{flex:none}
+}
+@media(max-width:550px){
+  #matrix-bits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #matrix-bits label{padding:.4rem .45rem}
+}
+#matrix-result{display:flex;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap;margin-top:.7rem;padding:.65rem .85rem;border-radius:6px;background:var(--wash);font-variant-numeric:tabular-nums}
+#matrix-result strong{color:var(--right)}
+#matrix-result strong.miss{color:var(--wrong)}
+#matrix-note{line-height:1.5;margin:.55rem 0 0}
+#second{margin:1.35rem 0 .3rem;border-top:1px solid var(--rule);padding-top:1rem}
+#second fieldset{min-inline-size:0;margin:.65rem 0}
+#second .parts{gap:.5rem .4rem}
+#second .parts label{padding:.4rem .6rem}
+#second-output{display:block;padding:.6rem .75rem;background:var(--wash);border-radius:6px;line-height:1.55}
+#live-combination{display:block;color:var(--ink);margin-top:.6rem;line-height:1.6}
+#scores .selected-row td{background:var(--wash);font-weight:600}
+#scores.digit-grid th:nth-child(2){width:17%}
+#scores.digit-grid th:nth-child(3){width:19%}
+#scores.digit-grid th:nth-child(4){width:31%}
+#scores.digit-grid th:first-child,#scores.digit-grid td:first-child{width:33%}
+#scores.digit-grid td span.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#scores.digit-grid td span.pair span{white-space:nowrap}
+#scores.digit-grid td span.pair+.pair{margin-top:3px}
+#digit-choice{margin:.65em 0 1em;display:flex;align-items:center;gap:.75em;flex-wrap:wrap}
+#digit-choice[hidden]{display:none}
+#digit-choice select{font-weight:400;width:auto;margin:0}
+@media(max-width:610px){
+#scores.digit-grid td span.pair{grid-template-columns:1fr;gap:0}
+#scores.digit-grid td span.pair+.pair{margin-top:6px}
+#scores.digit-grid th:nth-child(4){width:23%}
+#scores.digit-grid th:first-child,#scores.digit-grid td:first-child{width:39%}
+#scores.digit-grid th:nth-child(2){width:17%}
+#scores.digit-grid th:nth-child(3){width:21%}
+}
+#depth-controls{margin:.8em 0;border:0;padding:0}
+#layer{width:100%;height:44px;margin:0;accent-color:var(--right)}
+#layer-select{display:grid;grid-template-columns:auto minmax(55px,1fr) auto;gap:12px;align-items:center}
+#layer-row{display:flex;align-items:center;gap:6px 18px;justify-content:space-between;flex-wrap:wrap}
+#layer-view td:first-child,#layer-view th:first-child{width:19%}
+#layer-view td:nth-child(n+2),#layer-view th:nth-child(n+2){width:20.25%}
+#layer-view td{padding-block:.25em}
+#layer-view tr.current td{background:var(--wash);font-weight:700}
+#layer-view tr.current td:first-child{color:var(--right)}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">Multiplication study</div><h1>Which operand moved?</h1></div>
+<div class="version">Evidence explorer<br>Recorded interventions</div></header>
+<div class="choose">
+<label>Experiment<select id="experiment"></select></label>
+<label>Checkpoint and prompt<select id="model"></select></label>
+<label>Cases<select id="eligibility"><option value="yes">Eligible only</option><option value="all">All cases</option><option value="no">Excluded only</option></select></label>
+</div>
+<p class="subtle" id="note"></p>
+<fieldset id="read-example" hidden>
+<legend>Opening example · 34 × 6</legend>
+<p>Which multiplier can H7 read at each prediction?</p>
+<div id="step-options">
+<label>Hundreds<select id="step-h"><option>3</option><option>6</option></select></label>
+<label>Tens<select id="step-t"><option>3</option><option selected>6</option></select></label>
+<label>Units<select id="step-u"><option>3</option><option selected>6</option></select></label>
+<label>Stop<select id="step-s"><option>3</option><option selected>6</option></select></label>
+<output aria-live="polite" for="step-h step-t step-u step-s"><span class="key">CPU answer</span><span class="equation" id="read-answer"></span></output>
+</div>
+<p class="subtle">The CPU calculation keeps its earlier answer states. All 16 combinations were run on the equation above. The table below lets you compare fixed inputs on 539 equations.</p>
+</fieldset>
+<div class="results"><h2 id="section">Individual equations</h2><div class="subtle" id="summary"></div></div>
+<section class="case" aria-labelledby="section">
+<div class="case-head"><output id="picked" aria-live="polite"></output>
+<div class="picker">
+<button type="button" id="prev" aria-label="Previous equation">←</button>
+<select id="choice" aria-label="Choose equation"></select>
+<button type="button" id="next" aria-label="Next equation">→</button>
+</div></div>
+<div id="equations"></div>
+</section>
+<div id="context" class="subtle"></div>
+<fieldset id="limits" hidden>
+<legend>Which value reaches the last block?</legend>
+<div id="limit-choices">
+<label>Source of the activation<select id="level-source"></select></label>
+<label>Target digit<select id="level-target"></select></label>
+<button id="level-own" type="button">Use own value</button>
+<button id="level-example" type="button">Worked example</button>
+</div>
+<input id="amplitude" type="range" step="1" min="0" max="607" aria-label="Activation ordered from lowest to highest">
+<output id="limit-read" aria-live="polite"></output>
+<p id="limit-note" class="subtle"></p>
+</fieldset>
+<fieldset id="matrix" class="switches" hidden>
+<legend id="matrix-title"></legend>
+<div id="matrix-presets"></div>
+<div id="matrix-bits" class="parts"></div>
+<output id="matrix-result" aria-live="polite"></output>
+<p class="subtle" id="matrix-note"></p>
+</fieldset>
+<fieldset id="depth-controls" hidden>
+<div id="layer-row"><label for="layer"><output id="layer-reading" aria-live="polite"></output></label><button id="peak" type="button">Selected block</button></div>
+<div id="layer-select"><button id="layer-less" type="button" aria-label="Earlier block">−</button><input id="layer" type="range" min="0" step="1" aria-label="Intervention block"><button id="layer-more" type="button" aria-label="Later block">+</button></div>
+<p class="subtle" id="layer-count"></p>
+</fieldset>
+<fieldset id="factors" class="switches" hidden>
+<legend>Which parts come from the second source?</legend>
+<div class="parts">
+<label><input type="checkbox" value="1" checked>Key</label>
+<label><input type="checkbox" value="2" checked>Query</label>
+<label><input type="checkbox" value="4">Other keys and values</label>
+<label><input type="checkbox" value="8">Residual skip</label>
+<label><input type="checkbox" value="16">Later reads</label>
+</div>
+<output id="live-combination" aria-live="polite"></output>
+</fieldset>
+<label id="digit-choice" hidden>Count
+<select id="digit-test"><option value="single">Individual answers</option><option value="four">All four together</option></select>
+<span id="digit-denominator" class="subtle"></span></label>
+<table id="scores" aria-label="Selected outputs and hit rates in the selected cases">
+<thead><tr><th>Intervention</th><th>Target</th><th>Output</th><th id="result-label">Exact answers</th></tr></thead>
+<tbody id="conditions"></tbody></table>
+<div class="legend"><span class="good" id="hit-label">✓ Exact</span><span class="bad">× Miss</span><span class="subtle" id="dash"></span></div>
+<details id="layer-view" hidden>
+<summary>Exact counts at all blocks</summary>
+<p>Before and After insert the multiplier state at adjacent boundaries. Temporary returns R to the original trajectory after that block. Value supplies only the alternative value at R. The last boundary has no later read.</p>
+<table aria-label="Number of complete target substitutions by block in this subset">
+<thead><tr><th>Block</th><th>Before</th><th>After</th><th>One block</th><th>Value</th></tr></thead>
+<tbody id="layers"></tbody></table>
+</details>
+<section id="extra-result" hidden>
+<div id="channel-view" hidden>
+<h2>Compare all 4,864 channels</h2>
+<p class="subtle">Count correct first two digits across all 539 equations. Restore replaces one channel after the four-head interruption. Take applies its interrupted value to the intact network. Mean gives it a fixed average. In each row No edit and All apply that operation to zero and 4,864 channels.</p>
+<div class="rank-controls">
+<label>Channel <input type="number" min="0" max="4863" step="1" value="3533" id="channel-id" required></label>
+<button id="winner" type="button">3533</button><button id="runner" type="button">640</button>
+<output id="ranking" aria-live="polite"></output>
+</div>
+<table id="rank-table" aria-label="Correct first two digits by channel intervention">
+<thead><tr><th>Action</th><th>No edit</th><th id="channel-head">3533</th><th>All</th><th>Rank</th></tr></thead>
+<tbody id="channels"></tbody></table>
+<p class="subtle">Restore ranks higher counts first. Take and Mean rank lower counts first. Ties share rank. A correct complete product requires the first two digits to be right. That makes each prefix count an upper bound on whole-answer accuracy.</p>
+</div>
+<div id="suffix-view" hidden>
+<h2>What comes after the first digit?</h2>
+<p id="suffix-title" class="subtle"></p><div id="suffix-values"></div>
+<p id="suffix-note" class="subtle"></p>
+<div id="second" hidden>
+<h2>Which blocks carry the change to the next token?</h2>
+<p class="subtle">Keep the first token from Both. X lets a block read the equals sign as changed by the expert. V lets it see the change from the convolution. The first token’s own hidden state keeps updating. Compare its next prediction to the one with both edits, even if that prediction is wrong.</p>
+<fieldset id="path-bits" class="switches">
+<legend>Changes visible at each block</legend>
+<div class="parts">
+<label><input type="checkbox" value="1">X33</label>
+<label><input type="checkbox" value="2" checked>X34</label>
+<label><input type="checkbox" value="4">X35</label>
+<label><input type="checkbox" value="8" checked>X36</label>
+<label><input type="checkbox" value="16" checked>X37</label>
+<label><input type="checkbox" value="32" checked>X38</label>
+<label><input type="checkbox" value="64" checked>V38</label>
+<label><input type="checkbox" value="128">X39</label>
+<label><input type="checkbox" value="256">V39</label>
+</div>
+<div class="rank-controls">
+<button type="button" value="122">Five selected</button>
+<button type="button" value="16">X37 alone</button>
+<button type="button" value="0">Text only</button>
+<button type="button" value="511">All nine</button>
+</div>
+</fieldset>
+<output id="second-output" aria-live="polite"></output>
+<p class="subtle">The five paths were selected on all 2,786 original requests. Every setting uses recorded predictions. Counts follow the case filter above. The same switches stay active when you change examples.</p>
+</div>
+</div>
+</section>
+<details><summary>Scoring and source files</summary>
+<p id="rules"></p>
+<p>In the operand comparisons, eligibility requires the unedited model to solve both endpoints, or all four equations for a two-operand test. The same-answer panel additionally checks the donor. Each intervention uses its own target. Batch layout and prompts can affect clean predictions.</p>
+<p>The original files contain the complete token IDs, including any responses marked with a dash. No live model or network connection is used.</p><p id="source"></p>
+</details>
+<noscript>JavaScript is needed to inspect the recorded cases.</noscript>
+</main>
+<script id="data" type="application/json"><!--ARCHIVE--></script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent);
+let page, visible, total, pos;
+const fmt=x=>x.toLocaleString("en-US");
+function make(tag,text,cl){
+  const a=document.createElement(tag);
+  if(text!==undefined)a.textContent=text;
+  if(cl)a.className=cl;
+  return a;
+}
+function options(input,items,keep){
+  const f=document.createDocumentFragment();
+  for(const [key,value] of items)f.append(new Option(value,key));
+  input.replaceChildren(f);
+  if(items.some(([k,v])=>String(k)===String(keep)))input.value=keep;
+}
+const equations=([n,b,m,d])=>page.mode==="factors"?[[n,b],[n,m],[n,d]]:m===undefined?[[n,b]]:d===undefined?[[n,b],[n,m]]:[[n,b],[m,b],[n,d],[m,d]];
+const prefixCounts=(p,j)=>{
+  const bytes=atob(p.counts[j]);
+  return Array.from({length:bytes.length/2},(_,i)=>bytes.charCodeAt(i*2)+256*bytes.charCodeAt(i*2+1))
+};
+const expected=c=>{
+  if(page.mode==="digits"){
+    const [n,b,d,m,r,e]=c;
+    return [n*b,n*d,m*e,r*e,[m,r].flatMap(u=>[b,d].map(v=>Math.floor(u*e/10)*10+n*v%10))];
+  }
+  if(page.mode==="units")return [c[0]*c[1],c[0]*c[2],c[0]*c[2]%10];
+  if(page.mode==="words")return [c[0]*c[1],c[0]*c[2],c[0]*(1+c[2]%9)];
+  if(page.mode==="matched"){
+    const [n,b,a,d,e,f]=c,p=10*a*d+(n%10)*b;
+    return [n*d+", "+n*f,p+", "+p];
+  }
+  return page.mode==="assign"?[c[0]*c[1],c[2]]:equations(c).map(([x,y])=>x*y);
+};
+const product=([x,y])=>x+" × "+y;
+function refreshSubject(last){
+  const found=data.filter(p=>p.subject===el("experiment").value);
+  options(el("model"),found.map(p=>[p.model,p.model]),last);
+  refreshModel();
+}
+function updateSteps(){
+  const key=Array.from(el("step-options").querySelectorAll("select"),s=>s.value).join("");
+  el("read-answer").textContent=page.example[key]+" ↵";
+}
+function setupMatrix(){
+  const paired=page.mode==="independent";
+  el("matrix").hidden=!page.matrix;
+  if(!page.matrix)return;
+  const m=page.matrix,n=page.ids.length,k=1<<page.sites.length;
+  if(!m.values){
+    const bytes=atob(m.bytes);
+    const arr=new Uint16Array(n*k*(paired?2:page.score==="history"?4:1));
+    let next=0;
+    if(paired){
+      for(let j=0;j<bytes.length;j+=2)arr[next++]=bytes.charCodeAt(j)+256*bytes.charCodeAt(j+1);
+    }else{
+      for(let j=0;j<bytes.length;j+=3){
+        const x=bytes.charCodeAt(j)+256*bytes.charCodeAt(j+1)+65536*bytes.charCodeAt(j+2);
+        const end=next+1+(x>>10);
+        arr.fill(x&1023,next,end);
+        next=end;
+      }
+    }
+    if(next!==arr.length)throw Error("Invalid observation count");
+    m.values=arr;
+  }
+  el("matrix-title").textContent=page.matrixTitle||(paired?"Which reads can use the requested digits?":"Which local interactions enter the calculation?");
+  const bits=el("matrix-bits");
+  bits.dataset.count=String(page.sites.length);
+  bits.replaceChildren(...page.sites.map((name,j)=>{
+    const box=make("input"),label=make("label");
+    box.type="checkbox";
+    box.checked=true;
+    box.value=String(1<<j);
+    label.append(box,document.createTextNode(name==="A"?"Later attention":name));
+    return label;
+  }));
+  bits.onchange=refreshCase;
+  el("matrix-presets").replaceChildren(...page.presets.map(([label,value])=>{
+    const btn=make("button",label);
+    btn.value=value;
+    btn.type="button";
+    btn.onclick=()=>{
+      for(const x of bits.querySelectorAll("input"))x.checked=!!(Number(x.value)&value);
+      refreshCase();
+    };
+    return btn;
+  }));
+  const intro=paired?"Each hit requires the number and newline under both fixed questions. Different outputs in the table appear in the order 24 × 5 then 86 × 9.":
+    "M denotes an MLP. "+(page.score==="digit"?"H8 is one head. Later attention combines the remaining attention terms.":"A denotes an attention sublayer.")+
+    " Uncheck a term to remove the new interaction there. Its response to earlier interactions can still change.";
+  el("matrix-note").textContent=(page.matrixNote||intro)+" All "+fmt(k)+" combinations were run.";
+}
+function matrixResult(i){
+  const mask=Array.from(el("matrix-bits").querySelectorAll("input:checked")).reduce((a,x)=>a+Number(x.value),0);
+  const k=1<<page.sites.length,m=page.matrix;
+  if(page.score==="history"){
+    const one=el("digit-test").value==="single";
+    let wins=0,total=0;
+    const numbers=[];
+    for(const j of visible){
+      const targets=expected(page.ids[j][0])[4];
+      let hit=0;
+      for(let r=0;r<4;r++){
+        const u=m.values[(4*j+r)*k+m.order[mask]]-1;
+        const right=u===targets[r]%10;
+        if(right)hit++;
+        if(i===j)numbers.push(make("strong",(right?"✓ ":"× ")+(u<0?"—":u),right?"hit":"miss"));
+      }
+      total+=one?4:1;
+      wins+=one?hit:Number(hit===4);
+    }
+    el("matrix-result").replaceChildren(make("span","Units in table order"),...numbers,
+       make("span",fmt(wins)+" of "+fmt(total)+(one?" correct digits":" groups with all four digits")));
+    return;
+  }
+  const paired=page.mode==="independent",digit=page.score==="digit";
+  const read=j=>paired?m.values.subarray(2*(k*j+mask),2*(k*j+mask+1)):m.values[k*j+m.order[mask]]-1;
+  const goal=j=>{
+    const a=page.ids[j][0];
+    return paired?a[0]*a[1]:page.entry==="scalar"?a[0]*a[2]:Math.floor(a[2]*a[3]/(digit?100:1));
+  };
+  const hit=j=>paired?read(j).every(x=>x===goal(j)):read(j)===goal(j);
+  const wins=visible.filter(hit).length;
+  const y=read(i);
+  if(page.entry==="eight"){
+    const times=[0,1].map(t=>visible.filter(j=>read(j)[t]===goal(j)).length);
+    const text="Original "+(y[0]||"—")+" · Fresh "+(y[1]||"—");
+    el("matrix-result").replaceChildren(make("strong",(hit(i)?"✓ ":"× ")+text,hit(i)?"hit":"miss"),
+      make("span",fmt(wins)+" of "+fmt(visible.length)+" correct in both · "+times[0]+" original · "+times[1]+" fresh"));
+    return;
+  }
+  const result=paired?"24 × 5 gives "+(y[0]||"—")+" · 86 × 9 gives "+(y[1]||"—"):
+    (digit?"First digit ":"Number ")+(y<0?"—":y)+" · target "+goal(i);
+  el("matrix-result").replaceChildren(make("strong",(hit(i)?"✓ ":"× ")+result,hit(i)?"hit":"miss"),
+    make("span",fmt(wins)+" of "+fmt(visible.length)+(paired?" correct in both":digit?" correct first digits":" correct numbers")));
+}
+function refreshModel(){
+  page=data.find(p=>p.model===el("model").value&&p.subject===el("experiment").value);
+  el("note").textContent=page.note;
+  setupMatrix();
+  const sources=page.paths.map(k=>k.endsWith(".npz")?k:k+".json.gz");
+  if(page.mode==="equal")sources.push("circuit/data/representations.npz");
+  el("source").replaceChildren(...sources.flatMap(k=>[make("code",k),make("br")]));
+  const assign=page.mode==="assign",screen=page.mode==="screen",upper=page.mode==="upper";
+  el("read-example").hidden=!upper;
+  if(upper)updateSteps();
+  const set=el("eligibility"),last=set.value;
+  const normal=[["yes","Eligible only"],["all","All cases"],["no","Excluded only"]];
+  if(page.entry==="scalar")normal.push(["agree","Same first digit, new tens and units"],["opposed","Multiplier and tens move apart"]);
+  if(page.mode==="matched"&&page.examples.length)normal.push(["partial","After · P hits among eligible"]);
+  const groups=[["yes","Impossible first digit"],["all","All requests"],["long","Possible hundreds digit"],["short","Two-digit product only"]];
+  const independent=page.mode==="independent";
+  const special=screen||page.mode==="equal"||independent;
+  const unitChoices=[["yes","Matched first two digits"],["all","All supplied prefixes"]];
+  if(page.mode==="units"&&page.group.includes("old"))unitChoices.push(["old","Matched · old units digit"]);
+  const pairs=[["yes","All 539 equations"],["diff","Four reads · different outputs"],["error","Four reads · shared errors"]];
+  const choices=upper?pairs:page.mode==="units"?unitChoices:assign?groups:special?[["yes",screen||independent?"All 539 equations":"All 404 matches"]]:normal;
+  options(set,choices,page.defaultAll?"all":last);
+  set.disabled=special;
+  if(page.mode!=="units"&&!upper&&!assign&&!special&&Object.keys(page.exceptions).length===0){
+    set.options[2].disabled=true;
+    if(set.value==="no")set.value="yes";
+  }
+  el("section").textContent=assign?"Digit assignments":"Individual equations";
+  if(page.mode==="factorization")el("section").textContent="Withheld equations";
+  el("result-label").textContent=assign?"First-digit hits":"Exact answers";
+  el("hit-label").textContent=assign?"✓ Requested digit":"✓ Exact";
+  el("dash").textContent=assign?"— Non-digit response":"— No "+(screen||upper?"two- or three-digit":"three-digit")+" answer with newline";
+  el("rules").textContent=assign?
+   "The target is the requested first digit. The counts use the actual first prediction over the entire vocabulary. All requests keep the same left input. There are seven requests per equation. Each prefix uses the same two banks of development means.":
+   "A whole-answer hit requires the exact integer followed by a newline. Different interventions can produce different continuations. Repeated operands may occur with several sources.";
+  if(upper)el("rules").textContent="GPU and CPU use bfloat16 and float32 arithmetic respectively. The four-read filters compare tokens through the first newline, including mistakes. Shared errors must be identical. A hit requires the complete answer and newline. The arrow marks the newline. The reduced calculations have no recipient run on the test equation.";
+  if(independent){
+    el("result-label").textContent="Both correct";
+    el("hit-label").textContent="✓ Both exact";
+    el("dash").textContent="— No canonical two- or three-digit answer with newline";
+    el("rules").textContent="This experiment keeps all equations. The two fixed questions supply the unchanged entries. Tokens uses ordinary digits in the two input prefixes. First MLP changes the argument to the first MLP and leaves the embedding skip unchanged. Both computations use their own generated tokens.";
+    if(page.entry==="eight")el("rules").textContent="A hit requires the exact integer and newline with both sets of demonstrations. When the answers differ, the original comes first. The last six rows also test connections outside the eight.";
+    if(page.entry==="conflict")el("rules").textContent="Correct requires the number and newline under both backgrounds. Separate outputs are in small then large order. The switches change only the two selected heads. The table reports the earlier block and query controls. The first query is at the equals sign.";
+  }
+  if(page.mode==="sources")el("rules").textContent="The switches show only the next prediction. The table shows complete free generation under the labeled interventions. Both use the full vocabulary. A dash in the switches marks a token outside the displayed range. All ordinary and edited runs here use float32.";
+  if(page.entry==="scalar")el("rules").textContent="Each hit requires the number and newline. Both special subsets require correct ordinary endpoints. Same first digit also requires the two versions of M20 to produce the correct shared first digit. The two projections in the last rows supply the three heads at every step after the first.";
+  if(page.mode==="units"){
+    el("result-label").textContent="Correct units";
+    el("hit-label").textContent="✓ Correct digit";
+    el("dash").textContent="— Non-digit response";
+    el("rules").textContent="Matched requires both endpoints and the combined run correct through newline, with the same first two digits under Late. The old-digit subset keeps cases where Late then returned the original units digit. All prefixes supplies the desired first two digits even after earlier errors. Supply starts from Late. Restore starts from Other paths.";
+  }
+  const depth=page.mode==="depth";
+  const digits=page.mode==="digits";
+  el("scores").classList.toggle("digit-grid",digits);
+  el("digit-choice").hidden=!digits;
+  if(digits){
+    el("section").textContent="Four outputs for one question";
+    el("dash").textContent="— No two- or three-digit answer with newline";
+    el("rules").textContent="Eligible groups need all four unedited answers and the multiplier change correct. Each of the four runs uses a different donor and read combination. The targets cannot be obtained by multiplying any of the three left inputs by any digit. No run receives the target answer. "+
+      (page.q4?"The early read uses four heads in block 27 and all heads in block 31.":"The default early read uses H7 and H8 in block 16 from the equals sign onward. In the timing controls the read is restricted to T or omitted at T. The route from the equals sign and the direct interventions on individual queries use separate batches.");
+  }
+  el("depth-controls").hidden=!depth;
+  el("layer-view").hidden=!depth;
+  if(depth){
+    el("layer").max=page.kinds.length-1;
+    el("layer").value=page.layer;
+    el("peak").textContent="Jump to selected block "+page.layer;
+  }
+  const factor=page.mode==="factors";
+  el("factors").hidden=!factor;
+  if(factor)el("dash").textContent="— No canonical three- or four-digit answer with newline";
+  if(["notation","words","factorization","write"].includes(page.mode))el("dash").textContent="— No canonical two- or three-digit answer with newline";
+  if(page.mode==="factorization")el("rules").textContent="All 320 equations are shown by default. Eligibility means that ordinary generation gives the correct answer and newline. The within-answer correction has zero net weight on the training examples for every answer. Its complement can carry several kinds of information.";
+  if(page.mode==="words")el("rules").textContent="Both unedited answers must be correct for eligibility. Every hit requires the integer and a newline. Adjustment uses disjoint alphabetic tokens to match the mean and scale at each block. Cycling supplies the adjusted word for the next digit, wrapping nine to one. The last two rows use digit means from arithmetic contexts instead of words.";
+  if(page.mode==="turn"||page.mode==="bridge"||depth){
+    el("dash").textContent="… Stops at first error";
+    el("rules").textContent="The target digits are supplied after the prompt. At each position compare the model’s full-vocabulary choice with the next required token. A full hit requires each digit and "+(page.mode==="turn"?"the end of the turn":"a newline")+". After a disagreement, later predictions cannot describe a free completion.";
+  }
+  if(page.mode==="matched"){
+    el("section").textContent="Two answers per case";
+    el("result-label").textContent="Pairs correct";
+    el("hit-label").textContent="✓ Both match";
+    el("dash").textContent="— No canonical answer through newline";
+    el("rules").textContent="Eligibility requires the original equation, the local fact and both donors correct. Delay delivers the earlier difference after the entire block. Restore keeps the original value read for later queries in Before. Rescue gives the changed value read to those queries in Delay. Value alone supplies the early value read without Delay. Donor value alone takes the value directly from the isolated donor. This replay differs in batch layout and the point of delay from the original Qwen2.5 timing test. The default eligible case shows a P hit after the block when one exists.";
+  }
+  if(depth)el("rules").textContent+=" The selected block maximizes both the fall in hits and the single value edit on eligible development cases. This choice stays fixed when you filter the cases. On recurrent blocks the value edit takes place after convolution at the update for R. The first case shown by default demonstrates the drop when eligibility is on. A dot marks another token.";
+  const tail=assign&&page.tail.length>0;
+  el("extra-result").hidden=!(screen||tail);
+  el("channel-view").hidden=!screen;
+  el("suffix-view").hidden=!tail;
+  el("second").hidden=!page.second;
+  if(screen)updateRank();
+  el("limits").hidden=page.mode!=="limits";
+  if(page.mode==="limits"){
+    options(el("level-source"),page.sources.map((q,i)=>[i,product(q)+" · "+page.levels[i].toFixed(3)]),page.initial);
+    options(el("level-target"),Array.from({length:10},(_,j)=>[j,j]),3);
+    el("amplitude").value=page.initial;
+    el("section").textContent="Recipient equation";
+    el("result-label").textContent="Hits in 608 values";
+    el("hit-label").textContent="✓ Target digit";
+    el("dash").textContent="Counts use only the selected recipient";
+    el("rules").textContent="Eligible equations generate the correct product and newline before intervention. The table uses the next prediction over the full vocabulary. The first digit is generated by the original model. Each source supplies its activation after its own first prediction. The worked example was selected for a large margin in both layouts. It uses the tens of 15 × 9 as its target. We score only that digit.";
+  }
+  refreshSelection(page.first);
+}
+function refreshSelection(preferred){
+  visible=[];
+  total=page.labels.map(()=>0);
+  const single=page.labels.map(()=>0);
+  const choose=el("eligibility").value;
+  const choices=[];
+  page.ids.forEach(([c,...outputs],i)=>{
+    const ok=!(i in page.exceptions);
+    if(page.mode==="upper"){
+      if(choose!=="yes"&&page.group[i]!==choose)return;
+    }else if(page.mode==="units"){
+      if(choose==="old"&&page.group[i]!=="old")return;
+      if(choose==="yes"&&page.group[i]==="other")return;
+    }else if(page.entry==="scalar"&&(choose==="agree"||choose==="opposed")){
+      if(!ok||page.group[i]!==choose)return;
+    }else if(choose==="partial"){
+      if(!page.examples.includes(i))return;
+    }else if(choose!=="all"&&(page.mode==="assign"?page.group[i]!==choose:(choose==="yes")!==ok))return;
+    const terms=equations(c);
+    const gold=expected(c);
+    choices.push([i,product(terms[0])+(page.mode==="digits"?" or "+c[2]:page.mode==="matched"?" · p = "+c[2]*c[3]:page.mode==="screen"||page.mode==="upper"||page.mode==="independent"?"":page.mode==="assign"?" → digit "+c[2]:" → "+(page.mode==="units"||page.mode==="words"?gold[1]:gold.at(-1)))]);
+    visible.push(i);
+    outputs.forEach((v,j)=>{
+      if(page.mode==="digits"){
+        const n=v.filter((a,k)=>a===gold[4][k]).length;
+        single[j]+=n;
+        if(n===4)total[j]++;
+      }else if(v===gold[page.goals[j]])total[j]++;
+    });
+  });
+  if(choose==="yes"&&page.mode!=="limits"&&total.some((x,j)=>x!==page.correct[j]))throw Error("Score mismatch");
+  if(page.mode==="digits"){
+    const one=el("digit-test").value==="single";
+    if(one)total=single;
+    el("result-label").textContent=one?"Exact":"All four";
+    el("digit-denominator").textContent="Out of "+fmt(visible.length*(one?4:1))+(one?" answers":" groups");
+  }
+  options(el("choice"),choices,preferred);
+  el("summary").textContent=fmt(visible.length)+" of "+fmt(page.ids.length)+" cases shown";
+  if(page.mode==="depth"){
+    el("layers").replaceChildren(...page.kinds.map((_,i)=>{
+      const row=make("tr");
+      for(const x of [i,...total.slice(4*i,4*i+4)])row.append(make("td",String(x)));
+      return row;
+    }));
+  }
+  refreshCase();
+}
+function refreshCase(){
+  const i=Number(el("choice").value);
+  pos=visible.indexOf(i);
+  el("prev").disabled=pos<=0;
+  el("next").disabled=pos<0||pos>=visible.length-1;
+  const [facts,...values]=page.ids[i];
+  const y=expected(facts);
+  const rect=y.length===4;
+  const names=page.mode==="factors"?["First source","Second source","Target value"]:rect?["Start","Left only","Right only","Joint goal"]:["Start","Goal"];
+  const exceptions=page.exceptions[i];
+  const [n,b,d]=facts;
+  const archive=page.rows?page.rows[i]:i;
+  let status=exceptions?"Excluded by clean checks":"Eligible";
+  if(page.mode==="assign")status={yes:"Impossible",short:"Two digits only",long:"Possible"}[page.group[i]];
+  if(page.mode==="units")status={match:"Matched",old:"Matched · Late returns old digit",other:"Outside matched set"}[page.group[i]];
+  if(page.mode==="screen")status="Ordinary equation";
+  if(page.mode==="independent")status="Both fixed questions";
+  if(page.entry==="eight")status="Both sets of demonstrations";
+  if(page.mode==="upper")status={diff:"Different outputs",correct:"Identical correct answers",error:"Identical errors"}[page.group[i]];
+  el("picked").textContent=(page.mode==="assign"?"Request ":"Archive row ")+fmt(archive+1)+" · "+status;
+  const card=(label,expression,goal=false)=>{
+    const node=make("div");
+    node.append(make("span",label,"key"),make("div",expression,"equation"+(goal?" goal":"")));
+    return node;
+  };
+  let cards=page.mode==="matched"||page.mode==="digits"?[]:equations(facts).map((a,j)=>{
+    const node=card(names[j],product(a)+" = "+y[j],j===(page.mode==="units"||page.mode==="words"?1:y.length-1));
+    if(exceptions&&exceptions[j]!==y[j])node.append(make("small","Clean output "+(exceptions[j]??"—")));
+    return node;
+  });
+  let hint="";
+  if(page.mode==="limits"){
+    cards=[card("Question",product(facts)+" = "+n*b),
+           card("Original second digit",page.initialDigits[i][1]),
+           card("Desired second digit",el("level-target").value,true)];
+  }
+  if(page.entry==="scalar"){
+    const [a,z]=page.activation[i];
+    hint="First token "+page.lead[i]+". With the three reads changed, the activation of channel 3533 goes from "+a.toFixed(3)+" to "+z.toFixed(3)+".";
+  }
+  if(page.mode==="independent"){
+    cards=[card("Small background","24 × 5"),card("Large background","86 × 9"),card("Requested product",n+" × "+b+" = "+y[0],true)];
+    hint=page.entry==="token"?"Each input prefix uses ordinary tokens.":"The requested digits enter only through the first MLP.";
+    if(page.entry==="conflict")hint="An earlier 1 predicts "+n+" if it determines the product. The requested multiplier "+b+" predicts "+(n*b)+".";
+    if(page.entry==="eight"){
+      cards=[card("Left prefix",n+" ×"),card("Multiplier",String(b)),card("Requested product",n+" × "+b+" = "+y[0],true)];
+      hint="The table gives fixed comparisons. The switches above it use each head's requested input throughout generation.";
+    }
+  }
+  if(page.mode==="digits"){
+    const [m,r,e]=facts.slice(3);
+    cards=[[n,b],[n,d],[m,e],[r,e]].map((pair,j)=>{
+      const p=card(["Start","Second read","First donor","Second donor"][j],product(pair)+" = "+y[j],j>1);
+      if(exceptions&&exceptions[j]!==y[j])p.append(make("small","Clean output "+(exceptions[j]??"—")));
+      if(exceptions&&j===1&&exceptions[4]!==y[j])p.append(make("small","Read output "+(exceptions[4]??"—")));
+      return p;
+    });
+    hint="Each pair uses the multipliers "+b+" then "+d+". The first pair takes tens from "+m+" × "+e+", the second from "+r+" × "+e+". None of the four targets is a product of "+n+", "+m+" or "+r+" with any digit.";
+  }
+  if(page.mode==="units")hint="Given "+Math.floor(n*d/10)+", does the next prediction change from "+n*b%10+" to "+n*d%10+"?";
+  if(page.mode==="common")hint="Both products start with "+Math.floor(n*b/100)+". The target ending is "+String(n*d).slice(-2)+".";
+  if(page.mode==="words"){
+    cards.push(card("Cycled word",product([n,1+d%9])+" = "+y[2]));
+    hint="The English source is “"+page.symbols[d-1]+"”. After cycling it is “"+page.symbols[d%9]+"”."+(1+d%9===b?" This restores the original multiplier.":"");
+  }
+
+  if(page.mode==="matched"){
+    const [a,r,e,f]=facts.slice(2),x=Math.floor(n/10),u=n%10;
+    const names=["Start","Local fact","Donor 1","Donor 2"];
+    cards=[[n,b],[x,b],[a,r],[e,f]].map((t,j)=>{
+      const v=t[0]*t[1],node=card(names[j],product(t)+" = "+v);
+      if(exceptions&&exceptions[j]!==v)node.append(make("small","Clean output "+(exceptions[j]??"—")));
+      return node;
+    });
+    hint="M predicts "+n+" × "+r+" and "+n+" × "+f+", giving "+y[0]+". P predicts 10 × "+(a*r)+" + "+u+" × "+b+" = "+(10*a*r+u*b)+" for both donors.";
+  }
+  if(page.mode==="factors"){
+    hint="The multiplier value always comes from "+facts[3]+". Everything unchecked comes from the ×"+b+" prompt. After the attention block, later reads can still use the original input.";
+  }
+  if(page.mode==="notation"){
+    hint="Symbols supplied for "+d+" were "+["ascii","full","word","han","formal","letter"].map(k=>page.symbols[k][d-1]).join(", ")+". Letters are a control for alphabetical order.";
+  }
+  if(page.mode==="equal"){
+    const m=n*b/d;
+    cards.splice(1,0,card("Same-answer source",m+" × "+d+" = "+n*b));
+    hint="Copying the answer predicts "+n*b+". Changing the multiplier from "+b+" to "+d+" predicts "+n*d+".";
+  }
+  if(page.mode==="factorization"){
+    const a=Math.floor(n/10),p=a*b,[u,v]=page.other[i];
+    cards=[card("Withheld pair",a+" × "+b+" = "+p),card("Other pair",u+" × "+v+" = "+p),card("Goal",n+" × "+b+" = "+n*b,true)];
+    hint="All units digits are held out for "+a+" × "+b+(a===b?"":" and "+b+" × "+a)+". Later queries can still read the original equation.";
+  }
+  if(page.mode==="screen"){
+    cards=[card("Goal",product(facts)+" = "+n*b,true),card("First two digits",String(n*b).slice(0,2))];
+  }
+  if(page.mode==="upper"){
+    cards=[card("Goal",product(facts)+" = "+n*b,true),card("Four reads · GPU",values[1]??"—"),card("Four reads · CPU",values[2]??"—")];
+  }
+  if(page.mode==="assign"){
+    cards=[card("Start",n+" × "+b+" = "+n*b),card("Requested first digit",d,true),card("First prediction with both",values[2]??"—")];
+    const products=Array.from({length:9},(_,k)=>n*(k+1));
+    hint="Products of "+n+" by 1 through 9 are "+products.join(", ")+".";
+    if(page.tail.length){
+      const t=page.tail[i];
+      el("suffix-title").textContent="Both edits generate freely. The other runs receive the same actual first token"+(values[2]!=null?" ("+values[2]+")":"")+". They then continue independently.";
+      el("suffix-values").replaceChildren(...t.map((v,j)=>{
+        const cell=make("div");
+        cell.append(make("span",["Text alone","Text + expert","Text + value","Both edits"][j],"key"),make("strong",v??"—"));
+        return cell;
+      }));
+      const valid=t[3]!==null&&products.includes(t[3]);
+      if(page.second)secondPrediction(i);
+      el("suffix-note").textContent=t[3]===null?"The joint answer did not end with a two- or three-digit number and a newline.":valid?
+        "The joint result equals "+n+" × "+(t[3]/n)+". Matching a product does not by itself identify a multiplier change.":
+        "The joint answer "+t[3]+" is incompatible with any multiplier from 1 to 9 for "+n+".";
+    }
+  }
+  el("equations").replaceChildren(...cards);
+  el("context").textContent=hint;
+  el("context").hidden=!hint;
+  if(page.matrix)matrixResult(i);
+  const labels=page.labels.slice(),answers=values.slice(),goals=page.goals.slice(),counts=total.slice();
+  if(page.mode==="limits"){
+    y[0]=Number(el("level-target").value);
+    updateLimit(i,y[0],answers,counts);
+  }
+  if(page.mode==="factors"){
+    const bits=Array.from(el("factors").querySelectorAll("input:checked")).reduce((z,x)=>z+Number(x.value),0);
+    const out=page.allbits[i][bits];
+    const wins=visible.filter(k=>page.allbits[k][bits]===expected(page.ids[k][0]).at(-1)).length;
+    el("live-combination").textContent="Selected output "+(out??"—")+" · "+fmt(wins)+" of "+fmt(visible.length)+" complete targets";
+    labels.unshift("Your combination");answers.unshift(out);goals.unshift(2);counts.unshift(wins);
+  }
+  if(page.mode==="depth"){
+    const k=el("layer").valueAsNumber;
+    const kind={full_attention:"Full attention",linear_attention:"Gated recurrence",indexed_attention:"Indexed attention",sliding_attention:"Sliding attention"}[page.kinds[k]];
+    el("layer-reading").textContent="Block "+k+" · "+kind+" · Range 0–"+(page.kinds.length-1);
+    el("layer").setAttribute("aria-valuetext","Block "+k+" · "+kind);
+    el("layer-less").disabled=k===0;
+    el("layer-more").disabled=k===page.kinds.length-1;
+    for(const a of [labels,answers,goals,counts])a.splice(0,a.length,...a.slice(4*k,4*k+4));
+    const diff=counts[0]-counts[1];
+    el("layer-count").textContent="Replacing R on either side of this block gives "+counts[0]+" → "+counts[1]+" exact answers"+(diff>0?", a drop of "+diff:diff<0?", a gain of "+(-diff):", no change in count")+".";
+    Array.from(el("layers").rows).forEach((r,j)=>r.classList.toggle("current",j===k));
+  }
+  const body=labels.map((name,j)=>{
+    const correct=y[goals[j]],v=answers[j],hit=correct===v;
+    const tr=make("tr");
+    if(page.mode==="factors"&&j===0)tr.className="selected-row";
+    if(page.mode==="digits"){
+      const column=(values,status)=>{
+        const cell=make("td");
+        for(const j of [0,2]){
+          const row=make("span",undefined,"pair");
+          for(const k of [j,j+1]){
+            const ok=correct[k]===values[k];
+            const symbol=status?(ok?"✓ ":"× "):"";
+            row.append(make("span",symbol+(values[k]??"—"),status?(ok?"good":"bad"):""));
+          }
+          cell.append(row);
+        }
+        return cell;
+      };
+      tr.append(make("td",name),column(correct,false),column(v,true));
+    }else tr.append(make("td",name),make("td",correct),make("td",(hit?"✓ ":"× ")+(v??"—"),hit?"hit":"miss"));
+    const td=make("td"),cell=make("div",undefined,"rate");
+    const pct=100*counts[j]/(page.mode==="limits"?page.levels.length:visible.length)/(page.mode==="digits"&&el("digit-test").value==="single"?4:1);
+    const track=make("span",undefined,"track"),bar=make("i");
+    bar.style.width=String(pct)+"%";
+    track.append(bar);
+    track.setAttribute("aria-hidden","true");
+    cell.append(track,make("span",fmt(counts[j])),make("span",pct.toFixed(1)+"%"));
+    td.append(cell);tr.append(td);
+    return tr;
+  });
+  el("conditions").replaceChildren(...body);
+}
+function updateLimit(i,d,answers,counts){
+  const k=Number(el("level-source").value),x=page.levels[k],base=page.levels[page.levelsOf[i]];
+  const show=t=>(t>=0?"+":"")+t.toFixed(2);
+  const lines=page.intercepts[i],s=page.slope;
+  let lo=-Infinity,hi=Infinity,lower,upper;
+  for(let t=0;t<10;t++)if(t!==d){
+    const cut=(lines[t]-lines[d])/(s[d]-s[t]);
+    if(s[d]>s[t]&&cut>lo){lo=cut;lower=t}
+    if(s[d]<s[t]&&cut<hi){hi=cut;upper=t}
+  }
+  const rules=[];
+  if(Number.isFinite(lo))rules.push("at least "+show(lo)+" to match or beat "+lower);
+  if(Number.isFinite(hi))rules.push("at most "+show(hi)+" to match or beat "+upper);
+  el("amplitude").setAttribute("aria-valuetext",x.toFixed(3)+" from "+product(page.sources[k]));
+  page.runs[i].forEach((runs,j)=>{
+    counts[j]=0;
+    runs.forEach((code,p)=>{
+      const start=Math.floor(code/10),end=p+1<runs.length?Math.floor(runs[p+1]/10):page.levels.length;
+      if(start<=k&&k<end)answers[j]=code%10;
+      if(code%10===d)counts[j]+=end-start;
+    });
+  });
+  const state=lo>hi?"No scalar can select "+d+" with both outputs fixed.":"A value can put "+d+" on top among the ten digits with both outputs fixed.";
+  el("limit-read").replaceChildren(make("strong","Change "+show(x-base)+" · "+base.toFixed(2)+" → "+x.toFixed(2)),
+    make("div",state),make("div","Digit "+d+" needs a change of "+rules.join(" and ")+"."));
+  el("limit-note").textContent="Output shows the selected value. Hits count every recorded value that selects "+d+" for this recipient. In “Attention through MLP”, attention can change the MLP input while the residual skip keeps its original contribution.";
+}
+function secondPrediction(i){
+  const {codes,offsets,tokens}=page.second;
+  const value=Array.from(el("path-bits").querySelectorAll("input:checked")).reduce((n,a)=>n+Number(a.value),0);
+  const record=codes[offsets[i]];
+  let changed=0,retained=0,agreed=0;
+  for(const j of visible){
+    const r=codes[offsets[j]],hit=r[value]===r[511];
+    if(r[0]===r[511])agreed+=hit;
+    else{changed++;retained+=hit}
+  }
+  const output=make("strong","Second token · text only "+tokens[record[0]]+" · your choice "+tokens[record[value]]+" · both "+tokens[record[511]]);
+  const counts="Setting "+value+" retains "+fmt(retained)+" of "+fmt(changed)+" changes and "+fmt(agreed)+" of "+fmt(visible.length-changed)+" agreements between Text and Both.";
+  el("second-output").replaceChildren(output,make("div",counts));
+}
+function updateRank(){
+  const input=el("channel-id");
+  if(!input.checkValidity()){
+    el("ranking").textContent="Choose a whole number from 0 to 4863.";
+    el("channels").replaceChildren();el("channel-head").textContent="Channel";
+    return;
+  }
+  const channel=input.valueAsNumber;
+  el("channel-head").textContent=channel;
+  const rows=["Restore","Take","Mean"].map((k,j)=>{
+    const v=prefixCounts(page,j),out=v[3+channel],other=v.slice(3);
+    const rank=1+other.filter(a=>j===0?a>out:a<out).length;
+    const tied=other.filter(a=>a===out).length;
+    if(j===0)el("ranking").textContent="Restore rank "+fmt(rank)+" of 4,864"+(tied>1?" · "+fmt(tied)+" tied":"");
+    const row=make("tr");
+    for(const a of [k,v[0],out,v[1],fmt(rank)])row.append(make("td",a));
+    return row;
+  });
+  el("channels").replaceChildren(...rows);
+}
+el("factors").onchange=refreshCase;
+el("amplitude").oninput=()=>{el("level-source").value=el("amplitude").value;refreshCase()};
+el("level-source").onchange=()=>{el("amplitude").value=el("level-source").value;refreshCase()};
+el("level-target").onchange=refreshCase;
+el("level-own").onclick=()=>{
+  el("level-source").value=page.levelsOf[Number(el("choice").value)];el("level-source").onchange();
+};
+el("level-example").onclick=()=>{
+  el("eligibility").value="yes";el("level-source").value=page.initial;el("amplitude").value=page.initial;
+  el("level-target").value="3";refreshSelection(page.first);
+};
+el("digit-test").onchange=()=>refreshSelection(Number(el("choice").value));
+el("path-bits").onchange=refreshCase;
+for(const button of el("path-bits").querySelectorAll("button")){
+  button.onclick=()=>{
+    for(const input of el("path-bits").querySelectorAll("input"))input.checked=!!(Number(input.value)&Number(button.value));
+    refreshCase();
+  };
+}
+el("step-options").onchange=updateSteps;
+el("layer").oninput=refreshCase;
+el("peak").onclick=()=>{el("layer").value=page.layer;refreshCase()};
+for(const [id,n] of [["layer-less",-1],["layer-more",1]]){
+  el(id).onclick=()=>{el("layer").value=el("layer").valueAsNumber+n;refreshCase()};
+}
+el("channel-id").oninput=updateRank;
+for(const [id,n] of [["winner",3533],["runner",640]]){
+ el(id).onclick=()=>{el("channel-id").value=n;updateRank()};
+}
+const items=[...new Set(data.map(p=>p.subject))];
+options(el("experiment"),items.map(x=>[x,x]));
+el("experiment").onchange=()=>refreshSubject(el("model").value);
+el("model").onchange=refreshModel;
+el("eligibility").onchange=()=>refreshSelection(Number(el("choice").value));
+el("choice").onchange=refreshCase;
+for(const [id,step] of [["prev",-1],["next",1]]){
+  el(id).onclick=()=>{el("choice").value=String(visible[pos+step]);refreshCase()};
+}
+refreshSubject();
+</script>
+</body>
+</html>

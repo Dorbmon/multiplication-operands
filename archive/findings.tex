@@ -1,0 +1,59 @@
+\subsection{The donor multiplier predicts the new answer}
+Table~\ref{tab:middle} shows what happens when the full aligned suffix is changed at the middle layer. Qwen3.5-9B and Gemma 4 12B each produce the two distinct answers predicted by multiplier replacement on all 20 problems. Qwen3.5-4B does so on 17 of 19. The same prediction leads in Qwen3-4B and both Gemma 3 models, with greater variation in how often both donors succeed. All six generate 296 and 148 on $37\times9$. Of the seven rules, only multiplier replacement predicts this ordered pair.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Embedded} & Isolated \\
+\cmidrule(lr){3-4}
+Model & $N$ & $nd$ & $10cd+ub$ & $ad$ \\
+\midrule
+\inputrows tables/middle.tex 
+\bottomrule
+\end{tabular}
+\caption{Paired middle-layer outcomes. $N$ counts eligible recipients. The columns count pairs that adopt the donor multiplier in the larger problem ($nd$), use the donor product as its tens partial product ($10cd+ub$), or adopt the multiplier in the isolated problem ($ad$).}
+\label{tab:middle}
+\end{table}
+
+There are no embedded partial-product hits at this layer, even if we relax the test to score each donor separately. Across the six runs, none of the 236 eligible single-donor generations gives $10cd+ub$. Interpreting this zero requires the isolated control. On no model does any donor pair consistently set the isolated answer to $cd$ at this layer. What the layer \emph{can} transmit is evident from a secondary reading of the isolated generations. If the same multiplier change acts on $a\times b$, the new answer should be $ad$. Both isolated donors give their respective $ad$ on 17 of 19 Qwen3.5-4B cases, 16 of 20 Qwen3.5-9B cases, and 15 of 20 Gemma 4 cases. The multiplier thus predicts how the perturbation acts on two different left operands.
+
+\paragraph{Where does the multiplier change enter?}
+We partition the transferred suffix into the right-operand position and all subsequent prompt positions. Changing the operand position alone produces paired multiplier replacement on 15 of 19 cases in Qwen3.5-4B, 15 of 20 in Qwen3.5-9B, and all 20 in Gemma 4. Changing only the following positions leaves both answers at their original value on 18 of 19, 20 of 20, and 20 of 20 cases respectively. Both halves undergo the same operation with the same donors. Their different effects show that the state at the multiplier token is sufficient for many of the observed substitutions. Appendix~\ref{app:controls} reports the positional comparison across all six checkpoints and the corresponding early-layer control.
+
+\subsection{A transferred answer rarely becomes a partial product}
+The later layer provides a setting where the intervention can reliably set the isolated answer. On Gemma 3 4B, 19 of 20 eligible cases give the shared donor product for both donors. On Gemma 3 12B, all 20 do. These successes span the five donor products. For each successful case, we can now ask where that \emph{same} difference takes the model when the local fact supplies the tens contribution of a larger expression.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{figures/embedding.pdf}
+\caption{Does a difference that sets the isolated answer also set the embedded partial product? Each cell is one recipient and its two donors at the later layer. Teal indicates that both donors set the isolated answer to $cd$. Orange indicates that both donors also generate $10cd+ub$ in the larger expression. Gray denotes neither paired prediction. Hatched cells failed the clean baseline. Within each product, recipients follow the order in Table~\ref{tab:panel}.}
+\label{fig:embedding}
+\end{figure*}
+
+Figure~\ref{fig:embedding} matches the two outcomes case by case. Among the cases on which isolated transfer succeeds, the embedded answer matches the partial-product prediction on 1 of 19 for Gemma 3 4B and 0 of 20 for Gemma 3 12B. The larger model makes the distinction particularly clear on $37\times9$. Both donors set the isolated $3\times9$ answer to 16, and both yield 165 when embedded. The two donors agree in both settings. Only the isolated answer has the arithmetic value prescribed by the change. On this model, 28 of the 40 embedded generations are valid integers outside all seven predictions. The scarcity of partial-product hits thus coexists with substantial changes in model output.
+
+Two cases meet the paired numerical criterion. Gemma 3 4B gives 127 on $91\times7$ for donors $2\times6$ and $4\times3$, as predicted by $10\times12+1\times7$. Qwen3.5-9B gives 376 on $54\times4$ for donors $4\times9$ and $6\times6$, as predicted by $10\times36+4\times4$. On Qwen3.5-9B, five individual donor runs hit the partial-product prediction, but only this one recipient does so under both factorizations. Across the four checkpoints outside the Gemma 3 family, the later layer gives between zero and ten isolated donor-answer successes per model (Table~\ref{tab:late}). The clearest evidence about transfer after successful calibration therefore comes from the Gemma 3 pair.
+
+\subsection{Does the same rule fit both contexts?}
+We also score the two rules symmetrically on the same cases (Table~\ref{tab:matched}). Each hit now requires four correct counterfactual answers. At the middle block, multiplier substitution passes on 9 of 19 to 16 of 20 cases across models. For example, Gemma 3 4B has 19 embedded multiplier hits but only 10 that also match in isolation. At the later block the pattern varies by checkpoint. Qwen3.5-9B and Gemma 3 4B each have one joint product hit and no joint multiplier hits. The middle-block comparison therefore cannot be generalized across depth.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+& & \multicolumn{2}{c}{Middle} & \multicolumn{2}{c}{Later} & Later\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & $N$ & M & P & M & P & Carry\\
+\midrule
+\inputrows tables/matched.tex 
+\bottomrule
+\end{tabular}
+\caption{Exploratory joint counts among $N$ eligible recipients. Both donors must give $ad$ in isolation and $nd$ embedded (M), or $cd$ and $10cd+ub$ (P). Carry reports later P hits among cases with $ub\ge10$ and paired isolated $cd$ success. A dash indicates an empty denominator.}
+\label{tab:matched}
+\end{table}
+
+\paragraph{A digit-copying alternative.}
+An additional rule outside the original seven replaces the first two digits of the clean three-digit answer with $cd$, yielding $10cd+(ub\bmod 10)$. This equals the partial-product prediction exactly when $ub<10$. The only such case is $91\times7$. Replacing the prefix of 637 with 12 also gives 127. Among the remaining cases with successful isolated edits, neither Gemma 3 model has a paired partial-product hit. For $54\times4$, prefix copying predicts 366, whereas Qwen3.5-9B gives 376, consistent with including the carry from $4\times4$. This post hoc check distinguishes those two output rules on that case.

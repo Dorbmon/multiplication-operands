@@ -1,0 +1,163 @@
+\clearpage
+\subsection{Convolution and recurrence before block 15}
+\label{app:recursource}
+Qwen3.5-0.8B almost ties two blocks
+in the 208-request screen. In
+Table~\ref{tab:q35one} block 15 scores
+132 and block 12 scores 130. Starting
+with 1 and changing only block 12
+raises exact transfers from 19 to 59,
+while changing only 15 gives 38.
+In the reverse direction, changing only
+12 back lowers transfers from 133 to
+112, while changing only 15 back gives
+50. This prompted a test of both blocks
+on the 152 new left operands. We chose
+the design before scoring the latter
+comparisons.
+
+\paragraph{Two outputs of one recurrent block.}
+On associative recall, \citet{cheng2026hybrid}
+trace the construction of attention
+keys to local shifts and recurrent state
+in hybrid models. Here the question
+is how these routes affect the answer
+when an attention head has already
+been given the intended value.
+A change in the digit at $R$ can reach
+later positions in block 12 through its
+effect on a convolution and through the
+update to a recurrent state. To separate
+these routes, repeat the source selection
+with $v_d$ fixed in every head at block
+15 for queries after $R$.
+Choose between $a$ and $h$ independently
+for each of four inputs.
+\begin{enumerate}
+\item $C$ selects all three input projections
+at $R$ to the causal convolution in
+block 12. The effect at $R$ itself is
+overridden by the next intervention,
+so only the later convolution taps
+can carry the change.
+\item $H$ selects the post-convolution
+query, key and value and the two
+coefficients of the delta update at
+$R$ in the same block. All earlier
+states are identical, so this sets
+the recurrent state immediately
+after $R$.
+\item $K$ sets the multiplier key at
+block 15.
+\item $O$ selects the $R$ states for
+all other blocks as a group.
+\end{enumerate}
+At the next block we always reset the
+residual at $R$. Thus no other part
+of the block 12 output at $R$ can
+transmit the chosen multiplier to a
+later token. The letters are local
+to this study. In particular $C$ here
+denotes a convolution. We set all four
+choices throughout free generation
+and count the resulting integers through
+newline. For the eight combinations in
+which $C$ and $H$ agree, directly
+substitute the entire block 12 input at
+$R$ as an independent control. Require
+the same logits and tokens at every step.
+
+\newcommand{\recurcounts}[3]{
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}llrl*{4}{r}@{}}
+\toprule
+$a,h$ & Set & $N$ & From $h$ & $nd$ & $na$ & $nh$ & Other\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{All 16 assignments in Qwen3.5-0.8B, #2. Each letter listed indicates use of the second source for that part. The remaining parts come from the first source. Clean requires correct unaltered answers for all three multipliers. Same uses the common $n,d$ of the two comparisons.}
+\label{#3}
+\end{table*}}
+\recurcounts{tables/recur_counts0.tex}{starting factors 1 and 2}{tab:recurs1}
+\recurcounts{tables/recur_counts1.tex}{starting factors 2 and 3}{tab:recurs2}
+
+\newcommand{\recureffect}[3]{
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}llll*{5}{r}@{}}
+\toprule
+$a,h$ & Set & Change & Prior & Gain & Loss & Diff. & Low & High\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Switching the source of one or both routes, #2. Prior lists the parts already using $h$. Gain and Loss count individual requests with changes in transfer to $nd$. Diff. is the change in percentage points. Intervals use the 2.5th and 97.5th percentiles of 10,000 bootstrap draws of $n$.}
+\label{#3}
+\end{table*}}
+\recureffect{tables/recur_effects0.tex}{1 versus 2}{tab:recure1}
+\recureffect{tables/recur_effects1.tex}{2 versus 3}{tab:recure2}
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+$a,h$ & Part 1 & Part 2 & Prior & Diff. & Low & High\\
+\midrule
+\inputrows tables/recur_interactions.tex
+\bottomrule
+\end{tabular}
+\caption{Second differences in transfer to $nd$ on all 1,064 or 912 requests. Each gives the effect of switching the first part when the second already comes from $h$ minus the effect when the second still comes from $a$. Prior specifies the background. Units and intervals follow Table~\ref{tab:recure1}.}
+\label{tab:recurinter}
+\end{table*}
+
+\paragraph{The interaction depends on the starting multiplier.}
+With $a=1$ and $h=2$, the four
+assignments of $C$ and $K$ give 4
+with neither, 77 with $C$, 32 with
+$K$ and 323 with both, out of 1,064.
+Here $O$ and $H$ stay at 1. The
+second difference in counts is
+$323-77-32+4=218$, or 20.5 percentage
+points (17.9 to 23.0). Substituting
+the update $H$ alone gives three.
+Using $C,H,K$ together gives 342.
+The difference is smaller with $O$
+set to 2, and those other blocks
+matter. When all four sources agree
+on 2 the count reaches 629. Changing
+$K$ back to 1 leaves 128. Restricting
+to 1,059 cases with all three ordinary
+answers correct gives 627 and 128.
+
+With $a=2$ and $h=3$, the four
+corresponding counts are 515, 628,
+533 and 642 of 912. The second
+difference is $-4$, or $-0.4$ points
+($-1.9$ to 1.0). On these same
+912 choices of $n,d$, the first
+experiment gives 3, 67, 20 and 278,
+for a second difference of 194.
+The paired difference between the two
+interactions is $198/912$, or 21.7
+points (18.5 to 24.9). Thus the
+interaction on exact answers is
+especially large when leaving the
+identity multiplier in this test.
+The two comparisons also differ in
+baseline difficulty, and the ceiling
+differs by background. The second
+difference alone does not imply a
+specific algebraic operation inside
+the network.
+
+Each of the eight direct block 12
+checks agrees exactly in both studies.
+For the four assignments also tested
+in the earlier source study, the
+decoded answers differ on 5 to 43
+trials in the first comparison and
+3 to 40 in the second. The counts
+above and the intervals in
+Table~\ref{tab:recurinter} use
+the common layout of the present test.

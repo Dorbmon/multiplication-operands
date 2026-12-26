@@ -1,0 +1,198 @@
+\subsection{The effect of the preceding multiplier on A38}
+\label{app:lag38}
+An interaction at block 38 need not have a
+single cause. The preceding token can affect
+the query and key as well as the value, and
+either term can depend on both operands. We
+ask what the convolution at $E$ takes from
+its immediate neighbor. We planned this
+experiment after inspecting the original
+demonstration results at A38. The same 659
+pairs reappear under both sets of examples.
+
+\paragraph{Local interventions.}
+Take the inputs to the depthwise convolution
+at A38. At $E$ only, change its source at the
+immediately preceding token $R$. Keep
+all contributions to the computation at $R$
+unchanged, including its recurrent state.
+We can exchange the Q, K or V channels
+separately. A test restricted to a few value
+heads keeps the change in those heads after
+normalization and gating, before the output
+projection. Thus the change in a shared query
+or key can reach just one of its two heads.
+We compare to changing just the V channels
+of those heads at the convolution.
+
+\paragraph{Direct calculation.}
+For one value head, write $q,k$ for the query
+and key after their normalization and include
+the factor $1/\sqrt{128}$ in $q$. Let $v$ be
+the value after convolution and activation.
+Let $S$ be the state through $R$, $\gamma$
+the exponential of the log decay at $E$, and
+$\beta$ the sigmoid update strength there.
+The update adds a correction to the decayed
+state,
+\begin{align*}
+ S' &= \gamma S+\beta k(v-\gamma S^\top k)^\top .
+\end{align*}
+With $\lambda=\beta(q^\top k)$ the readout
+before normalization is
+\begin{align*}
+ {S'}^\top q
+ &=\underbrace{\gamma S^\top(q-\lambda k)}_{\text{memory}}
+  +\underbrace{\lambda v}_{\text{local}} .
+\end{align*}
+Both $\gamma$ and $\beta$ are fixed within
+the comparison. In this experiment Memory
+changes how $E$ addresses \emph{the same}
+state. Memory in Table~\ref{tab:q4deltahistory}
+instead changes that state. This distinction
+keeps different uses of $R$ separate.
+
+Use the checkpoint's recurrence in float32
+through $R$. Evaluate the two terms at $E$
+with and without the lag substitution. Apply
+the difference of either term, or both, to
+the reference readout after the expert exchange.
+Separately test $\lambda\Delta v$ with $q,k$
+fixed. Allow the rest of the computation
+to respond normally. In one implementation,
+N, take the convolved features directly from
+the module. In a second, X, compute each
+activated coordinate in float32 from the
+convolution weights $w_i$ and inputs $x_i$
+in chronological order. With $x_3$ the previous
+token and $x_4$ the current token this uses
+\[
+ \mathrm{SiLU}(w_1x_1+w_2x_2+w_3x'_3+w_4x_4).
+\]
+Use the same expansion for the reference
+with $x_3$ in place of $x'_3$. This calculation
+tests one change in a model with a supplied
+history. It does not generate that history.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+\deltaheader
+\inputrows tables/expert_lag_full.tex
+\bottomrule
+\end{tabular}
+\caption{Changing the contribution of $R$ in the convolution at $E$. Exchange is the M32 expert swap. Both also changes the lag. First $k$ restricts this change to the top $k$ heads in Table~\ref{tab:q4deltaheads}, Omit to the others. V $k$ keeps just the corresponding value inputs. N and X test the explicit readout equation. Mean uses a development average at the named digit. Original, Lag only and Base rows omit the expert swap. Win, Loss, Low and High compare to Exchange using the conventions of Table~\ref{tab:q4deltagroups}.}
+\label{tab:q4lagfull}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+&&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Fresh}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Method & Change & Error & Match & RMS & Max & Error & Match & RMS & Max\\
+\midrule
+\inputrows tables/expert_lag_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Comparing the calculation to the model's lag intervention. Native and Explicit correspond to N and X. Total uses QKV, Value uses V only. Error divides the norm of the discrepancy across all recurrent readouts by the norm of the measured change. Match counts exact agreements in token predictions out of 1,318. RMS and Max summarize absolute errors across all ten digit logits.}
+\label{tab:q4lagcheck}
+\end{table*}
+
+\paragraph{A source contrast at constant product.}
+An activation at $R$ in block 38 can already
+contain information about the answer. Test
+it with two more equations. For a change
+from $n\times b$ to $n\times d$, find $m,p$
+with $md=pb$. Require $m$ and $p$ each to
+differ in both left digits from $n$. Require
+the common answer to have a different first
+digit from both $nb$ and $nd$. Require all
+four combinations of $m,p$ with $b,d$ to
+belong to the three-digit grid. Among 2,251
+possibilities, sample one uniformly for each
+of the 381 qualifying pairs (seed 3812026).
+Exchange $m,p$ and $b,d$ in the reverse
+direction.
+
+Keep the M32 change fixed. For the lag
+alone compare sources $md$ and $pb$, with
+identical answers. Check two more contrasts
+that change just the right digit, holding $m$
+or $p$ fixed. Neither requires the same
+answer. These additional contrasts matter
+because changing between the equal-product
+donors changes the left operand too.
+As a separate test average the input to the
+convolution over the same 19 left operands
+for every multiplier from 2 to 9, with the
+current demonstrations. Use 50 through 59
+and 80 through 89, excluding 82 because
+$82\times4$ is among the fresh examples.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+\deltaheader
+\inputrows tables/expert_lag_donors.tex
+\bottomrule
+\end{tabular}
+\caption{What does the lag supply? Hit counts the 762 directions where the edited output is the leading digit of $nd$, Pair the 381 reciprocal tests. Win, Loss and confidence limits use Exchange as reference. Both obtains the lag from the actual $nd$ equation. Other rows use the named auxiliary equation. Base omits the M32 change. Two keeps the lag change in the two highest ranked heads.}
+\label{tab:q4lagdonors}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lll*{11}{r}@{}}
+\toprule
+Set & Panel & Contrast & $N$ & Left & A & B & Win & Loss & Low & High & Logits & Low & High\\
+\midrule
+\inputrows tables/expert_lag_cross.tex
+\bottomrule
+\end{tabular}
+\caption{Within-pair source comparisons. A and B count successful directions with the first and second sources. The first interval is for the difference in percentage points, the second for the change in donor minus recipient margin, both from 10,000 resamples of whole left operands. Correct requires all six original predictions to be correct, New excludes the three pairs with an auxiliary equation among the fresh demonstrations and Both applies both restrictions.}
+\label{tab:q4lagcross}
+\end{table*}
+
+\paragraph{Two converging contributions.}
+With the original demonstrations the M32
+exchange gives 537 leading-digit transfers
+on 1,318 directions. Changing the lag alone
+gives zero. The two together give 1,119.
+With the exchange in place, changing only
+the query and key inputs to the convolution
+gives 547. Changing just the value inputs
+gives 1,121, with 584 gains and no losses.
+The corresponding fresh counts are 460,
+zero, 1,107, 472 and 1,111. The value change
+in just head 2 gives 965 and 933 respectively.
+
+In the explicit calculation, changing only
+the local term gives 1,119 and 1,108, changing
+only the memory term 535 and 459. The
+explicit estimate of $\lambda\Delta v$
+has relative error below 0.016 and agrees
+on 1,315 decisions in each setting. These
+results concern a local mechanism with the
+other writes and history supplied.
+
+\paragraph{Is the value change a second copy of the multiplier?}
+In the 762 directions with auxiliary donors,
+the actual alternative equation gives 733
+and 709 successes when both the expert
+activation and lag are supplied. Substituting
+the auxiliary inputs to the convolution from
+$md$ gives 638 and 580. Using $pb$ gives
+639 and 578. With $m$ fixed, the comparison
+of $md$ to $mb$ does favor the target
+multiplier by 20 and 14. With $p$ fixed
+the differences are $-3$ and $-4$.
+The large effect of changing the value
+does not by itself show that this position
+supplies a second multiplier code.

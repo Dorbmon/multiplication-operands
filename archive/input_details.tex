@@ -1,0 +1,209 @@
+\subsection{Using M0 to specify every input digit}
+\label{app:allinput}
+Does M0 supply a specialized representation of the multiplier, or a more general way to specify digits? Use a constant final prompt. For the input digits of the query replace M0's output by $F_0(e_d)$, with $d$ the desired digit at each position. Use the \emph{same} ten vectors for all input positions, tasks and backgrounds. This procedure uses the weights of the first MLP, its input norm and the ordinary digit embeddings. In the remaining computation, the token embeddings, block 0 attention and all other paths still come from the constant prompt or its response to these edits. The earlier demonstrations are untouched. Every answer is generated freely, with a newline required and no test answer provided.
+
+Two other ways to apply the table allow some influence of the background. For an input token with fixed digit $b$ and fixed attention write $A_b$ at this position, Delta adds $F_0(e_d)-F_0(e_b)$ to the ordinary M0 write. Context uses $F_0(e_d+A_b)$ instead. For a given background and position, $A_b$ is the same for every requested problem, even when earlier input digits also change. Changing the MLP output cannot affect the attention sublayer earlier in this block. Wrong shifts every requested digit by three on the cycle 0 through 9 before using $F_0(e_d)$.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+Task & Background & Native & Null & Direct & Delta & Context & Wrong & Kept & Same & Errors & Both\\
+\midrule
+\inputrows tables/links_input.tex
+\bottomrule
+\end{tabular}
+\caption{Supplying both operands through M0. Task symbols give the operation and digit lengths. Each count uses 539 equations. Native receives the correct input tokens. Null leaves the fixed prompt unchanged. Direct uses the ten vectors. The last four columns concern Direct. Kept counts correct answers shared with Native. Same counts identical responses through the first newline, including shared errors (Errors). Both counts correct answers under both backgrounds.}
+\label{tab:input}
+\end{table*}
+
+\paragraph{Inputs and controls.}
+For the first three tasks use the same 539 indices as Table~\ref{tab:fixed}. For the longer problems append a random digit to each distinct left or right operand, with one draw per operand in increasing order, seed 26211. Keep the resulting mapping fixed. Use two solved facts with the same operator and widths, constructed from the original demonstration indices. Ordinary baselines run separately after the interventions. All self-copies of the original M0 writes preserve the complete output. We evaluate through the first newline, generating up to the maximum correct answer length plus one token per task.
+
+\paragraph{Individual channels.}
+For each $d\in\{0,\ldots,9\}$ let $z_d$ be the gated activation produced from $e_d$ before the M0 down projection $W$ and let $\bar z$ be its mean over digits. Rank channels $j$ by
+\[
+ \|W_{\cdot j}\|^2\sum_d(z_{dj}-\bar z_j)^2.
+\]
+For each prefix $I$ of this ranking evaluate the squared norm of the omitted centered contributions, summed over digits and divided by the full centered sum of squares. Choose the shortest prefix with error below 0.10, using no answer labels. The selection accounts for cross terms in the omitted contributions, despite the ranking using individual scores. Insert just those channels of $z_d$ at each digit and retain the constant-prompt values of the remaining channels.
+
+\begin{table}[tp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Channels & $24\times5$ & $86\times9$ & Both\\
+\midrule
+\inputrows tables/links_input_units.tex
+\bottomrule
+\end{tabular}
+\caption{Whole products under the channel restriction, out of 539. Rows with a number of channels take the top entries. Rest uses the complement of the selected set. Random gives the range for five sets of the selected size.}
+\label{tab:inputunits}
+\end{table}
+
+Direct gives 248 and 254 products, sharing 246 successes. The count
+falls to eight and ten when the multiplier has two digits
+(Table~\ref{tab:input}). Context recovers most of the clean accuracy
+even in this harder case. The fixed prompt supplies information about
+the role of a position, although it cannot reveal which instance of
+the task we request. In the channel experiment 1,612 of 4,864 channels
+give 221 and 210 products, against at most 13 from a random set
+(Table~\ref{tab:inputunits}). All channels give 245 and 250. Their
+computation uses the projection of the mixed channel vector in its
+own batch, leading to small differences from Direct.
+
+\subsection{A common shift or different roles?}
+\label{app:offset}
+The input to M0 includes a constant component in every attention
+write. With no attention dropout the weights of each head sum to
+one. Thus the bias of the value projection is passed on unchanged
+in exact arithmetic. Concatenate this bias once for each query head
+in its group, then apply the output projection to obtain a constant
+vector $c$. Does just adding $c$ to all ten embeddings recover the
+gain of Context?
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+Background & Native & Local & Zero & Bias & Text & Diff. & Mean & Tens & Units & Right & Neg. & Perm.\\
+\midrule
+\inputrows tables/links_offsets.tex
+\bottomrule
+\end{tabular}
+\caption{Constant offsets at M0. Counts of exact generations among 539 equations. Native is the ordinary reference from Table~\ref{tab:input}. Local and Zero repeat Context and Direct within the layout of this comparison. Each remaining column uses a single shared offset for all ten digits, all positions, all five tasks and both backgrounds.}
+\label{tab:offset}
+\end{table*}
+
+Replace each digit write by $F_0(e_d+c)$, and compare with the
+following substitutes for $c$ (Table~\ref{tab:offset}). Text is the
+attention write at the last token of \texttt{Digit: 0}. Diff.\ removes
+the bias from Text. Tens, Units and Right are the three attention
+writes at the corresponding digits of the fixed $24\times5$ prompt.
+Mean averages these three. Neg.\ negates Text. Perm.\ gives the
+best of three seeded permutations of its coordinates.
+
+The value bias improves all ten counts over Zero. For $24\times5$
+the gain is 144 products, with a further 83 for Local. The effect
+of the remaining input depends on its origin. The Units vector is
+poor for $24\times5$ but the most effective shared offset tested for
+$24\times59$. The bias helps even with no earlier tokens in its
+construction. It does not account for all of the benefit of using
+the local attention write. Batching affects near ties. Between the two
+runs of Context, 3 and 7 first lines differ on the short multiplication
+task, rising to 36 and 23 for two-digit multipliers. We therefore compare
+interventions within each layout.
+
+\clearpage
+\section{Arithmetic operators and the two read heads}
+\label{app:operator}
+\subsection{A common source for three tasks}
+Use the same 2,510 directed triples as in the multiplication
+experiment. Change the operator in the final equation and the two
+demonstrations, recomputing each demonstration answer. This tests
+the same operand transfer with a different arithmetic rule. Score
+the complete free continuation through the newline. Eligibility
+requires the two ordinary answers for the operation being tested.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+Op. & $N$ & Peak & M0 & Plain & Stop & V16 & H7 & H8 & Pair & Rest & $E$ & Later & Table & Wrong\\
+\midrule
+\inputrows tables/links_roles.tex
+\bottomrule
+\end{tabular}
+\caption{Changing the operator. Peak gives the block with the most transfers among all 24 single-block value swaps. M0 uses the natural write. Plain computes that write from the digit embedding alone. Stop changes M0 and restores the original H7 and H8 reads. V16 edits all block 16 heads. Rest excludes the pair. The last four columns restrict the pair to one phase, or use the multiplication table of mean values for the desired digit or for another digit.}
+\label{tab:roleswitch}
+\end{table*}
+
+All three operators have their largest number of right-operand
+transfers at block 16 (Table~\ref{tab:roleswitch}). For addition and
+subtraction, changing just the M0 output gives 2,314 and 2,398
+transfers. Holding the two value reads fixed leaves 8 and 41. The
+codebook averaged on multiplication examples works across operators.
+But the dominant head is different. Subtraction has 2,025 transfers
+under H8 alone, zero under H7. Changing only later reads in the pair
+has a much larger effect for addition and subtraction. An answer
+to either of these can often retain its leading digit.
+
+\subsection{Which part of the head changes?}
+The heads share a value. Let $D_h=W_h(v'_R-v_R)$ and
+$a_h=\alpha_{hqR}$. Compare the four possible residual changes
+$a_i D_j$ for $i,j\in\{7,8\}$. For the two crossed assignments also
+test $a_i D_j\|D_i\|/\|D_j\|$. Apply these changes before the output
+projection in the corresponding head coordinates. The norms refer to
+the change projected into the residual stream before rounding. Each
+query computes its attention weights on its own history. Finally set
+each coefficient to one, or scale the change to a common projected
+norm of six, chosen as a round number close to the earlier H7 norm.
+The latter are artificial changes, which can exceed an ordinary read.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llrrrrrrrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{2}{c}{Natural} & \multicolumn{2}{c}{Crossed} & \multicolumn{2}{c}{Matched} & \multicolumn{2}{c}{Unit} & \multicolumn{2}{c}{Norm six} & \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+Design & Op. & $N$ & Pair & 7 & 8 & 7 & 8 & 7 & 8 & 7 & 8 & 7 & 8 & Table\\
+\midrule
+\inputrows tables/links_factor.tex
+\bottomrule
+\end{tabular}
+\caption{Operator controls. Count the exact result of changing the right digit. Each design uses only cases with both native answers correct for every listed operation. Column numbers give the output projection $j$. Crossed uses the other head's attention weight. Matched also matches the norm to the corresponding natural change of that other head. Unit gives $D_j$ directly. Table edits both heads with the multiplication codebook.}
+\label{tab:factor}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{$a_h$ at $E$} & \multicolumn{2}{c}{$a_h$ at last} &
+\multicolumn{2}{c}{$a_h\|D_h\|$} & \multicolumn{2}{c}{$\|D_h\|$} &\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Design & Op. & $N$ & 7 & 8 & 7 & 8 & 7 & 8 & 7 & 8 & Cosine\\
+\midrule
+\inputrows tables/links_routing.tex
+\bottomrule
+\end{tabular}
+\caption{Mean contributions at the right position in Table~\ref{tab:factor}. Last is the query predicting the last digit on the correct native trajectory. The four norm columns and the cosine between $D_7$ and $D_8$ refer to $E$.}
+\label{tab:headoperator}
+\end{table*}
+
+\paragraph{Matching prompts.}
+The original demonstration sets differ in both tokens and length.
+We repeat the experiment with a single shared prefix containing
+\texttt{23*4=92}, \texttt{57+5=62} and \texttt{81-8=73} on separate
+lines. Then only one character changes across operations. We also
+use this prefix for two matched-width controls on the six test tens.
+The first uses all 186 directed contrasts where all six answers are
+two-digit numbers. The second uses the 224 with three-digit products
+and sums. Subtraction cannot give three digits here. Just 96 of the
+224 qualify. These comparisons still allow the first differing
+answer digit and carry structure to vary.
+
+\paragraph{Results.}
+In the mixed prefix comparison H7 is stronger than H8 for
+multiplication. H8 is stronger for addition and subtraction
+(Table~\ref{tab:factor}). For each left operand take the difference
+in transfer rates between H7 and H8. This difference is larger for
+multiplication than for addition on all 57 represented left operands.
+The comparison with subtraction also holds on all 57. Matching width
+preserves the overall ordering. The preference for H7 on multiplication
+is sensitive to the demonstrations. Its 1,359 successes on 1,950
+original contrasts fall to 721 of 2,078 under the mixed prefix.
+
+Both the attention coefficient and the output projection contribute.
+For the 1,950 original contrasts, the mean H7 weight on $R$ at
+$E$ is 0.907 for multiplication and 0.008 for subtraction
+(Table~\ref{tab:headoperator}). Using H8's coefficient with H7's
+projection gives a single product. The reverse gives 703. With the
+projected change held at norm six, H7 still gives 985 products to
+H8's 244, while H8 gives 1,372 differences to H7's 32. These
+directions act in recipients that already differ by operation.
+This evidence does not assign the arithmetic rule to either head.

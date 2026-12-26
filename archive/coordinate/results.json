@@ -1,0 +1,2648 @@
+{
+  "original": {
+    "n": 268,
+    "total": 300,
+    "inputs": 41,
+    "scores": {
+      "clean": {
+        "hit": 0,
+        "base": 268,
+        "first_two": 0,
+        "raw": 0,
+        "common": 0,
+        "gains": 0,
+        "losses": 73
+      },
+      "target": {
+        "hit": 268,
+        "base": 0,
+        "first_two": 268,
+        "raw": 283,
+        "common": 261,
+        "gains": 195,
+        "losses": 0
+      },
+      "right": {
+        "hit": 73,
+        "base": 27,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 0,
+        "losses": 0
+      },
+      "same": {
+        "hit": 73,
+        "base": 27,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 0,
+        "losses": 0
+      },
+      "sham": {
+        "hit": 0,
+        "base": 268,
+        "first_two": 0,
+        "raw": 0,
+        "common": 0,
+        "gains": 0,
+        "losses": 73
+      },
+      "E_only": {
+        "hit": 13,
+        "base": 138,
+        "first_two": 62,
+        "raw": 14,
+        "common": 13,
+        "gains": 11,
+        "losses": 71
+      },
+      "K_only": {
+        "hit": 165,
+        "base": 17,
+        "first_two": 165,
+        "raw": 175,
+        "common": 165,
+        "gains": 93,
+        "losses": 1
+      },
+      "V_only": {
+        "hit": 203,
+        "base": 8,
+        "first_two": 203,
+        "raw": 214,
+        "common": 202,
+        "gains": 130,
+        "losses": 0
+      },
+      "natural_actual": {
+        "hit": 261,
+        "base": 1,
+        "first_two": 261,
+        "raw": 277,
+        "common": 261,
+        "gains": 188,
+        "losses": 0
+      },
+      "natural": {
+        "hit": 261,
+        "base": 1,
+        "first_two": 261,
+        "raw": 277,
+        "common": 261,
+        "gains": 188,
+        "losses": 0
+      },
+      "natural_p": {
+        "hit": 228,
+        "base": 3,
+        "first_two": 228,
+        "raw": 243,
+        "common": 227,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_p_tens": {
+        "hit": 228,
+        "base": 3,
+        "first_two": 228,
+        "raw": 243,
+        "common": 227,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_p_units": {
+        "hit": 73,
+        "base": 27,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 0,
+        "losses": 0
+      },
+      "natural_p_alone": {
+        "hit": 10,
+        "base": 199,
+        "first_two": 29,
+        "raw": 11,
+        "common": 10,
+        "gains": 9,
+        "losses": 72
+      },
+      "natural_omit_p": {
+        "hit": 151,
+        "base": 16,
+        "first_two": 151,
+        "raw": 156,
+        "common": 151,
+        "gains": 78,
+        "losses": 0
+      },
+      "natural_reverse": {
+        "hit": 18,
+        "base": 23,
+        "first_two": 18,
+        "raw": 18,
+        "common": 18,
+        "gains": 0,
+        "losses": 55
+      },
+      "natural_K0": {
+        "hit": 117,
+        "base": 21,
+        "first_two": 117,
+        "raw": 123,
+        "common": 117,
+        "gains": 45,
+        "losses": 1
+      },
+      "natural_other_K0": {
+        "hit": 187,
+        "base": 6,
+        "first_two": 187,
+        "raw": 197,
+        "common": 186,
+        "gains": 114,
+        "losses": 0
+      },
+      "natural_K1": {
+        "hit": 73,
+        "base": 27,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 0,
+        "losses": 0
+      },
+      "natural_other_K1": {
+        "hit": 228,
+        "base": 3,
+        "first_two": 228,
+        "raw": 243,
+        "common": 227,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_V": {
+        "hit": 188,
+        "base": 6,
+        "first_two": 188,
+        "raw": 198,
+        "common": 187,
+        "gains": 115,
+        "losses": 0
+      },
+      "natural_other_V": {
+        "hit": 116,
+        "base": 23,
+        "first_two": 116,
+        "raw": 122,
+        "common": 116,
+        "gains": 44,
+        "losses": 1
+      },
+      "natural_matched0": {
+        "hit": 74,
+        "base": 25,
+        "first_two": 74,
+        "raw": 75,
+        "common": 74,
+        "gains": 12,
+        "losses": 11
+      },
+      "natural_matched1": {
+        "hit": 65,
+        "base": 26,
+        "first_two": 65,
+        "raw": 65,
+        "common": 65,
+        "gains": 3,
+        "losses": 11
+      },
+      "natural_matched2": {
+        "hit": 92,
+        "base": 23,
+        "first_two": 92,
+        "raw": 94,
+        "common": 92,
+        "gains": 22,
+        "losses": 3
+      },
+      "natural_matched3": {
+        "hit": 77,
+        "base": 24,
+        "first_two": 77,
+        "raw": 78,
+        "common": 77,
+        "gains": 12,
+        "losses": 8
+      },
+      "natural_matched4": {
+        "hit": 70,
+        "base": 26,
+        "first_two": 70,
+        "raw": 71,
+        "common": 70,
+        "gains": 8,
+        "losses": 11
+      },
+      "natural_tens": {
+        "hit": 228,
+        "base": 3,
+        "first_two": 228,
+        "raw": 243,
+        "common": 227,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_high": {
+        "hit": 210,
+        "base": 3,
+        "first_two": 210,
+        "raw": 224,
+        "common": 209,
+        "gains": 137,
+        "losses": 0
+      },
+      "natural_omit_high": {
+        "hit": 175,
+        "base": 13,
+        "first_two": 175,
+        "raw": 183,
+        "common": 175,
+        "gains": 103,
+        "losses": 1
+      },
+      "natural_carry": {
+        "hit": 124,
+        "base": 18,
+        "first_two": 124,
+        "raw": 125,
+        "common": 124,
+        "gains": 51,
+        "losses": 0
+      },
+      "natural_low": {
+        "hit": 129,
+        "base": 18,
+        "first_two": 129,
+        "raw": 130,
+        "common": 129,
+        "gains": 56,
+        "losses": 0
+      },
+      "natural_n": {
+        "hit": 161,
+        "base": 8,
+        "first_two": 161,
+        "raw": 169,
+        "common": 160,
+        "gains": 90,
+        "losses": 2
+      },
+      "natural_right": {
+        "hit": 132,
+        "base": 17,
+        "first_two": 132,
+        "raw": 136,
+        "common": 132,
+        "gains": 59,
+        "losses": 0
+      },
+      "natural_units": {
+        "hit": 118,
+        "base": 19,
+        "first_two": 118,
+        "raw": 121,
+        "common": 118,
+        "gains": 47,
+        "losses": 2
+      },
+      "natural_pooled": {
+        "hit": 134,
+        "base": 15,
+        "first_two": 134,
+        "raw": 138,
+        "common": 134,
+        "gains": 63,
+        "losses": 2
+      },
+      "natural_random0": {
+        "hit": 74,
+        "base": 26,
+        "first_two": 74,
+        "raw": 74,
+        "common": 74,
+        "gains": 2,
+        "losses": 1
+      },
+      "natural_omit_random0": {
+        "hit": 261,
+        "base": 1,
+        "first_two": 261,
+        "raw": 277,
+        "common": 261,
+        "gains": 188,
+        "losses": 0
+      },
+      "natural_random1": {
+        "hit": 72,
+        "base": 26,
+        "first_two": 72,
+        "raw": 72,
+        "common": 72,
+        "gains": 1,
+        "losses": 2
+      },
+      "natural_omit_random1": {
+        "hit": 260,
+        "base": 1,
+        "first_two": 260,
+        "raw": 276,
+        "common": 260,
+        "gains": 187,
+        "losses": 0
+      },
+      "natural_random2": {
+        "hit": 76,
+        "base": 27,
+        "first_two": 76,
+        "raw": 77,
+        "common": 76,
+        "gains": 3,
+        "losses": 0
+      },
+      "natural_omit_random2": {
+        "hit": 261,
+        "base": 1,
+        "first_two": 261,
+        "raw": 277,
+        "common": 260,
+        "gains": 188,
+        "losses": 0
+      },
+      "natural_random3": {
+        "hit": 72,
+        "base": 27,
+        "first_two": 72,
+        "raw": 72,
+        "common": 72,
+        "gains": 0,
+        "losses": 1
+      },
+      "natural_omit_random3": {
+        "hit": 261,
+        "base": 1,
+        "first_two": 261,
+        "raw": 277,
+        "common": 260,
+        "gains": 188,
+        "losses": 0
+      },
+      "natural_random4": {
+        "hit": 74,
+        "base": 26,
+        "first_two": 74,
+        "raw": 74,
+        "common": 74,
+        "gains": 2,
+        "losses": 1
+      },
+      "natural_omit_random4": {
+        "hit": 261,
+        "base": 1,
+        "first_two": 261,
+        "raw": 277,
+        "common": 261,
+        "gains": 188,
+        "losses": 0
+      },
+      "natural_pc1": {
+        "hit": 204,
+        "base": 4,
+        "first_two": 204,
+        "raw": 216,
+        "common": 203,
+        "gains": 131,
+        "losses": 0
+      },
+      "natural_omit_pc1": {
+        "hit": 177,
+        "base": 16,
+        "first_two": 177,
+        "raw": 186,
+        "common": 177,
+        "gains": 104,
+        "losses": 0
+      },
+      "natural_pc2": {
+        "hit": 227,
+        "base": 3,
+        "first_two": 227,
+        "raw": 241,
+        "common": 227,
+        "gains": 154,
+        "losses": 0
+      },
+      "natural_pc4": {
+        "hit": 246,
+        "base": 1,
+        "first_two": 246,
+        "raw": 262,
+        "common": 246,
+        "gains": 173,
+        "losses": 0
+      },
+      "natural_omit_pc4": {
+        "hit": 112,
+        "base": 25,
+        "first_two": 112,
+        "raw": 117,
+        "common": 112,
+        "gains": 40,
+        "losses": 1
+      },
+      "natural_pc8": {
+        "hit": 250,
+        "base": 1,
+        "first_two": 250,
+        "raw": 265,
+        "common": 249,
+        "gains": 177,
+        "losses": 0
+      },
+      "graph_actual": {
+        "hit": 255,
+        "base": 1,
+        "first_two": 255,
+        "raw": 270,
+        "common": 255,
+        "gains": 182,
+        "losses": 0
+      },
+      "graph": {
+        "hit": 255,
+        "base": 1,
+        "first_two": 255,
+        "raw": 270,
+        "common": 255,
+        "gains": 182,
+        "losses": 0
+      },
+      "graph_p": {
+        "hit": 219,
+        "base": 3,
+        "first_two": 219,
+        "raw": 232,
+        "common": 219,
+        "gains": 146,
+        "losses": 0
+      },
+      "graph_p_tens": {
+        "hit": 219,
+        "base": 3,
+        "first_two": 219,
+        "raw": 232,
+        "common": 219,
+        "gains": 146,
+        "losses": 0
+      },
+      "graph_p_units": {
+        "hit": 73,
+        "base": 27,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 0,
+        "losses": 0
+      },
+      "graph_p_alone": {
+        "hit": 7,
+        "base": 221,
+        "first_two": 21,
+        "raw": 8,
+        "common": 7,
+        "gains": 6,
+        "losses": 72
+      },
+      "graph_omit_p": {
+        "hit": 143,
+        "base": 16,
+        "first_two": 143,
+        "raw": 149,
+        "common": 143,
+        "gains": 70,
+        "losses": 0
+      },
+      "graph_reverse": {
+        "hit": 22,
+        "base": 23,
+        "first_two": 22,
+        "raw": 22,
+        "common": 22,
+        "gains": 0,
+        "losses": 51
+      },
+      "graph_K0": {
+        "hit": 108,
+        "base": 24,
+        "first_two": 108,
+        "raw": 112,
+        "common": 108,
+        "gains": 36,
+        "losses": 1
+      },
+      "graph_other_K0": {
+        "hit": 180,
+        "base": 8,
+        "first_two": 180,
+        "raw": 189,
+        "common": 180,
+        "gains": 107,
+        "losses": 0
+      },
+      "graph_K1": {
+        "hit": 72,
+        "base": 27,
+        "first_two": 72,
+        "raw": 72,
+        "common": 72,
+        "gains": 0,
+        "losses": 1
+      },
+      "graph_other_K1": {
+        "hit": 219,
+        "base": 3,
+        "first_two": 219,
+        "raw": 232,
+        "common": 219,
+        "gains": 146,
+        "losses": 0
+      },
+      "graph_V": {
+        "hit": 179,
+        "base": 8,
+        "first_two": 179,
+        "raw": 188,
+        "common": 179,
+        "gains": 106,
+        "losses": 0
+      },
+      "graph_other_V": {
+        "hit": 108,
+        "base": 24,
+        "first_two": 108,
+        "raw": 112,
+        "common": 108,
+        "gains": 36,
+        "losses": 1
+      },
+      "graph_matched0": {
+        "hit": 71,
+        "base": 24,
+        "first_two": 71,
+        "raw": 71,
+        "common": 71,
+        "gains": 6,
+        "losses": 8
+      },
+      "graph_matched1": {
+        "hit": 66,
+        "base": 27,
+        "first_two": 66,
+        "raw": 66,
+        "common": 66,
+        "gains": 3,
+        "losses": 10
+      },
+      "graph_matched2": {
+        "hit": 87,
+        "base": 24,
+        "first_two": 87,
+        "raw": 89,
+        "common": 87,
+        "gains": 17,
+        "losses": 3
+      },
+      "graph_matched3": {
+        "hit": 73,
+        "base": 24,
+        "first_two": 73,
+        "raw": 74,
+        "common": 73,
+        "gains": 8,
+        "losses": 8
+      },
+      "graph_matched4": {
+        "hit": 70,
+        "base": 26,
+        "first_two": 70,
+        "raw": 71,
+        "common": 70,
+        "gains": 7,
+        "losses": 10
+      },
+      "graph_tens": {
+        "hit": 218,
+        "base": 3,
+        "first_two": 218,
+        "raw": 231,
+        "common": 218,
+        "gains": 145,
+        "losses": 0
+      },
+      "graph_high": {
+        "hit": 195,
+        "base": 5,
+        "first_two": 195,
+        "raw": 207,
+        "common": 195,
+        "gains": 122,
+        "losses": 0
+      },
+      "graph_omit_high": {
+        "hit": 174,
+        "base": 16,
+        "first_two": 174,
+        "raw": 182,
+        "common": 174,
+        "gains": 102,
+        "losses": 1
+      },
+      "graph_carry": {
+        "hit": 113,
+        "base": 19,
+        "first_two": 113,
+        "raw": 114,
+        "common": 113,
+        "gains": 41,
+        "losses": 1
+      },
+      "graph_low": {
+        "hit": 114,
+        "base": 19,
+        "first_two": 114,
+        "raw": 115,
+        "common": 114,
+        "gains": 42,
+        "losses": 1
+      },
+      "graph_n": {
+        "hit": 155,
+        "base": 10,
+        "first_two": 155,
+        "raw": 163,
+        "common": 155,
+        "gains": 82,
+        "losses": 0
+      },
+      "graph_right": {
+        "hit": 122,
+        "base": 18,
+        "first_two": 122,
+        "raw": 126,
+        "common": 122,
+        "gains": 49,
+        "losses": 0
+      },
+      "graph_units": {
+        "hit": 109,
+        "base": 21,
+        "first_two": 109,
+        "raw": 111,
+        "common": 109,
+        "gains": 39,
+        "losses": 3
+      },
+      "graph_pooled": {
+        "hit": 126,
+        "base": 15,
+        "first_two": 126,
+        "raw": 129,
+        "common": 126,
+        "gains": 54,
+        "losses": 1
+      },
+      "graph_random0": {
+        "hit": 73,
+        "base": 26,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 1,
+        "losses": 1
+      },
+      "graph_omit_random0": {
+        "hit": 255,
+        "base": 1,
+        "first_two": 255,
+        "raw": 270,
+        "common": 255,
+        "gains": 182,
+        "losses": 0
+      },
+      "graph_random1": {
+        "hit": 75,
+        "base": 26,
+        "first_two": 75,
+        "raw": 75,
+        "common": 75,
+        "gains": 2,
+        "losses": 0
+      },
+      "graph_omit_random1": {
+        "hit": 256,
+        "base": 1,
+        "first_two": 256,
+        "raw": 271,
+        "common": 255,
+        "gains": 183,
+        "losses": 0
+      },
+      "graph_random2": {
+        "hit": 76,
+        "base": 27,
+        "first_two": 76,
+        "raw": 77,
+        "common": 76,
+        "gains": 3,
+        "losses": 0
+      },
+      "graph_omit_random2": {
+        "hit": 256,
+        "base": 1,
+        "first_two": 256,
+        "raw": 271,
+        "common": 255,
+        "gains": 183,
+        "losses": 0
+      },
+      "graph_random3": {
+        "hit": 75,
+        "base": 25,
+        "first_two": 75,
+        "raw": 75,
+        "common": 75,
+        "gains": 2,
+        "losses": 0
+      },
+      "graph_omit_random3": {
+        "hit": 256,
+        "base": 1,
+        "first_two": 256,
+        "raw": 271,
+        "common": 255,
+        "gains": 183,
+        "losses": 0
+      },
+      "graph_random4": {
+        "hit": 74,
+        "base": 27,
+        "first_two": 74,
+        "raw": 74,
+        "common": 74,
+        "gains": 2,
+        "losses": 1
+      },
+      "graph_omit_random4": {
+        "hit": 255,
+        "base": 1,
+        "first_two": 255,
+        "raw": 270,
+        "common": 255,
+        "gains": 182,
+        "losses": 0
+      },
+      "graph_pc1": {
+        "hit": 197,
+        "base": 5,
+        "first_two": 197,
+        "raw": 208,
+        "common": 197,
+        "gains": 124,
+        "losses": 0
+      },
+      "graph_omit_pc1": {
+        "hit": 169,
+        "base": 16,
+        "first_two": 169,
+        "raw": 176,
+        "common": 169,
+        "gains": 96,
+        "losses": 0
+      },
+      "graph_pc2": {
+        "hit": 219,
+        "base": 3,
+        "first_two": 219,
+        "raw": 232,
+        "common": 218,
+        "gains": 146,
+        "losses": 0
+      },
+      "graph_pc4": {
+        "hit": 236,
+        "base": 1,
+        "first_two": 236,
+        "raw": 249,
+        "common": 236,
+        "gains": 163,
+        "losses": 0
+      },
+      "graph_omit_pc4": {
+        "hit": 108,
+        "base": 24,
+        "first_two": 108,
+        "raw": 113,
+        "common": 108,
+        "gains": 37,
+        "losses": 2
+      },
+      "graph_pc8": {
+        "hit": 244,
+        "base": 1,
+        "first_two": 244,
+        "raw": 258,
+        "common": 244,
+        "gains": 171,
+        "losses": 0
+      },
+      "oracle_p": {
+        "hit": 240,
+        "base": 1,
+        "first_two": 240,
+        "raw": 255,
+        "common": 240,
+        "gains": 167,
+        "losses": 0
+      },
+      "oracle_tens": {
+        "hit": 241,
+        "base": 1,
+        "first_two": 241,
+        "raw": 256,
+        "common": 239,
+        "gains": 168,
+        "losses": 0
+      },
+      "oracle_high": {
+        "hit": 214,
+        "base": 5,
+        "first_two": 214,
+        "raw": 227,
+        "common": 214,
+        "gains": 141,
+        "losses": 0
+      },
+      "oracle_carry": {
+        "hit": 85,
+        "base": 25,
+        "first_two": 85,
+        "raw": 85,
+        "common": 85,
+        "gains": 14,
+        "losses": 2
+      },
+      "oracle_low": {
+        "hit": 85,
+        "base": 24,
+        "first_two": 85,
+        "raw": 85,
+        "common": 85,
+        "gains": 16,
+        "losses": 4
+      },
+      "oracle_n": {
+        "hit": 73,
+        "base": 27,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 0,
+        "losses": 0
+      },
+      "oracle_right": {
+        "hit": 72,
+        "base": 26,
+        "first_two": 72,
+        "raw": 73,
+        "common": 72,
+        "gains": 7,
+        "losses": 8
+      },
+      "oracle_units": {
+        "hit": 73,
+        "base": 27,
+        "first_two": 73,
+        "raw": 73,
+        "common": 73,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "contrasts": {
+      "natural_p-right": {
+        "gain": 155,
+        "loss": 0,
+        "positive": 38,
+        "negative": 0,
+        "interval": [
+          0.5234375,
+          0.6335886088444327
+        ]
+      },
+      "natural_p-natural_high": {
+        "gain": 19,
+        "loss": 1,
+        "positive": 16,
+        "negative": 1,
+        "interval": [
+          0.03759398496240601,
+          0.09910006989748368
+        ]
+      },
+      "natural_p-natural_right": {
+        "gain": 96,
+        "loss": 0,
+        "positive": 37,
+        "negative": 0,
+        "interval": [
+          0.3053691275167785,
+          0.4186070145585177
+        ]
+      },
+      "natural_p-natural_pc1": {
+        "gain": 24,
+        "loss": 0,
+        "positive": 18,
+        "negative": 0,
+        "interval": [
+          0.05426356589147287,
+          0.13114754098360656
+        ]
+      },
+      "natural-natural_omit_p": {
+        "gain": 110,
+        "loss": 0,
+        "positive": 36,
+        "negative": 0,
+        "interval": [
+          0.35134921313718787,
+          0.46946564885496184
+        ]
+      },
+      "natural_p-natural_omit_p": {
+        "gain": 89,
+        "loss": 12,
+        "positive": 30,
+        "negative": 1,
+        "interval": [
+          0.220921682626539,
+          0.35251798561151076
+        ]
+      },
+      "natural-natural_p": {
+        "gain": 34,
+        "loss": 1,
+        "positive": 21,
+        "negative": 1,
+        "interval": [
+          0.07692307692307693,
+          0.1766672932330827
+        ]
+      },
+      "graph_p-right": {
+        "gain": 146,
+        "loss": 0,
+        "positive": 37,
+        "negative": 0,
+        "interval": [
+          0.4890490822241305,
+          0.6015625
+        ]
+      },
+      "graph_p-graph_high": {
+        "gain": 24,
+        "loss": 0,
+        "positive": 20,
+        "negative": 0,
+        "interval": [
+          0.060810810810810814,
+          0.11923507462686561
+        ]
+      },
+      "graph_p-graph_right": {
+        "gain": 97,
+        "loss": 0,
+        "positive": 36,
+        "negative": 0,
+        "interval": [
+          0.30689459247648904,
+          0.4218836805555554
+        ]
+      },
+      "graph_p-graph_pc1": {
+        "gain": 22,
+        "loss": 0,
+        "positive": 17,
+        "negative": 0,
+        "interval": [
+          0.04961832061068702,
+          0.12173913043478261
+        ]
+      },
+      "graph-graph_omit_p": {
+        "gain": 112,
+        "loss": 0,
+        "positive": 35,
+        "negative": 0,
+        "interval": [
+          0.3541666666666667,
+          0.4812065144203792
+        ]
+      },
+      "graph_p-graph_omit_p": {
+        "gain": 90,
+        "loss": 14,
+        "positive": 29,
+        "negative": 0,
+        "interval": [
+          0.2169093245705362,
+          0.3489208633093525
+        ]
+      },
+      "graph-graph_p": {
+        "gain": 38,
+        "loss": 2,
+        "positive": 20,
+        "negative": 0,
+        "interval": [
+          0.08481782834101383,
+          0.19166666666666668
+        ]
+      }
+    },
+    "identity": {
+      "natural": 0,
+      "graph": 0
+    },
+    "order": {
+      "support": [
+        [
+          72,
+          110,
+          7.5926290299080685
+        ],
+        [
+          43,
+          89,
+          8.409527001247984
+        ],
+        [
+          28,
+          71,
+          15.837690597100044
+        ],
+        [
+          32,
+          43,
+          9.394059528980899
+        ],
+        [
+          16,
+          37,
+          13.108041006272847
+        ],
+        [
+          12,
+          26,
+          10.504130779954254
+        ],
+        [
+          11,
+          12,
+          10.694917936350587
+        ],
+        [
+          1,
+          10,
+          81.70765912560634
+        ]
+      ],
+      "groups": {
+        "all": {
+          "n": 14216,
+          "sources": 398,
+          "pos": 12709,
+          "zero": 0,
+          "correct": 0.893992684299381,
+          "high": 0.8095104108047271,
+          "low": 0.5263787281935847,
+          "right": 0.4841024198086663,
+          "left": 0.6512732132808103
+        },
+        "same n": {
+          "n": 169,
+          "sources": 239,
+          "pos": 169,
+          "zero": 0,
+          "correct": 1.0,
+          "high": 1.0,
+          "low": 0.9526627218934911,
+          "right": 1.0,
+          "left": 0.5
+        },
+        "same b": {
+          "n": 2640,
+          "sources": 398,
+          "pos": 2400,
+          "zero": 0,
+          "correct": 0.9090909090909091,
+          "high": 0.7240530303030303,
+          "low": 0.7081439393939394,
+          "right": 0.5,
+          "left": 1.0
+        },
+        "same high": {
+          "n": 2766,
+          "sources": 398,
+          "pos": 2333,
+          "zero": 0,
+          "correct": 0.8434562545191613,
+          "high": 0.5,
+          "low": 1.0,
+          "right": 0.5551337671728127,
+          "left": 0.7082429501084598
+        },
+        "same low": {
+          "n": 374,
+          "sources": 288,
+          "pos": 357,
+          "zero": 0,
+          "correct": 0.9545454545454546,
+          "high": 1.0,
+          "low": 0.5,
+          "right": 0.4959893048128342,
+          "left": 0.679144385026738
+        },
+        "high down": {
+          "n": 1325,
+          "sources": 338,
+          "pos": 905,
+          "zero": 0,
+          "correct": 0.6830188679245283,
+          "high": 0.0,
+          "low": 1.0,
+          "right": 0.7818867924528302,
+          "left": 0.2181132075471698
+        },
+        "low down": {
+          "n": 6546,
+          "sources": 386,
+          "pos": 6002,
+          "zero": 0,
+          "correct": 0.9168958142377024,
+          "high": 1.0,
+          "low": 0.0,
+          "right": 0.32760464405743966,
+          "left": 0.7392300641613199
+        },
+        "n down": {
+          "n": 4873,
+          "sources": 371,
+          "pos": 4095,
+          "zero": 0,
+          "correct": 0.8403447568233121,
+          "high": 0.7045967576441617,
+          "low": 0.6382105479170942,
+          "right": 1.0,
+          "left": 0.0
+        },
+        "b down": {
+          "n": 6014,
+          "sources": 383,
+          "pos": 5525,
+          "zero": 0,
+          "correct": 0.9186897239773861,
+          "high": 0.9102095111406717,
+          "low": 0.31651147322913203,
+          "right": 0.0,
+          "left": 1.0
+        }
+      },
+      "features": {
+        "p": {
+          "r2": 0.5873556462972537,
+          "mae": 12.099442745086474,
+          "baseline": 26.24941304552478
+        },
+        "tens": {
+          "r2": 0.5881761868476252,
+          "mae": 1.20203473154787,
+          "baseline": 2.610258779361926
+        },
+        "high": {
+          "r2": 0.4542621653099268,
+          "mae": 1.951228355183817,
+          "baseline": 3.1739212712611686
+        },
+        "carry": {
+          "r2": -0.21942796438081058,
+          "mae": 1.8218047121423133,
+          "baseline": 1.6961940146595254
+        },
+        "low": {
+          "r2": -0.2412777872491796,
+          "mae": 18.146346949042556,
+          "baseline": 16.777545355283248
+        },
+        "n": {
+          "r2": -1.008225922990122,
+          "mae": 22.022793965003192,
+          "baseline": 15.655882762498688
+        },
+        "right": {
+          "r2": -2.347984363735907,
+          "mae": 2.49231491283213,
+          "baseline": 1.4672375107946862
+        },
+        "units": {
+          "r2": -0.10874715203442675,
+          "mae": 2.4554883006990655,
+          "baseline": 2.5711930739977955
+        }
+      }
+    },
+    "scale": [
+      3.119379747594028,
+      2.2959342313521356,
+      11.842436248948635
+    ],
+    "energy": {
+      "natural": {
+        "p": 0.4642827962888713,
+        "tens": 0.462134412140185,
+        "high": 0.4066075634328955,
+        "carry": 0.16683127921112803,
+        "low": 0.18057964980212146,
+        "n": 0.27619629135989116,
+        "right": 0.17590915249900252,
+        "units": 0.14349277714099168,
+        "pooled": 0.20708180194154477,
+        "random0": 0.006162122734023252,
+        "random1": 0.002200081905411544,
+        "random2": 0.007260587436206262,
+        "random3": 0.003425105339777396,
+        "random4": 0.005182542003007603,
+        "pc1": 0.4287140178127429,
+        "pc2": 0.5156197796913535,
+        "pc4": 0.5919996473678485,
+        "pc8": 0.6632880839531199
+      },
+      "graph": {
+        "p": 0.413677945950963,
+        "tens": 0.41149494801732317,
+        "high": 0.3662132791441376,
+        "carry": 0.1461464090565893,
+        "low": 0.15807277086991758,
+        "n": 0.2561571382120367,
+        "right": 0.15768222626807915,
+        "units": 0.13289001855892063,
+        "pooled": 0.19146315900535318,
+        "random0": 0.006569150412833488,
+        "random1": 0.0025821088444674743,
+        "random2": 0.006051804980221434,
+        "random3": 0.0038470501878009773,
+        "random4": 0.006889952453451408,
+        "pc1": 0.38380576715697784,
+        "pc2": 0.46881057446231317,
+        "pc4": 0.5411291061335862,
+        "pc8": 0.6131499620542167
+      }
+    }
+  },
+  "new": {
+    "n": 270,
+    "total": 300,
+    "inputs": 40,
+    "scores": {
+      "clean": {
+        "hit": 0,
+        "base": 270,
+        "first_two": 0,
+        "raw": 0,
+        "common": 0,
+        "gains": 0,
+        "losses": 77
+      },
+      "target": {
+        "hit": 270,
+        "base": 0,
+        "first_two": 270,
+        "raw": 285,
+        "common": 261,
+        "gains": 193,
+        "losses": 0
+      },
+      "right": {
+        "hit": 77,
+        "base": 28,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "same": {
+        "hit": 77,
+        "base": 28,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "sham": {
+        "hit": 0,
+        "base": 270,
+        "first_two": 0,
+        "raw": 0,
+        "common": 0,
+        "gains": 0,
+        "losses": 77
+      },
+      "E_only": {
+        "hit": 10,
+        "base": 147,
+        "first_two": 65,
+        "raw": 11,
+        "common": 10,
+        "gains": 7,
+        "losses": 74
+      },
+      "K_only": {
+        "hit": 164,
+        "base": 17,
+        "first_two": 164,
+        "raw": 177,
+        "common": 162,
+        "gains": 87,
+        "losses": 0
+      },
+      "V_only": {
+        "hit": 210,
+        "base": 6,
+        "first_two": 210,
+        "raw": 219,
+        "common": 210,
+        "gains": 133,
+        "losses": 0
+      },
+      "natural_actual": {
+        "hit": 261,
+        "base": 0,
+        "first_two": 261,
+        "raw": 276,
+        "common": 261,
+        "gains": 184,
+        "losses": 0
+      },
+      "natural": {
+        "hit": 261,
+        "base": 0,
+        "first_two": 261,
+        "raw": 276,
+        "common": 261,
+        "gains": 184,
+        "losses": 0
+      },
+      "natural_p": {
+        "hit": 232,
+        "base": 2,
+        "first_two": 232,
+        "raw": 245,
+        "common": 232,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_p_tens": {
+        "hit": 232,
+        "base": 2,
+        "first_two": 232,
+        "raw": 245,
+        "common": 232,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_p_units": {
+        "hit": 77,
+        "base": 26,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "natural_p_alone": {
+        "hit": 5,
+        "base": 206,
+        "first_two": 33,
+        "raw": 6,
+        "common": 5,
+        "gains": 3,
+        "losses": 75
+      },
+      "natural_omit_p": {
+        "hit": 147,
+        "base": 17,
+        "first_two": 147,
+        "raw": 152,
+        "common": 147,
+        "gains": 70,
+        "losses": 0
+      },
+      "natural_reverse": {
+        "hit": 22,
+        "base": 27,
+        "first_two": 22,
+        "raw": 22,
+        "common": 22,
+        "gains": 0,
+        "losses": 55
+      },
+      "natural_K0": {
+        "hit": 123,
+        "base": 23,
+        "first_two": 123,
+        "raw": 129,
+        "common": 123,
+        "gains": 46,
+        "losses": 0
+      },
+      "natural_other_K0": {
+        "hit": 194,
+        "base": 8,
+        "first_two": 194,
+        "raw": 202,
+        "common": 194,
+        "gains": 117,
+        "losses": 0
+      },
+      "natural_K1": {
+        "hit": 77,
+        "base": 27,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "natural_other_K1": {
+        "hit": 232,
+        "base": 2,
+        "first_two": 232,
+        "raw": 245,
+        "common": 232,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_V": {
+        "hit": 194,
+        "base": 8,
+        "first_two": 194,
+        "raw": 202,
+        "common": 194,
+        "gains": 117,
+        "losses": 0
+      },
+      "natural_other_V": {
+        "hit": 123,
+        "base": 22,
+        "first_two": 123,
+        "raw": 129,
+        "common": 123,
+        "gains": 46,
+        "losses": 0
+      },
+      "natural_matched0": {
+        "hit": 71,
+        "base": 28,
+        "first_two": 71,
+        "raw": 72,
+        "common": 71,
+        "gains": 8,
+        "losses": 14
+      },
+      "natural_matched1": {
+        "hit": 70,
+        "base": 30,
+        "first_two": 70,
+        "raw": 71,
+        "common": 70,
+        "gains": 3,
+        "losses": 10
+      },
+      "natural_matched2": {
+        "hit": 88,
+        "base": 28,
+        "first_two": 88,
+        "raw": 91,
+        "common": 88,
+        "gains": 16,
+        "losses": 5
+      },
+      "natural_matched3": {
+        "hit": 82,
+        "base": 26,
+        "first_two": 82,
+        "raw": 83,
+        "common": 82,
+        "gains": 12,
+        "losses": 7
+      },
+      "natural_matched4": {
+        "hit": 80,
+        "base": 30,
+        "first_two": 80,
+        "raw": 81,
+        "common": 80,
+        "gains": 9,
+        "losses": 6
+      },
+      "natural_tens": {
+        "hit": 232,
+        "base": 2,
+        "first_two": 232,
+        "raw": 245,
+        "common": 232,
+        "gains": 155,
+        "losses": 0
+      },
+      "natural_high": {
+        "hit": 215,
+        "base": 4,
+        "first_two": 215,
+        "raw": 228,
+        "common": 215,
+        "gains": 138,
+        "losses": 0
+      },
+      "natural_omit_high": {
+        "hit": 181,
+        "base": 17,
+        "first_two": 181,
+        "raw": 190,
+        "common": 181,
+        "gains": 105,
+        "losses": 1
+      },
+      "natural_carry": {
+        "hit": 122,
+        "base": 20,
+        "first_two": 122,
+        "raw": 125,
+        "common": 122,
+        "gains": 46,
+        "losses": 1
+      },
+      "natural_low": {
+        "hit": 127,
+        "base": 20,
+        "first_two": 127,
+        "raw": 130,
+        "common": 127,
+        "gains": 51,
+        "losses": 1
+      },
+      "natural_n": {
+        "hit": 167,
+        "base": 11,
+        "first_two": 167,
+        "raw": 176,
+        "common": 167,
+        "gains": 91,
+        "losses": 1
+      },
+      "natural_right": {
+        "hit": 137,
+        "base": 20,
+        "first_two": 137,
+        "raw": 142,
+        "common": 137,
+        "gains": 61,
+        "losses": 1
+      },
+      "natural_units": {
+        "hit": 116,
+        "base": 21,
+        "first_two": 116,
+        "raw": 120,
+        "common": 116,
+        "gains": 40,
+        "losses": 1
+      },
+      "natural_pooled": {
+        "hit": 142,
+        "base": 13,
+        "first_two": 142,
+        "raw": 147,
+        "common": 142,
+        "gains": 67,
+        "losses": 2
+      },
+      "natural_random0": {
+        "hit": 82,
+        "base": 27,
+        "first_two": 82,
+        "raw": 82,
+        "common": 82,
+        "gains": 5,
+        "losses": 0
+      },
+      "natural_omit_random0": {
+        "hit": 261,
+        "base": 1,
+        "first_two": 261,
+        "raw": 275,
+        "common": 260,
+        "gains": 184,
+        "losses": 0
+      },
+      "natural_random1": {
+        "hit": 78,
+        "base": 28,
+        "first_two": 78,
+        "raw": 78,
+        "common": 78,
+        "gains": 2,
+        "losses": 1
+      },
+      "natural_omit_random1": {
+        "hit": 261,
+        "base": 0,
+        "first_two": 261,
+        "raw": 276,
+        "common": 261,
+        "gains": 184,
+        "losses": 0
+      },
+      "natural_random2": {
+        "hit": 79,
+        "base": 29,
+        "first_two": 79,
+        "raw": 80,
+        "common": 79,
+        "gains": 4,
+        "losses": 2
+      },
+      "natural_omit_random2": {
+        "hit": 262,
+        "base": 0,
+        "first_two": 262,
+        "raw": 277,
+        "common": 261,
+        "gains": 185,
+        "losses": 0
+      },
+      "natural_random3": {
+        "hit": 74,
+        "base": 27,
+        "first_two": 74,
+        "raw": 74,
+        "common": 74,
+        "gains": 1,
+        "losses": 4
+      },
+      "natural_omit_random3": {
+        "hit": 261,
+        "base": 0,
+        "first_two": 261,
+        "raw": 276,
+        "common": 261,
+        "gains": 184,
+        "losses": 0
+      },
+      "natural_random4": {
+        "hit": 77,
+        "base": 27,
+        "first_two": 77,
+        "raw": 78,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "natural_omit_random4": {
+        "hit": 262,
+        "base": 0,
+        "first_two": 262,
+        "raw": 277,
+        "common": 261,
+        "gains": 185,
+        "losses": 0
+      },
+      "natural_pc1": {
+        "hit": 215,
+        "base": 5,
+        "first_two": 215,
+        "raw": 225,
+        "common": 215,
+        "gains": 139,
+        "losses": 1
+      },
+      "natural_omit_pc1": {
+        "hit": 170,
+        "base": 16,
+        "first_two": 170,
+        "raw": 179,
+        "common": 169,
+        "gains": 93,
+        "losses": 0
+      },
+      "natural_pc2": {
+        "hit": 234,
+        "base": 2,
+        "first_two": 234,
+        "raw": 247,
+        "common": 234,
+        "gains": 157,
+        "losses": 0
+      },
+      "natural_pc4": {
+        "hit": 249,
+        "base": 1,
+        "first_two": 249,
+        "raw": 262,
+        "common": 249,
+        "gains": 172,
+        "losses": 0
+      },
+      "natural_omit_pc4": {
+        "hit": 117,
+        "base": 24,
+        "first_two": 117,
+        "raw": 121,
+        "common": 117,
+        "gains": 42,
+        "losses": 2
+      },
+      "natural_pc8": {
+        "hit": 253,
+        "base": 1,
+        "first_two": 253,
+        "raw": 266,
+        "common": 253,
+        "gains": 176,
+        "losses": 0
+      },
+      "graph_actual": {
+        "hit": 251,
+        "base": 2,
+        "first_two": 251,
+        "raw": 265,
+        "common": 250,
+        "gains": 175,
+        "losses": 1
+      },
+      "graph": {
+        "hit": 251,
+        "base": 2,
+        "first_two": 251,
+        "raw": 265,
+        "common": 250,
+        "gains": 175,
+        "losses": 1
+      },
+      "graph_p": {
+        "hit": 222,
+        "base": 4,
+        "first_two": 222,
+        "raw": 234,
+        "common": 222,
+        "gains": 145,
+        "losses": 0
+      },
+      "graph_p_tens": {
+        "hit": 222,
+        "base": 4,
+        "first_two": 222,
+        "raw": 234,
+        "common": 222,
+        "gains": 145,
+        "losses": 0
+      },
+      "graph_p_units": {
+        "hit": 77,
+        "base": 26,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "graph_p_alone": {
+        "hit": 2,
+        "base": 228,
+        "first_two": 13,
+        "raw": 2,
+        "common": 2,
+        "gains": 2,
+        "losses": 77
+      },
+      "graph_omit_p": {
+        "hit": 149,
+        "base": 17,
+        "first_two": 149,
+        "raw": 155,
+        "common": 148,
+        "gains": 72,
+        "losses": 0
+      },
+      "graph_reverse": {
+        "hit": 26,
+        "base": 28,
+        "first_two": 26,
+        "raw": 26,
+        "common": 26,
+        "gains": 0,
+        "losses": 51
+      },
+      "graph_K0": {
+        "hit": 116,
+        "base": 22,
+        "first_two": 116,
+        "raw": 122,
+        "common": 116,
+        "gains": 39,
+        "losses": 0
+      },
+      "graph_other_K0": {
+        "hit": 188,
+        "base": 9,
+        "first_two": 188,
+        "raw": 196,
+        "common": 188,
+        "gains": 111,
+        "losses": 0
+      },
+      "graph_K1": {
+        "hit": 77,
+        "base": 28,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "graph_other_K1": {
+        "hit": 222,
+        "base": 4,
+        "first_two": 222,
+        "raw": 234,
+        "common": 222,
+        "gains": 145,
+        "losses": 0
+      },
+      "graph_V": {
+        "hit": 188,
+        "base": 9,
+        "first_two": 188,
+        "raw": 196,
+        "common": 188,
+        "gains": 111,
+        "losses": 0
+      },
+      "graph_other_V": {
+        "hit": 116,
+        "base": 22,
+        "first_two": 116,
+        "raw": 122,
+        "common": 116,
+        "gains": 39,
+        "losses": 0
+      },
+      "graph_matched0": {
+        "hit": 69,
+        "base": 27,
+        "first_two": 69,
+        "raw": 70,
+        "common": 69,
+        "gains": 5,
+        "losses": 13
+      },
+      "graph_matched1": {
+        "hit": 71,
+        "base": 30,
+        "first_two": 71,
+        "raw": 71,
+        "common": 71,
+        "gains": 3,
+        "losses": 9
+      },
+      "graph_matched2": {
+        "hit": 83,
+        "base": 28,
+        "first_two": 83,
+        "raw": 85,
+        "common": 83,
+        "gains": 11,
+        "losses": 5
+      },
+      "graph_matched3": {
+        "hit": 79,
+        "base": 26,
+        "first_two": 79,
+        "raw": 80,
+        "common": 79,
+        "gains": 10,
+        "losses": 8
+      },
+      "graph_matched4": {
+        "hit": 79,
+        "base": 28,
+        "first_two": 79,
+        "raw": 80,
+        "common": 79,
+        "gains": 7,
+        "losses": 5
+      },
+      "graph_tens": {
+        "hit": 222,
+        "base": 4,
+        "first_two": 222,
+        "raw": 234,
+        "common": 222,
+        "gains": 145,
+        "losses": 0
+      },
+      "graph_high": {
+        "hit": 211,
+        "base": 4,
+        "first_two": 211,
+        "raw": 223,
+        "common": 211,
+        "gains": 134,
+        "losses": 0
+      },
+      "graph_omit_high": {
+        "hit": 172,
+        "base": 18,
+        "first_two": 172,
+        "raw": 181,
+        "common": 171,
+        "gains": 96,
+        "losses": 1
+      },
+      "graph_carry": {
+        "hit": 113,
+        "base": 19,
+        "first_two": 113,
+        "raw": 115,
+        "common": 113,
+        "gains": 37,
+        "losses": 1
+      },
+      "graph_low": {
+        "hit": 114,
+        "base": 19,
+        "first_two": 114,
+        "raw": 116,
+        "common": 114,
+        "gains": 38,
+        "losses": 1
+      },
+      "graph_n": {
+        "hit": 154,
+        "base": 13,
+        "first_two": 154,
+        "raw": 162,
+        "common": 154,
+        "gains": 78,
+        "losses": 1
+      },
+      "graph_right": {
+        "hit": 124,
+        "base": 19,
+        "first_two": 124,
+        "raw": 128,
+        "common": 124,
+        "gains": 49,
+        "losses": 2
+      },
+      "graph_units": {
+        "hit": 110,
+        "base": 20,
+        "first_two": 110,
+        "raw": 112,
+        "common": 110,
+        "gains": 34,
+        "losses": 1
+      },
+      "graph_pooled": {
+        "hit": 137,
+        "base": 12,
+        "first_two": 137,
+        "raw": 142,
+        "common": 137,
+        "gains": 61,
+        "losses": 1
+      },
+      "graph_random0": {
+        "hit": 81,
+        "base": 26,
+        "first_two": 81,
+        "raw": 81,
+        "common": 81,
+        "gains": 4,
+        "losses": 0
+      },
+      "graph_omit_random0": {
+        "hit": 250,
+        "base": 2,
+        "first_two": 250,
+        "raw": 264,
+        "common": 249,
+        "gains": 174,
+        "losses": 1
+      },
+      "graph_random1": {
+        "hit": 78,
+        "base": 27,
+        "first_two": 78,
+        "raw": 78,
+        "common": 78,
+        "gains": 2,
+        "losses": 1
+      },
+      "graph_omit_random1": {
+        "hit": 251,
+        "base": 2,
+        "first_two": 251,
+        "raw": 265,
+        "common": 250,
+        "gains": 175,
+        "losses": 1
+      },
+      "graph_random2": {
+        "hit": 79,
+        "base": 28,
+        "first_two": 79,
+        "raw": 80,
+        "common": 79,
+        "gains": 3,
+        "losses": 1
+      },
+      "graph_omit_random2": {
+        "hit": 250,
+        "base": 2,
+        "first_two": 250,
+        "raw": 264,
+        "common": 249,
+        "gains": 174,
+        "losses": 1
+      },
+      "graph_random3": {
+        "hit": 75,
+        "base": 26,
+        "first_two": 75,
+        "raw": 75,
+        "common": 75,
+        "gains": 1,
+        "losses": 3
+      },
+      "graph_omit_random3": {
+        "hit": 250,
+        "base": 2,
+        "first_two": 250,
+        "raw": 264,
+        "common": 249,
+        "gains": 174,
+        "losses": 1
+      },
+      "graph_random4": {
+        "hit": 78,
+        "base": 27,
+        "first_two": 78,
+        "raw": 78,
+        "common": 78,
+        "gains": 1,
+        "losses": 0
+      },
+      "graph_omit_random4": {
+        "hit": 252,
+        "base": 2,
+        "first_two": 252,
+        "raw": 266,
+        "common": 251,
+        "gains": 175,
+        "losses": 0
+      },
+      "graph_pc1": {
+        "hit": 209,
+        "base": 7,
+        "first_two": 209,
+        "raw": 219,
+        "common": 209,
+        "gains": 133,
+        "losses": 1
+      },
+      "graph_omit_pc1": {
+        "hit": 167,
+        "base": 13,
+        "first_two": 167,
+        "raw": 175,
+        "common": 166,
+        "gains": 90,
+        "losses": 0
+      },
+      "graph_pc2": {
+        "hit": 228,
+        "base": 3,
+        "first_two": 228,
+        "raw": 241,
+        "common": 228,
+        "gains": 151,
+        "losses": 0
+      },
+      "graph_pc4": {
+        "hit": 239,
+        "base": 2,
+        "first_two": 239,
+        "raw": 252,
+        "common": 239,
+        "gains": 162,
+        "losses": 0
+      },
+      "graph_omit_pc4": {
+        "hit": 119,
+        "base": 20,
+        "first_two": 119,
+        "raw": 124,
+        "common": 119,
+        "gains": 43,
+        "losses": 1
+      },
+      "graph_pc8": {
+        "hit": 242,
+        "base": 2,
+        "first_two": 242,
+        "raw": 255,
+        "common": 242,
+        "gains": 165,
+        "losses": 0
+      },
+      "oracle_p": {
+        "hit": 244,
+        "base": 1,
+        "first_two": 244,
+        "raw": 257,
+        "common": 242,
+        "gains": 167,
+        "losses": 0
+      },
+      "oracle_tens": {
+        "hit": 249,
+        "base": 1,
+        "first_two": 249,
+        "raw": 262,
+        "common": 246,
+        "gains": 172,
+        "losses": 0
+      },
+      "oracle_high": {
+        "hit": 215,
+        "base": 3,
+        "first_two": 215,
+        "raw": 227,
+        "common": 214,
+        "gains": 138,
+        "losses": 0
+      },
+      "oracle_carry": {
+        "hit": 88,
+        "base": 22,
+        "first_two": 88,
+        "raw": 88,
+        "common": 88,
+        "gains": 12,
+        "losses": 1
+      },
+      "oracle_low": {
+        "hit": 87,
+        "base": 21,
+        "first_two": 87,
+        "raw": 87,
+        "common": 87,
+        "gains": 11,
+        "losses": 1
+      },
+      "oracle_n": {
+        "hit": 77,
+        "base": 28,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      },
+      "oracle_right": {
+        "hit": 80,
+        "base": 25,
+        "first_two": 80,
+        "raw": 82,
+        "common": 80,
+        "gains": 11,
+        "losses": 8
+      },
+      "oracle_units": {
+        "hit": 77,
+        "base": 28,
+        "first_two": 77,
+        "raw": 77,
+        "common": 77,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "contrasts": {
+      "natural_p-right": {
+        "gain": 155,
+        "loss": 0,
+        "positive": 37,
+        "negative": 0,
+        "interval": [
+          0.5123444140862174,
+          0.6328138658216783
+        ]
+      },
+      "natural_p-natural_high": {
+        "gain": 17,
+        "loss": 0,
+        "positive": 12,
+        "negative": 0,
+        "interval": [
+          0.034482758620689655,
+          0.09375524328859053
+        ]
+      },
+      "natural_p-natural_right": {
+        "gain": 95,
+        "loss": 0,
+        "positive": 36,
+        "negative": 0,
+        "interval": [
+          0.2919393176733781,
+          0.41490074088145884
+        ]
+      },
+      "natural_p-natural_pc1": {
+        "gain": 17,
+        "loss": 0,
+        "positive": 12,
+        "negative": 0,
+        "interval": [
+          0.03260869565217391,
+          0.09836065573770492
+        ]
+      },
+      "natural-natural_omit_p": {
+        "gain": 114,
+        "loss": 0,
+        "positive": 35,
+        "negative": 0,
+        "interval": [
+          0.35172413793103446,
+          0.49242424242424243
+        ]
+      },
+      "natural_p-natural_omit_p": {
+        "gain": 100,
+        "loss": 15,
+        "positive": 32,
+        "negative": 3,
+        "interval": [
+          0.24015748031496062,
+          0.38655742296918766
+        ]
+      },
+      "natural-natural_p": {
+        "gain": 29,
+        "loss": 0,
+        "positive": 19,
+        "negative": 0,
+        "interval": [
+          0.06493382571626846,
+          0.15355087825560257
+        ]
+      },
+      "graph_p-right": {
+        "gain": 145,
+        "loss": 0,
+        "positive": 37,
+        "negative": 0,
+        "interval": [
+          0.48134328358208955,
+          0.5880333471416734
+        ]
+      },
+      "graph_p-graph_high": {
+        "gain": 13,
+        "loss": 2,
+        "positive": 10,
+        "negative": 1,
+        "interval": [
+          0.015503875968992248,
+          0.0673758865248227
+        ]
+      },
+      "graph_p-graph_right": {
+        "gain": 98,
+        "loss": 0,
+        "positive": 35,
+        "negative": 0,
+        "interval": [
+          0.30597014925373134,
+          0.42213342440801455
+        ]
+      },
+      "graph_p-graph_pc1": {
+        "gain": 13,
+        "loss": 0,
+        "positive": 11,
+        "negative": 0,
+        "interval": [
+          0.02333139534883721,
+          0.07870461504811897
+        ]
+      },
+      "graph-graph_omit_p": {
+        "gain": 104,
+        "loss": 2,
+        "positive": 33,
+        "negative": 0,
+        "interval": [
+          0.30689655172413793,
+          0.4481547619047618
+        ]
+      },
+      "graph_p-graph_omit_p": {
+        "gain": 88,
+        "loss": 15,
+        "positive": 29,
+        "negative": 4,
+        "interval": [
+          0.19148936170212766,
+          0.3439496092514794
+        ]
+      },
+      "graph-graph_p": {
+        "gain": 32,
+        "loss": 3,
+        "positive": 19,
+        "negative": 1,
+        "interval": [
+          0.0625,
+          0.15602836879432624
+        ]
+      }
+    },
+    "identity": {
+      "natural": 0,
+      "graph": 0
+    },
+    "order": {
+      "support": [
+        [
+          72,
+          110,
+          7.556609775730633
+        ],
+        [
+          43,
+          89,
+          8.143198205705094
+        ],
+        [
+          28,
+          71,
+          15.917154633314707
+        ],
+        [
+          32,
+          43,
+          8.205948319258445
+        ],
+        [
+          16,
+          37,
+          12.440908570056745
+        ],
+        [
+          12,
+          26,
+          12.380816194065229
+        ],
+        [
+          11,
+          12,
+          12.149972137604541
+        ],
+        [
+          1,
+          10,
+          71.28829064244111
+        ]
+      ],
+      "groups": {
+        "all": {
+          "n": 14216,
+          "sources": 398,
+          "pos": 12702,
+          "zero": 0,
+          "correct": 0.8935002813731008,
+          "high": 0.8095104108047271,
+          "low": 0.5263787281935847,
+          "right": 0.4841024198086663,
+          "left": 0.6512732132808103
+        },
+        "same n": {
+          "n": 169,
+          "sources": 239,
+          "pos": 169,
+          "zero": 0,
+          "correct": 1.0,
+          "high": 1.0,
+          "low": 0.9526627218934911,
+          "right": 1.0,
+          "left": 0.5
+        },
+        "same b": {
+          "n": 2640,
+          "sources": 398,
+          "pos": 2403,
+          "zero": 0,
+          "correct": 0.9102272727272728,
+          "high": 0.7240530303030303,
+          "low": 0.7081439393939394,
+          "right": 0.5,
+          "left": 1.0
+        },
+        "same high": {
+          "n": 2766,
+          "sources": 398,
+          "pos": 2370,
+          "zero": 0,
+          "correct": 0.8568329718004338,
+          "high": 0.5,
+          "low": 1.0,
+          "right": 0.5551337671728127,
+          "left": 0.7082429501084598
+        },
+        "same low": {
+          "n": 374,
+          "sources": 288,
+          "pos": 357,
+          "zero": 0,
+          "correct": 0.9545454545454546,
+          "high": 1.0,
+          "low": 0.5,
+          "right": 0.4959893048128342,
+          "left": 0.679144385026738
+        },
+        "high down": {
+          "n": 1325,
+          "sources": 338,
+          "pos": 903,
+          "zero": 0,
+          "correct": 0.6815094339622642,
+          "high": 0.0,
+          "low": 1.0,
+          "right": 0.7818867924528302,
+          "left": 0.2181132075471698
+        },
+        "low down": {
+          "n": 6546,
+          "sources": 386,
+          "pos": 5971,
+          "zero": 0,
+          "correct": 0.9121600977696304,
+          "high": 1.0,
+          "low": 0.0,
+          "right": 0.32760464405743966,
+          "left": 0.7392300641613199
+        },
+        "n down": {
+          "n": 4873,
+          "sources": 371,
+          "pos": 4097,
+          "zero": 0,
+          "correct": 0.8407551816129695,
+          "high": 0.7045967576441617,
+          "low": 0.6382105479170942,
+          "right": 1.0,
+          "left": 0.0
+        },
+        "b down": {
+          "n": 6014,
+          "sources": 383,
+          "pos": 5514,
+          "zero": 0,
+          "correct": 0.916860658463585,
+          "high": 0.9102095111406717,
+          "low": 0.31651147322913203,
+          "right": 0.0,
+          "left": 1.0
+        }
+      },
+      "features": {
+        "p": {
+          "r2": 0.6301962976407863,
+          "mae": 11.758399202374475,
+          "baseline": 26.24941304552478
+        },
+        "tens": {
+          "r2": 0.6342898298510542,
+          "mae": 1.1593348383223325,
+          "baseline": 2.610258779361926
+        },
+        "high": {
+          "r2": 0.4954564509732877,
+          "mae": 1.9350324223659523,
+          "baseline": 3.1739212712611686
+        },
+        "carry": {
+          "r2": -0.24292304928470143,
+          "mae": 1.8262401750505473,
+          "baseline": 1.6961940146595254
+        },
+        "low": {
+          "r2": -0.2608559594117028,
+          "mae": 18.081252097014364,
+          "baseline": 16.777545355283248
+        },
+        "n": {
+          "r2": -0.9798574797129902,
+          "mae": 21.787295099002744,
+          "baseline": 15.655882762498688
+        },
+        "right": {
+          "r2": -2.2035441082136025,
+          "mae": 2.417018045465064,
+          "baseline": 1.4672375107946862
+        },
+        "units": {
+          "r2": -0.13087858157156385,
+          "mae": 2.4900363747735925,
+          "baseline": 2.5711930739977955
+        }
+      }
+    },
+    "scale": [
+      3.119379747594028,
+      2.2959342313521356,
+      11.842436248948635
+    ],
+    "energy": {
+      "natural": {
+        "p": 0.4577525125478289,
+        "tens": 0.4556268795450479,
+        "high": 0.40138919066068024,
+        "carry": 0.1657429992211851,
+        "low": 0.17912482204955046,
+        "n": 0.2749950636083399,
+        "right": 0.17583939699178405,
+        "units": 0.13821357897572978,
+        "pooled": 0.19898423040327792,
+        "random0": 0.007427000890450155,
+        "random1": 0.0022190261470792843,
+        "random2": 0.006958917916620444,
+        "random3": 0.0038509407046043347,
+        "random4": 0.004875211816666976,
+        "pc1": 0.4247908993438955,
+        "pc2": 0.5063481567091308,
+        "pc4": 0.577944296322344,
+        "pc8": 0.6462996645609907
+      },
+      "graph": {
+        "p": 0.40278300017867075,
+        "tens": 0.40062721181909744,
+        "high": 0.35846481484129405,
+        "carry": 0.13758481521451876,
+        "low": 0.14864773037271684,
+        "n": 0.2545916603485512,
+        "right": 0.16004804183828122,
+        "units": 0.1220401930590966,
+        "pooled": 0.17960111241474533,
+        "random0": 0.0073720097254902335,
+        "random1": 0.0027718457811936425,
+        "random2": 0.005778764320702683,
+        "random3": 0.004040132306477352,
+        "random4": 0.006269815825565069,
+        "pc1": 0.3767756296720516,
+        "pc2": 0.4585329979670044,
+        "pc4": 0.5289534671493876,
+        "pc8": 0.5984762041311638
+      }
+    }
+  }
+}

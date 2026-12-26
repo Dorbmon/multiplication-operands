@@ -1,0 +1,190 @@
+\clearpage
+\subsection{Can the correction cancel every function of the answer?}
+\label{app:balance}
+Consider a table whose entries are
+vectors that depend only on the
+answer. A weighted sum of its rows
+must vanish if the weights sum to
+zero separately for every answer.
+We use this observation to separate
+two parts of the product correction
+in Appendix~\ref{app:factors}.
+The correction is a linear
+combination of training vectors. The
+separation acts on the coefficients
+over training equations. It makes
+no assumptions about the number of
+channels encoding the answer.
+
+\paragraph{The split.}
+Use the same 18 held-out pairs and
+the same training rows as before.
+Let $A$ be the additive estimate.
+The product estimate is $A+D$,
+where $D=d^\top F$ and $F$ stacks
+the training vectors. The coefficient
+vector $d$ is the difference between
+the product and additive prediction
+weights. The only change is to the
+prediction of the mean over $u$.
+The correction is the same for all
+ten units and for both orientations
+of a held-out pair.
+
+Let $X$ contain indicators for the
+entire left number and for the pair
+of units and multiplier, on training
+rows only. Let $Y$ contain indicators
+of their correct answers. Define
+\begin{align*}
+ B&=[X\ Y],& h&= BB^+d,\\
+ r&=d-h,& D&=W+C,\\
+ W&=r^\top F,& C&=h^\top F.
+\end{align*}
+Both predictors reproduce any
+function in $X$, so $d^\top X=0$.
+It follows that both $h^\top X$
+and $r^\top X$ are zero. Further,
+$r^\top Y=0$. Thus $W$ uses only
+contrasts \emph{within} answers.
+If $F=XU+YV$ for any $U,V$, then
+$W=0$. No test answer enters the
+fit. Choosing the product predictor
+does require knowing which training
+pairs agree on the high product.
+
+The two coefficient vectors are
+orthogonal. $W$ and $C$ in activation
+space need not be orthogonal. $C$
+can carry more than answer information.
+For example a real code for $ab$
+can vary systematically with the
+leading digit of the answer.
+Likewise a nonzero $W$ could reflect
+many different interactions.
+
+\paragraph{Controls.}
+Project directly onto $B$ and check
+against a second computation that
+first subtracts means within each
+answer and then removes the remaining
+additive fit. Verify every zero-sum
+constraint on the indicator matrices
+and check that the two parts sum
+back to $d$. The intact, additive
+and product runs agree with every
+token in Appendix~\ref{app:factors}.
+We also use just the leading digit
+or the integer with its units removed
+in place of the full answer. As a
+different grouping use $a+b$. These
+labels have different numbers of
+classes.
+
+For each part test adding it to $A$,
+subtracting it, scaling it to the
+length of $D$ and repeating both
+signs. Separately remove each part
+from the true measured vector.
+Use the same free generation and
+scoring as before. We chose this
+split after seeing both layouts
+in Appendix~\ref{app:factors} and
+the synthetic counterexample.
+
+\paragraph{Which part helps?}
+At M20, $A$ gives 143 products and
+$A+D$ gives 234. Keeping only $W$
+in the correction gives 133. Keeping
+only $C$ gives 247. Matching the
+length of $D$ gives 105 and 244.
+Subtracting $W$ from the actual
+write preserves 301 correct products
+against 177 for subtracting $C$.
+With new demonstrations $A+W$ and
+$A+C$ give 128 and 248. In S20
+the counts are 12 and 203 on the
+original layout, 14 and 203 on
+the new one.
+
+Using just the first digit for $Y$
+gives 141 and 136 products for
+$A+W$ at M20, and 254 and 263 for
+$A+C$. Here $r$ retains on average
+91\% of the squared coefficient norm.
+At S20 the within-first-digit part
+does improve over the additive
+prediction, from 11 to 63 and 10
+to 65. The corresponding improvements
+for the complement are larger.
+Grouping by $a+b$ at M20 gives a
+different ordering. $A+W$ yields
+204 and 206 against 170 and 172 for
+$A+C$. The result depends on what
+the coefficients cancel.
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{3}{c}{$\|r\|^2/\|d\|^2$}&\multicolumn{3}{c}{$\|W\|/\|D\|$}&\multicolumn{3}{c}{$\|C\|/\|D\|$}&\multicolumn{3}{c}{Cosine of $W,C$}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(l){13-15}
+& Site & Label & Min & Mean & Max & Min & Mean & Max & Min & Mean & Max & Min & Mean & Max\\
+\midrule
+\inputrows tables/balance_sizes.tex
+\bottomrule
+\end{tabular}
+\caption{Coefficient and activation measurements over 18 equally weighted exclusions. Answer uses the complete product. First uses its first digit. Tens uses $\lfloor nb/10\rfloor$. Sum uses $a+b$. Original (O) and new (N) demonstrations use identical coefficients.}
+\end{table*}
+
+\newcommand{\balancescores}[3]{%
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}lll*{7}{r}@{}}
+\toprule
+&&&&&&\multicolumn{2}{c}{vs.\ Add}&\multicolumn{2}{c}{vs.\ Original}\\
+\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Label & Part & Change & First & Exact & Same & Gain & Loss & Gain & Loss\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{#2 on 320 questions with #3 demonstrations. Within uses $W$ and Across uses $C$. Add and Subtract start from the additive fit. Match and Reverse use the same two signs after matching the length of $D$. Remove subtracts from the ordinary vector. Same requires the ordinary output through the newline. Gains and losses use complete answers.}
+\end{table*}}
+\balancescores{tables/balance_scoreOM20.tex}{M20}{original}
+\balancescores{tables/balance_scoreNM20.tex}{M20}{new}
+\balancescores{tables/balance_scoreOS20.tex}{S20}{original}
+\balancescores{tables/balance_scoreNS20.tex}{S20}{new}
+
+\newcommand{\balancecompare}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llllrrrrr@{}}
+\toprule
+& Site & Label & Comparison & Gains & Losses & Change & Low & High\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Difference in correct answers with #2 demonstrations. A is the additive prediction. W, C and D add the respective correction to it. The last three columns are percentage points. The range uses 10,000 resamples of the 18 unordered pairs with both orders kept together.}
+\end{table*}}
+\balancecompare{tables/balance_compareO.tex}{original}
+\balancecompare{tables/balance_compareN.tex}{new}
+
+\newcommand{\balanceerror}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}ll*{9}{r}@{}}
+\toprule
+&&&\multicolumn{2}{c}{Answer}&\multicolumn{2}{c}{First}&\multicolumn{2}{c}{Tens}&\multicolumn{2}{c}{Sum}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+& Site & D & W & C & W & C & W & C & W & C\\
+\midrule
+\inputrows #1
+\bottomrule
+\end{tabular}
+\caption{Squared error in #2, relative to the additive prediction, using the entire product correction (D), the within-label part (W) or its complement (C). Smaller ratios indicate closer reconstruction.}
+\end{table*}}
+\balanceerror{tables/balance_errorM.tex}{the MLP write}
+\balanceerror{tables/balance_errorS.tex}{the state after the block}

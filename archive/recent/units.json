@@ -1,0 +1,4412 @@
+{
+  "q25": {
+    "anchor_differences": {
+      "split": 0,
+      "early": 0,
+      "late": 0,
+      "target": 0,
+      "eligible": 0,
+      "aligned": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "previous": 118,
+    "groups": {
+      "all": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 38,
+            "old": 228,
+            "other": 34,
+            "exact": 0,
+            "margin": -3.28625
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 282,
+            "margin": 7.655833333333334
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -7.655833333333334
+          },
+          "early": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 75,
+            "margin": 6.516875
+          },
+          "late": {
+            "new": 50,
+            "old": 224,
+            "other": 26,
+            "exact": 25,
+            "margin": -2.906458333333333
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 284,
+            "margin": 7.4245833333333335
+          },
+          "copy_late": {
+            "new": 50,
+            "old": 224,
+            "other": 26,
+            "exact": 25,
+            "margin": -2.906458333333333
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 284,
+            "margin": 7.4245833333333335
+          },
+          "sham": {
+            "new": 50,
+            "old": 224,
+            "other": 26,
+            "exact": 25,
+            "margin": -2.906458333333333
+          },
+          "sham_direct": {
+            "new": 298,
+            "old": 2,
+            "other": 0,
+            "exact": 134,
+            "margin": 5.548958333333333
+          },
+          "relay": {
+            "new": 86,
+            "old": 188,
+            "other": 26,
+            "exact": 84,
+            "margin": -1.58375
+          },
+          "direct": {
+            "new": 298,
+            "old": 2,
+            "other": 0,
+            "exact": 134,
+            "margin": 5.548958333333333
+          },
+          "only": {
+            "new": 298,
+            "old": 2,
+            "other": 0,
+            "exact": 134,
+            "margin": 5.439583333333333
+          },
+          "omit": {
+            "new": 55,
+            "old": 217,
+            "other": 28,
+            "exact": 27,
+            "margin": -2.8652083333333334
+          },
+          "add_all": {
+            "new": 298,
+            "old": 2,
+            "other": 0,
+            "exact": 134,
+            "margin": 5.43375
+          },
+          "add_first": {
+            "new": 294,
+            "old": 5,
+            "other": 1,
+            "exact": 132,
+            "margin": 4.719166666666666
+          },
+          "add_second": {
+            "new": 66,
+            "old": 203,
+            "other": 31,
+            "exact": 30,
+            "margin": -2.23
+          },
+          "add_pair": {
+            "new": 298,
+            "old": 2,
+            "other": 0,
+            "exact": 134,
+            "margin": 5.439166666666667
+          },
+          "add_rest": {
+            "new": 51,
+            "old": 223,
+            "other": 26,
+            "exact": 25,
+            "margin": -2.9070833333333335
+          },
+          "back_all": {
+            "new": 53,
+            "old": 220,
+            "other": 27,
+            "exact": 23,
+            "margin": -2.8608333333333333
+          },
+          "back_first": {
+            "new": 64,
+            "old": 205,
+            "other": 31,
+            "exact": 28,
+            "margin": -2.1620833333333334
+          },
+          "back_second": {
+            "new": 292,
+            "old": 7,
+            "other": 1,
+            "exact": 131,
+            "margin": 4.859375
+          },
+          "back_pair": {
+            "new": 53,
+            "old": 219,
+            "other": 28,
+            "exact": 23,
+            "margin": -2.8733333333333335
+          },
+          "back_rest": {
+            "new": 298,
+            "old": 2,
+            "other": 0,
+            "exact": 134,
+            "margin": 5.554166666666666
+          }
+        },
+        "overlap": {
+          "both": 86,
+          "direct": 212,
+          "relay": 0,
+          "neither": 2
+        }
+      },
+      "eligible": {
+        "n": 266,
+        "left": 41,
+        "arms": {
+          "reference": {
+            "new": 36,
+            "old": 200,
+            "other": 30,
+            "exact": 0,
+            "margin": -3.193843984962406
+          },
+          "target": {
+            "new": 266,
+            "old": 0,
+            "other": 0,
+            "exact": 266,
+            "margin": 7.751174812030075
+          },
+          "clean": {
+            "new": 0,
+            "old": 266,
+            "other": 0,
+            "exact": 0,
+            "margin": -7.751174812030075
+          },
+          "early": {
+            "new": 266,
+            "old": 0,
+            "other": 0,
+            "exact": 73,
+            "margin": 6.632283834586466
+          },
+          "late": {
+            "new": 48,
+            "old": 196,
+            "other": 22,
+            "exact": 24,
+            "margin": -2.8428101503759398
+          },
+          "split": {
+            "new": 266,
+            "old": 0,
+            "other": 0,
+            "exact": 266,
+            "margin": 7.49906015037594
+          },
+          "copy_late": {
+            "new": 48,
+            "old": 196,
+            "other": 22,
+            "exact": 24,
+            "margin": -2.8428101503759398
+          },
+          "copy_split": {
+            "new": 266,
+            "old": 0,
+            "other": 0,
+            "exact": 266,
+            "margin": 7.49906015037594
+          },
+          "sham": {
+            "new": 48,
+            "old": 196,
+            "other": 22,
+            "exact": 24,
+            "margin": -2.8428101503759398
+          },
+          "sham_direct": {
+            "new": 264,
+            "old": 2,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.609022556390977
+          },
+          "relay": {
+            "new": 82,
+            "old": 163,
+            "other": 21,
+            "exact": 82,
+            "margin": -1.5044642857142858
+          },
+          "direct": {
+            "new": 264,
+            "old": 2,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.609022556390977
+          },
+          "only": {
+            "new": 264,
+            "old": 2,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.515037593984962
+          },
+          "omit": {
+            "new": 53,
+            "old": 189,
+            "other": 24,
+            "exact": 26,
+            "margin": -2.8092105263157894
+          },
+          "add_all": {
+            "new": 264,
+            "old": 2,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.514802631578948
+          },
+          "add_first": {
+            "new": 260,
+            "old": 5,
+            "other": 1,
+            "exact": 116,
+            "margin": 4.81015037593985
+          },
+          "add_second": {
+            "new": 64,
+            "old": 175,
+            "other": 27,
+            "exact": 29,
+            "margin": -2.1546052631578947
+          },
+          "add_pair": {
+            "new": 264,
+            "old": 2,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.519031954887218
+          },
+          "add_rest": {
+            "new": 49,
+            "old": 194,
+            "other": 23,
+            "exact": 24,
+            "margin": -2.838345864661654
+          },
+          "back_all": {
+            "new": 51,
+            "old": 192,
+            "other": 23,
+            "exact": 22,
+            "margin": -2.806860902255639
+          },
+          "back_first": {
+            "new": 61,
+            "old": 178,
+            "other": 27,
+            "exact": 27,
+            "margin": -2.0975093984962405
+          },
+          "back_second": {
+            "new": 258,
+            "old": 7,
+            "other": 1,
+            "exact": 115,
+            "margin": 4.93656015037594
+          },
+          "back_pair": {
+            "new": 51,
+            "old": 191,
+            "other": 24,
+            "exact": 22,
+            "margin": -2.8150845864661656
+          },
+          "back_rest": {
+            "new": 264,
+            "old": 2,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.613721804511278
+          }
+        },
+        "overlap": {
+          "both": 82,
+          "direct": 182,
+          "relay": 0,
+          "neither": 2
+        }
+      },
+      "aligned": {
+        "n": 118,
+        "left": 39,
+        "arms": {
+          "reference": {
+            "new": 20,
+            "old": 87,
+            "other": 11,
+            "exact": 0,
+            "margin": -3.1154661016949152
+          },
+          "target": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 7.780720338983051
+          },
+          "clean": {
+            "new": 0,
+            "old": 118,
+            "other": 0,
+            "exact": 0,
+            "margin": -7.548728813559322
+          },
+          "early": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 35,
+            "margin": 6.590572033898305
+          },
+          "late": {
+            "new": 24,
+            "old": 86,
+            "other": 8,
+            "exact": 24,
+            "margin": -2.770656779661017
+          },
+          "split": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 7.530720338983051
+          },
+          "copy_late": {
+            "new": 24,
+            "old": 86,
+            "other": 8,
+            "exact": 24,
+            "margin": -2.770656779661017
+          },
+          "copy_split": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 7.530720338983051
+          },
+          "sham": {
+            "new": 24,
+            "old": 86,
+            "other": 8,
+            "exact": 24,
+            "margin": -2.770656779661017
+          },
+          "sham_direct": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.865995762711864
+          },
+          "relay": {
+            "new": 38,
+            "old": 73,
+            "other": 7,
+            "exact": 38,
+            "margin": -1.2764830508474576
+          },
+          "direct": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.865995762711864
+          },
+          "only": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.767478813559322
+          },
+          "omit": {
+            "new": 26,
+            "old": 83,
+            "other": 9,
+            "exact": 26,
+            "margin": -2.725635593220339
+          },
+          "add_all": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.745762711864407
+          },
+          "add_first": {
+            "new": 116,
+            "old": 1,
+            "other": 1,
+            "exact": 116,
+            "margin": 5.0429025423728815
+          },
+          "add_second": {
+            "new": 29,
+            "old": 78,
+            "other": 11,
+            "exact": 29,
+            "margin": -2.0270127118644066
+          },
+          "add_pair": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.748411016949152
+          },
+          "add_rest": {
+            "new": 24,
+            "old": 85,
+            "other": 9,
+            "exact": 24,
+            "margin": -2.7727754237288136
+          },
+          "back_all": {
+            "new": 22,
+            "old": 86,
+            "other": 10,
+            "exact": 22,
+            "margin": -2.753707627118644
+          },
+          "back_first": {
+            "new": 27,
+            "old": 80,
+            "other": 11,
+            "exact": 27,
+            "margin": -1.9978813559322033
+          },
+          "back_second": {
+            "new": 115,
+            "old": 2,
+            "other": 1,
+            "exact": 115,
+            "margin": 5.186970338983051
+          },
+          "back_pair": {
+            "new": 22,
+            "old": 86,
+            "other": 10,
+            "exact": 22,
+            "margin": -2.7722457627118646
+          },
+          "back_rest": {
+            "new": 118,
+            "old": 0,
+            "other": 0,
+            "exact": 118,
+            "margin": 5.870762711864407
+          }
+        },
+        "overlap": {
+          "both": 38,
+          "direct": 80,
+          "relay": 0,
+          "neither": 0
+        }
+      },
+      "old": {
+        "n": 86,
+        "left": 33,
+        "arms": {
+          "reference": {
+            "new": 0,
+            "old": 84,
+            "other": 2,
+            "exact": 0,
+            "margin": -5.180232558139535
+          },
+          "target": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 7.6664244186046515
+          },
+          "clean": {
+            "new": 0,
+            "old": 86,
+            "other": 0,
+            "exact": 0,
+            "margin": -7.7332848837209305
+          },
+          "early": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 26,
+            "margin": 6.275436046511628
+          },
+          "late": {
+            "new": 0,
+            "old": 86,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.999273255813954
+          },
+          "split": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 7.317587209302325
+          },
+          "copy_late": {
+            "new": 0,
+            "old": 86,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.999273255813954
+          },
+          "copy_split": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 7.317587209302325
+          },
+          "sham": {
+            "new": 0,
+            "old": 86,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.999273255813954
+          },
+          "sham_direct": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 5.480377906976744
+          },
+          "relay": {
+            "new": 10,
+            "old": 72,
+            "other": 4,
+            "exact": 10,
+            "margin": -3.4876453488372094
+          },
+          "direct": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 5.480377906976744
+          },
+          "only": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 5.395348837209302
+          },
+          "omit": {
+            "new": 2,
+            "old": 83,
+            "other": 1,
+            "exact": 2,
+            "margin": -4.957122093023256
+          },
+          "add_all": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 5.370639534883721
+          },
+          "add_first": {
+            "new": 84,
+            "old": 1,
+            "other": 1,
+            "exact": 84,
+            "margin": 4.481831395348837
+          },
+          "add_second": {
+            "new": 5,
+            "old": 78,
+            "other": 3,
+            "exact": 5,
+            "margin": -4.144622093023256
+          },
+          "add_pair": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 5.367732558139535
+          },
+          "add_rest": {
+            "new": 0,
+            "old": 85,
+            "other": 1,
+            "exact": 0,
+            "margin": -5.00218023255814
+          },
+          "back_all": {
+            "new": 1,
+            "old": 85,
+            "other": 0,
+            "exact": 1,
+            "margin": -4.96875
+          },
+          "back_first": {
+            "new": 4,
+            "old": 79,
+            "other": 3,
+            "exact": 4,
+            "margin": -4.107558139534884
+          },
+          "back_second": {
+            "new": 83,
+            "old": 2,
+            "other": 1,
+            "exact": 83,
+            "margin": 4.643168604651163
+          },
+          "back_pair": {
+            "new": 1,
+            "old": 85,
+            "other": 0,
+            "exact": 1,
+            "margin": -4.992005813953488
+          },
+          "back_rest": {
+            "new": 86,
+            "old": 0,
+            "other": 0,
+            "exact": 86,
+            "margin": 5.4876453488372094
+          }
+        },
+        "overlap": {
+          "both": 10,
+          "direct": 76,
+          "relay": 0,
+          "neither": 0
+        }
+      }
+    }
+  },
+  "q35s": {
+    "anchor_differences": {
+      "split": 0,
+      "early": 0,
+      "late": 3,
+      "target": 0,
+      "eligible": 0,
+      "aligned": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "previous": 274,
+    "groups": {
+      "all": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 40,
+            "old": 173,
+            "other": 87,
+            "exact": 0,
+            "margin": -1.258125
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.828125
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.828125
+          },
+          "early": {
+            "new": 270,
+            "old": 1,
+            "other": 29,
+            "exact": 0,
+            "margin": 2.54625
+          },
+          "late": {
+            "new": 81,
+            "old": 191,
+            "other": 28,
+            "exact": 73,
+            "margin": -2.0414583333333334
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.770416666666666
+          },
+          "copy_late": {
+            "new": 81,
+            "old": 191,
+            "other": 28,
+            "exact": 73,
+            "margin": -2.0414583333333334
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.770416666666666
+          },
+          "sham": {
+            "new": 81,
+            "old": 191,
+            "other": 28,
+            "exact": 73,
+            "margin": -2.0414583333333334
+          },
+          "sham_direct": {
+            "new": 129,
+            "old": 156,
+            "other": 15,
+            "exact": 118,
+            "margin": -0.13875
+          },
+          "relay": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 7.999375
+          },
+          "direct": {
+            "new": 129,
+            "old": 156,
+            "other": 15,
+            "exact": 118,
+            "margin": -0.13875
+          },
+          "only": {
+            "new": 107,
+            "old": 173,
+            "other": 20,
+            "exact": 97,
+            "margin": -0.8041666666666667
+          },
+          "omit": {
+            "new": 89,
+            "old": 186,
+            "other": 25,
+            "exact": 81,
+            "margin": -1.61875
+          },
+          "add_all": {
+            "new": 108,
+            "old": 173,
+            "other": 19,
+            "exact": 99,
+            "margin": -0.658125
+          },
+          "add_first": {
+            "new": 88,
+            "old": 190,
+            "other": 22,
+            "exact": 81,
+            "margin": -1.520625
+          },
+          "add_second": {
+            "new": 83,
+            "old": 190,
+            "other": 27,
+            "exact": 75,
+            "margin": -1.9933333333333334
+          },
+          "add_pair": {
+            "new": 92,
+            "old": 188,
+            "other": 20,
+            "exact": 84,
+            "margin": -1.4625
+          },
+          "add_rest": {
+            "new": 91,
+            "old": 186,
+            "other": 23,
+            "exact": 83,
+            "margin": -1.4183333333333332
+          },
+          "back_all": {
+            "new": 90,
+            "old": 186,
+            "other": 24,
+            "exact": 82,
+            "margin": -1.74
+          },
+          "back_first": {
+            "new": 98,
+            "old": 179,
+            "other": 23,
+            "exact": 88,
+            "margin": -0.8552083333333333
+          },
+          "back_second": {
+            "new": 124,
+            "old": 159,
+            "other": 17,
+            "exact": 114,
+            "margin": -0.2225
+          },
+          "back_pair": {
+            "new": 98,
+            "old": 179,
+            "other": 23,
+            "exact": 90,
+            "margin": -0.9075
+          },
+          "back_rest": {
+            "new": 100,
+            "old": 180,
+            "other": 20,
+            "exact": 91,
+            "margin": -0.9925
+          }
+        },
+        "overlap": {
+          "both": 129,
+          "direct": 0,
+          "relay": 171,
+          "neither": 0
+        }
+      },
+      "eligible": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 40,
+            "old": 173,
+            "other": 87,
+            "exact": 0,
+            "margin": -1.258125
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.828125
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.828125
+          },
+          "early": {
+            "new": 270,
+            "old": 1,
+            "other": 29,
+            "exact": 0,
+            "margin": 2.54625
+          },
+          "late": {
+            "new": 81,
+            "old": 191,
+            "other": 28,
+            "exact": 73,
+            "margin": -2.0414583333333334
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.770416666666666
+          },
+          "copy_late": {
+            "new": 81,
+            "old": 191,
+            "other": 28,
+            "exact": 73,
+            "margin": -2.0414583333333334
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.770416666666666
+          },
+          "sham": {
+            "new": 81,
+            "old": 191,
+            "other": 28,
+            "exact": 73,
+            "margin": -2.0414583333333334
+          },
+          "sham_direct": {
+            "new": 129,
+            "old": 156,
+            "other": 15,
+            "exact": 118,
+            "margin": -0.13875
+          },
+          "relay": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 7.999375
+          },
+          "direct": {
+            "new": 129,
+            "old": 156,
+            "other": 15,
+            "exact": 118,
+            "margin": -0.13875
+          },
+          "only": {
+            "new": 107,
+            "old": 173,
+            "other": 20,
+            "exact": 97,
+            "margin": -0.8041666666666667
+          },
+          "omit": {
+            "new": 89,
+            "old": 186,
+            "other": 25,
+            "exact": 81,
+            "margin": -1.61875
+          },
+          "add_all": {
+            "new": 108,
+            "old": 173,
+            "other": 19,
+            "exact": 99,
+            "margin": -0.658125
+          },
+          "add_first": {
+            "new": 88,
+            "old": 190,
+            "other": 22,
+            "exact": 81,
+            "margin": -1.520625
+          },
+          "add_second": {
+            "new": 83,
+            "old": 190,
+            "other": 27,
+            "exact": 75,
+            "margin": -1.9933333333333334
+          },
+          "add_pair": {
+            "new": 92,
+            "old": 188,
+            "other": 20,
+            "exact": 84,
+            "margin": -1.4625
+          },
+          "add_rest": {
+            "new": 91,
+            "old": 186,
+            "other": 23,
+            "exact": 83,
+            "margin": -1.4183333333333332
+          },
+          "back_all": {
+            "new": 90,
+            "old": 186,
+            "other": 24,
+            "exact": 82,
+            "margin": -1.74
+          },
+          "back_first": {
+            "new": 98,
+            "old": 179,
+            "other": 23,
+            "exact": 88,
+            "margin": -0.8552083333333333
+          },
+          "back_second": {
+            "new": 124,
+            "old": 159,
+            "other": 17,
+            "exact": 114,
+            "margin": -0.2225
+          },
+          "back_pair": {
+            "new": 98,
+            "old": 179,
+            "other": 23,
+            "exact": 90,
+            "margin": -0.9075
+          },
+          "back_rest": {
+            "new": 100,
+            "old": 180,
+            "other": 20,
+            "exact": 91,
+            "margin": -0.9925
+          }
+        },
+        "overlap": {
+          "both": 129,
+          "direct": 0,
+          "relay": 171,
+          "neither": 0
+        }
+      },
+      "aligned": {
+        "n": 274,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 36,
+            "old": 164,
+            "other": 74,
+            "exact": 0,
+            "margin": -1.2997262773722629
+          },
+          "target": {
+            "new": 274,
+            "old": 0,
+            "other": 0,
+            "exact": 274,
+            "margin": 8.838047445255475
+          },
+          "clean": {
+            "new": 0,
+            "old": 274,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.855383211678832
+          },
+          "early": {
+            "new": 245,
+            "old": 1,
+            "other": 28,
+            "exact": 0,
+            "margin": 2.5485857664233578
+          },
+          "late": {
+            "new": 73,
+            "old": 178,
+            "other": 23,
+            "exact": 73,
+            "margin": -2.159443430656934
+          },
+          "split": {
+            "new": 274,
+            "old": 0,
+            "other": 0,
+            "exact": 274,
+            "margin": 8.77463503649635
+          },
+          "copy_late": {
+            "new": 73,
+            "old": 178,
+            "other": 23,
+            "exact": 73,
+            "margin": -2.159443430656934
+          },
+          "copy_split": {
+            "new": 274,
+            "old": 0,
+            "other": 0,
+            "exact": 274,
+            "margin": 8.77463503649635
+          },
+          "sham": {
+            "new": 73,
+            "old": 178,
+            "other": 23,
+            "exact": 73,
+            "margin": -2.159443430656934
+          },
+          "sham_direct": {
+            "new": 118,
+            "old": 147,
+            "other": 9,
+            "exact": 118,
+            "margin": -0.20437956204379562
+          },
+          "relay": {
+            "new": 274,
+            "old": 0,
+            "other": 0,
+            "exact": 274,
+            "margin": 7.989735401459854
+          },
+          "direct": {
+            "new": 118,
+            "old": 147,
+            "other": 9,
+            "exact": 118,
+            "margin": -0.20437956204379562
+          },
+          "only": {
+            "new": 97,
+            "old": 162,
+            "other": 15,
+            "exact": 97,
+            "margin": -0.885720802919708
+          },
+          "omit": {
+            "new": 81,
+            "old": 174,
+            "other": 19,
+            "exact": 81,
+            "margin": -1.729698905109489
+          },
+          "add_all": {
+            "new": 99,
+            "old": 161,
+            "other": 14,
+            "exact": 99,
+            "margin": -0.7333485401459854
+          },
+          "add_first": {
+            "new": 81,
+            "old": 175,
+            "other": 18,
+            "exact": 81,
+            "margin": -1.6074361313868613
+          },
+          "add_second": {
+            "new": 75,
+            "old": 177,
+            "other": 22,
+            "exact": 75,
+            "margin": -2.113594890510949
+          },
+          "add_pair": {
+            "new": 84,
+            "old": 174,
+            "other": 16,
+            "exact": 84,
+            "margin": -1.5488138686131387
+          },
+          "add_rest": {
+            "new": 83,
+            "old": 173,
+            "other": 18,
+            "exact": 83,
+            "margin": -1.5260036496350364
+          },
+          "back_all": {
+            "new": 82,
+            "old": 172,
+            "other": 20,
+            "exact": 82,
+            "margin": -1.8519616788321167
+          },
+          "back_first": {
+            "new": 88,
+            "old": 170,
+            "other": 16,
+            "exact": 88,
+            "margin": -0.9566605839416058
+          },
+          "back_second": {
+            "new": 114,
+            "old": 150,
+            "other": 10,
+            "exact": 114,
+            "margin": -0.2892335766423358
+          },
+          "back_pair": {
+            "new": 90,
+            "old": 168,
+            "other": 16,
+            "exact": 90,
+            "margin": -1.0075273722627738
+          },
+          "back_rest": {
+            "new": 91,
+            "old": 169,
+            "other": 14,
+            "exact": 91,
+            "margin": -1.0682025547445255
+          }
+        },
+        "overlap": {
+          "both": 118,
+          "direct": 0,
+          "relay": 156,
+          "neither": 0
+        }
+      },
+      "old": {
+        "n": 178,
+        "left": 37,
+        "arms": {
+          "reference": {
+            "new": 3,
+            "old": 133,
+            "other": 42,
+            "exact": 0,
+            "margin": -2.0712780898876404
+          },
+          "target": {
+            "new": 178,
+            "old": 0,
+            "other": 0,
+            "exact": 178,
+            "margin": 8.616924157303371
+          },
+          "clean": {
+            "new": 0,
+            "old": 178,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.587780898876405
+          },
+          "early": {
+            "new": 159,
+            "old": 0,
+            "other": 19,
+            "exact": 0,
+            "margin": 2.497542134831461
+          },
+          "late": {
+            "new": 0,
+            "old": 178,
+            "other": 0,
+            "exact": 0,
+            "margin": -5.156952247191011
+          },
+          "split": {
+            "new": 178,
+            "old": 0,
+            "other": 0,
+            "exact": 178,
+            "margin": 8.557233146067416
+          },
+          "copy_late": {
+            "new": 0,
+            "old": 178,
+            "other": 0,
+            "exact": 0,
+            "margin": -5.156952247191011
+          },
+          "copy_split": {
+            "new": 178,
+            "old": 0,
+            "other": 0,
+            "exact": 178,
+            "margin": 8.557233146067416
+          },
+          "sham": {
+            "new": 0,
+            "old": 178,
+            "other": 0,
+            "exact": 0,
+            "margin": -5.156952247191011
+          },
+          "sham_direct": {
+            "new": 31,
+            "old": 146,
+            "other": 1,
+            "exact": 31,
+            "margin": -2.8275983146067416
+          },
+          "relay": {
+            "new": 178,
+            "old": 0,
+            "other": 0,
+            "exact": 178,
+            "margin": 7.52001404494382
+          },
+          "direct": {
+            "new": 31,
+            "old": 146,
+            "other": 1,
+            "exact": 31,
+            "margin": -2.8275983146067416
+          },
+          "only": {
+            "new": 17,
+            "old": 161,
+            "other": 0,
+            "exact": 17,
+            "margin": -3.648174157303371
+          },
+          "omit": {
+            "new": 5,
+            "old": 173,
+            "other": 0,
+            "exact": 5,
+            "margin": -4.698033707865169
+          },
+          "add_all": {
+            "new": 18,
+            "old": 160,
+            "other": 0,
+            "exact": 18,
+            "margin": -3.459620786516854
+          },
+          "add_first": {
+            "new": 4,
+            "old": 174,
+            "other": 0,
+            "exact": 4,
+            "margin": -4.557935393258427
+          },
+          "add_second": {
+            "new": 1,
+            "old": 176,
+            "other": 1,
+            "exact": 1,
+            "margin": -5.107794943820225
+          },
+          "add_pair": {
+            "new": 5,
+            "old": 173,
+            "other": 0,
+            "exact": 5,
+            "margin": -4.48876404494382
+          },
+          "add_rest": {
+            "new": 5,
+            "old": 173,
+            "other": 0,
+            "exact": 5,
+            "margin": -4.397471910112359
+          },
+          "back_all": {
+            "new": 6,
+            "old": 171,
+            "other": 1,
+            "exact": 6,
+            "margin": -4.836025280898877
+          },
+          "back_first": {
+            "new": 8,
+            "old": 170,
+            "other": 0,
+            "exact": 8,
+            "margin": -3.736306179775281
+          },
+          "back_second": {
+            "new": 28,
+            "old": 149,
+            "other": 1,
+            "exact": 28,
+            "margin": -2.928370786516854
+          },
+          "back_pair": {
+            "new": 11,
+            "old": 167,
+            "other": 0,
+            "exact": 11,
+            "margin": -3.794241573033708
+          },
+          "back_rest": {
+            "new": 9,
+            "old": 169,
+            "other": 0,
+            "exact": 9,
+            "margin": -3.939957865168539
+          }
+        },
+        "overlap": {
+          "both": 31,
+          "direct": 0,
+          "relay": 147,
+          "neither": 0
+        }
+      }
+    }
+  },
+  "q35m": {
+    "anchor_differences": {
+      "split": 0,
+      "early": 0,
+      "late": 0,
+      "target": 0,
+      "eligible": 0,
+      "aligned": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "previous": 289,
+    "groups": {
+      "all": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 36,
+            "old": 219,
+            "other": 45,
+            "exact": 0,
+            "margin": -1.7352083333333332
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 9.9625
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.9625
+          },
+          "early": {
+            "new": 208,
+            "old": 64,
+            "other": 28,
+            "exact": 0,
+            "margin": 1.0766666666666667
+          },
+          "late": {
+            "new": 104,
+            "old": 169,
+            "other": 27,
+            "exact": 102,
+            "margin": -1.6985416666666666
+          },
+          "split": {
+            "new": 295,
+            "old": 4,
+            "other": 1,
+            "exact": 295,
+            "margin": 8.780625
+          },
+          "copy_late": {
+            "new": 104,
+            "old": 169,
+            "other": 27,
+            "exact": 102,
+            "margin": -1.6985416666666666
+          },
+          "copy_split": {
+            "new": 295,
+            "old": 4,
+            "other": 1,
+            "exact": 295,
+            "margin": 8.780625
+          },
+          "sham": {
+            "new": 104,
+            "old": 169,
+            "other": 27,
+            "exact": 102,
+            "margin": -1.6985416666666666
+          },
+          "sham_direct": {
+            "new": 130,
+            "old": 150,
+            "other": 20,
+            "exact": 127,
+            "margin": -0.31333333333333335
+          },
+          "relay": {
+            "new": 285,
+            "old": 13,
+            "other": 2,
+            "exact": 285,
+            "margin": 7.957708333333334
+          },
+          "direct": {
+            "new": 130,
+            "old": 150,
+            "other": 20,
+            "exact": 127,
+            "margin": -0.31333333333333335
+          },
+          "only": {
+            "new": 124,
+            "old": 153,
+            "other": 23,
+            "exact": 122,
+            "margin": -0.6722916666666666
+          },
+          "omit": {
+            "new": 107,
+            "old": 166,
+            "other": 27,
+            "exact": 105,
+            "margin": -1.5089583333333334
+          },
+          "add_all": {
+            "new": 126,
+            "old": 152,
+            "other": 22,
+            "exact": 124,
+            "margin": -0.556875
+          },
+          "add_first": {
+            "new": 121,
+            "old": 156,
+            "other": 23,
+            "exact": 119,
+            "margin": -0.9510416666666667
+          },
+          "add_second": {
+            "new": 107,
+            "old": 166,
+            "other": 27,
+            "exact": 105,
+            "margin": -1.53375
+          },
+          "add_pair": {
+            "new": 124,
+            "old": 153,
+            "other": 23,
+            "exact": 122,
+            "margin": -0.7089583333333334
+          },
+          "add_rest": {
+            "new": 107,
+            "old": 166,
+            "other": 27,
+            "exact": 105,
+            "margin": -1.5945833333333332
+          },
+          "back_all": {
+            "new": 107,
+            "old": 165,
+            "other": 28,
+            "exact": 105,
+            "margin": -1.5391666666666666
+          },
+          "back_first": {
+            "new": 115,
+            "old": 159,
+            "other": 26,
+            "exact": 113,
+            "margin": -1.235
+          },
+          "back_second": {
+            "new": 126,
+            "old": 153,
+            "other": 21,
+            "exact": 123,
+            "margin": -0.573125
+          },
+          "back_pair": {
+            "new": 109,
+            "old": 163,
+            "other": 28,
+            "exact": 107,
+            "margin": -1.4266666666666667
+          },
+          "back_rest": {
+            "new": 127,
+            "old": 151,
+            "other": 22,
+            "exact": 124,
+            "margin": -0.475625
+          }
+        },
+        "overlap": {
+          "both": 130,
+          "direct": 0,
+          "relay": 155,
+          "neither": 15
+        }
+      },
+      "eligible": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 36,
+            "old": 219,
+            "other": 45,
+            "exact": 0,
+            "margin": -1.7352083333333332
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 9.9625
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.9625
+          },
+          "early": {
+            "new": 208,
+            "old": 64,
+            "other": 28,
+            "exact": 0,
+            "margin": 1.0766666666666667
+          },
+          "late": {
+            "new": 104,
+            "old": 169,
+            "other": 27,
+            "exact": 102,
+            "margin": -1.6985416666666666
+          },
+          "split": {
+            "new": 295,
+            "old": 4,
+            "other": 1,
+            "exact": 295,
+            "margin": 8.780625
+          },
+          "copy_late": {
+            "new": 104,
+            "old": 169,
+            "other": 27,
+            "exact": 102,
+            "margin": -1.6985416666666666
+          },
+          "copy_split": {
+            "new": 295,
+            "old": 4,
+            "other": 1,
+            "exact": 295,
+            "margin": 8.780625
+          },
+          "sham": {
+            "new": 104,
+            "old": 169,
+            "other": 27,
+            "exact": 102,
+            "margin": -1.6985416666666666
+          },
+          "sham_direct": {
+            "new": 130,
+            "old": 150,
+            "other": 20,
+            "exact": 127,
+            "margin": -0.31333333333333335
+          },
+          "relay": {
+            "new": 285,
+            "old": 13,
+            "other": 2,
+            "exact": 285,
+            "margin": 7.957708333333334
+          },
+          "direct": {
+            "new": 130,
+            "old": 150,
+            "other": 20,
+            "exact": 127,
+            "margin": -0.31333333333333335
+          },
+          "only": {
+            "new": 124,
+            "old": 153,
+            "other": 23,
+            "exact": 122,
+            "margin": -0.6722916666666666
+          },
+          "omit": {
+            "new": 107,
+            "old": 166,
+            "other": 27,
+            "exact": 105,
+            "margin": -1.5089583333333334
+          },
+          "add_all": {
+            "new": 126,
+            "old": 152,
+            "other": 22,
+            "exact": 124,
+            "margin": -0.556875
+          },
+          "add_first": {
+            "new": 121,
+            "old": 156,
+            "other": 23,
+            "exact": 119,
+            "margin": -0.9510416666666667
+          },
+          "add_second": {
+            "new": 107,
+            "old": 166,
+            "other": 27,
+            "exact": 105,
+            "margin": -1.53375
+          },
+          "add_pair": {
+            "new": 124,
+            "old": 153,
+            "other": 23,
+            "exact": 122,
+            "margin": -0.7089583333333334
+          },
+          "add_rest": {
+            "new": 107,
+            "old": 166,
+            "other": 27,
+            "exact": 105,
+            "margin": -1.5945833333333332
+          },
+          "back_all": {
+            "new": 107,
+            "old": 165,
+            "other": 28,
+            "exact": 105,
+            "margin": -1.5391666666666666
+          },
+          "back_first": {
+            "new": 115,
+            "old": 159,
+            "other": 26,
+            "exact": 113,
+            "margin": -1.235
+          },
+          "back_second": {
+            "new": 126,
+            "old": 153,
+            "other": 21,
+            "exact": 123,
+            "margin": -0.573125
+          },
+          "back_pair": {
+            "new": 109,
+            "old": 163,
+            "other": 28,
+            "exact": 107,
+            "margin": -1.4266666666666667
+          },
+          "back_rest": {
+            "new": 127,
+            "old": 151,
+            "other": 22,
+            "exact": 124,
+            "margin": -0.475625
+          }
+        },
+        "overlap": {
+          "both": 130,
+          "direct": 0,
+          "relay": 155,
+          "neither": 15
+        }
+      },
+      "aligned": {
+        "n": 289,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 36,
+            "old": 212,
+            "other": 41,
+            "exact": 0,
+            "margin": -1.7147491349480968
+          },
+          "target": {
+            "new": 289,
+            "old": 0,
+            "other": 0,
+            "exact": 289,
+            "margin": 9.975129757785467
+          },
+          "clean": {
+            "new": 0,
+            "old": 289,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.958693771626297
+          },
+          "early": {
+            "new": 202,
+            "old": 60,
+            "other": 27,
+            "exact": 0,
+            "margin": 1.113538062283737
+          },
+          "late": {
+            "new": 102,
+            "old": 164,
+            "other": 23,
+            "exact": 102,
+            "margin": -1.6338667820069204
+          },
+          "split": {
+            "new": 289,
+            "old": 0,
+            "other": 0,
+            "exact": 289,
+            "margin": 8.941392733564014
+          },
+          "copy_late": {
+            "new": 102,
+            "old": 164,
+            "other": 23,
+            "exact": 102,
+            "margin": -1.6338667820069204
+          },
+          "copy_split": {
+            "new": 289,
+            "old": 0,
+            "other": 0,
+            "exact": 289,
+            "margin": 8.941392733564014
+          },
+          "sham": {
+            "new": 102,
+            "old": 164,
+            "other": 23,
+            "exact": 102,
+            "margin": -1.6338667820069204
+          },
+          "sham_direct": {
+            "new": 127,
+            "old": 145,
+            "other": 17,
+            "exact": 127,
+            "margin": -0.21972318339100347
+          },
+          "relay": {
+            "new": 279,
+            "old": 9,
+            "other": 1,
+            "exact": 279,
+            "margin": 8.144247404844291
+          },
+          "direct": {
+            "new": 127,
+            "old": 145,
+            "other": 17,
+            "exact": 127,
+            "margin": -0.21972318339100347
+          },
+          "only": {
+            "new": 122,
+            "old": 148,
+            "other": 19,
+            "exact": 122,
+            "margin": -0.5845588235294118
+          },
+          "omit": {
+            "new": 105,
+            "old": 161,
+            "other": 23,
+            "exact": 105,
+            "margin": -1.439878892733564
+          },
+          "add_all": {
+            "new": 124,
+            "old": 147,
+            "other": 18,
+            "exact": 124,
+            "margin": -0.46756055363321797
+          },
+          "add_first": {
+            "new": 119,
+            "old": 151,
+            "other": 19,
+            "exact": 119,
+            "margin": -0.8711072664359861
+          },
+          "add_second": {
+            "new": 105,
+            "old": 161,
+            "other": 23,
+            "exact": 105,
+            "margin": -1.4636678200692042
+          },
+          "add_pair": {
+            "new": 122,
+            "old": 148,
+            "other": 19,
+            "exact": 122,
+            "margin": -0.6237024221453287
+          },
+          "add_rest": {
+            "new": 105,
+            "old": 161,
+            "other": 23,
+            "exact": 105,
+            "margin": -1.5263840830449826
+          },
+          "back_all": {
+            "new": 105,
+            "old": 160,
+            "other": 24,
+            "exact": 105,
+            "margin": -1.4729671280276817
+          },
+          "back_first": {
+            "new": 113,
+            "old": 154,
+            "other": 22,
+            "exact": 113,
+            "margin": -1.157439446366782
+          },
+          "back_second": {
+            "new": 123,
+            "old": 148,
+            "other": 18,
+            "exact": 123,
+            "margin": -0.486159169550173
+          },
+          "back_pair": {
+            "new": 107,
+            "old": 158,
+            "other": 24,
+            "exact": 107,
+            "margin": -1.356833910034602
+          },
+          "back_rest": {
+            "new": 124,
+            "old": 146,
+            "other": 19,
+            "exact": 124,
+            "margin": -0.38624567474048443
+          }
+        },
+        "overlap": {
+          "both": 127,
+          "direct": 0,
+          "relay": 152,
+          "neither": 10
+        }
+      },
+      "old": {
+        "n": 164,
+        "left": 36,
+        "arms": {
+          "reference": {
+            "new": 2,
+            "old": 150,
+            "other": 12,
+            "exact": 0,
+            "margin": -2.5221036585365852
+          },
+          "target": {
+            "new": 164,
+            "old": 0,
+            "other": 0,
+            "exact": 164,
+            "margin": 9.852896341463415
+          },
+          "clean": {
+            "new": 0,
+            "old": 164,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.830030487804878
+          },
+          "early": {
+            "new": 107,
+            "old": 44,
+            "other": 13,
+            "exact": 0,
+            "margin": 0.7892530487804879
+          },
+          "late": {
+            "new": 0,
+            "old": 164,
+            "other": 0,
+            "exact": 0,
+            "margin": -6.495045731707317
+          },
+          "split": {
+            "new": 164,
+            "old": 0,
+            "other": 0,
+            "exact": 164,
+            "margin": 8.278201219512194
+          },
+          "copy_late": {
+            "new": 0,
+            "old": 164,
+            "other": 0,
+            "exact": 0,
+            "margin": -6.495045731707317
+          },
+          "copy_split": {
+            "new": 164,
+            "old": 0,
+            "other": 0,
+            "exact": 164,
+            "margin": 8.278201219512194
+          },
+          "sham": {
+            "new": 0,
+            "old": 164,
+            "other": 0,
+            "exact": 0,
+            "margin": -6.495045731707317
+          },
+          "sham_direct": {
+            "new": 21,
+            "old": 143,
+            "other": 0,
+            "exact": 21,
+            "margin": -4.946265243902439
+          },
+          "relay": {
+            "new": 154,
+            "old": 9,
+            "other": 1,
+            "exact": 154,
+            "margin": 7.086509146341464
+          },
+          "direct": {
+            "new": 21,
+            "old": 143,
+            "other": 0,
+            "exact": 21,
+            "margin": -4.946265243902439
+          },
+          "only": {
+            "new": 18,
+            "old": 146,
+            "other": 0,
+            "exact": 18,
+            "margin": -5.357088414634147
+          },
+          "omit": {
+            "new": 3,
+            "old": 161,
+            "other": 0,
+            "exact": 3,
+            "margin": -6.307545731707317
+          },
+          "add_all": {
+            "new": 19,
+            "old": 145,
+            "other": 0,
+            "exact": 19,
+            "margin": -5.2385670731707314
+          },
+          "add_first": {
+            "new": 15,
+            "old": 149,
+            "other": 0,
+            "exact": 15,
+            "margin": -5.6901676829268295
+          },
+          "add_second": {
+            "new": 3,
+            "old": 161,
+            "other": 0,
+            "exact": 3,
+            "margin": -6.328506097560975
+          },
+          "add_pair": {
+            "new": 18,
+            "old": 146,
+            "other": 0,
+            "exact": 18,
+            "margin": -5.399771341463414
+          },
+          "add_rest": {
+            "new": 3,
+            "old": 161,
+            "other": 0,
+            "exact": 3,
+            "margin": -6.397865853658536
+          },
+          "back_all": {
+            "new": 3,
+            "old": 160,
+            "other": 1,
+            "exact": 3,
+            "margin": -6.354420731707317
+          },
+          "back_first": {
+            "new": 10,
+            "old": 154,
+            "other": 0,
+            "exact": 10,
+            "margin": -6.022103658536586
+          },
+          "back_second": {
+            "new": 18,
+            "old": 146,
+            "other": 0,
+            "exact": 18,
+            "margin": -5.264100609756097
+          },
+          "back_pair": {
+            "new": 5,
+            "old": 158,
+            "other": 1,
+            "exact": 5,
+            "margin": -6.229801829268292
+          },
+          "back_rest": {
+            "new": 19,
+            "old": 144,
+            "other": 1,
+            "exact": 19,
+            "margin": -5.133765243902439
+          }
+        },
+        "overlap": {
+          "both": 21,
+          "direct": 0,
+          "relay": 133,
+          "neither": 10
+        }
+      }
+    }
+  },
+  "q35b": {
+    "anchor_differences": {
+      "split": 0,
+      "early": 0,
+      "late": 2,
+      "target": 0,
+      "eligible": 0,
+      "aligned": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "previous": 292,
+    "groups": {
+      "all": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 32,
+            "old": 242,
+            "other": 26,
+            "exact": 0,
+            "margin": -2.108125
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 9.281666666666666
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.281666666666666
+          },
+          "early": {
+            "new": 270,
+            "old": 21,
+            "other": 9,
+            "exact": 0,
+            "margin": 2.2270833333333333
+          },
+          "late": {
+            "new": 87,
+            "old": 194,
+            "other": 19,
+            "exact": 85,
+            "margin": -2.2802083333333334
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.132708333333333
+          },
+          "copy_late": {
+            "new": 87,
+            "old": 194,
+            "other": 19,
+            "exact": 85,
+            "margin": -2.2802083333333334
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.132708333333333
+          },
+          "sham": {
+            "new": 87,
+            "old": 194,
+            "other": 19,
+            "exact": 85,
+            "margin": -2.2802083333333334
+          },
+          "sham_direct": {
+            "new": 128,
+            "old": 161,
+            "other": 11,
+            "exact": 126,
+            "margin": -0.8610416666666667
+          },
+          "relay": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.286041666666667
+          },
+          "direct": {
+            "new": 128,
+            "old": 161,
+            "other": 11,
+            "exact": 126,
+            "margin": -0.8610416666666667
+          },
+          "only": {
+            "new": 106,
+            "old": 181,
+            "other": 13,
+            "exact": 104,
+            "margin": -1.368125
+          },
+          "omit": {
+            "new": 94,
+            "old": 191,
+            "other": 15,
+            "exact": 92,
+            "margin": -2.024375
+          },
+          "add_all": {
+            "new": 112,
+            "old": 175,
+            "other": 13,
+            "exact": 110,
+            "margin": -1.2554166666666666
+          },
+          "add_first": {
+            "new": 98,
+            "old": 187,
+            "other": 15,
+            "exact": 96,
+            "margin": -1.638125
+          },
+          "add_second": {
+            "new": 89,
+            "old": 194,
+            "other": 17,
+            "exact": 87,
+            "margin": -2.1075
+          },
+          "add_pair": {
+            "new": 107,
+            "old": 180,
+            "other": 13,
+            "exact": 105,
+            "margin": -1.3752083333333334
+          },
+          "add_rest": {
+            "new": 89,
+            "old": 194,
+            "other": 17,
+            "exact": 87,
+            "margin": -2.207708333333333
+          },
+          "back_all": {
+            "new": 92,
+            "old": 192,
+            "other": 16,
+            "exact": 90,
+            "margin": -2.0525
+          },
+          "back_first": {
+            "new": 101,
+            "old": 184,
+            "other": 15,
+            "exact": 99,
+            "margin": -1.7158333333333333
+          },
+          "back_second": {
+            "new": 119,
+            "old": 169,
+            "other": 12,
+            "exact": 117,
+            "margin": -1.171875
+          },
+          "back_pair": {
+            "new": 95,
+            "old": 190,
+            "other": 15,
+            "exact": 93,
+            "margin": -1.96
+          },
+          "back_rest": {
+            "new": 124,
+            "old": 164,
+            "other": 12,
+            "exact": 122,
+            "margin": -1.0091666666666668
+          }
+        },
+        "overlap": {
+          "both": 128,
+          "direct": 0,
+          "relay": 166,
+          "neither": 6
+        }
+      },
+      "eligible": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 32,
+            "old": 242,
+            "other": 26,
+            "exact": 0,
+            "margin": -2.108125
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 9.281666666666666
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.281666666666666
+          },
+          "early": {
+            "new": 270,
+            "old": 21,
+            "other": 9,
+            "exact": 0,
+            "margin": 2.2270833333333333
+          },
+          "late": {
+            "new": 87,
+            "old": 194,
+            "other": 19,
+            "exact": 85,
+            "margin": -2.2802083333333334
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.132708333333333
+          },
+          "copy_late": {
+            "new": 87,
+            "old": 194,
+            "other": 19,
+            "exact": 85,
+            "margin": -2.2802083333333334
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.132708333333333
+          },
+          "sham": {
+            "new": 87,
+            "old": 194,
+            "other": 19,
+            "exact": 85,
+            "margin": -2.2802083333333334
+          },
+          "sham_direct": {
+            "new": 128,
+            "old": 161,
+            "other": 11,
+            "exact": 126,
+            "margin": -0.8610416666666667
+          },
+          "relay": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.286041666666667
+          },
+          "direct": {
+            "new": 128,
+            "old": 161,
+            "other": 11,
+            "exact": 126,
+            "margin": -0.8610416666666667
+          },
+          "only": {
+            "new": 106,
+            "old": 181,
+            "other": 13,
+            "exact": 104,
+            "margin": -1.368125
+          },
+          "omit": {
+            "new": 94,
+            "old": 191,
+            "other": 15,
+            "exact": 92,
+            "margin": -2.024375
+          },
+          "add_all": {
+            "new": 112,
+            "old": 175,
+            "other": 13,
+            "exact": 110,
+            "margin": -1.2554166666666666
+          },
+          "add_first": {
+            "new": 98,
+            "old": 187,
+            "other": 15,
+            "exact": 96,
+            "margin": -1.638125
+          },
+          "add_second": {
+            "new": 89,
+            "old": 194,
+            "other": 17,
+            "exact": 87,
+            "margin": -2.1075
+          },
+          "add_pair": {
+            "new": 107,
+            "old": 180,
+            "other": 13,
+            "exact": 105,
+            "margin": -1.3752083333333334
+          },
+          "add_rest": {
+            "new": 89,
+            "old": 194,
+            "other": 17,
+            "exact": 87,
+            "margin": -2.207708333333333
+          },
+          "back_all": {
+            "new": 92,
+            "old": 192,
+            "other": 16,
+            "exact": 90,
+            "margin": -2.0525
+          },
+          "back_first": {
+            "new": 101,
+            "old": 184,
+            "other": 15,
+            "exact": 99,
+            "margin": -1.7158333333333333
+          },
+          "back_second": {
+            "new": 119,
+            "old": 169,
+            "other": 12,
+            "exact": 117,
+            "margin": -1.171875
+          },
+          "back_pair": {
+            "new": 95,
+            "old": 190,
+            "other": 15,
+            "exact": 93,
+            "margin": -1.96
+          },
+          "back_rest": {
+            "new": 124,
+            "old": 164,
+            "other": 12,
+            "exact": 122,
+            "margin": -1.0091666666666668
+          }
+        },
+        "overlap": {
+          "both": 128,
+          "direct": 0,
+          "relay": 166,
+          "neither": 6
+        }
+      },
+      "aligned": {
+        "n": 292,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 32,
+            "old": 236,
+            "other": 24,
+            "exact": 0,
+            "margin": -2.1205051369863015
+          },
+          "target": {
+            "new": 292,
+            "old": 0,
+            "other": 0,
+            "exact": 292,
+            "margin": 9.278253424657533
+          },
+          "clean": {
+            "new": 0,
+            "old": 292,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.280821917808218
+          },
+          "early": {
+            "new": 262,
+            "old": 21,
+            "other": 9,
+            "exact": 0,
+            "margin": 2.2121147260273974
+          },
+          "late": {
+            "new": 85,
+            "old": 190,
+            "other": 17,
+            "exact": 85,
+            "margin": -2.29152397260274
+          },
+          "split": {
+            "new": 292,
+            "old": 0,
+            "other": 0,
+            "exact": 292,
+            "margin": 8.11986301369863
+          },
+          "copy_late": {
+            "new": 85,
+            "old": 190,
+            "other": 17,
+            "exact": 85,
+            "margin": -2.29152397260274
+          },
+          "copy_split": {
+            "new": 292,
+            "old": 0,
+            "other": 0,
+            "exact": 292,
+            "margin": 8.11986301369863
+          },
+          "sham": {
+            "new": 85,
+            "old": 190,
+            "other": 17,
+            "exact": 85,
+            "margin": -2.29152397260274
+          },
+          "sham_direct": {
+            "new": 126,
+            "old": 157,
+            "other": 9,
+            "exact": 126,
+            "margin": -0.8529537671232876
+          },
+          "relay": {
+            "new": 286,
+            "old": 6,
+            "other": 0,
+            "exact": 286,
+            "margin": 7.257277397260274
+          },
+          "direct": {
+            "new": 126,
+            "old": 157,
+            "other": 9,
+            "exact": 126,
+            "margin": -0.8529537671232876
+          },
+          "only": {
+            "new": 104,
+            "old": 177,
+            "other": 11,
+            "exact": 104,
+            "margin": -1.3683647260273972
+          },
+          "omit": {
+            "new": 92,
+            "old": 187,
+            "other": 13,
+            "exact": 92,
+            "margin": -2.0310359589041096
+          },
+          "add_all": {
+            "new": 110,
+            "old": 171,
+            "other": 11,
+            "exact": 110,
+            "margin": -1.2549229452054795
+          },
+          "add_first": {
+            "new": 96,
+            "old": 183,
+            "other": 13,
+            "exact": 96,
+            "margin": -1.6410530821917808
+          },
+          "add_second": {
+            "new": 87,
+            "old": 190,
+            "other": 15,
+            "exact": 87,
+            "margin": -2.1166523972602738
+          },
+          "add_pair": {
+            "new": 105,
+            "old": 176,
+            "other": 11,
+            "exact": 105,
+            "margin": -1.3756421232876712
+          },
+          "add_rest": {
+            "new": 87,
+            "old": 190,
+            "other": 15,
+            "exact": 87,
+            "margin": -2.2178938356164384
+          },
+          "back_all": {
+            "new": 90,
+            "old": 188,
+            "other": 14,
+            "exact": 90,
+            "margin": -2.058861301369863
+          },
+          "back_first": {
+            "new": 99,
+            "old": 180,
+            "other": 13,
+            "exact": 99,
+            "margin": -1.7183219178082192
+          },
+          "back_second": {
+            "new": 117,
+            "old": 165,
+            "other": 10,
+            "exact": 117,
+            "margin": -1.1665239726027397
+          },
+          "back_pair": {
+            "new": 93,
+            "old": 186,
+            "other": 13,
+            "exact": 93,
+            "margin": -1.9648972602739727
+          },
+          "back_rest": {
+            "new": 122,
+            "old": 160,
+            "other": 10,
+            "exact": 122,
+            "margin": -1.0017123287671232
+          }
+        },
+        "overlap": {
+          "both": 126,
+          "direct": 0,
+          "relay": 160,
+          "neither": 6
+        }
+      },
+      "old": {
+        "n": 190,
+        "left": 41,
+        "arms": {
+          "reference": {
+            "new": 0,
+            "old": 182,
+            "other": 8,
+            "exact": 0,
+            "margin": -2.931907894736842
+          },
+          "target": {
+            "new": 190,
+            "old": 0,
+            "other": 0,
+            "exact": 190,
+            "margin": 9.141447368421053
+          },
+          "clean": {
+            "new": 0,
+            "old": 190,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.167105263157895
+          },
+          "early": {
+            "new": 168,
+            "old": 20,
+            "other": 2,
+            "exact": 0,
+            "margin": 1.9039473684210526
+          },
+          "late": {
+            "new": 0,
+            "old": 190,
+            "other": 0,
+            "exact": 0,
+            "margin": -5.613157894736842
+          },
+          "split": {
+            "new": 190,
+            "old": 0,
+            "other": 0,
+            "exact": 190,
+            "margin": 7.649671052631579
+          },
+          "copy_late": {
+            "new": 0,
+            "old": 190,
+            "other": 0,
+            "exact": 0,
+            "margin": -5.613157894736842
+          },
+          "copy_split": {
+            "new": 190,
+            "old": 0,
+            "other": 0,
+            "exact": 190,
+            "margin": 7.649671052631579
+          },
+          "sham": {
+            "new": 0,
+            "old": 190,
+            "other": 0,
+            "exact": 0,
+            "margin": -5.613157894736842
+          },
+          "sham_direct": {
+            "new": 33,
+            "old": 157,
+            "other": 0,
+            "exact": 33,
+            "margin": -3.974342105263158
+          },
+          "relay": {
+            "new": 184,
+            "old": 6,
+            "other": 0,
+            "exact": 184,
+            "margin": 6.479605263157895
+          },
+          "direct": {
+            "new": 33,
+            "old": 157,
+            "other": 0,
+            "exact": 33,
+            "margin": -3.974342105263158
+          },
+          "only": {
+            "new": 15,
+            "old": 175,
+            "other": 0,
+            "exact": 15,
+            "margin": -4.617434210526316
+          },
+          "omit": {
+            "new": 5,
+            "old": 185,
+            "other": 0,
+            "exact": 5,
+            "margin": -5.297039473684211
+          },
+          "add_all": {
+            "new": 20,
+            "old": 170,
+            "other": 0,
+            "exact": 20,
+            "margin": -4.490131578947368
+          },
+          "add_first": {
+            "new": 9,
+            "old": 181,
+            "other": 0,
+            "exact": 9,
+            "margin": -4.913157894736842
+          },
+          "add_second": {
+            "new": 1,
+            "old": 189,
+            "other": 0,
+            "exact": 1,
+            "margin": -5.445394736842105
+          },
+          "add_pair": {
+            "new": 16,
+            "old": 174,
+            "other": 0,
+            "exact": 16,
+            "margin": -4.621381578947369
+          },
+          "add_rest": {
+            "new": 1,
+            "old": 189,
+            "other": 0,
+            "exact": 1,
+            "margin": -5.532894736842105
+          },
+          "back_all": {
+            "new": 3,
+            "old": 187,
+            "other": 0,
+            "exact": 3,
+            "margin": -5.325986842105263
+          },
+          "back_first": {
+            "new": 10,
+            "old": 180,
+            "other": 0,
+            "exact": 10,
+            "margin": -4.95625
+          },
+          "back_second": {
+            "new": 25,
+            "old": 165,
+            "other": 0,
+            "exact": 25,
+            "margin": -4.336842105263158
+          },
+          "back_pair": {
+            "new": 6,
+            "old": 184,
+            "other": 0,
+            "exact": 6,
+            "margin": -5.222368421052631
+          },
+          "back_rest": {
+            "new": 30,
+            "old": 160,
+            "other": 0,
+            "exact": 30,
+            "margin": -4.152302631578947
+          }
+        },
+        "overlap": {
+          "both": 33,
+          "direct": 0,
+          "relay": 151,
+          "neither": 6
+        }
+      }
+    }
+  },
+  "g4": {
+    "anchor_differences": {
+      "split": 5,
+      "early": 0,
+      "late": 3,
+      "target": 2,
+      "eligible": 4,
+      "aligned": 6,
+      "lost": 2,
+      "gained": 4
+    },
+    "previous": 263,
+    "groups": {
+      "all": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 25,
+            "old": 206,
+            "other": 69,
+            "exact": 0,
+            "margin": -6.458125
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 288,
+            "margin": 12.477708333333334
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -12.477708333333334
+          },
+          "early": {
+            "new": 276,
+            "old": 11,
+            "other": 13,
+            "exact": 0,
+            "margin": 7.8021875
+          },
+          "late": {
+            "new": 69,
+            "old": 186,
+            "other": 45,
+            "exact": 65,
+            "margin": -4.3271875
+          },
+          "split": {
+            "new": 296,
+            "old": 1,
+            "other": 3,
+            "exact": 284,
+            "margin": 11.318645833333333
+          },
+          "copy_late": {
+            "new": 69,
+            "old": 186,
+            "other": 45,
+            "exact": 65,
+            "margin": -4.3271875
+          },
+          "copy_split": {
+            "new": 296,
+            "old": 1,
+            "other": 3,
+            "exact": 284,
+            "margin": 11.318645833333333
+          },
+          "sham": {
+            "new": 69,
+            "old": 186,
+            "other": 45,
+            "exact": 65,
+            "margin": -4.3271875
+          },
+          "sham_direct": {
+            "new": 295,
+            "old": 1,
+            "other": 4,
+            "exact": 276,
+            "margin": 10.875833333333333
+          },
+          "relay": {
+            "new": 88,
+            "old": 171,
+            "other": 41,
+            "exact": 84,
+            "margin": -3.258125
+          },
+          "direct": {
+            "new": 295,
+            "old": 1,
+            "other": 4,
+            "exact": 276,
+            "margin": 10.875833333333333
+          },
+          "only": {
+            "new": 292,
+            "old": 4,
+            "other": 4,
+            "exact": 273,
+            "margin": 10.283333333333333
+          },
+          "omit": {
+            "new": 78,
+            "old": 183,
+            "other": 39,
+            "exact": 76,
+            "margin": -4.040208333333333
+          },
+          "add_all": {
+            "new": 295,
+            "old": 1,
+            "other": 4,
+            "exact": 276,
+            "margin": 10.69625
+          },
+          "add_first": {
+            "new": 292,
+            "old": 3,
+            "other": 5,
+            "exact": 273,
+            "margin": 10.708020833333334
+          },
+          "add_second": {
+            "new": 75,
+            "old": 182,
+            "other": 43,
+            "exact": 71,
+            "margin": -3.880520833333333
+          },
+          "add_pair": {
+            "new": 295,
+            "old": 2,
+            "other": 3,
+            "exact": 276,
+            "margin": 11.040208333333334
+          },
+          "add_rest": {
+            "new": 64,
+            "old": 187,
+            "other": 49,
+            "exact": 61,
+            "margin": -4.596875
+          },
+          "back_all": {
+            "new": 80,
+            "old": 180,
+            "other": 40,
+            "exact": 79,
+            "margin": -3.9415625
+          },
+          "back_first": {
+            "new": 77,
+            "old": 182,
+            "other": 41,
+            "exact": 76,
+            "margin": -3.7530208333333333
+          },
+          "back_second": {
+            "new": 292,
+            "old": 2,
+            "other": 6,
+            "exact": 273,
+            "margin": 10.542083333333334
+          },
+          "back_pair": {
+            "new": 73,
+            "old": 186,
+            "other": 41,
+            "exact": 72,
+            "margin": -4.208333333333333
+          },
+          "back_rest": {
+            "new": 295,
+            "old": 1,
+            "other": 4,
+            "exact": 276,
+            "margin": 11.065104166666666
+          }
+        },
+        "overlap": {
+          "both": 87,
+          "direct": 208,
+          "relay": 1,
+          "neither": 4
+        }
+      },
+      "eligible": {
+        "n": 276,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 22,
+            "old": 187,
+            "other": 67,
+            "exact": 0,
+            "margin": -6.410778985507246
+          },
+          "target": {
+            "new": 276,
+            "old": 0,
+            "other": 0,
+            "exact": 276,
+            "margin": 12.52536231884058
+          },
+          "clean": {
+            "new": 0,
+            "old": 276,
+            "other": 0,
+            "exact": 0,
+            "margin": -12.52536231884058
+          },
+          "early": {
+            "new": 253,
+            "old": 11,
+            "other": 12,
+            "exact": 0,
+            "margin": 7.638926630434782
+          },
+          "late": {
+            "new": 67,
+            "old": 168,
+            "other": 41,
+            "exact": 64,
+            "margin": -4.080502717391305
+          },
+          "split": {
+            "new": 273,
+            "old": 1,
+            "other": 2,
+            "exact": 272,
+            "margin": 11.350430253623188
+          },
+          "copy_late": {
+            "new": 67,
+            "old": 168,
+            "other": 41,
+            "exact": 64,
+            "margin": -4.080502717391305
+          },
+          "copy_split": {
+            "new": 273,
+            "old": 1,
+            "other": 2,
+            "exact": 272,
+            "margin": 11.350430253623188
+          },
+          "sham": {
+            "new": 67,
+            "old": 168,
+            "other": 41,
+            "exact": 64,
+            "margin": -4.080502717391305
+          },
+          "sham_direct": {
+            "new": 272,
+            "old": 1,
+            "other": 3,
+            "exact": 264,
+            "margin": 10.87024456521739
+          },
+          "relay": {
+            "new": 86,
+            "old": 153,
+            "other": 37,
+            "exact": 83,
+            "margin": -2.922554347826087
+          },
+          "direct": {
+            "new": 272,
+            "old": 1,
+            "other": 3,
+            "exact": 264,
+            "margin": 10.87024456521739
+          },
+          "only": {
+            "new": 269,
+            "old": 4,
+            "other": 3,
+            "exact": 261,
+            "margin": 10.263813405797102
+          },
+          "omit": {
+            "new": 75,
+            "old": 165,
+            "other": 36,
+            "exact": 74,
+            "margin": -3.793025362318841
+          },
+          "add_all": {
+            "new": 272,
+            "old": 1,
+            "other": 3,
+            "exact": 264,
+            "margin": 10.68161231884058
+          },
+          "add_first": {
+            "new": 269,
+            "old": 3,
+            "other": 4,
+            "exact": 261,
+            "margin": 10.709352355072463
+          },
+          "add_second": {
+            "new": 73,
+            "old": 164,
+            "other": 39,
+            "exact": 70,
+            "margin": -3.6330389492753623
+          },
+          "add_pair": {
+            "new": 272,
+            "old": 2,
+            "other": 2,
+            "exact": 264,
+            "margin": 11.032382246376812
+          },
+          "add_rest": {
+            "new": 62,
+            "old": 171,
+            "other": 43,
+            "exact": 60,
+            "margin": -4.357789855072464
+          },
+          "back_all": {
+            "new": 77,
+            "old": 164,
+            "other": 35,
+            "exact": 77,
+            "margin": -3.6842164855072466
+          },
+          "back_first": {
+            "new": 75,
+            "old": 165,
+            "other": 36,
+            "exact": 75,
+            "margin": -3.4919610507246377
+          },
+          "back_second": {
+            "new": 269,
+            "old": 2,
+            "other": 5,
+            "exact": 261,
+            "margin": 10.539628623188406
+          },
+          "back_pair": {
+            "new": 71,
+            "old": 169,
+            "other": 36,
+            "exact": 71,
+            "margin": -3.945199275362319
+          },
+          "back_rest": {
+            "new": 272,
+            "old": 1,
+            "other": 3,
+            "exact": 264,
+            "margin": 11.062160326086957
+          }
+        },
+        "overlap": {
+          "both": 85,
+          "direct": 187,
+          "relay": 1,
+          "neither": 3
+        }
+      },
+      "aligned": {
+        "n": 265,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 22,
+            "old": 180,
+            "other": 63,
+            "exact": 0,
+            "margin": -6.46933962264151
+          },
+          "target": {
+            "new": 265,
+            "old": 0,
+            "other": 0,
+            "exact": 265,
+            "margin": 12.47429245283019
+          },
+          "clean": {
+            "new": 0,
+            "old": 265,
+            "other": 0,
+            "exact": 0,
+            "margin": -12.542688679245282
+          },
+          "early": {
+            "new": 245,
+            "old": 9,
+            "other": 11,
+            "exact": 0,
+            "margin": 7.7963443396226415
+          },
+          "late": {
+            "new": 67,
+            "old": 161,
+            "other": 37,
+            "exact": 64,
+            "margin": -3.985495283018868
+          },
+          "split": {
+            "new": 265,
+            "old": 0,
+            "other": 0,
+            "exact": 265,
+            "margin": 11.46497641509434
+          },
+          "copy_late": {
+            "new": 67,
+            "old": 161,
+            "other": 37,
+            "exact": 64,
+            "margin": -3.985495283018868
+          },
+          "copy_split": {
+            "new": 265,
+            "old": 0,
+            "other": 0,
+            "exact": 265,
+            "margin": 11.46497641509434
+          },
+          "sham": {
+            "new": 67,
+            "old": 161,
+            "other": 37,
+            "exact": 64,
+            "margin": -3.985495283018868
+          },
+          "sham_direct": {
+            "new": 264,
+            "old": 1,
+            "other": 0,
+            "exact": 264,
+            "margin": 11.103066037735848
+          },
+          "relay": {
+            "new": 81,
+            "old": 149,
+            "other": 35,
+            "exact": 78,
+            "margin": -3.0766509433962264
+          },
+          "direct": {
+            "new": 264,
+            "old": 1,
+            "other": 0,
+            "exact": 264,
+            "margin": 11.103066037735848
+          },
+          "only": {
+            "new": 261,
+            "old": 2,
+            "other": 2,
+            "exact": 261,
+            "margin": 10.538443396226414
+          },
+          "omit": {
+            "new": 75,
+            "old": 157,
+            "other": 33,
+            "exact": 74,
+            "margin": -3.6702830188679245
+          },
+          "add_all": {
+            "new": 263,
+            "old": 1,
+            "other": 1,
+            "exact": 263,
+            "margin": 10.90129716981132
+          },
+          "add_first": {
+            "new": 260,
+            "old": 3,
+            "other": 2,
+            "exact": 260,
+            "margin": 10.884551886792453
+          },
+          "add_second": {
+            "new": 73,
+            "old": 157,
+            "other": 35,
+            "exact": 70,
+            "margin": -3.5265330188679247
+          },
+          "add_pair": {
+            "new": 263,
+            "old": 2,
+            "other": 0,
+            "exact": 263,
+            "margin": 11.18938679245283
+          },
+          "add_rest": {
+            "new": 62,
+            "old": 164,
+            "other": 39,
+            "exact": 60,
+            "margin": -4.270283018867924
+          },
+          "back_all": {
+            "new": 77,
+            "old": 156,
+            "other": 32,
+            "exact": 77,
+            "margin": -3.557193396226415
+          },
+          "back_first": {
+            "new": 75,
+            "old": 157,
+            "other": 33,
+            "exact": 75,
+            "margin": -3.3588443396226415
+          },
+          "back_second": {
+            "new": 261,
+            "old": 2,
+            "other": 2,
+            "exact": 261,
+            "margin": 10.78561320754717
+          },
+          "back_pair": {
+            "new": 71,
+            "old": 161,
+            "other": 33,
+            "exact": 71,
+            "margin": -3.8221698113207547
+          },
+          "back_rest": {
+            "new": 264,
+            "old": 1,
+            "other": 0,
+            "exact": 264,
+            "margin": 11.270990566037735
+          }
+        },
+        "overlap": {
+          "both": 80,
+          "direct": 184,
+          "relay": 1,
+          "neither": 0
+        }
+      },
+      "old": {
+        "n": 161,
+        "left": 39,
+        "arms": {
+          "reference": {
+            "new": 0,
+            "old": 148,
+            "other": 13,
+            "exact": 0,
+            "margin": -9.38276397515528
+          },
+          "target": {
+            "new": 161,
+            "old": 0,
+            "other": 0,
+            "exact": 161,
+            "margin": 12.688276397515528
+          },
+          "clean": {
+            "new": 0,
+            "old": 161,
+            "other": 0,
+            "exact": 0,
+            "margin": -12.776009316770187
+          },
+          "early": {
+            "new": 145,
+            "old": 9,
+            "other": 7,
+            "exact": 0,
+            "margin": 7.0956909937888195
+          },
+          "late": {
+            "new": 0,
+            "old": 161,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.283579192546584
+          },
+          "split": {
+            "new": 161,
+            "old": 0,
+            "other": 0,
+            "exact": 161,
+            "margin": 11.275815217391305
+          },
+          "copy_late": {
+            "new": 0,
+            "old": 161,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.283579192546584
+          },
+          "copy_split": {
+            "new": 161,
+            "old": 0,
+            "other": 0,
+            "exact": 161,
+            "margin": 11.275815217391305
+          },
+          "sham": {
+            "new": 0,
+            "old": 161,
+            "other": 0,
+            "exact": 0,
+            "margin": -9.283579192546584
+          },
+          "sham_direct": {
+            "new": 160,
+            "old": 1,
+            "other": 0,
+            "exact": 160,
+            "margin": 10.767080745341614
+          },
+          "relay": {
+            "new": 13,
+            "old": 147,
+            "other": 1,
+            "exact": 13,
+            "margin": -7.973214285714286
+          },
+          "direct": {
+            "new": 160,
+            "old": 1,
+            "other": 0,
+            "exact": 160,
+            "margin": 10.767080745341614
+          },
+          "only": {
+            "new": 158,
+            "old": 2,
+            "other": 1,
+            "exact": 158,
+            "margin": 9.965062111801242
+          },
+          "omit": {
+            "new": 6,
+            "old": 154,
+            "other": 1,
+            "exact": 6,
+            "margin": -8.94836956521739
+          },
+          "add_all": {
+            "new": 159,
+            "old": 1,
+            "other": 1,
+            "exact": 159,
+            "margin": 10.496312111801242
+          },
+          "add_first": {
+            "new": 157,
+            "old": 3,
+            "other": 1,
+            "exact": 157,
+            "margin": 10.509122670807454
+          },
+          "add_second": {
+            "new": 1,
+            "old": 157,
+            "other": 3,
+            "exact": 1,
+            "margin": -8.88761645962733
+          },
+          "add_pair": {
+            "new": 159,
+            "old": 2,
+            "other": 0,
+            "exact": 159,
+            "margin": 10.915760869565217
+          },
+          "add_rest": {
+            "new": 0,
+            "old": 159,
+            "other": 2,
+            "exact": 0,
+            "margin": -9.560170807453416
+          },
+          "back_all": {
+            "new": 6,
+            "old": 154,
+            "other": 1,
+            "exact": 6,
+            "margin": -8.86238354037267
+          },
+          "back_first": {
+            "new": 5,
+            "old": 154,
+            "other": 2,
+            "exact": 5,
+            "margin": -8.67371894409938
+          },
+          "back_second": {
+            "new": 158,
+            "old": 2,
+            "other": 1,
+            "exact": 158,
+            "margin": 10.341226708074535
+          },
+          "back_pair": {
+            "new": 4,
+            "old": 156,
+            "other": 1,
+            "exact": 4,
+            "margin": -9.122282608695652
+          },
+          "back_rest": {
+            "new": 160,
+            "old": 1,
+            "other": 0,
+            "exact": 160,
+            "margin": 11.00776397515528
+          }
+        },
+        "overlap": {
+          "both": 12,
+          "direct": 148,
+          "relay": 1,
+          "neither": 0
+        }
+      }
+    }
+  },
+  "q4": {
+    "anchor_differences": {
+      "split": 0,
+      "early": 0,
+      "late": 2,
+      "target": 0,
+      "eligible": 0,
+      "aligned": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "previous": 300,
+    "groups": {
+      "all": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 41,
+            "old": 225,
+            "other": 34,
+            "exact": 0,
+            "margin": -1.7697916666666667
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.402083333333334
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.402083333333334
+          },
+          "early": {
+            "new": 80,
+            "old": 180,
+            "other": 40,
+            "exact": 0,
+            "margin": -0.7577083333333333
+          },
+          "late": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.205208333333333
+          },
+          "copy_late": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.205208333333333
+          },
+          "sham": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "sham_direct": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.748333333333333
+          },
+          "relay": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.130625
+          },
+          "direct": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.748333333333333
+          },
+          "only": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.696666666666666
+          },
+          "omit": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.709375
+          },
+          "add_all": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.717708333333333
+          },
+          "add_first": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.670416666666667
+          },
+          "add_second": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.654791666666667
+          },
+          "add_pair": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.688125
+          },
+          "add_rest": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.642291666666667
+          },
+          "back_all": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.707708333333334
+          },
+          "back_first": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.718125
+          },
+          "back_second": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.729166666666667
+          },
+          "back_pair": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.708958333333333
+          },
+          "back_rest": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.755208333333333
+          }
+        },
+        "overlap": {
+          "both": 294,
+          "direct": 0,
+          "relay": 6,
+          "neither": 0
+        }
+      },
+      "eligible": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 41,
+            "old": 225,
+            "other": 34,
+            "exact": 0,
+            "margin": -1.7697916666666667
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.402083333333334
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.402083333333334
+          },
+          "early": {
+            "new": 80,
+            "old": 180,
+            "other": 40,
+            "exact": 0,
+            "margin": -0.7577083333333333
+          },
+          "late": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.205208333333333
+          },
+          "copy_late": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.205208333333333
+          },
+          "sham": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "sham_direct": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.748333333333333
+          },
+          "relay": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.130625
+          },
+          "direct": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.748333333333333
+          },
+          "only": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.696666666666666
+          },
+          "omit": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.709375
+          },
+          "add_all": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.717708333333333
+          },
+          "add_first": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.670416666666667
+          },
+          "add_second": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.654791666666667
+          },
+          "add_pair": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.688125
+          },
+          "add_rest": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.642291666666667
+          },
+          "back_all": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.707708333333334
+          },
+          "back_first": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.718125
+          },
+          "back_second": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.729166666666667
+          },
+          "back_pair": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.708958333333333
+          },
+          "back_rest": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.755208333333333
+          }
+        },
+        "overlap": {
+          "both": 294,
+          "direct": 0,
+          "relay": 6,
+          "neither": 0
+        }
+      },
+      "aligned": {
+        "n": 300,
+        "left": 43,
+        "arms": {
+          "reference": {
+            "new": 41,
+            "old": 225,
+            "other": 34,
+            "exact": 0,
+            "margin": -1.7697916666666667
+          },
+          "target": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.402083333333334
+          },
+          "clean": {
+            "new": 0,
+            "old": 300,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.402083333333334
+          },
+          "early": {
+            "new": 80,
+            "old": 180,
+            "other": 40,
+            "exact": 0,
+            "margin": -0.7577083333333333
+          },
+          "late": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.205208333333333
+          },
+          "copy_late": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "copy_split": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.205208333333333
+          },
+          "sham": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.6345833333333335
+          },
+          "sham_direct": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.748333333333333
+          },
+          "relay": {
+            "new": 300,
+            "old": 0,
+            "other": 0,
+            "exact": 300,
+            "margin": 8.130625
+          },
+          "direct": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.748333333333333
+          },
+          "only": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.696666666666666
+          },
+          "omit": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.709375
+          },
+          "add_all": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.717708333333333
+          },
+          "add_first": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.670416666666667
+          },
+          "add_second": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.654791666666667
+          },
+          "add_pair": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.688125
+          },
+          "add_rest": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.642291666666667
+          },
+          "back_all": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.707708333333334
+          },
+          "back_first": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.718125
+          },
+          "back_second": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.729166666666667
+          },
+          "back_pair": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.708958333333333
+          },
+          "back_rest": {
+            "new": 294,
+            "old": 6,
+            "other": 0,
+            "exact": 294,
+            "margin": 7.755208333333333
+          }
+        },
+        "overlap": {
+          "both": 294,
+          "direct": 0,
+          "relay": 6,
+          "neither": 0
+        }
+      },
+      "old": {
+        "n": 6,
+        "left": 5,
+        "arms": {
+          "reference": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.104166666666667
+          },
+          "target": {
+            "new": 6,
+            "old": 0,
+            "other": 0,
+            "exact": 6,
+            "margin": 8.291666666666666
+          },
+          "clean": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -8.635416666666666
+          },
+          "early": {
+            "new": 3,
+            "old": 2,
+            "other": 1,
+            "exact": 0,
+            "margin": 0.3541666666666667
+          },
+          "late": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.833333333333333
+          },
+          "split": {
+            "new": 6,
+            "old": 0,
+            "other": 0,
+            "exact": 6,
+            "margin": 7.572916666666667
+          },
+          "copy_late": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.833333333333333
+          },
+          "copy_split": {
+            "new": 6,
+            "old": 0,
+            "other": 0,
+            "exact": 6,
+            "margin": 7.572916666666667
+          },
+          "sham": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.833333333333333
+          },
+          "sham_direct": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.760416666666667
+          },
+          "relay": {
+            "new": 6,
+            "old": 0,
+            "other": 0,
+            "exact": 6,
+            "margin": 7.552083333333333
+          },
+          "direct": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.760416666666667
+          },
+          "only": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.822916666666667
+          },
+          "omit": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.916666666666667
+          },
+          "add_all": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.75
+          },
+          "add_first": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.854166666666667
+          },
+          "add_second": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.885416666666667
+          },
+          "add_pair": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.802083333333333
+          },
+          "add_rest": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.84375
+          },
+          "back_all": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.885416666666667
+          },
+          "back_first": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.75
+          },
+          "back_second": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.885416666666667
+          },
+          "back_pair": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.78125
+          },
+          "back_rest": {
+            "new": 0,
+            "old": 6,
+            "other": 0,
+            "exact": 0,
+            "margin": -4.760416666666667
+          }
+        },
+        "overlap": {
+          "both": 0,
+          "direct": 0,
+          "relay": 6,
+          "neither": 0
+        }
+      }
+    }
+  }
+}

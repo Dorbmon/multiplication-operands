@@ -1,0 +1,3101 @@
+{
+  "checks": {
+    "tens": {
+      "n": 672,
+      "valid": 550,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0,
+        "binary_0_760_high": 0,
+        "binary_0_760_low": 0,
+        "binary_0_761_high": 0,
+        "binary_0_761_low": 0,
+        "binary_0_762_high": 0,
+        "binary_0_762_low": 0,
+        "binary_1_760_high": 0,
+        "binary_1_760_low": 0,
+        "binary_1_761_high": 0,
+        "binary_1_761_low": 0,
+        "binary_1_762_high": 0,
+        "binary_1_762_low": 0
+      },
+      "state": 0
+    },
+    "number0": {
+      "n": 170,
+      "valid": 146,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "number1": {
+      "n": 158,
+      "valid": 144,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "number2": {
+      "n": 174,
+      "valid": 124,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "number3": {
+      "n": 170,
+      "valid": 136,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "pair0": {
+      "n": 176,
+      "valid": 144,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "pair1": {
+      "n": 176,
+      "valid": 156,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "pair2": {
+      "n": 160,
+      "valid": 124,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "pair3": {
+      "n": 160,
+      "valid": 126,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit2": {
+      "n": 112,
+      "valid": 98,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit3": {
+      "n": 160,
+      "valid": 106,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit4": {
+      "n": 184,
+      "valid": 150,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit5": {
+      "n": 204,
+      "valid": 170,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit6": {
+      "n": 198,
+      "valid": 162,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit7": {
+      "n": 172,
+      "valid": 150,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit8": {
+      "n": 170,
+      "valid": 148,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    },
+    "digit9": {
+      "n": 144,
+      "valid": 116,
+      "diff": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch": {
+        "original": 0,
+        "full": 0,
+        "actual": 0
+      },
+      "state": 0
+    }
+  },
+  "tests": {
+    "binary_0_760": {
+      "tens": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            550,
+            44,
+            607
+          ],
+          "teacher": 32,
+          "free": [
+            550,
+            34,
+            481,
+            658
+          ],
+          "prefix": [
+            550,
+            33,
+            32,
+            32
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            449,
+            39,
+            493
+          ],
+          "teacher": 27,
+          "free": [
+            449,
+            29,
+            375,
+            536
+          ],
+          "prefix": [
+            449,
+            28,
+            27,
+            27
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            27
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "number": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            583,
+            53,
+            595
+          ],
+          "teacher": 41,
+          "free": [
+            583,
+            42,
+            459,
+            655
+          ],
+          "prefix": [
+            583,
+            42,
+            41,
+            41
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            464,
+            45,
+            487
+          ],
+          "teacher": 33,
+          "free": [
+            464,
+            34,
+            359,
+            534
+          ],
+          "prefix": [
+            464,
+            34,
+            33,
+            33
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            33
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "pair": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            585,
+            75,
+            612
+          ],
+          "teacher": 58,
+          "free": [
+            585,
+            59,
+            486,
+            652
+          ],
+          "prefix": [
+            585,
+            59,
+            58,
+            58
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            470,
+            66,
+            496
+          ],
+          "teacher": 49,
+          "free": [
+            470,
+            50,
+            383,
+            531
+          ],
+          "prefix": [
+            470,
+            50,
+            49,
+            49
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            108,
+            8
+          ],
+          "1": [
+            264,
+            20
+          ],
+          "2": [
+            178,
+            21
+          ]
+        }
+      },
+      "before": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            443,
+            22,
+            443
+          ],
+          "teacher": 11,
+          "free": [
+            443,
+            17,
+            308,
+            651
+          ],
+          "prefix": [
+            443,
+            17,
+            11,
+            11
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            364,
+            17,
+            360
+          ],
+          "teacher": 9,
+          "free": [
+            364,
+            13,
+            237,
+            531
+          ],
+          "prefix": [
+            364,
+            13,
+            9,
+            9
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            3
+          ],
+          "1": [
+            362,
+            6
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            440,
+            22,
+            424
+          ],
+          "teacher": 11,
+          "free": [
+            440,
+            19,
+            305,
+            656
+          ],
+          "prefix": [
+            440,
+            18,
+            11,
+            11
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            364,
+            18,
+            339
+          ],
+          "teacher": 10,
+          "free": [
+            364,
+            15,
+            234,
+            535
+          ],
+          "prefix": [
+            364,
+            15,
+            10,
+            10
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            1
+          ],
+          "1": [
+            362,
+            9
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "binary_0_761": {
+      "tens": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            561,
+            41,
+            605
+          ],
+          "teacher": 29,
+          "free": [
+            561,
+            32,
+            478,
+            658
+          ],
+          "prefix": [
+            561,
+            31,
+            29,
+            29
+          ],
+          "wrong_rule": 3,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            455,
+            39,
+            490
+          ],
+          "teacher": 27,
+          "free": [
+            455,
+            30,
+            371,
+            536
+          ],
+          "prefix": [
+            455,
+            29,
+            27,
+            27
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            27
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "number": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            578,
+            64,
+            596
+          ],
+          "teacher": 50,
+          "free": [
+            578,
+            51,
+            474,
+            654
+          ],
+          "prefix": [
+            578,
+            51,
+            50,
+            50
+          ],
+          "wrong_rule": 4,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            459,
+            57,
+            486
+          ],
+          "teacher": 43,
+          "free": [
+            459,
+            44,
+            375,
+            533
+          ],
+          "prefix": [
+            459,
+            44,
+            43,
+            43
+          ],
+          "wrong_rule": 4,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            43
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "pair": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            572,
+            70,
+            611
+          ],
+          "teacher": 49,
+          "free": [
+            572,
+            49,
+            483,
+            651
+          ],
+          "prefix": [
+            572,
+            49,
+            49,
+            49
+          ],
+          "wrong_rule": 4,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            458,
+            64,
+            495
+          ],
+          "teacher": 43,
+          "free": [
+            458,
+            43,
+            379,
+            530
+          ],
+          "prefix": [
+            458,
+            43,
+            43,
+            43
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            108,
+            9
+          ],
+          "1": [
+            264,
+            17
+          ],
+          "2": [
+            178,
+            17
+          ]
+        }
+      },
+      "before": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            433,
+            21,
+            467
+          ],
+          "teacher": 10,
+          "free": [
+            433,
+            11,
+            326,
+            650
+          ],
+          "prefix": [
+            433,
+            11,
+            10,
+            10
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            358,
+            16,
+            379
+          ],
+          "teacher": 8,
+          "free": [
+            358,
+            9,
+            253,
+            531
+          ],
+          "prefix": [
+            358,
+            9,
+            8,
+            8
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            3
+          ],
+          "1": [
+            362,
+            5
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            422,
+            21,
+            446
+          ],
+          "teacher": 12,
+          "free": [
+            422,
+            16,
+            316,
+            656
+          ],
+          "prefix": [
+            422,
+            15,
+            12,
+            12
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            354,
+            18,
+            355
+          ],
+          "teacher": 11,
+          "free": [
+            354,
+            14,
+            247,
+            535
+          ],
+          "prefix": [
+            354,
+            14,
+            11,
+            11
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            3
+          ],
+          "1": [
+            362,
+            8
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "binary_0_762": {
+      "tens": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            559,
+            37,
+            604
+          ],
+          "teacher": 27,
+          "free": [
+            559,
+            29,
+            477,
+            660
+          ],
+          "prefix": [
+            559,
+            28,
+            27,
+            27
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            456,
+            31,
+            489
+          ],
+          "teacher": 21,
+          "free": [
+            456,
+            23,
+            373,
+            538
+          ],
+          "prefix": [
+            456,
+            22,
+            21,
+            21
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            21
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "number": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            579,
+            70,
+            588
+          ],
+          "teacher": 57,
+          "free": [
+            579,
+            57,
+            472,
+            656
+          ],
+          "prefix": [
+            579,
+            57,
+            57,
+            57
+          ],
+          "wrong_rule": 2,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            461,
+            63,
+            480
+          ],
+          "teacher": 50,
+          "free": [
+            461,
+            50,
+            376,
+            535
+          ],
+          "prefix": [
+            461,
+            50,
+            50,
+            50
+          ],
+          "wrong_rule": 2,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            50
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "pair": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            575,
+            77,
+            612
+          ],
+          "teacher": 58,
+          "free": [
+            575,
+            59,
+            491,
+            653
+          ],
+          "prefix": [
+            575,
+            59,
+            58,
+            58
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            460,
+            71,
+            496
+          ],
+          "teacher": 52,
+          "free": [
+            460,
+            53,
+            384,
+            532
+          ],
+          "prefix": [
+            460,
+            53,
+            52,
+            52
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            108,
+            9
+          ],
+          "1": [
+            264,
+            21
+          ],
+          "2": [
+            178,
+            22
+          ]
+        }
+      },
+      "before": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            399,
+            21,
+            442
+          ],
+          "teacher": 5,
+          "free": [
+            399,
+            9,
+            299,
+            652
+          ],
+          "prefix": [
+            399,
+            8,
+            5,
+            5
+          ],
+          "wrong_rule": 2,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            334,
+            15,
+            359
+          ],
+          "teacher": 2,
+          "free": [
+            334,
+            4,
+            233,
+            534
+          ],
+          "prefix": [
+            334,
+            4,
+            2,
+            2
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            2
+          ],
+          "1": [
+            362,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            405,
+            19,
+            430
+          ],
+          "teacher": 7,
+          "free": [
+            405,
+            11,
+            295,
+            660
+          ],
+          "prefix": [
+            405,
+            11,
+            7,
+            7
+          ],
+          "wrong_rule": 1,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            340,
+            15,
+            346
+          ],
+          "teacher": 5,
+          "free": [
+            340,
+            9,
+            230,
+            539
+          ],
+          "prefix": [
+            340,
+            9,
+            5,
+            5
+          ],
+          "wrong_rule": 0,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            2
+          ],
+          "1": [
+            362,
+            3
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "binary_1_760": {
+      "tens": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            378,
+            8,
+            586
+          ],
+          "teacher": 5,
+          "free": [
+            378,
+            7,
+            487,
+            657
+          ],
+          "prefix": [
+            378,
+            5,
+            5,
+            5
+          ],
+          "wrong_rule": 9,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            299,
+            6,
+            476
+          ],
+          "teacher": 3,
+          "free": [
+            299,
+            5,
+            382,
+            535
+          ],
+          "prefix": [
+            299,
+            3,
+            3,
+            3
+          ],
+          "wrong_rule": 9,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            3
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "number": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            438,
+            34,
+            571
+          ],
+          "teacher": 17,
+          "free": [
+            438,
+            21,
+            452,
+            661
+          ],
+          "prefix": [
+            438,
+            20,
+            17,
+            17
+          ],
+          "wrong_rule": 3,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            351,
+            29,
+            459
+          ],
+          "teacher": 15,
+          "free": [
+            351,
+            19,
+            362,
+            540
+          ],
+          "prefix": [
+            351,
+            18,
+            15,
+            15
+          ],
+          "wrong_rule": 2,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            15
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "pair": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            439,
+            29,
+            582
+          ],
+          "teacher": 16,
+          "free": [
+            439,
+            22,
+            493,
+            660
+          ],
+          "prefix": [
+            439,
+            19,
+            16,
+            16
+          ],
+          "wrong_rule": 12,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            349,
+            28,
+            468
+          ],
+          "teacher": 15,
+          "free": [
+            349,
+            21,
+            396,
+            539
+          ],
+          "prefix": [
+            349,
+            18,
+            15,
+            15
+          ],
+          "wrong_rule": 9,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            108,
+            3
+          ],
+          "1": [
+            264,
+            6
+          ],
+          "2": [
+            178,
+            6
+          ]
+        }
+      },
+      "before": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            290,
+            11,
+            411
+          ],
+          "teacher": 3,
+          "free": [
+            290,
+            5,
+            339,
+            649
+          ],
+          "prefix": [
+            290,
+            5,
+            3,
+            3
+          ],
+          "wrong_rule": 9,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            228,
+            10,
+            327
+          ],
+          "teacher": 3,
+          "free": [
+            228,
+            5,
+            261,
+            530
+          ],
+          "prefix": [
+            228,
+            5,
+            3,
+            3
+          ],
+          "wrong_rule": 7,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            1
+          ],
+          "1": [
+            362,
+            2
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            282,
+            7,
+            396
+          ],
+          "teacher": 1,
+          "free": [
+            282,
+            1,
+            320,
+            651
+          ],
+          "prefix": [
+            282,
+            1,
+            1,
+            1
+          ],
+          "wrong_rule": 9,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            217,
+            7,
+            314
+          ],
+          "teacher": 1,
+          "free": [
+            217,
+            1,
+            257,
+            531
+          ],
+          "prefix": [
+            217,
+            1,
+            1,
+            1
+          ],
+          "wrong_rule": 8,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            1
+          ],
+          "1": [
+            362,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "binary_1_761": {
+      "tens": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            320,
+            13,
+            588
+          ],
+          "teacher": 6,
+          "free": [
+            320,
+            6,
+            512,
+            659
+          ],
+          "prefix": [
+            320,
+            6,
+            6,
+            6
+          ],
+          "wrong_rule": 11,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            250,
+            12,
+            476
+          ],
+          "teacher": 5,
+          "free": [
+            250,
+            5,
+            407,
+            539
+          ],
+          "prefix": [
+            250,
+            5,
+            5,
+            5
+          ],
+          "wrong_rule": 9,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            5
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "number": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            473,
+            36,
+            569
+          ],
+          "teacher": 20,
+          "free": [
+            473,
+            26,
+            460,
+            658
+          ],
+          "prefix": [
+            473,
+            25,
+            20,
+            20
+          ],
+          "wrong_rule": 7,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            375,
+            31,
+            459
+          ],
+          "teacher": 18,
+          "free": [
+            375,
+            24,
+            367,
+            537
+          ],
+          "prefix": [
+            375,
+            23,
+            18,
+            18
+          ],
+          "wrong_rule": 5,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            18
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "pair": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            442,
+            28,
+            578
+          ],
+          "teacher": 15,
+          "free": [
+            442,
+            20,
+            474,
+            658
+          ],
+          "prefix": [
+            442,
+            20,
+            15,
+            15
+          ],
+          "wrong_rule": 13,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            346,
+            27,
+            465
+          ],
+          "teacher": 14,
+          "free": [
+            346,
+            19,
+            375,
+            536
+          ],
+          "prefix": [
+            346,
+            19,
+            14,
+            14
+          ],
+          "wrong_rule": 11,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            108,
+            2
+          ],
+          "1": [
+            264,
+            8
+          ],
+          "2": [
+            178,
+            4
+          ]
+        }
+      },
+      "before": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            298,
+            13,
+            425
+          ],
+          "teacher": 2,
+          "free": [
+            298,
+            6,
+            340,
+            652
+          ],
+          "prefix": [
+            298,
+            5,
+            2,
+            2
+          ],
+          "wrong_rule": 10,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            231,
+            11,
+            343
+          ],
+          "teacher": 2,
+          "free": [
+            231,
+            5,
+            271,
+            533
+          ],
+          "prefix": [
+            231,
+            4,
+            2,
+            2
+          ],
+          "wrong_rule": 8,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            1
+          ],
+          "1": [
+            362,
+            1
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            274,
+            9,
+            408
+          ],
+          "teacher": 1,
+          "free": [
+            274,
+            2,
+            332,
+            651
+          ],
+          "prefix": [
+            274,
+            2,
+            1,
+            1
+          ],
+          "wrong_rule": 8,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            212,
+            8,
+            329
+          ],
+          "teacher": 1,
+          "free": [
+            212,
+            1,
+            274,
+            530
+          ],
+          "prefix": [
+            212,
+            1,
+            1,
+            1
+          ],
+          "wrong_rule": 6,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            1
+          ],
+          "1": [
+            362,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "binary_1_762": {
+      "tens": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            388,
+            21,
+            593
+          ],
+          "teacher": 10,
+          "free": [
+            388,
+            11,
+            484,
+            662
+          ],
+          "prefix": [
+            388,
+            11,
+            10,
+            10
+          ],
+          "wrong_rule": 12,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            299,
+            16,
+            479
+          ],
+          "teacher": 5,
+          "free": [
+            299,
+            6,
+            377,
+            541
+          ],
+          "prefix": [
+            299,
+            6,
+            5,
+            5
+          ],
+          "wrong_rule": 11,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            5
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "number": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            457,
+            38,
+            569
+          ],
+          "teacher": 23,
+          "free": [
+            457,
+            28,
+            477,
+            658
+          ],
+          "prefix": [
+            457,
+            27,
+            23,
+            23
+          ],
+          "wrong_rule": 11,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            363,
+            33,
+            460
+          ],
+          "teacher": 19,
+          "free": [
+            363,
+            24,
+            379,
+            537
+          ],
+          "prefix": [
+            363,
+            23,
+            19,
+            19
+          ],
+          "wrong_rule": 8,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            550,
+            19
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "pair": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            414,
+            17,
+            578
+          ],
+          "teacher": 6,
+          "free": [
+            414,
+            13,
+            483,
+            662
+          ],
+          "prefix": [
+            414,
+            10,
+            6,
+            6
+          ],
+          "wrong_rule": 10,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            329,
+            16,
+            466
+          ],
+          "teacher": 5,
+          "free": [
+            329,
+            12,
+            383,
+            540
+          ],
+          "prefix": [
+            329,
+            9,
+            5,
+            5
+          ],
+          "wrong_rule": 8,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            108,
+            2
+          ],
+          "1": [
+            264,
+            3
+          ],
+          "2": [
+            178,
+            0
+          ]
+        }
+      },
+      "before": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            250,
+            9,
+            417
+          ],
+          "teacher": 1,
+          "free": [
+            250,
+            2,
+            339,
+            646
+          ],
+          "prefix": [
+            250,
+            2,
+            1,
+            1
+          ],
+          "wrong_rule": 8,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            195,
+            7,
+            336
+          ],
+          "teacher": 1,
+          "free": [
+            195,
+            2,
+            266,
+            527
+          ],
+          "prefix": [
+            195,
+            2,
+            1,
+            1
+          ],
+          "wrong_rule": 7,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            0
+          ],
+          "1": [
+            362,
+            1
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      },
+      "after": {
+        "raw": {
+          "n": 672,
+          "supplied": [
+            246,
+            6,
+            400
+          ],
+          "teacher": 1,
+          "free": [
+            246,
+            2,
+            336,
+            654
+          ],
+          "prefix": [
+            246,
+            1,
+            1,
+            1
+          ],
+          "wrong_rule": 5,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "eligible": {
+          "n": 550,
+          "supplied": [
+            188,
+            6,
+            321
+          ],
+          "teacher": 1,
+          "free": [
+            188,
+            2,
+            275,
+            534
+          ],
+          "prefix": [
+            188,
+            1,
+            1,
+            1
+          ],
+          "wrong_rule": 5,
+          "free_only": 0,
+          "teacher_only": 0
+        },
+        "by_endpoint": {
+          "0": [
+            188,
+            0
+          ],
+          "1": [
+            362,
+            1
+          ],
+          "2": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "training": {
+    "binary_0_760": {
+      "raw": {
+        "n": 382,
+        "supplied": [
+          373,
+          317,
+          375
+        ],
+        "teacher": 304,
+        "free": [
+          373,
+          310,
+          351,
+          375
+        ],
+        "prefix": [
+          373,
+          310,
+          302,
+          301
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 3
+      },
+      "eligible": {
+        "n": 318,
+        "supplied": [
+          310,
+          263,
+          311
+        ],
+        "teacher": 251,
+        "free": [
+          310,
+          257,
+          288,
+          311
+        ],
+        "prefix": [
+          310,
+          257,
+          249,
+          248
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 3
+      }
+    },
+    "binary_0_761": {
+      "raw": {
+        "n": 382,
+        "supplied": [
+          373,
+          319,
+          375
+        ],
+        "teacher": 308,
+        "free": [
+          373,
+          312,
+          354,
+          375
+        ],
+        "prefix": [
+          373,
+          312,
+          305,
+          304
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 4
+      },
+      "eligible": {
+        "n": 318,
+        "supplied": [
+          309,
+          263,
+          311
+        ],
+        "teacher": 252,
+        "free": [
+          309,
+          256,
+          290,
+          311
+        ],
+        "prefix": [
+          309,
+          256,
+          249,
+          248
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 4
+      }
+    },
+    "binary_0_762": {
+      "raw": {
+        "n": 382,
+        "supplied": [
+          373,
+          310,
+          377
+        ],
+        "teacher": 299,
+        "free": [
+          373,
+          301,
+          349,
+          376
+        ],
+        "prefix": [
+          373,
+          301,
+          296,
+          295
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 4
+      },
+      "eligible": {
+        "n": 318,
+        "supplied": [
+          311,
+          257,
+          313
+        ],
+        "teacher": 248,
+        "free": [
+          311,
+          250,
+          286,
+          312
+        ],
+        "prefix": [
+          311,
+          250,
+          245,
+          244
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 4
+      }
+    },
+    "binary_1_760": {
+      "raw": {
+        "n": 382,
+        "supplied": [
+          326,
+          144,
+          370
+        ],
+        "teacher": 127,
+        "free": [
+          326,
+          127,
+          333,
+          377
+        ],
+        "prefix": [
+          326,
+          127,
+          127,
+          127
+        ],
+        "wrong_rule": 1,
+        "free_only": 0,
+        "teacher_only": 0
+      },
+      "eligible": {
+        "n": 318,
+        "supplied": [
+          265,
+          112,
+          306
+        ],
+        "teacher": 97,
+        "free": [
+          265,
+          97,
+          272,
+          314
+        ],
+        "prefix": [
+          265,
+          97,
+          97,
+          97
+        ],
+        "wrong_rule": 1,
+        "free_only": 0,
+        "teacher_only": 0
+      }
+    },
+    "binary_1_761": {
+      "raw": {
+        "n": 382,
+        "supplied": [
+          291,
+          137,
+          371
+        ],
+        "teacher": 119,
+        "free": [
+          291,
+          121,
+          337,
+          376
+        ],
+        "prefix": [
+          291,
+          120,
+          119,
+          119
+        ],
+        "wrong_rule": 1,
+        "free_only": 0,
+        "teacher_only": 0
+      },
+      "eligible": {
+        "n": 318,
+        "supplied": [
+          232,
+          103,
+          307
+        ],
+        "teacher": 87,
+        "free": [
+          232,
+          89,
+          276,
+          313
+        ],
+        "prefix": [
+          232,
+          88,
+          87,
+          87
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 0
+      }
+    },
+    "binary_1_762": {
+      "raw": {
+        "n": 382,
+        "supplied": [
+          310,
+          128,
+          371
+        ],
+        "teacher": 117,
+        "free": [
+          310,
+          117,
+          335,
+          377
+        ],
+        "prefix": [
+          310,
+          117,
+          117,
+          117
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 0
+      },
+      "eligible": {
+        "n": 318,
+        "supplied": [
+          250,
+          94,
+          307
+        ],
+        "teacher": 84,
+        "free": [
+          250,
+          84,
+          273,
+          314
+        ],
+        "prefix": [
+          250,
+          84,
+          84,
+          84
+        ],
+        "wrong_rule": 0,
+        "free_only": 0,
+        "teacher_only": 0
+      }
+    }
+  },
+  "comparisons": {
+    "binary_0_760": {
+      "number-tens": {
+        "wins": 21,
+        "loss": 15,
+        "difference": 1.0909090909090908,
+        "ci": [
+          -1.818273831431726,
+          3.860294117647059
+        ]
+      },
+      "pair-tens": {
+        "wins": 34,
+        "loss": 12,
+        "difference": 4.0,
+        "ci": [
+          0.6556841315761277,
+          7.380135714108818
+        ]
+      },
+      "before-tens": {
+        "wins": 4,
+        "loss": 22,
+        "difference": -3.272727272727273,
+        "ci": [
+          -6.751839486469359,
+          -0.6047177419354857
+        ]
+      },
+      "after-tens": {
+        "wins": 7,
+        "loss": 24,
+        "difference": -3.090909090909091,
+        "ci": [
+          -6.762379619109453,
+          -0.19685039370078738
+        ]
+      },
+      "pair-number": {
+        "wins": 27,
+        "loss": 11,
+        "difference": 2.909090909090909,
+        "ci": [
+          0.46875,
+          5.479508942793427
+        ]
+      },
+      "before-number": {
+        "wins": 6,
+        "loss": 30,
+        "difference": -4.363636363636363,
+        "ci": [
+          -6.981132075471698,
+          -1.9082155400110323
+        ]
+      },
+      "after-number": {
+        "wins": 6,
+        "loss": 29,
+        "difference": -4.181818181818182,
+        "ci": [
+          -6.800036764705883,
+          -1.9230769230769231
+        ]
+      },
+      "before-pair": {
+        "wins": 7,
+        "loss": 47,
+        "difference": -7.2727272727272725,
+        "ci": [
+          -10.9609753984754,
+          -4.0
+        ]
+      },
+      "after-pair": {
+        "wins": 7,
+        "loss": 46,
+        "difference": -7.090909090909091,
+        "ci": [
+          -10.82479300267879,
+          -3.9525691699604746
+        ]
+      },
+      "after-before": {
+        "wins": 10,
+        "loss": 9,
+        "difference": 0.18181818181818182,
+        "ci": [
+          -0.7764428305580394,
+          1.090909090909091
+        ]
+      }
+    },
+    "binary_0_761": {
+      "number-tens": {
+        "wins": 25,
+        "loss": 9,
+        "difference": 2.909090909090909,
+        "ci": [
+          0.9615384615384616,
+          4.95074060977526
+        ]
+      },
+      "pair-tens": {
+        "wins": 30,
+        "loss": 14,
+        "difference": 2.909090909090909,
+        "ci": [
+          0.20479508196721324,
+          5.639097744360902
+        ]
+      },
+      "before-tens": {
+        "wins": 5,
+        "loss": 24,
+        "difference": -3.4545454545454546,
+        "ci": [
+          -6.1644947518235185,
+          -1.083032490974729
+        ]
+      },
+      "after-tens": {
+        "wins": 7,
+        "loss": 23,
+        "difference": -2.909090909090909,
+        "ci": [
+          -5.338078291814947,
+          -0.7751937984496124
+        ]
+      },
+      "pair-number": {
+        "wins": 18,
+        "loss": 18,
+        "difference": 0.0,
+        "ci": [
+          -2.5548522903615147,
+          2.3466309693988796
+        ]
+      },
+      "before-number": {
+        "wins": 2,
+        "loss": 37,
+        "difference": -6.363636363636363,
+        "ci": [
+          -9.434040359865051,
+          -3.608247422680412
+        ]
+      },
+      "after-number": {
+        "wins": 5,
+        "loss": 37,
+        "difference": -5.818181818181818,
+        "ci": [
+          -8.506242075841401,
+          -3.404182949775656
+        ]
+      },
+      "before-pair": {
+        "wins": 5,
+        "loss": 40,
+        "difference": -6.363636363636363,
+        "ci": [
+          -10.071942446043165,
+          -3.3729601391118256
+        ]
+      },
+      "after-pair": {
+        "wins": 7,
+        "loss": 39,
+        "difference": -5.818181818181818,
+        "ci": [
+          -8.880408596317688,
+          -3.125
+        ]
+      },
+      "after-before": {
+        "wins": 11,
+        "loss": 8,
+        "difference": 0.5454545454545454,
+        "ci": [
+          -0.5376344086021506,
+          1.5937209627941893
+        ]
+      }
+    },
+    "binary_0_762": {
+      "number-tens": {
+        "wins": 36,
+        "loss": 7,
+        "difference": 5.2727272727272725,
+        "ci": [
+          2.4229074889867843,
+          7.993887147335421
+        ]
+      },
+      "pair-tens": {
+        "wins": 42,
+        "loss": 11,
+        "difference": 5.636363636363637,
+        "ci": [
+          2.1812080536912752,
+          9.215268944498314
+        ]
+      },
+      "before-tens": {
+        "wins": 1,
+        "loss": 20,
+        "difference": -3.4545454545454546,
+        "ci": [
+          -6.690140845070422,
+          -0.9157509157509158
+        ]
+      },
+      "after-tens": {
+        "wins": 3,
+        "loss": 19,
+        "difference": -2.909090909090909,
+        "ci": [
+          -5.762081784386617,
+          -0.6048387096774194
+        ]
+      },
+      "pair-number": {
+        "wins": 25,
+        "loss": 23,
+        "difference": 0.36363636363636365,
+        "ci": [
+          -3.289541368854234,
+          3.79466127416313
+        ]
+      },
+      "before-number": {
+        "wins": 0,
+        "loss": 48,
+        "difference": -8.727272727272727,
+        "ci": [
+          -12.013015694552797,
+          -5.4945054945054945
+        ]
+      },
+      "after-number": {
+        "wins": 0,
+        "loss": 45,
+        "difference": -8.181818181818182,
+        "ci": [
+          -11.363636363636363,
+          -5.138339920948617
+        ]
+      },
+      "before-pair": {
+        "wins": 1,
+        "loss": 51,
+        "difference": -9.090909090909092,
+        "ci": [
+          -13.321813535785832,
+          -5.239832326582785
+        ]
+      },
+      "after-pair": {
+        "wins": 4,
+        "loss": 51,
+        "difference": -8.545454545454545,
+        "ci": [
+          -12.63542865077161,
+          -4.905660377358491
+        ]
+      },
+      "after-before": {
+        "wins": 5,
+        "loss": 2,
+        "difference": 0.5454545454545454,
+        "ci": [
+          -0.19011406844106463,
+          1.3671875
+        ]
+      }
+    },
+    "binary_1_760": {
+      "number-tens": {
+        "wins": 14,
+        "loss": 2,
+        "difference": 2.1818181818181817,
+        "ci": [
+          0.3401360544217687,
+          4.109645367700071
+        ]
+      },
+      "pair-tens": {
+        "wins": 14,
+        "loss": 2,
+        "difference": 2.1818181818181817,
+        "ci": [
+          0.6047779828993394,
+          4.0385101010101
+        ]
+      },
+      "before-tens": {
+        "wins": 3,
+        "loss": 3,
+        "difference": 0.0,
+        "ci": [
+          -0.7326007326007326,
+          0.7299270072992701
+        ]
+      },
+      "after-tens": {
+        "wins": 1,
+        "loss": 3,
+        "difference": -0.36363636363636365,
+        "ci": [
+          -1.3307984790874523,
+          0.3875968992248062
+        ]
+      },
+      "pair-number": {
+        "wins": 9,
+        "loss": 9,
+        "difference": 0.0,
+        "ci": [
+          -1.773049645390071,
+          1.717557251908397
+        ]
+      },
+      "before-number": {
+        "wins": 3,
+        "loss": 15,
+        "difference": -2.1818181818181817,
+        "ci": [
+          -4.150216272652696,
+          -0.38461538461538464
+        ]
+      },
+      "after-number": {
+        "wins": 1,
+        "loss": 15,
+        "difference": -2.5454545454545454,
+        "ci": [
+          -4.455493514467725,
+          -0.7380073800738007
+        ]
+      },
+      "before-pair": {
+        "wins": 1,
+        "loss": 13,
+        "difference": -2.1818181818181817,
+        "ci": [
+          -3.9370415812749435,
+          -0.6549329331607483
+        ]
+      },
+      "after-pair": {
+        "wins": 1,
+        "loss": 15,
+        "difference": -2.5454545454545454,
+        "ci": [
+          -4.41696113074205,
+          -0.8991999948428366
+        ]
+      },
+      "after-before": {
+        "wins": 1,
+        "loss": 3,
+        "difference": -0.36363636363636365,
+        "ci": [
+          -0.8928571428571428,
+          0.0
+        ]
+      }
+    },
+    "binary_1_761": {
+      "number-tens": {
+        "wins": 17,
+        "loss": 4,
+        "difference": 2.3636363636363638,
+        "ci": [
+          0.5319148936170213,
+          4.379634745688777
+        ]
+      },
+      "pair-tens": {
+        "wins": 13,
+        "loss": 4,
+        "difference": 1.6363636363636365,
+        "ci": [
+          0.0,
+          3.2967509920634916
+        ]
+      },
+      "before-tens": {
+        "wins": 2,
+        "loss": 5,
+        "difference": -0.5454545454545454,
+        "ci": [
+          -1.5037593984962405,
+          0.3401360544217687
+        ]
+      },
+      "after-tens": {
+        "wins": 1,
+        "loss": 5,
+        "difference": -0.7272727272727273,
+        "ci": [
+          -1.8656716417910446,
+          0.20922699623782534
+        ]
+      },
+      "pair-number": {
+        "wins": 7,
+        "loss": 11,
+        "difference": -0.7272727272727273,
+        "ci": [
+          -2.256944444444444,
+          0.8695652173913043
+        ]
+      },
+      "before-number": {
+        "wins": 2,
+        "loss": 18,
+        "difference": -2.909090909090909,
+        "ci": [
+          -5.1601710481001035,
+          -0.9157509157509158
+        ]
+      },
+      "after-number": {
+        "wins": 1,
+        "loss": 18,
+        "difference": -3.090909090909091,
+        "ci": [
+          -5.280557105006276,
+          -1.1627906976744187
+        ]
+      },
+      "before-pair": {
+        "wins": 2,
+        "loss": 14,
+        "difference": -2.1818181818181817,
+        "ci": [
+          -3.7037037037037033,
+          -0.7547169811320755
+        ]
+      },
+      "after-pair": {
+        "wins": 0,
+        "loss": 13,
+        "difference": -2.3636363636363638,
+        "ci": [
+          -3.7736697434505224,
+          -1.0548523206751055
+        ]
+      },
+      "after-before": {
+        "wins": 1,
+        "loss": 2,
+        "difference": -0.18181818181818182,
+        "ci": [
+          -0.5792066983927449,
+          0.0
+        ]
+      }
+    },
+    "binary_1_762": {
+      "number-tens": {
+        "wins": 15,
+        "loss": 1,
+        "difference": 2.5454545454545454,
+        "ci": [
+          1.0,
+          4.285714285714286
+        ]
+      },
+      "pair-tens": {
+        "wins": 5,
+        "loss": 5,
+        "difference": 0.0,
+        "ci": [
+          -1.1320754716981132,
+          1.0949305288769364
+        ]
+      },
+      "before-tens": {
+        "wins": 1,
+        "loss": 5,
+        "difference": -0.7272727272727273,
+        "ci": [
+          -1.7857142857142856,
+          0.1838235294117647
+        ]
+      },
+      "after-tens": {
+        "wins": 0,
+        "loss": 4,
+        "difference": -0.7272727272727273,
+        "ci": [
+          -1.411290322580645,
+          -0.17604089448974572
+        ]
+      },
+      "pair-number": {
+        "wins": 3,
+        "loss": 17,
+        "difference": -2.5454545454545454,
+        "ci": [
+          -4.512635379061372,
+          -0.7547169811320755
+        ]
+      },
+      "before-number": {
+        "wins": 1,
+        "loss": 19,
+        "difference": -3.272727272727273,
+        "ci": [
+          -5.423794507949021,
+          -1.3273917270045594
+        ]
+      },
+      "after-number": {
+        "wins": 0,
+        "loss": 18,
+        "difference": -3.272727272727273,
+        "ci": [
+          -5.15879416282642,
+          -1.5410958904109588
+        ]
+      },
+      "before-pair": {
+        "wins": 1,
+        "loss": 5,
+        "difference": -0.7272727272727273,
+        "ci": [
+          -1.584507042253521,
+          0.0
+        ]
+      },
+      "after-pair": {
+        "wins": 1,
+        "loss": 5,
+        "difference": -0.7272727272727273,
+        "ci": [
+          -1.6129032258064515,
+          0.0
+        ]
+      },
+      "after-before": {
+        "wins": 1,
+        "loss": 1,
+        "difference": 0.0,
+        "ci": [
+          -0.5172413793103449,
+          0.5190761966551319
+        ]
+      }
+    }
+  },
+  "endpoints": {}
+}

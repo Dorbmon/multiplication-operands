@@ -1,0 +1,326 @@
+\clearpage
+\subsection{What happens if we change the fact being subtracted?}
+\label{app:baseline}
+
+\paragraph{Two positive cases.}
+The 9B base model gives the multiplier
+pair on all 160 problems when we add
+the isolated difference before block 19.
+Adding that same difference after the
+block gives none. Including the earlier
+value reads recovers all 160. Recomputing
+the difference after block 19 gives a
+different result. Seventeen cases follow
+the multiplier rule and two follow the
+partial-product rule. For $88\times4$ the
+two donors $3\times8$ and $4\times6$ both
+give 272. For $93\times4$, $8\times3$
+and $4\times6$ both give 252. Replacing
+just the first two digits of each ordinary
+answer by 24 would give 242 in both cases.
+The following comparison was motivated
+by these outputs and the higher counts
+in Qwen2.5-0.5B.
+
+\paragraph{A second interpretation of a hit.}
+Consider a donor with product $p$ and
+a recipient with answer $y=10ab+ub$.
+The prediction $10p+ub$ is also
+$y+10(p-ab)$. A change to the answer
+by an amount determined by the donor
+and the subtracted fact agrees exactly
+with selective replacement of the high
+term. Varying the donor alone cannot
+separate the two.
+
+Let two equations $n_i b_i=y$, $i=1,2$,
+have different high terms $t_i=a_i b_i$,
+where $n_i=10a_i+u_i$. Define
+$Y_i=10p+u_i b_i$. For each of two
+donors $c\times d=p$ and each recipient
+$i$, add the difference
+\[
+ h(c,d)-h(a_j,b_j),\quad j=1,2 .
+\]
+Each $h$ comes from an isolated
+one-digit multiplication. This gives
+four cells indexed by recipient $i$
+and subtracted fact $j$. Replacing the
+high term according to the recipient
+predicts $Y_i$. Changing the total by
+$10(p-t_j)$ predicts $Y_j$. Off the
+diagonal these predictions disagree.
+
+For instance, $27\times5$ and $45\times3$
+both give 135. Using a donor for 24 and
+subtracting either $2\times5$ or
+$4\times3$ gives the following two
+predictions across the four cells.
+\[
+ \begin{pmatrix}275&275\\255&255\end{pmatrix}
+ \quad\text{or}\quad
+ \begin{pmatrix}275&255\\275&255\end{pmatrix}.
+\]
+We call these the row and column
+patterns. Each requires eight exact
+generations including newline. We
+also report the successes of individual
+cells, each requiring two answers.
+A column pattern can also arise from
+adding a difference to a linear code
+for the high term. Off-diagonal edits
+can create conflicts with existing
+features. Neither prediction is a
+necessary consequence of internal use
+of partial products.
+
+\paragraph{Construction.}
+Use tens and multipliers 2 through 9
+and nonzero units. Require a three-digit
+total with a nonzero last digit, a positive
+carry in both equations and two different
+two-digit high terms. Exclude the
+demonstrations. Use every third product
+with two distinct unordered factorizations
+in the same range. Require the three
+numbers $y,Y_1,Y_2$ to have different
+tens digits. Exclude donor multipliers that
+give any of those three numbers for
+either left input. Choose uniformly from
+the remaining pairs of orientations with
+seed 2843530. There are 273 comparisons
+on 100 pairs of equations with only 47
+distinct original totals.
+
+\paragraph{Sites and checks.}
+Use the same demonstrations as in
+Section~\ref{sec:timing}. Boundary $i$
+means the input to block $i$, with
+the final boundary before normalization.
+Our primary comparison changes both
+$R,E$ immediately after the chosen read,
+at boundaries 17 and 20 respectively in
+Qwen2.5-0.5B and Qwen3.5-9B-Base.
+Also test each position alone, both at
+the preceding and following boundaries,
+and every other boundary in the smaller
+model. Generate freely with unrestricted
+greedy choices, scoring through the first
+newline in four tokens. The changes
+touch only the prompt. We share each
+distinct generation across all comparisons
+requiring it. A zero difference must
+preserve every prediction and logit.
+
+Clean requires both unedited equations,
+both local facts and both donors correct.
+Check the local facts in both the isolated
+source run and the calibration batch.
+For calibration apply the corresponding
+diagonal edit to the isolated local fact,
+requiring both donors to give $p$. Also
+replace the donor by the reversal of
+the two factors in the local fact.
+Count preservation of $y$ when these
+factors differ.
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrl*{11}{r}@{}}
+\toprule
+Qwen & Set & $i$ & Sites & $N$ & Cal & Single & P & Both & M & Old & Rev & Kept & Hits & Totals\\
+\midrule
+\inputrows tables/baseline_main.tex
+\bottomrule
+\end{tabular}
+\caption{Diagonal cells. Each comparison gives two cells. Cal counts paired successes in isolation, Single counts individual partial-product hits out of $2N$, P paired hits in context and Both the intersection of Cal and P. M and Old require both multiplier predictions and both original answers respectively. Rev gives the number of cells admitting a distinct reversal and Kept counts original answers in that control. The last columns count distinct original totals with a P hit and in the set.}
+\label{tab:basemain}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrl*{13}{r}@{}}
+\toprule
+&&&&&\multicolumn{2}{c}{Off diag.}&\multicolumn{2}{c}{With P}&\multicolumn{3}{c}{Full sets}&&&\multicolumn{3}{c}{Row minus col.}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-12}\cmidrule(lr){15-17}
+Qwen & Set & $i$ & Sites & $N$ & Row & Col & Row & Col & Diag & Row & Col & M & Old & Diff & Low & High\\
+\midrule
+\inputrows tables/baseline_cross.tex
+\bottomrule
+\end{tabular}
+\caption{Off-diagonal cells. With P also requires the paired diagonal hit on that recipient. Full sets are out of $N/2$ comparisons. Diag requires both diagonal cells, Row and Col all four. M and Old use off-diagonal edits. The final columns compare the paired row and column rates over all $N$ cells in percentage points with the central 95\% interval for 10,000 resamples of the original total.}
+\label{tab:basecross}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}r*{16}{r}@{}}
+\toprule
+&\multicolumn{8}{c}{All}&\multicolumn{8}{c}{Clean}\\
+\cmidrule(lr){2-9}\cmidrule(lr){10-17}
+&\multicolumn{5}{c}{Cells}&\multicolumn{3}{c}{Sets}&\multicolumn{5}{c}{Cells}&\multicolumn{3}{c}{Sets}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}\cmidrule(lr){10-14}\cmidrule(lr){15-17}
+$i$ & Cal & M & P & Row & Col & Diag & Row & Col & Cal & M & P & Row & Col & Diag & Row & Col\\
+\midrule
+\inputrows tables/baseline_scan.tex
+\bottomrule
+\end{tabular}
+\caption{Qwen2.5-0.5B at every boundary, both positions. Cal, M and P use the aligned diagonal edits. Row and Col under Cells count paired successes off the diagonal. Sets requires all specified cells. Denominators are as in Tables~\ref{tab:basemain} and~\ref{tab:basecross}.}
+\label{tab:basescan}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrl*{11}{r}@{}}
+\toprule
+Qwen & Set & $i$ & Sites & $N$ & $4,6$ & $3,8$ & $8,3$ & $6,4$ & A & B & Either & Three & Four & Cal\\
+\midrule
+\inputrows tables/baseline_specific.tex
+\bottomrule
+\end{tabular}
+\caption{Using 24 in place of $4a$. Use all 36 single recipients satisfying the same restrictions on the left input, high term, units, carry and original product with $b=4$, omitting $4a=24$. A requires the first two donors and B the first and third. Three requires both pairs. Four adds the fourth donor, which keeps the right digit unchanged. Cal requires all four edits in isolation. Clean requires the recipient, the local fact and all four donors correct.}
+\label{tab:basespecific}
+\end{table*}
+
+\paragraph{Matched and mismatched subtractions in Qwen2.5.}
+All six ordinary facts are correct on
+243 sets with 42 distinct totals. These
+give 486 diagonal cells. Before block 16
+the edit yields both multiplier predictions
+in 355 cells and the partial-product pair
+in none. Immediately after block 16,
+the counts are zero and 54. In 40 of the
+54 the intervention also gives the right
+product in isolation for both donors.
+Changing only $E$ gives 53 paired
+partial-product hits, changing only $R$
+gives none.
+
+Changing the fact we subtract leaves
+just one of the 54 successes. Across
+all 486 corresponding off-diagonal
+cells, only two give the row prediction
+and one the column prediction.
+Four of the 243 sets succeed in both
+diagonal cells. No set gives either
+complete pattern at any of the 25
+boundaries, even before restricting
+to correct ordinary answers. Matching
+the negative term to the recipient
+appears important for these positive
+cases. The crossed tests give little
+evidence for a general assignment or
+a general numerical increment.
+
+In the comparison with $b=4$, all four
+donors give the requested result at
+boundary 17 only for $88$ and $89$
+among the 36 left inputs. For $88$ and
+$93$ they all give 272. This matches
+the first requested result but misses
+the second by 20.
+
+\paragraph{Repeating the comparison in Qwen3.5-9B-Base.}
+All 273 sets pass the six ordinary checks,
+giving 546 diagonal cells with 47
+different totals. Immediately before
+block 19 all 546 yield the multiplier
+pair. After the block, 85 yield that
+pair and eight give both partial-product
+predictions. All eight also pass both
+calibrations. Across the 546 crossed
+cells, neither the row nor column
+prediction ever holds for both donors.
+Changing $R$ alone at this boundary
+always retains the old answer. Changing
+$E$ alone yields five paired partial-product
+hits, three with paired calibration.
+
+The motivating examples depend on
+the ordering of the donor digits. At
+boundary 20 the four donors in
+Table~\ref{tab:basespecific} give
+$272,272,264,272$ for $88\times4$
+and $252,264,252,252$ for $93\times4$.
+Each misses exactly one of the four
+predictions. None of the 36 left numbers
+works for all four donors at this
+boundary. One block later two do,
+87 and 89. These results limit the
+interpretation of the original paired hits.
+
+\paragraph{What can the first token do alone?}
+The tens digit must change in every
+set, but some edits may achieve this
+simply by changing the hundreds digit.
+After examining the preceding Qwen2.5
+counts we added a control. For all
+144 distinct recipients, supply each
+possible first digit in turn and generate
+the rest freely with no change to the
+model. Reconstruct a transfer by taking
+the first token that the edit actually
+generated, then the ordinary continuation
+of that digit. If the first token is wrong
+the reconstruction already fails.
+
+Use the same total forward batch size as
+in the activation experiments and check
+all ordinary outputs. As an additional
+test the last boundary in Qwen2.5
+comes after every attention layer.
+A prompt intervention there cannot
+change later predictions except via
+the generated tokens. We check for
+exact agreement of the reconstructed
+and observed trajectories starting
+with any decimal digit.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrll*{8}{r}@{}}
+\toprule
+Qwen & $i$ & Sites & Set & $N$ & First & Text & Full & Full only & Text only & Shared & Forced\\
+\midrule
+\inputrows tables/baseline_text.tex
+\bottomrule
+\end{tabular}
+\caption{Reconstructing paired partial-product hits using just the generated first digit. First requires both first predictions to match. Text then uses the ordinary continuation. Full retains the edit. Shared counts their intersection. Forced supplies the desired first digit regardless of what the edit produces. Same and Different partition the clean diagonal cells by whether the requested hundreds digit changes.}
+\label{tab:basetext}
+\end{table*}
+
+For the last-boundary check, all 2,223
+Qwen2.5 trajectories beginning with a
+digit match exactly. At boundary 17,
+the edit produces the desired first
+digit for both donors on 372 of the
+486 clean diagonal cells. From those
+digits, ordinary continuation gives
+21 paired successes. Only 12 of these
+coincide with the 54 under continued
+intervention. The edit thus gains
+42 successes and loses nine relative
+to the token control. Six successes
+occur in the 114 cells where even the
+first token need not change. A
+difference in the visible history
+alone cannot explain the full set
+of positive cases.
+
+For the 9B model at boundary 20,
+285 of the 546 diagonal cells have
+both desired first digits. The
+ordinary continuation yields three
+paired hits, none of the eight
+observed with the intervention.
+Three of the eight were cases
+where the requested hundreds digit
+was already correct for the unedited
+equation. Thus these cases also
+depend on more than the first
+digit shown to the model.

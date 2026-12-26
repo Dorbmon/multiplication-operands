@@ -1,0 +1,58 @@
+\subsection{How stable is the layer choice?}
+\label{app:stability}
+Each development scan uses two directed contrasts for each of
+27 left operands. The two criteria select the same block.
+They are related interventions. Both change information at $R$
+and allow later blocks to respond, so agreement need not be an
+independent discovery. Could the same examples be responsible
+for both selections?
+
+Keep all recorded model outputs fixed. For a block $i$ and
+left operand $n$, let $s_{in}$ count eligible successes of a
+single value intervention. For the other criterion use the
+decrease in successes between residual insertion before $i$
+and just after it. Each total is a sum over $n$. For the
+winner $w$ and a competitor $i$ form the 27 differences
+$s_{wn}-s_{in}$, sorted as $d_{i1}\le\cdots\le d_{i,27}$.
+The smallest possible lead over any competitor on any subset
+of $k$ left inputs is exactly
+\[
+  \min_{i\ne w} \sum_{j=1}^k d_{ij}.
+\]
+Choosing the $k$ least favorable inputs realizes the sum for
+each fixed competitor. A positive value rules out ties even
+before applying the logit criterion. Each left input keeps both
+contrasts and all clean checks. Cases without an eligible row
+contribute zero.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & &\multicolumn{2}{c}{Drop}&\multicolumn{2}{c}{Read}&\multicolumn{3}{c}{Selection frequency}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-10}
+Model & Block & $N$ & Size & Lead & Size & Lead & Best head & Head pair & MLP\\
+\midrule
+\inputrows tables/series_worst.tex
+\bottomrule
+\end{tabular}
+\caption{Selection under changes to the development set. $N$ counts eligible contrasts out of 54. Size is the smallest number of distinct left inputs at and above which every subset has the same strict winner. Lead is the worst lead on 13 inputs in exact counts. The last columns resample the 27 left inputs with replacement and report how often the original choices at the selected layer recur.}
+\label{tab:stability}
+\end{table*}
+
+In the first eleven checkpoints every subset of at least eight left
+inputs preserves both winners (Table~\ref{tab:stability}).
+Appendix~\ref{app:forecast} repeats this check
+on two further checkpoints.
+This includes all partitions into 13 and 14 where one subset
+chooses the drop and the other chooses the value site.
+The result concerns this fixed panel, template and execution.
+It says nothing about left inputs outside the panel.
+
+At the chosen block the same stability does not extend to
+all individual heads and MLPs. In 10,000 draws of left inputs
+with replacement, the unordered top pair recurs in 59.1\% of
+draws for Qwen3.5-9B-Base. The original receiver is selected
+in 55.5\% for Gemma 4 and 36.8\% for SmolLM2. These frequencies
+measure sensitivity to the weights of the observed equations.
+They are not probabilities that a component is part of a circuit.

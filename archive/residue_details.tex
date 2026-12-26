@@ -1,0 +1,98 @@
+\section{How much of a digit is needed?}
+\label{app:mod}
+A last digit uniquely specifies a residue modulo two and one modulo five. Multiplication modulo two is an AND on parity bits. Multiplication modulo five gives the second residue. The two results determine the answer modulo ten. This identity suggests a way to intervene on the input tables, even if the model ultimately implements a different algorithm.
+
+\paragraph{Arithmetic and control labelings.}
+Write $w_d$ for the summed residual write from the chosen heads when the input is digit $d$, with attention weights held at their development means. In this section we also estimate the right value for multiplier zero, using the same left inputs as for the other multipliers. We can now use a balanced $2\times5$ table indexed by $(p,r)=(d\bmod2,d\bmod5)$. For each input role we compare three approximations,
+\begin{align*}
+  w^{(2)}_d&=\bar w_{p,\cdot}, \qquad w^{(5)}_d=\bar w_{\cdot,r},\\
+  \widehat w_d&=\bar w_{p,\cdot}+\bar w_{\cdot,r}-\bar w_{\cdot,\cdot}.
+\end{align*}
+The first two discard all information about one factor in the table. The last retains a single shared parity direction and up to four residue directions. We apply the approximations to both inputs simultaneously. The MLPs, norms, background writes and vocabulary readout stay fixed.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Test & $N$ & Full & P & F & Fit & Size & Omit\\
+\midrule
+\inputrows tables/mod_factors.tex
+\bottomrule
+\end{tabular}
+\caption{Last-digit reconstruction. P scores only parity using parity means, F scores only remainder modulo five using modulo-five means. Every other column requires the exact digit. Full uses the original digit tables.}
+\label{tab:mod}
+\end{table}
+
+\paragraph{Can the input be reconstructed without its own entry?}
+With $p'=1-p$, replace $w_{p,r}$ by
+\[
+ w_{p',r}+\tfrac14\sum_{s\ne r}(w_{p,s}-w_{p',s}).
+\]
+This removes the requested entry from the reconstruction formula (Omit). The original Fit includes that entry in the means. Size rescales Fit around the grand mean to the original centered norm for that digit.
+
+\paragraph{Fixed constants.}
+The folded test in Appendix~\ref{app:detached} changes constants with the held-out left residue class. To rule out a cue from that choice, Fixed uses one background for the entire grid, including multiplier zero, and the same three left prefixes per unit as before. We use all 29 development left operands for the right table and their equations with multipliers 1 to 9 for the constants. Other repeats Fixed after replacing the worked examples with $29\times3=87$, $51\times6=306$, $82\times9=738$. We re-estimate all tables under that prefix. Every condition in each fixed grid runs in the same batch shape.
+
+With only the parity means, the 100 pairs reduce to four distinct inputs and the parity is correct on all four, under both prefixes. With only the modulo-five means there are 25 distinct inputs. Their predicted residues are correct on 23 and 24 respectively (Table~\ref{tab:mod}). Counting repetitions as independent tests would overstate this evidence.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+& & Arithmetic & \multicolumn{4}{c}{119 other pairings} & \multicolumn{4}{c}{15 other orientations}\\
+\cmidrule(lr){4-7}\cmidrule(l){8-11}
+Test & Method & Exact & Mean & Max & Better & Tied & Mean & Max & Better & Tied\\
+\midrule
+\inputrows tables/mod_controls.tex
+\bottomrule
+\end{tabular}
+\caption{Equal-dimensional relabelings in the restricted calculation. Better and Tied count alternatives compared with the arithmetic labeling. Each label assignment applies to both input tables.}
+\label{tab:modcontrols}
+\end{table*}
+
+\paragraph{Matched alternative groups.}
+Keep even and odd groups fixed and vary the bijection pairing even and odd digits. Each pair defines one column. Alternatively, keep the five arithmetic pairs and swap the row labels independently in each column, identifying global row flips. These enumerate 120 pairings and 16 orientations, including the arithmetic labeling in both sets. With Fit, the arithmetic labeling beats every comparison in both families. It is not unique under Omit (Table~\ref{tab:modcontrols}). In the folded run, Fit loses 48.8\% of the centered left-write energy and 46.8\% on the right, compared with respective averages of 43.7\% and 43.6\% lost under the 119 other pairings. Its advantage in digit recovery therefore does not follow simply from preserving more of each write.
+
+\paragraph{Testing independence in a normal run.}
+In the intact model, change one operand digit $c$ to $d$. For right edits keep the entire multiplicand fixed. For left edits keep its tens and the multiplier fixed. Use evaluation tens, require three-digit products on both sides and exclude the demonstrations. Let $y,z$ be the original and alternative last digits. Require $y,z$ to differ both in parity and modulo five. The four distinct predictions are $y$, $(y+5)\bmod 10$ (P), $(z+5)\bmod 10$ (F), and $z$ (PF). Only in this test P denotes a parity change. We use the ordinary clean prefix and edit the query predicting the last digit. The corresponding hybrid input digits for P and F are $(c+5)\bmod 10$ and $(d+5)\bmod 10$.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Input & Edit & P & F & PF & All\\
+\midrule
+\inputrows tables/mod_exchange.tex
+\bottomrule
+\end{tabular}
+\caption{Can each intervention separately produce the correct modular change? Of 474 right contrasts, 400 qualify. Of 614 left contrasts, 486 qualify. All requires all three changes to succeed on the same input.}
+\label{tab:modexchange}
+\end{table}
+
+At block 16 we use the original attention and Eq.~\ref{eq:edge}, through H7,H8 for $R$ and H0,H8,H11 for the units. Shift adds the change in the corresponding mean value to the actual cached value, preserving the original deviations. Size rescales this shift within each key--value group to match the displacement to the hybrid prototype. Fit and Omit replace the value with the respective table reconstructions. Whole provides the actual mean value of the requested digit, including any interaction. For the two single changes it therefore supplies the corresponding hybrid digit explicitly. This is a positive control.
+
+Table~\ref{tab:modexchange} limits what we infer from the restricted computation. The arithmetic grouping gives a useful compression of the input tables. Independent shifts in the ordinary computation succeed much less often. A model could use correlations between residues, recipient context, or the earlier generated digits. The tests do not establish two independent modular circuits.
+
+\subsection{Can other cells predict the interaction?}
+\label{app:modmixed}
+Here we apply Eq.~\ref{eq:cross} within the calculation with fixed constants. Withhold one cell $(u,b)$ of the $10\times10$ table. In each MLP take the mean of each quantity over the other nine multipliers on row $u$ (L), the other nine units in column $b$ (R) and the 81 entries outside both (B). These quantities include the MLP's normalized input, activated gate, up projection and output. Form $O$ and $C$ from the corresponding means as in Section~\ref{sec:mixed}. B is the background mean here. The estimates use no labels. The table being approximated is the response of the restricted computation, whose constant terms originate from development examples.
+
+For a single layer, supply the estimated write and recompute subsequent MLPs from the new residual. Alternatively, supply estimated writes in all eight layers, without using any native MLP output for the requested pair in these estimates. The latter calculation still starts with the two separate digits and includes their original residual contributions. In the removal column only, we subtract the estimated $C$ from the recorded native response of each indicated layer.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+Prefix & MLP & Full & $O$ & $O+C$ & Left & Right & Gate & Input & $O-C$ & No $C$ & Cosine\\
+\midrule
+\inputrows tables/mod_mixed.tex
+\bottomrule
+\end{tabular}
+\caption{Last digits on the full 100-cell grid, with fixed backgrounds. Left and Right add to $O$ just the summand involving the corresponding gate change. Gate multiplies the separate additive estimates of the gate and up projections, then applies the down projection. Input applies the MLP to the additive estimate of its normalized input. Cosine averages agreement of $C$ with the actual write minus $O$.}
+\label{tab:modmixed}
+\end{table*}
+
+At M19 the mixed estimate raises 68 correct last digits to 92 on the first prefix, and 71 to 93 on the second. At M20 the corresponding improvements are 59 to 78 and 56 to 76. A layer with a high mean cosine can have a small impact on the predicted tokens. In particular M16 has the greatest alignment and few losses under the additive intervention. Replacing every MLP simultaneously gives only 53 and 49 with $O+C$. Interactions formed from marginal responses at separate layers miss much of the full calculation.

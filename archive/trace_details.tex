@@ -1,0 +1,244 @@
+\clearpage
+\subsection{Does the change reach channel 3533?}
+\label{app:scalarm}
+Earlier experiments identified channel
+3533 in M22 using a restricted message
+and tested it by replacing attention
+outputs with means. Here we follow the
+change induced by H7 and H8 through
+M20, the three heads and the candidate
+channel. This uses the original network
+at full width. We specified the tests
+after seeing the original demonstration
+results in Appendix~\ref{app:afterm}.
+
+\paragraph{Separating three contributions.}
+Keep H7 and H8 changed at every query,
+including $E$. Use $G$'s generated
+first digit and the $F$ cache at $E$
+as before. When choosing the second
+digit, let the three heads in block 22
+see the keys and values at $E$ from
+either $F$ or a source $S=G,V,W$.
+Only this single query can access the
+changed entries. Collect the residual
+after this attention operation, $r$,
+and the vector of all gate times up
+activations in M22, $z$. Index the two
+calculations by 0 for $F$ and 1 for
+$S$. Let $D_j$ be the column of the
+MLP output projection for channel $j$
+and $c=3533$. Supply block 23 with
+\[
+ r_i+D_c z_{j,c}+\sum_{\ell\ne c}D_\ell z_{k,\ell}.
+\]
+Test all eight triples $i,j,k$ of
+binary choices with mask index
+$i+2j+4k$. Compute the projection in
+one matrix product after assembling
+the channels. Recompute the final
+block including its cache at this
+position. Let the last two tokens
+follow freely. Verify the two
+endpoint sequences and top-two
+margins against uninterrupted runs.
+
+\paragraph{Which sign?}
+Let $u_d$ be the output embedding of
+digit $d$ multiplied elementwise by
+the learned scale of the last norm.
+For a unit increase in channel
+$\ell$ compute the coefficient
+\[
+ s_\ell=\frac{\sum_{d=0}^9(d-4.5)
+                     u_d^\top D_\ell}
+                 {\sum_{d=0}^9(d-4.5)^2}.
+\]
+This is the fitted slope of its
+direct contribution to digit scores
+against digit index, omitting the
+response of block 23 and the final
+normalization by residual length.
+We find the largest absolute slope
+at 3533. It is negative. When the
+hundreds digit should stay the same,
+we therefore predict that moving to
+a higher tens digit will decrease
+this activation and moving to a
+lower digit will increase it.
+Check this after changing just the
+three heads' access to the M20 effect.
+Test the three other columns of
+largest absolute slope separately.
+This matches a property of their
+outputs and leaves the actual
+activation changes unconstrained.
+
+\paragraph{One path among several.}
+With the full M20 change $G$ at
+the three heads, allowing only
+the scalar to respond increases
+success from 1,734 to 1,849 of
+2,146 requests. The three control
+columns give at most 1,751.
+Letting everything respond except
+3533 gives 1,928 and letting the
+whole effect through gives 1,954.
+The corresponding counts with new
+demonstrations are 1,812, 1,893,
+at most 1,827, 1,971 and 1,994 of
+2,248. Under the new demonstrations
+the 95\% interval for the loss upon
+restoring only this channel includes
+zero ($-0.1$ to 2.2 percentage
+points). In contrast the interval
+for adding this channel alone runs
+from 2.0 to 5.3. Several routes
+can contribute to the same answer.
+
+Restrict to the 263 cases where the
+requested hundreds agree, tens and
+units both differ and both versions
+of M20 yield the correct first digit.
+Channel 3533 changes in the predicted
+direction on 242. Letting only this
+scalar respond yields 238 products,
+gaining 29 and losing one. Removing
+only its response leaves 237 out
+of a possible 263 against 256 for
+all three contributions. With new
+examples the direction agrees on
+250 of 270. Changing just the scalar
+gives 249 products, a gain of 28
+without losses.
+
+\paragraph{When two signs conflict.}
+Within one hundreds interval the
+same change in multiplier must have
+the same sign as the change in tens
+when that digit differs. After
+seeing the preceding results we
+checked both directions of all
+eligible pairs with different tens
+digits. Among 151 pairs with
+unchanged hundreds the sign agrees
+with the tens digit both ways on
+136. When the tens digit moves
+against the multiplier, as in going
+from 136 to 204, agreement falls
+to 49 of 548 pairs. With new
+demonstrations the counts are
+138 of 154 and 46 of 578.
+Restricting to correct first digits
+in both directions leaves 48 of
+484 and 46 of 493 in the opposed
+group. The effect on this scalar
+does not follow a general rule
+for increasing or decreasing tens.
+These tests change just the cache
+visible to three heads for one
+query. They leave open how other
+inputs to the channel vary.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Trials & Ties & Digits & Source comparisons & Baseline comparisons\\
+\midrule
+\inputrows tables/trace_checks.tex
+\bottomrule
+\end{tabular}
+\caption{Ties count equal top scores in the three continuation steps. Digits counts decimal winners at the second prediction. We reproduce the corresponding outputs of Appendix~\ref{app:afterm} for the single-query three-head intervention whenever the first tokens coincide, and for every baseline with $G$'s first token.}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Index & Channel & Rank & Slope\\
+\midrule
+\inputrows tables/trace_cells.tex
+\bottomrule
+\end{tabular}
+\caption{Control channels by absolute slope over the 4,864 columns of the down projection.}
+\end{table*}
+
+\newcommand{\scalarfocus}[2]{%
+\begin{table*}[tp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&&\multicolumn{8}{c}{Contributions taken from the changed calculation}&\multicolumn{3}{c}{Average change}\\
+\cmidrule(lr){4-11}\cmidrule(l){12-14}
+Cases & Source & $n$ & None & S & C & SC & R & SR & CR & All & S & C & R\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Exact products under #1 demonstrations. S takes the residual skip, C channel 3533 and R all remaining channels of M22. The last three columns give gains in counts averaged over the six possible orders. The populations are defined in Appendix~\ref{app:afterm}.}
+\end{table*}}
+\scalarfocus{original}{tables/trace_focusO.tex}
+\scalarfocus{new}{tables/trace_focusN.tex}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll*{8}{r}@{}}
+\toprule
+& Cases & Source & Channel & $n$ & Higher & Match & Lower & Match & Ties & Total matches\\
+\midrule
+\inputrows tables/trace_direction.tex
+\bottomrule
+\end{tabular}
+\caption{Predicted direction of the response. Higher and Lower refer to the desired tens digit relative to the original. Each Match column counts changes in activation that, multiplied by the digit slope, move in that direction. No correct token enters the computation.}
+\label{tab:tracedirection}
+\end{table*}
+
+\newcommand{\scalardelta}[2]{%
+\begin{table*}[p]
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Cases & Source & A & B & Gain & Loss & Points & Low & High\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{Paired changes in exact products with #1 demonstrations. Compare A with B. Masks 2 and 5 transmit the response of channel 3533 alone and of everything except this channel. Masks 0 and 7 omit or transmit the full response. Whole-left-operand 95\% intervals use 10,000 paired resamples.}
+\end{table*}}
+\scalardelta{original}{tables/trace_deltaO.tex}
+\scalardelta{new}{tables/trace_deltaN.tex}
+
+\newcommand{\scalarscores}[2]{%
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ll*{12}{r}@{}}
+\toprule
+&&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Eligible}&\multicolumn{3}{c}{Strict}&\multicolumn{3}{c}{Agree}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(l){12-14}
+& Mask & Two & Hit & Logit & Two & Hit & Logit & Two & Hit & Logit & Two & Hit & Logit\\
+\midrule
+\inputrows #2
+\bottomrule
+\end{tabular}
+\caption{All conditions with #1 examples. Two counts the first two digits correct and Hit counts the exact product and newline. Logit is the mean change in target minus original tens score from mask 0. It is zero by construction on cases requiring no change to the tens digit. Only and omit use alternative channels indexed in order of absolute slope.}
+\end{table*}}
+\scalarscores{original}{tables/trace_scoresO.tex}
+\scalarscores{new}{tables/trace_scoresN.tex}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll*{9}{r}@{}}
+\toprule
+& Panel & Signs & Source & $n$ & Match & Tie & Pairs & Both & Positive & Logit & Gain & Loss\\
+\midrule
+\inputrows tables/trace_opposing.tex
+\bottomrule
+\end{tabular}
+\caption{Exploratory sign test at 3533. All directions require different tens digits and correct ordinary endpoints. Lead also requires $G$ to produce the correct first digit. Same holds hundreds fixed. For different hundreds the tens digit can move with the multiplier (Aligned) or against it (Opposed). Match counts the directions predicted from the tens digit. Both requires agreement in both eligible directions of a pair. Positive counts increases in the target versus old tens margin from transmitting just the scalar. Logit gives the mean change. Gain and Loss use exact products.}
+\label{tab:opposingsigns}
+\end{table*}

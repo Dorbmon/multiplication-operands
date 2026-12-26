@@ -1,0 +1,4554 @@
+{
+  "all": {
+    "n": 520,
+    "groups": 69,
+    "clean": 149,
+    "counts": {
+      "base": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 237,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 520
+      },
+      "literal": {
+        "operation": 339,
+        "arguments": 0,
+        "retained": 0,
+        "to_sum": 506,
+        "to_product": 347,
+        "first_op": 429,
+        "same": 0
+      },
+      "sham": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 237,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 520
+      },
+      "cut0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 237,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 30,
+        "same": 239
+      },
+      "cut1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 235,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 31,
+        "same": 233
+      },
+      "cut2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 231,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 29,
+        "same": 228
+      },
+      "cut3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 239,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 30,
+        "same": 223
+      },
+      "cut4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 246,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 30,
+        "same": 224
+      },
+      "cut5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 262,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 227
+      },
+      "cut6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 258,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 223
+      },
+      "cut7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 264,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 221
+      },
+      "cut8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 242,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 33,
+        "same": 199
+      },
+      "cut9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 282,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 36,
+        "same": 206
+      },
+      "cut10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 278,
+        "to_sum": 1,
+        "to_product": 2,
+        "first_op": 38,
+        "same": 197
+      },
+      "cut11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 288,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 36,
+        "same": 195
+      },
+      "cut12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 278,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 38,
+        "same": 185
+      },
+      "cut13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 263,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 38,
+        "same": 173
+      },
+      "cut14": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 261,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 37,
+        "same": 168
+      },
+      "cut15": {
+        "operation": 0,
+        "arguments": 24,
+        "retained": 6,
+        "to_sum": 2,
+        "to_product": 0,
+        "first_op": 28,
+        "same": 3
+      },
+      "cut16": {
+        "operation": 0,
+        "arguments": 36,
+        "retained": 3,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 28,
+        "same": 1
+      },
+      "cut17": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 269,
+        "to_sum": 18,
+        "to_product": 1,
+        "first_op": 31,
+        "same": 450
+      },
+      "cut18": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 247,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 488
+      },
+      "cut19": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 244,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 492
+      },
+      "cut20": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 247,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 485
+      },
+      "cut21": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 234,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 510
+      },
+      "cut22": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 231,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 510
+      },
+      "cut23": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 234,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 513
+      },
+      "cut24": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 237,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 520
+      },
+      "mask0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 237,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 520
+      },
+      "mask1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 240,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 31,
+        "same": 501
+      },
+      "mask2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 205,
+        "to_sum": 32,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 440
+      },
+      "mask3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 211,
+        "to_sum": 30,
+        "to_product": 2,
+        "first_op": 36,
+        "same": 439
+      },
+      "mask4": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 119,
+        "to_sum": 55,
+        "to_product": 6,
+        "first_op": 51,
+        "same": 185
+      },
+      "mask5": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 118,
+        "to_sum": 53,
+        "to_product": 6,
+        "first_op": 52,
+        "same": 186
+      },
+      "mask6": {
+        "operation": 2,
+        "arguments": 0,
+        "retained": 47,
+        "to_sum": 91,
+        "to_product": 10,
+        "first_op": 65,
+        "same": 87
+      },
+      "mask7": {
+        "operation": 2,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 85,
+        "to_product": 10,
+        "first_op": 67,
+        "same": 92
+      },
+      "mask8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 203,
+        "to_sum": 61,
+        "to_product": 1,
+        "first_op": 30,
+        "same": 189
+      },
+      "mask9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 213,
+        "to_sum": 57,
+        "to_product": 0,
+        "first_op": 30,
+        "same": 193
+      },
+      "mask10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 143,
+        "to_sum": 90,
+        "to_product": 1,
+        "first_op": 33,
+        "same": 163
+      },
+      "mask11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 144,
+        "to_sum": 89,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 161
+      },
+      "mask12": {
+        "operation": 4,
+        "arguments": 0,
+        "retained": 32,
+        "to_sum": 162,
+        "to_product": 5,
+        "first_op": 65,
+        "same": 46
+      },
+      "mask13": {
+        "operation": 3,
+        "arguments": 0,
+        "retained": 33,
+        "to_sum": 152,
+        "to_product": 5,
+        "first_op": 64,
+        "same": 52
+      },
+      "mask14": {
+        "operation": 11,
+        "arguments": 0,
+        "retained": 4,
+        "to_sum": 229,
+        "to_product": 21,
+        "first_op": 101,
+        "same": 7
+      },
+      "mask15": {
+        "operation": 7,
+        "arguments": 0,
+        "retained": 5,
+        "to_sum": 226,
+        "to_product": 16,
+        "first_op": 95,
+        "same": 10
+      },
+      "value": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 207,
+        "to_sum": 33,
+        "to_product": 1,
+        "first_op": 35,
+        "same": 434
+      },
+      "key": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 236,
+        "to_sum": 24,
+        "to_product": 1,
+        "first_op": 31,
+        "same": 492
+      },
+      "kv": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 205,
+        "to_sum": 32,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 440
+      },
+      "whole_late": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 261,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 37,
+        "same": 168
+      },
+      "op_late": {
+        "operation": 0,
+        "arguments": 6,
+        "retained": 9,
+        "to_sum": 6,
+        "to_product": 0,
+        "first_op": 28,
+        "same": 4
+      },
+      "own": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 236,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 512
+      },
+      "digit": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 244,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 31,
+        "same": 490
+      },
+      "operator": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 203,
+        "to_sum": 33,
+        "to_product": 2,
+        "first_op": 36,
+        "same": 439
+      },
+      "both": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 209,
+        "to_sum": 30,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 443
+      },
+      "head0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 234,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 504
+      },
+      "omit0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 212,
+        "to_sum": 30,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 449
+      },
+      "head1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 234,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 506
+      },
+      "omit1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 208,
+        "to_sum": 31,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 446
+      },
+      "head2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 238,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 504
+      },
+      "omit2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 204,
+        "to_sum": 30,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 438
+      },
+      "head3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 238,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 502
+      },
+      "omit3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 208,
+        "to_sum": 32,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 448
+      },
+      "head4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 234,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 499
+      },
+      "omit4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 206,
+        "to_sum": 31,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 441
+      },
+      "head5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 231,
+        "to_sum": 23,
+        "to_product": 1,
+        "first_op": 33,
+        "same": 491
+      },
+      "omit5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 217,
+        "to_sum": 28,
+        "to_product": 2,
+        "first_op": 36,
+        "same": 461
+      },
+      "head6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 236,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 499
+      },
+      "omit6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 207,
+        "to_sum": 32,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 443
+      },
+      "head7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 223,
+        "to_sum": 28,
+        "to_product": 1,
+        "first_op": 34,
+        "same": 478
+      },
+      "omit7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 224,
+        "to_sum": 23,
+        "to_product": 1,
+        "first_op": 34,
+        "same": 475
+      },
+      "head8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 245,
+        "to_sum": 19,
+        "to_product": 1,
+        "first_op": 30,
+        "same": 494
+      },
+      "omit8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 197,
+        "to_sum": 37,
+        "to_product": 2,
+        "first_op": 38,
+        "same": 420
+      },
+      "head9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 233,
+        "to_sum": 23,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 498
+      },
+      "omit9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 215,
+        "to_sum": 30,
+        "to_product": 2,
+        "first_op": 36,
+        "same": 457
+      },
+      "head10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 233,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 505
+      },
+      "omit10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 205,
+        "to_sum": 32,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 441
+      },
+      "head11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 237,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 503
+      },
+      "omit11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 207,
+        "to_sum": 29,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 442
+      },
+      "head12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 235,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 504
+      },
+      "omit12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 207,
+        "to_sum": 31,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 443
+      },
+      "head13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 229,
+        "to_sum": 22,
+        "to_product": 1,
+        "first_op": 33,
+        "same": 497
+      },
+      "omit13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 214,
+        "to_sum": 30,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 453
+      },
+      "group": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 212,
+        "to_sum": 31,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 450
+      },
+      "rest": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 239,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 497
+      },
+      "to_R": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 238,
+        "to_sum": 23,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 503
+      },
+      "to_E": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 224,
+        "to_sum": 26,
+        "to_product": 1,
+        "first_op": 37,
+        "same": 464
+      },
+      "to_D": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 215,
+        "to_sum": 25,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 476
+      },
+      "to_RE": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 221,
+        "to_sum": 27,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 452
+      },
+      "to_RD": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 216,
+        "to_sum": 24,
+        "to_product": 1,
+        "first_op": 32,
+        "same": 474
+      },
+      "to_ED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 211,
+        "to_sum": 29,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 448
+      },
+      "to_RED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 205,
+        "to_sum": 32,
+        "to_product": 2,
+        "first_op": 37,
+        "same": 440
+      }
+    },
+    "diff": {
+      "late14": {
+        "gain": 24,
+        "loss": 0,
+        "points": 4.615384615384616,
+        "low": 2.6167003766215653,
+        "high": 6.930836147198534
+      },
+      "late16": {
+        "gain": 6,
+        "loss": 18,
+        "points": -2.307692307692308,
+        "low": -4.597921768482361,
+        "high": -0.19569471624266144
+      },
+      "opposite": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "omit": {
+        "gain": 4,
+        "loss": 0,
+        "points": 0.7692307692307693,
+        "low": 0.18831506732934028,
+        "high": 1.5625
+      },
+      "only": {
+        "gain": 0,
+        "loss": 7,
+        "points": -1.3461538461538463,
+        "low": -2.5390625,
+        "high": -0.38095238095238093
+      },
+      "kv": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "head": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "prefix": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "joint": {
+      "op": {
+        "early": 0,
+        "late": 24,
+        "added": 9,
+        "both": 0,
+        "all": 0,
+        "distinct": 0
+      },
+      "whole": {
+        "early": 7,
+        "late": 24,
+        "added": 261,
+        "both": 3,
+        "all": 1,
+        "distinct": 1
+      },
+      "same_on_op": 486,
+      "same_on_both": 509,
+      "same_on_own": 512
+    },
+    "timing": {
+      "common": 18,
+      "changed_lower_lead": {
+        "cut15": 1,
+        "cut16": 3
+      },
+      "hits": [
+        [
+          5,
+          2,
+          7,
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "clean": {
+    "n": 149,
+    "groups": 63,
+    "clean": 149,
+    "counts": {
+      "base": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "literal": {
+        "operation": 149,
+        "arguments": 0,
+        "retained": 0,
+        "to_sum": 149,
+        "to_product": 149,
+        "first_op": 149,
+        "same": 0
+      },
+      "sham": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "cut0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "cut1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 146
+      },
+      "cut2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 146
+      },
+      "cut3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 139,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 139
+      },
+      "cut4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 140,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 140
+      },
+      "cut5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 143,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 143
+      },
+      "cut6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 140,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 140
+      },
+      "cut7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 139,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 139
+      },
+      "cut8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 122,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 122
+      },
+      "cut9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 127,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 127
+      },
+      "cut10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 123,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 123
+      },
+      "cut11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 121,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 121
+      },
+      "cut12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 114,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 114
+      },
+      "cut13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 104,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 104
+      },
+      "cut14": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 103,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 103
+      },
+      "cut15": {
+        "operation": 0,
+        "arguments": 12,
+        "retained": 3,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 14,
+        "same": 3
+      },
+      "cut16": {
+        "operation": 0,
+        "arguments": 18,
+        "retained": 1,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 14,
+        "same": 1
+      },
+      "cut17": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 147
+      },
+      "cut18": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "cut19": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "cut20": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "cut21": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "cut22": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 147
+      },
+      "cut23": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "cut24": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "mask0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "mask1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "mask2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 131
+      },
+      "mask3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 15,
+        "same": 131
+      },
+      "mask4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 64,
+        "to_sum": 12,
+        "to_product": 3,
+        "first_op": 23,
+        "same": 64
+      },
+      "mask5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 62,
+        "to_sum": 13,
+        "to_product": 4,
+        "first_op": 24,
+        "same": 62
+      },
+      "mask6": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 31,
+        "to_sum": 20,
+        "to_product": 4,
+        "first_op": 27,
+        "same": 31
+      },
+      "mask7": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 34,
+        "to_sum": 20,
+        "to_product": 4,
+        "first_op": 27,
+        "same": 34
+      },
+      "mask8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 7,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 97
+      },
+      "mask9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 99,
+        "to_sum": 7,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 99
+      },
+      "mask10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 79,
+        "to_sum": 11,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 79
+      },
+      "mask11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 79,
+        "to_sum": 10,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 79
+      },
+      "mask12": {
+        "operation": 2,
+        "arguments": 0,
+        "retained": 19,
+        "to_sum": 36,
+        "to_product": 2,
+        "first_op": 26,
+        "same": 19
+      },
+      "mask13": {
+        "operation": 2,
+        "arguments": 0,
+        "retained": 21,
+        "to_sum": 34,
+        "to_product": 2,
+        "first_op": 26,
+        "same": 21
+      },
+      "mask14": {
+        "operation": 5,
+        "arguments": 0,
+        "retained": 3,
+        "to_sum": 58,
+        "to_product": 9,
+        "first_op": 42,
+        "same": 3
+      },
+      "mask15": {
+        "operation": 4,
+        "arguments": 0,
+        "retained": 4,
+        "to_sum": 59,
+        "to_product": 8,
+        "first_op": 40,
+        "same": 4
+      },
+      "value": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 130,
+        "to_sum": 2,
+        "to_product": 0,
+        "first_op": 16,
+        "same": 130
+      },
+      "key": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 146
+      },
+      "kv": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 131
+      },
+      "whole_late": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 103,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 103
+      },
+      "op_late": {
+        "operation": 0,
+        "arguments": 4,
+        "retained": 3,
+        "to_sum": 2,
+        "to_product": 0,
+        "first_op": 14,
+        "same": 3
+      },
+      "own": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 146
+      },
+      "digit": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 147
+      },
+      "operator": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 128,
+        "to_sum": 2,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 128
+      },
+      "both": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 130,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 130
+      },
+      "head0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 146
+      },
+      "omit0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 132,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 132
+      },
+      "head1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 146
+      },
+      "omit1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 133,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 133
+      },
+      "head2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "omit2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 128,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 128
+      },
+      "head3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 147
+      },
+      "omit3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 133,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 133
+      },
+      "head4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 147
+      },
+      "omit4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 131
+      },
+      "head5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "omit5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 137,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 137
+      },
+      "head6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "omit6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 131
+      },
+      "head7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 141,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 16,
+        "same": 141
+      },
+      "omit7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 142,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 142
+      },
+      "head8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 147
+      },
+      "omit8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 126,
+        "to_sum": 2,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 126
+      },
+      "head9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "omit9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 133,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 133
+      },
+      "head10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "omit10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 131
+      },
+      "head11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 149
+      },
+      "omit11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 132,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 132
+      },
+      "head12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 148
+      },
+      "omit12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 132,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 132
+      },
+      "head13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 145,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 16,
+        "same": 145
+      },
+      "omit13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 135,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 135
+      },
+      "group": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 134,
+        "to_sum": 2,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 134
+      },
+      "rest": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 147
+      },
+      "to_R": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 146
+      },
+      "to_E": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 141,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 16,
+        "same": 141
+      },
+      "to_D": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 136,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 136
+      },
+      "to_RE": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 140,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 140
+      },
+      "to_RD": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 135,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 15,
+        "same": 135
+      },
+      "to_ED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 130,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 130
+      },
+      "to_RED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 16,
+        "same": 131
+      }
+    },
+    "diff": {
+      "late14": {
+        "gain": 12,
+        "loss": 0,
+        "points": 8.053691275167784,
+        "low": 3.896103896103896,
+        "high": 13.013698630136986
+      },
+      "late16": {
+        "gain": 2,
+        "loss": 8,
+        "points": -4.026845637583892,
+        "low": -8.80503144654088,
+        "high": 0.6535947712418301
+      },
+      "opposite": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "omit": {
+        "gain": 2,
+        "loss": 0,
+        "points": 1.342281879194631,
+        "low": 0.0,
+        "high": 3.3333333333333335
+      },
+      "only": {
+        "gain": 0,
+        "loss": 4,
+        "points": -2.684563758389262,
+        "low": -6.0,
+        "high": 0.0
+      },
+      "kv": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "head": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "prefix": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "joint": {
+      "op": {
+        "early": 0,
+        "late": 12,
+        "added": 3,
+        "both": 0,
+        "all": 0,
+        "distinct": 0
+      },
+      "whole": {
+        "early": 4,
+        "late": 12,
+        "added": 103,
+        "both": 2,
+        "all": 1,
+        "distinct": 1
+      },
+      "same_on_op": 138,
+      "same_on_both": 146,
+      "same_on_own": 146
+    },
+    "timing": {
+      "common": 10,
+      "changed_lower_lead": {
+        "cut15": 0,
+        "cut16": 0
+      },
+      "hits": [
+        [
+          5,
+          2,
+          7,
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "different": {
+    "n": 174,
+    "groups": 47,
+    "clean": 31,
+    "counts": {
+      "base": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 59,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 174
+      },
+      "literal": {
+        "operation": 109,
+        "arguments": 0,
+        "retained": 0,
+        "to_sum": 160,
+        "to_product": 117,
+        "first_op": 138,
+        "same": 0
+      },
+      "sham": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 59,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 174
+      },
+      "cut0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 59,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 59
+      },
+      "cut1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 53
+      },
+      "cut2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 53
+      },
+      "cut3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 48
+      },
+      "cut4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 48
+      },
+      "cut5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 65,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 50
+      },
+      "cut6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 63,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 49
+      },
+      "cut7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 64,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 49
+      },
+      "cut8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 67,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 40
+      },
+      "cut9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 84,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 45
+      },
+      "cut10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 84,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 43
+      },
+      "cut11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 86,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 44
+      },
+      "cut12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 78,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 41
+      },
+      "cut13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 70,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 34
+      },
+      "cut14": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 70,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 33
+      },
+      "cut15": {
+        "operation": 0,
+        "arguments": 1,
+        "retained": 4,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 2
+      },
+      "cut16": {
+        "operation": 0,
+        "arguments": 3,
+        "retained": 2,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 1
+      },
+      "cut17": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 65,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 153
+      },
+      "cut18": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 163
+      },
+      "cut19": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 164
+      },
+      "cut20": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 162
+      },
+      "cut21": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 168
+      },
+      "cut22": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 51,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 166
+      },
+      "cut23": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 170
+      },
+      "cut24": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 59,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 174
+      },
+      "mask0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 59,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 174
+      },
+      "mask1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 58,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 169
+      },
+      "mask2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 148
+      },
+      "mask3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 143
+      },
+      "mask4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 44,
+        "to_sum": 7,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 55
+      },
+      "mask5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 46,
+        "to_sum": 6,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 58
+      },
+      "mask6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 17,
+        "to_sum": 18,
+        "to_product": 0,
+        "first_op": 1,
+        "same": 24
+      },
+      "mask7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 23,
+        "to_sum": 16,
+        "to_product": 0,
+        "first_op": 2,
+        "same": 28
+      },
+      "mask8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 46,
+        "to_sum": 12,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 38
+      },
+      "mask9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 51,
+        "to_sum": 10,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 39
+      },
+      "mask10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 32,
+        "to_sum": 22,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 32
+      },
+      "mask11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 34,
+        "to_sum": 22,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 33
+      },
+      "mask12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 4,
+        "to_sum": 38,
+        "to_product": 0,
+        "first_op": 2,
+        "same": 7
+      },
+      "mask13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 5,
+        "to_sum": 37,
+        "to_product": 0,
+        "first_op": 2,
+        "same": 7
+      },
+      "mask14": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 0,
+        "to_sum": 57,
+        "to_product": 1,
+        "first_op": 7,
+        "same": 0
+      },
+      "mask15": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 0,
+        "to_sum": 54,
+        "to_product": 0,
+        "first_op": 5,
+        "same": 1
+      },
+      "value": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 145
+      },
+      "key": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 166
+      },
+      "kv": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 148
+      },
+      "whole_late": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 70,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 33
+      },
+      "op_late": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 6,
+        "to_sum": 2,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 3
+      },
+      "own": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 170
+      },
+      "digit": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 59,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 163
+      },
+      "operator": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 152
+      },
+      "both": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 149
+      },
+      "head0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 166
+      },
+      "omit0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 150
+      },
+      "head1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 167
+      },
+      "omit1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 152
+      },
+      "head2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 167
+      },
+      "omit2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 146
+      },
+      "head3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 57,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 168
+      },
+      "omit3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 151
+      },
+      "head4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 52,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 163
+      },
+      "omit4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 148
+      },
+      "head5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 160
+      },
+      "omit5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 152
+      },
+      "head6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 165
+      },
+      "omit6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 149
+      },
+      "head7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 155
+      },
+      "omit7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 57,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 156
+      },
+      "head8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 170
+      },
+      "omit8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 52,
+        "to_sum": 3,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 141
+      },
+      "head9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 57,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 162
+      },
+      "omit9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 153
+      },
+      "head10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 168
+      },
+      "omit10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 150
+      },
+      "head11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 165
+      },
+      "omit11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 147
+      },
+      "head12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 57,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 166
+      },
+      "omit12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 150
+      },
+      "head13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 161
+      },
+      "omit13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 151
+      },
+      "group": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 150
+      },
+      "rest": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 58,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 167
+      },
+      "to_R": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 57,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 167
+      },
+      "to_E": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 56,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 156
+      },
+      "to_D": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 51,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 156
+      },
+      "to_RE": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 54,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 152
+      },
+      "to_RD": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 50,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 158
+      },
+      "to_ED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 55,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 150
+      },
+      "to_RED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 53,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 0,
+        "same": 148
+      }
+    },
+    "diff": {
+      "late14": {
+        "gain": 1,
+        "loss": 0,
+        "points": 0.5747126436781609,
+        "low": 0.0,
+        "high": 1.89873417721519
+      },
+      "late16": {
+        "gain": 0,
+        "loss": 2,
+        "points": -1.1494252873563218,
+        "low": -2.9764125799573558,
+        "high": 0.0
+      },
+      "opposite": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "omit": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "only": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "kv": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "head": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "prefix": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "joint": {
+      "op": {
+        "early": 0,
+        "late": 1,
+        "added": 6,
+        "both": 0,
+        "all": 0,
+        "distinct": 0
+      },
+      "whole": {
+        "early": 0,
+        "late": 1,
+        "added": 70,
+        "both": 0,
+        "all": 0,
+        "distinct": 0
+      },
+      "same_on_op": 165,
+      "same_on_both": 171,
+      "same_on_own": 170
+    },
+    "timing": {
+      "common": 1,
+      "changed_lower_lead": {
+        "cut15": 1,
+        "cut16": 3
+      },
+      "hits": []
+    }
+  },
+  "new": {
+    "n": 324,
+    "groups": 66,
+    "clean": 98,
+    "counts": {
+      "base": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 324
+      },
+      "literal": {
+        "operation": 213,
+        "arguments": 0,
+        "retained": 0,
+        "to_sum": 313,
+        "to_product": 219,
+        "first_op": 272,
+        "same": 0
+      },
+      "sham": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 324
+      },
+      "cut0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 20,
+        "same": 151
+      },
+      "cut1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 21,
+        "same": 146
+      },
+      "cut2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 144,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 20,
+        "same": 141
+      },
+      "cut3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 152,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 21,
+        "same": 141
+      },
+      "cut4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 154,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 21,
+        "same": 141
+      },
+      "cut5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 167,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 21,
+        "same": 143
+      },
+      "cut6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 162,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 21,
+        "same": 141
+      },
+      "cut7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 167,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 22,
+        "same": 140
+      },
+      "cut8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 158,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 127
+      },
+      "cut9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 175,
+        "to_sum": 0,
+        "to_product": 1,
+        "first_op": 26,
+        "same": 129
+      },
+      "cut10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 177,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 27,
+        "same": 124
+      },
+      "cut11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 184,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 25,
+        "same": 121
+      },
+      "cut12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 179,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 26,
+        "same": 116
+      },
+      "cut13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 170,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 25,
+        "same": 110
+      },
+      "cut14": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 164,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 25,
+        "same": 105
+      },
+      "cut15": {
+        "operation": 0,
+        "arguments": 18,
+        "retained": 3,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 20,
+        "same": 1
+      },
+      "cut16": {
+        "operation": 0,
+        "arguments": 25,
+        "retained": 1,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 20,
+        "same": 0
+      },
+      "cut17": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 172,
+        "to_sum": 13,
+        "to_product": 1,
+        "first_op": 22,
+        "same": 282
+      },
+      "cut18": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 156,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 303
+      },
+      "cut19": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 153,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 302
+      },
+      "cut20": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 154,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 297
+      },
+      "cut21": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 145,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 316
+      },
+      "cut22": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 142,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 316
+      },
+      "cut23": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 319
+      },
+      "cut24": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 324
+      },
+      "mask0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 324
+      },
+      "mask1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 151,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 22,
+        "same": 310
+      },
+      "mask2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 129,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 271
+      },
+      "mask3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 133,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 26,
+        "same": 270
+      },
+      "mask4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 68,
+        "to_sum": 38,
+        "to_product": 4,
+        "first_op": 36,
+        "same": 105
+      },
+      "mask5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 69,
+        "to_sum": 36,
+        "to_product": 5,
+        "first_op": 36,
+        "same": 107
+      },
+      "mask6": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 28,
+        "to_sum": 62,
+        "to_product": 8,
+        "first_op": 43,
+        "same": 53
+      },
+      "mask7": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 34,
+        "to_sum": 57,
+        "to_product": 8,
+        "first_op": 43,
+        "same": 56
+      },
+      "mask8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 135,
+        "to_sum": 39,
+        "to_product": 1,
+        "first_op": 22,
+        "same": 124
+      },
+      "mask9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 141,
+        "to_sum": 38,
+        "to_product": 0,
+        "first_op": 22,
+        "same": 126
+      },
+      "mask10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 100,
+        "to_sum": 61,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 110
+      },
+      "mask11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 99,
+        "to_sum": 60,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 108
+      },
+      "mask12": {
+        "operation": 3,
+        "arguments": 0,
+        "retained": 24,
+        "to_sum": 104,
+        "to_product": 4,
+        "first_op": 41,
+        "same": 31
+      },
+      "mask13": {
+        "operation": 2,
+        "arguments": 0,
+        "retained": 26,
+        "to_sum": 99,
+        "to_product": 4,
+        "first_op": 41,
+        "same": 35
+      },
+      "mask14": {
+        "operation": 8,
+        "arguments": 0,
+        "retained": 4,
+        "to_sum": 146,
+        "to_product": 14,
+        "first_op": 67,
+        "same": 6
+      },
+      "mask15": {
+        "operation": 4,
+        "arguments": 0,
+        "retained": 5,
+        "to_sum": 142,
+        "to_product": 10,
+        "first_op": 62,
+        "same": 8
+      },
+      "value": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 132,
+        "to_sum": 21,
+        "to_product": 1,
+        "first_op": 25,
+        "same": 267
+      },
+      "key": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 148,
+        "to_sum": 18,
+        "to_product": 1,
+        "first_op": 22,
+        "same": 306
+      },
+      "kv": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 129,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 271
+      },
+      "whole_late": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 164,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 25,
+        "same": 105
+      },
+      "op_late": {
+        "operation": 0,
+        "arguments": 4,
+        "retained": 5,
+        "to_sum": 3,
+        "to_product": 0,
+        "first_op": 20,
+        "same": 2
+      },
+      "own": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 320
+      },
+      "digit": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 155,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 22,
+        "same": 307
+      },
+      "operator": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 127,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 26,
+        "same": 271
+      },
+      "both": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 271
+      },
+      "head0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 316
+      },
+      "omit0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 132,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 274
+      },
+      "head1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 147,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 315
+      },
+      "omit1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 130,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 274
+      },
+      "head2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 315
+      },
+      "omit2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 126,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 267
+      },
+      "head3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 314
+      },
+      "omit3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 130,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 276
+      },
+      "head4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 145,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 313
+      },
+      "omit4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 128,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 270
+      },
+      "head5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 144,
+        "to_sum": 17,
+        "to_product": 1,
+        "first_op": 24,
+        "same": 304
+      },
+      "omit5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 134,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 26,
+        "same": 282
+      },
+      "head6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 146,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 312
+      },
+      "omit6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 273
+      },
+      "head7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 137,
+        "to_sum": 19,
+        "to_product": 1,
+        "first_op": 25,
+        "same": 295
+      },
+      "omit7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 141,
+        "to_sum": 17,
+        "to_product": 1,
+        "first_op": 25,
+        "same": 292
+      },
+      "head8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 155,
+        "to_sum": 13,
+        "to_product": 1,
+        "first_op": 22,
+        "same": 313
+      },
+      "omit8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 122,
+        "to_sum": 24,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 255
+      },
+      "head9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 145,
+        "to_sum": 17,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 307
+      },
+      "omit9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 135,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 26,
+        "same": 281
+      },
+      "head10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 145,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 314
+      },
+      "omit10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 127,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 271
+      },
+      "head11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 314
+      },
+      "omit11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 130,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 272
+      },
+      "head12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 314
+      },
+      "omit12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 128,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 272
+      },
+      "head13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 142,
+        "to_sum": 16,
+        "to_product": 1,
+        "first_op": 24,
+        "same": 306
+      },
+      "omit13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 136,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 281
+      },
+      "group": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 134,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 276
+      },
+      "rest": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 150,
+        "to_sum": 15,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 311
+      },
+      "to_R": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 149,
+        "to_sum": 17,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 316
+      },
+      "to_E": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 138,
+        "to_sum": 19,
+        "to_product": 1,
+        "first_op": 27,
+        "same": 283
+      },
+      "to_D": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 135,
+        "to_sum": 19,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 294
+      },
+      "to_RE": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 137,
+        "to_sum": 19,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 279
+      },
+      "to_RD": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 134,
+        "to_sum": 18,
+        "to_product": 1,
+        "first_op": 23,
+        "same": 294
+      },
+      "to_ED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 131,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 273
+      },
+      "to_RED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 129,
+        "to_sum": 21,
+        "to_product": 2,
+        "first_op": 27,
+        "same": 271
+      }
+    },
+    "diff": {
+      "late14": {
+        "gain": 18,
+        "loss": 0,
+        "points": 5.555555555555555,
+        "low": 2.6665680473372784,
+        "high": 8.868501529051988
+      },
+      "late16": {
+        "gain": 4,
+        "loss": 11,
+        "points": -2.1604938271604937,
+        "low": -5.298013245033113,
+        "high": 0.5831330025744628
+      },
+      "opposite": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "omit": {
+        "gain": 2,
+        "loss": 0,
+        "points": 0.6172839506172839,
+        "low": 0.0,
+        "high": 1.5772870662460567
+      },
+      "only": {
+        "gain": 0,
+        "loss": 4,
+        "points": -1.2345679012345678,
+        "low": -2.8755604865068913,
+        "high": 0.0
+      },
+      "kv": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "head": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "prefix": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "joint": {
+      "op": {
+        "early": 0,
+        "late": 18,
+        "added": 5,
+        "both": 0,
+        "all": 0,
+        "distinct": 0
+      },
+      "whole": {
+        "early": 4,
+        "late": 18,
+        "added": 164,
+        "both": 3,
+        "all": 1,
+        "distinct": 1
+      },
+      "same_on_op": 304,
+      "same_on_both": 316,
+      "same_on_own": 320
+    },
+    "timing": {
+      "common": 14,
+      "changed_lower_lead": {
+        "cut15": 1,
+        "cut16": 2
+      },
+      "hits": [
+        [
+          5,
+          2,
+          7,
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "newclean": {
+    "n": 98,
+    "groups": 50,
+    "clean": 98,
+    "counts": {
+      "base": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "literal": {
+        "operation": 98,
+        "arguments": 0,
+        "retained": 0,
+        "to_sum": 98,
+        "to_product": 98,
+        "first_op": 98,
+        "same": 0
+      },
+      "sham": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "cut0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "cut1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "cut2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 95,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 95
+      },
+      "cut3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 91,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 91
+      },
+      "cut4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 92,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 92
+      },
+      "cut5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 94,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 94
+      },
+      "cut6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 93,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 93
+      },
+      "cut7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 93,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 93
+      },
+      "cut8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 82,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 82
+      },
+      "cut9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 83,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 83
+      },
+      "cut10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 81,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 81
+      },
+      "cut11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 80,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 80
+      },
+      "cut12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 76,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 76
+      },
+      "cut13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 71,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 71
+      },
+      "cut14": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 69,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 69
+      },
+      "cut15": {
+        "operation": 0,
+        "arguments": 10,
+        "retained": 1,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 10,
+        "same": 1
+      },
+      "cut16": {
+        "operation": 0,
+        "arguments": 13,
+        "retained": 0,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 10,
+        "same": 0
+      },
+      "cut17": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "cut18": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "cut19": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "cut20": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "cut21": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "cut22": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "cut23": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "cut24": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "mask0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "mask1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "mask2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 87,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 87
+      },
+      "mask3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 88,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 11,
+        "same": 88
+      },
+      "mask4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 39,
+        "to_sum": 9,
+        "to_product": 3,
+        "first_op": 17,
+        "same": 39
+      },
+      "mask5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 39,
+        "to_sum": 10,
+        "to_product": 4,
+        "first_op": 17,
+        "same": 39
+      },
+      "mask6": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 21,
+        "to_sum": 16,
+        "to_product": 4,
+        "first_op": 19,
+        "same": 21
+      },
+      "mask7": {
+        "operation": 1,
+        "arguments": 0,
+        "retained": 24,
+        "to_sum": 16,
+        "to_product": 4,
+        "first_op": 19,
+        "same": 24
+      },
+      "mask8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 69,
+        "to_sum": 5,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 69
+      },
+      "mask9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 70,
+        "to_sum": 5,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 70
+      },
+      "mask10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 57,
+        "to_sum": 8,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 57
+      },
+      "mask11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 57,
+        "to_sum": 7,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 57
+      },
+      "mask12": {
+        "operation": 2,
+        "arguments": 0,
+        "retained": 15,
+        "to_sum": 27,
+        "to_product": 2,
+        "first_op": 18,
+        "same": 15
+      },
+      "mask13": {
+        "operation": 2,
+        "arguments": 0,
+        "retained": 16,
+        "to_sum": 26,
+        "to_product": 2,
+        "first_op": 18,
+        "same": 16
+      },
+      "mask14": {
+        "operation": 4,
+        "arguments": 0,
+        "retained": 3,
+        "to_sum": 41,
+        "to_product": 6,
+        "first_op": 29,
+        "same": 3
+      },
+      "mask15": {
+        "operation": 3,
+        "arguments": 0,
+        "retained": 4,
+        "to_sum": 41,
+        "to_product": 5,
+        "first_op": 27,
+        "same": 4
+      },
+      "value": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 87,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 12,
+        "same": 87
+      },
+      "key": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "kv": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 87,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 87
+      },
+      "whole_late": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 69,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 69
+      },
+      "op_late": {
+        "operation": 0,
+        "arguments": 3,
+        "retained": 1,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 10,
+        "same": 1
+      },
+      "own": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "digit": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "operator": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 84,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 84
+      },
+      "both": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 86,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 86
+      },
+      "head0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "omit0": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 88,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 88
+      },
+      "head1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 95,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 95
+      },
+      "omit1": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 88,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 88
+      },
+      "head2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "omit2": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 85,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 85
+      },
+      "head3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "omit3": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 88,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 88
+      },
+      "head4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "omit4": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 87,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 87
+      },
+      "head5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "omit5": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 90,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 90
+      },
+      "head6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "omit6": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 88,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 88
+      },
+      "head7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 92,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 12,
+        "same": 92
+      },
+      "omit7": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 94,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 94
+      },
+      "head8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "omit8": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 83,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 83
+      },
+      "head9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 97,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 97
+      },
+      "omit9": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 89,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 89
+      },
+      "head10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "omit10": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 87,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 87
+      },
+      "head11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "omit11": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 88,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 88
+      },
+      "head12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 98,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 98
+      },
+      "omit12": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 87,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 87
+      },
+      "head13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 94,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 12,
+        "same": 94
+      },
+      "omit13": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 91,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 91
+      },
+      "group": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 90,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 90
+      },
+      "rest": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "to_R": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 96,
+        "to_sum": 0,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 96
+      },
+      "to_E": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 92,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 12,
+        "same": 92
+      },
+      "to_D": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 91,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 91
+      },
+      "to_RE": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 92,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 92
+      },
+      "to_RD": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 89,
+        "to_sum": 1,
+        "to_product": 0,
+        "first_op": 11,
+        "same": 89
+      },
+      "to_ED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 86,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 86
+      },
+      "to_RED": {
+        "operation": 0,
+        "arguments": 0,
+        "retained": 87,
+        "to_sum": 1,
+        "to_product": 1,
+        "first_op": 12,
+        "same": 87
+      }
+    },
+    "diff": {
+      "late14": {
+        "gain": 10,
+        "loss": 0,
+        "points": 10.204081632653061,
+        "low": 4.301075268817205,
+        "high": 16.666666666666664
+      },
+      "late16": {
+        "gain": 2,
+        "loss": 5,
+        "points": -3.061224489795918,
+        "low": -9.278350515463918,
+        "high": 2.197802197802198
+      },
+      "opposite": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "omit": {
+        "gain": 1,
+        "loss": 0,
+        "points": 1.0204081632653061,
+        "low": 0.0,
+        "high": 3.296703296703297
+      },
+      "only": {
+        "gain": 0,
+        "loss": 3,
+        "points": -3.061224489795918,
+        "low": -7.894736842105263,
+        "high": 0.0
+      },
+      "kv": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "head": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "prefix": {
+        "gain": 0,
+        "loss": 0,
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "joint": {
+      "op": {
+        "early": 0,
+        "late": 10,
+        "added": 1,
+        "both": 0,
+        "all": 0,
+        "distinct": 0
+      },
+      "whole": {
+        "early": 3,
+        "late": 10,
+        "added": 69,
+        "both": 2,
+        "all": 1,
+        "distinct": 1
+      },
+      "same_on_op": 91,
+      "same_on_both": 95,
+      "same_on_own": 96
+    },
+    "timing": {
+      "common": 8,
+      "changed_lower_lead": {
+        "cut15": 0,
+        "cut16": 0
+      },
+      "hits": [
+        [
+          5,
+          2,
+          7,
+          3,
+          4
+        ]
+      ]
+    }
+  }
+}

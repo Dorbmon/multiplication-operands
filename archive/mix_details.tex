@@ -1,0 +1,185 @@
+\subsection{Separating a preference for larger digits from a preference for a particular digit}
+\label{app:mix}
+Why does allowing the final MLP to respond improve the
+answer even when the average slope falls? We designed the
+following tests after seeing Table~\ref{tab:coordclamps}.
+For a sensitivity check we also fixed a third prefix,
+\texttt{13*6=78}, \texttt{25*7=175}, \texttt{82*4=328}
+on separate lines, before running these tests. It uses the
+same test comparisons as the first two prefixes. The
+demonstrations are disjoint from the test endpoints.
+There are 280 eligible substitutions under this prefix.
+
+\paragraph{The target and its competitors.}
+Use the four possible messages to H0,H4,H6 at the tens
+query as before. Hold one MLP's response at its reference
+value or let it respond, with other sublayers left free.
+In both cases H7,H8 use the new right code on the later
+queries. Compute $\Delta l$, the change in the ten logits
+for the tens prediction when the MLP is allowed to respond.
+Let $c_i=i-4.5$, $L=cc^\top/(c^\top c)$ and
+$P=I-\mathbf{1}\mathbf{1}^\top/10$. The centered change
+has the exact split
+\[
+ P\Delta l=L\Delta l+(P-L)\Delta l.
+\]
+Call the first term the linear part. It gives an equal change
+in the difference between every two adjacent logits.
+The second term, called Shape in the tables, can favor
+particular digits independently of this overall trend.
+
+\begin{table*}[tp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Prompt & MLP & $N$ & Gain & Lost & Pos. & Neg. & Share & Total & Linear & Shape\\
+\midrule
+\inputrows tables/coord_response.tex
+\bottomrule
+\end{tabular}
+\caption{Allowing one response. Gain and Lost compare exact answers with holding the write fixed. Pos.\ and Neg.\ count the signs of the change in target versus original tens margin. Share is the fraction of total squared centered logit change along $c$. The last three columns give means of the margin change and its two components, including their signs. The M22 comparison allows A23 and M23 to respond.}
+\label{tab:coordresponse}
+\end{table*}
+
+On the original prompt, allowing M23 to respond raises
+the target digit's logit relative to the original digit's
+on 246 of 268 cases. The mean improvement is 2.681,
+of which just 0.048 comes from the linear part. The
+corresponding contributions for allowing M22 are 4.790
+and 2.449 (Table~\ref{tab:coordresponse}). The original
+digit is a fixed comparator. Another digit may outrank
+both. We next test these directions as interventions in
+the actual computation.
+
+\paragraph{Restricting a write.}
+Write $B$ for the ten digit readout rows with the final
+RMSNorm weights incorporated column by column. For an
+MLP write $y$ and the corresponding reference $y_0$,
+supply
+\[
+ y_0+B^+ D B(y-y_0)
+\]
+at the MLP output. The full residual then goes through
+all remaining sublayers, normalization and full-vocabulary
+decoding. Here $D$ is a projection in ten dimensions.
+Readout, Centered, Linear and Shape use $I,P,L,P-L$,
+respectively. Remainder supplies the component in the
+null space of $B$ instead. Quadratic uses the centered
+vector of $c_i^2$ and Both orders includes this and $c$.
+PC rows use the leading right singular vectors of a matrix
+of centered digit responses. Each row of this matrix is
+$P B(y_+-y_-)$ transposed for one of the 215 development
+equations under the opposite displacements of 50.
+All choices are fixed across prompts.
+
+Keeping just Shape in M23 gives 213, 220 and 221
+substitutions across prompts. Linear gives 181, 185 and
+193. Holding M23 entirely fixed gives 179, 184 and 186.
+Changing only the activated gate in the MLP, with the up
+projection at its reference value, gives 211, 214 and 219.
+In M22 the larger effect is on the up side. The corresponding
+gate-only counts are 146, 152 and 146 and the up-only
+counts are 207, 206 and 214 (Table~\ref{tab:coordmix}).
+
+\paragraph{Which scalar activations carry the change?}
+Index the 4,864 scalar products of activated gate and up
+projection in an MLP by $j$. Use $a_j$ for this activation
+and $w_j^\downarrow$ for the column of the down projection.
+Rank by
+\[
+ \sqrt{\tfrac{1}{215}\sum_{s}
+  (a_{s,j}^+-a_{s,j}^-)^2}
+ \ \lVert D B w_j^\downarrow\rVert_2.
+\]
+Use the same development displacements, with $D=L$ for
+M22 and $D=P-L$ for M23. Thus activation variability alone
+does not imply a high ranking. Scores are computed without
+the answers to the test prompts. We selected the two
+projections in light of the earlier results.
+
+\begin{table*}[tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{.93}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{6}{c}{Original ($N=268$)}&\multicolumn{6}{c}{New ($N=270$)}&\multicolumn{6}{c}{Fresh ($N=280$)}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}\cmidrule(l){14-19}
+&\multicolumn{3}{c}{M22}&\multicolumn{3}{c}{M23}&\multicolumn{3}{c}{M22}&\multicolumn{3}{c}{M23}&\multicolumn{3}{c}{M22}&\multicolumn{3}{c}{M23}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}\cmidrule(l){17-19}
+Edit & Hit & Raw & Lost & Hit & Raw & Lost & Hit & Raw & Lost & Hit & Raw & Lost & Hit & Raw & Lost & Hit & Raw & Lost\\
+\midrule
+\inputrows tables/coord_mix.tex
+\bottomrule
+\end{tabular}
+\caption{One MLP at a time. Hit counts exact answers and Raw includes ineligible cases. Lost counts Full successes lost. Keep and Omit allow the specified number of highest-ranked channels or their complement to respond. Other 64 uses the other choice of $D$ within the given MLP. Random uses a uniform sample of 64. The first two rows are shared controls.}
+\label{tab:coordmix}
+\end{table*}
+
+The top channel in M22 is 3533, with zero-based indexing.
+With this channel alone allowed to respond in M22, 198
+answers are correct. Relative to holding M22 fixed this
+gains 81 successes and loses two, with a 24.6 to 34.5
+percentage point range across 10,000 resamples of left
+inputs. Five random sets of 64 give 119 to 146 correct.
+Holding just channel 3533 fixed still leaves 170 answers.
+In M23 keeping the top 16 gives 217, compared with 183
+for their complement. The 64 selected by exchanging the
+roles of $L$ and $P-L$ are strong in both MLPs. We make
+no claim that the rankings are unique.
+
+\paragraph{Ordinary multiplication.}
+The ten entries of $B w^\downarrow_{3533}$ have correlation
+$-0.990$ with digit index. Increasing the activation thus
+directly favors lower digits. On ordinary inputs compare
+two products in the same hundreds interval, predicting
+a larger product from a smaller activation. Among clean
+equations with different tens digits, accuracy is 88.8\%.
+It falls to 49.9\% for pairs with the same tens digit.
+This pattern recurs on both additional prefixes
+(Table~\ref{tab:cellorder}). Matching on the high partial
+product or the carry separately leaves predictive power.
+This is consistent with a coarse ordering of the sum within
+an interval. The analysis cannot tell whether the two terms
+were ever computed separately.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{New}&\multicolumn{3}{c}{Fresh}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Pairs & $N$ & Ties & Rate & $N$ & Ties & Rate & $N$ & Ties & Rate\\
+\midrule
+\inputrows tables/coord_cell_order.tex
+\bottomrule
+\end{tabular}
+\caption{Ordering within true hundreds class on the 398 ordinary test equations, using the activation at the first generated token. Count each unequal-product pair once. All other rows restrict All to cases with both equations correct. Fixed high or Fixed carry additionally require different tens digits. Both fixed holds both terms constant. Ties get half credit. Pairs reuse equations.}
+\label{tab:cellorder}
+\end{table*}
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Original}&\multicolumn{3}{c}{New}&\multicolumn{3}{c}{Fresh}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Activation & Tens & Exact & Raw & Tens & Exact & Raw & Tens & Exact & Raw\\
+\midrule
+\inputrows tables/coord_cell.tex
+\bottomrule
+\end{tabular}
+\caption{Intervening only on M22 channel 3533 during ordinary multiplication. Conditional takes the mean given the generated leading digit. Reflect uses twice the conditional mean minus the original activation. Raise and Lower use one development standard deviation (13.57). Native and identity answers coincide across all 398 inputs per prompt.}
+\label{tab:cell}
+\end{table*}
+
+On these same inputs, changing the activation from one
+standard deviation above its observed value to one below
+gives a positive shift in logit slope on all 373, 377 and
+375 clean equations. There are only 22, 14 and 13 increases
+in the actual digit and zero, one and zero decreases.
+Removing the activation entirely costs just five correct
+answers under each prefix (Table~\ref{tab:cell}).
+Its large effect in the substitution study coexists with
+considerable robustness to deletion on ordinary inputs.

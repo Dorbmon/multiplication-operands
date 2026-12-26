@@ -1,0 +1,90 @@
+\section{Separating the roles of H7 and H8}
+\label{app:gain}
+The benefit of adding H8 to H7 admits several explanations. H8 could send a second essential quantity. It could strengthen a signal that one head already carries. Or leaving H8 untouched could actively oppose an intervention. We compare these possibilities on the same 2,204 eligible natural changes. These follow-ups were motivated by the two-head results.
+
+\paragraph{When does H8 help?}
+Change one head at every prediction. Add the second at just one query, or omit it only there (Table~\ref{tab:whenhead}). With H7 throughout, adding H8 at $E$ gives 1,996 hits. Adding H8 only at the next query gives 1,609. With H8 throughout, adding H7 at $E$ gives 559. H7 has substantial effects during generation. As one check, omitting it only at the query generating the units digit preserves all first-two-digit successes of the joint edit but costs 1,061 whole products.
+
+\begin{table}[tp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ccrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Add here} & \multicolumn{3}{c}{Omit here}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Head & $q$ & One & Two & Exact & One & Two & Exact\\
+\midrule
+\inputrows tables/links_queries.tex
+\bottomrule
+\end{tabular}
+\caption{The indicated head changes only here, or everywhere except here. The other head always changes. Queries 0, 1 and 2 generate the hundreds, tens and units digits. One and Two require correct prefixes of those lengths. Exact also requires the newline.}
+\label{tab:whenhead}
+\end{table}
+
+\paragraph{Projected changes.}
+Write $W_h$ for the output projection of head $h$ and $\Delta v=v'_R-v_R$ for the common value difference. At the current query let
+\[
+ x=\alpha_{7qR}W_7\Delta v,\qquad
+ y=\alpha_{8qR}W_8\Delta v.
+\]
+At $E$, the mean attention weights are 0.904 and 0.311. Mean norms of $x,y,x+y$ are 6.82, 3.97, 6.98, with mean cosine $-0.257$ between the individual writes. H8 adds substantial signal outside the H7 direction while partly canceling it. Geometry is measured before rounding at the output projection. At later queries each intervention uses the weights computed on its own history.
+
+\begin{table}[tp]
+\centering\small
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Change & One & Two & Exact & Lost & New\\
+\midrule
+\inputrows tables/links_directions.tex
+\bottomrule
+\end{tabular}
+\caption{Role of the projected direction. Lost and New count differences from changing both heads. All counts use the same eligible 2,204 substitutions.}
+\label{tab:directions}
+\end{table}
+
+\paragraph{Direction controls.}
+In Table~\ref{tab:directions}, Size rescales one write to $\|x+y\|$. Project takes the orthogonal projection of $x+y$ onto the named line. Orthogonal H8 uses $x+y-\mathrm{proj}_x(y)$ and the other row interchanges the heads. Sum puts both attention coefficients on a single projection. Swap exchanges the coefficients. For H9 through H13 use the indicated $W_h$ instead of $W_8$ with the same value. For Other digit take the next right digit cyclically from 2 through 9, skipping $b$. Reverse changes the sign of $y$. In those last seven controls we first match the substitute's norm to $\|y\|$, then scale the complete edit to $\|x+y\|$.
+
+Size H7 yields 1,629, a deficit of 19.0 percentage points relative to the pair (central 95\% range 16.4--21.8 under whole-left resampling). Keeping just the orthogonal part of H8 alongside H7 gives 2,070. But assigning both attention coefficients to H7 gives 2,037. This motivates a test of raising H7's contribution independently of H8.
+
+\paragraph{Changing the strength of one write.}
+Test $\gamma\alpha_{7qR}$ or a constant $\lambda$ as coefficient of $W_7\Delta v$. For each rule select a scalar from 0.75 through 2 in steps of 0.05 by exact completions on 1,212 eligible development contrasts. Prefer values closer to one, then smaller values. The choices $\gamma=1.55$ and $\lambda=1.35$ give 1,111 and 1,100 hits against 1,115 for the pair. These are coefficients of a change to the head output. They may exceed one and cannot then be ordinary attention probabilities. Capped versions limit the coefficient to one. No attention row is renormalized.
+
+\begin{table*}[tp]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Original prefix}&\multicolumn{3}{c}{New prefix}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Edit & First & Exact & All & First & Exact & All\\
+\midrule
+\inputrows tables/links_gain.tex
+\bottomrule
+\end{tabular}
+\caption{A scalar chosen on development cases in the original prefix. First and Exact count successes on 2,204 and 2,258 eligible changes. All counts whole products on all 2,510. Mean uses the development code of $d$. Other takes its counterpart three digits farther around the cycle 2 through 9. The means always use the original prefix.}
+\label{tab:gain}
+\end{table*}
+
+At test time (Table~\ref{tab:gain}), H7 with gain gives 2,042 against 2,048. The pair wins on 84 contrasts and loses on 78. A 95\% range for its advantage is $-1.2$ to $1.7$ percentage points from 10,000 resamples of whole multiplicands. With the new prefix both give 2,059, with 86 gains and 86 losses. Clipping the gain reduces the original count to 1,814. With the new prefix the separate batches of 320 used here and the 240-case synchronized layout of Appendix~\ref{app:bounded} differ on at least one of the first four tokens for 11 recipient and eight target generations. Each comparison uses its own controls.
+
+\paragraph{Does leaving H8 unchanged interfere?}
+Let $\mu$ be the mean of the nine development digit means. Replace $v_R$ in both heads with $\mu$. Add back $c W_7(v'_R-\mu)$, using $c=\alpha_{7qR}$, the gain, the sum of weights or the constant. For Centered H8 use its own projection and coefficient instead. In each case we remove the original right-position contribution without changing reads of other positions. This intervention still acts on two heads. Only one receives the proposed new digit.
+
+Under this control, H7 yields 1,976 successes at its ordinary weight, up from 1,535 when H8 still supplies the old value. The same comparison for H8 gives 560 versus three. The centered gain yields 2,101, including 84 cases the two-head transfer missed and missing 31 it got right. A wrong digit gives zero hits with or without centering. Thus H8 can provide useful right-operand information even though its individual transfer effect appears very small in conflict with H7.
+
+\begin{table}[tp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Edit & Exact & Lost & New\\
+\midrule
+\inputrows tables/links_native.tex
+\bottomrule
+\end{tabular}
+\caption{Free generation on 539 ordinary equations. Remove replaces one value with its pooled mean. Only gives a single head back its original right value after centering both. This duplicates the removal of the opposite read and checks the implementation.}
+\label{tab:nativeheads}
+\end{table}
+
+\paragraph{Ordinary multiplication.}
+We also ask what happens without substituting any new digit. Apply the same centering to 539 held-out equations with either two- or three-digit products (Table~\ref{tab:nativeheads}). At $U$ use a separate average over the 30 prefixes ending in a development tens digit and any units digit. Replacing the read of $R$ in H7 costs 212 net successes, replacing it in H8 costs four, and replacing both costs 404. The losses overlap nonlinearly. Reading a development digit mean through H7 with gain while centering H8 gives 513 correct, with six gains and six losses against the unchanged model. These results concern one input to each head. Neither whole head has been removed.

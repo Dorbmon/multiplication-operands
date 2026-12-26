@@ -1,0 +1,1924 @@
+{
+  "original": {
+    "eligible": 2146,
+    "left": 57,
+    "ordinary": {
+      "base": 508,
+      "7": 298,
+      "8": 506,
+      "78": 108,
+      "7_one_common": 309,
+      "7_one_rest": 499,
+      "8_one_common": 510,
+      "8_one_rest": 509,
+      "78_one_common": 136,
+      "78_one_rest": 505
+    },
+    "lengths": {
+      "base": 0.0,
+      "7": 6.824453660597,
+      "8": 4.042309106076118,
+      "78": 7.012652485631595,
+      "gain": 10.57790317392535,
+      "sum7": 9.21223071575553,
+      "sum8": 15.603287510897406,
+      "7_one_common": 4.909941664842996,
+      "7_one_common_size": 6.824453660597,
+      "7_one_rest": 4.733937619563109,
+      "7_one_rest_size": 6.824453660597,
+      "8_one_common": 1.718532345741057,
+      "8_one_common_size": 4.042309106076118,
+      "8_one_rest": 3.658196481725921,
+      "8_one_rest_size": 4.042309106076118,
+      "78_one_common": 6.628474010584052,
+      "78_one_common_size": 7.012652485631595,
+      "78_one_rest": 2.271919610854974,
+      "78_one_rest_size": 7.012652485631595,
+      "78_opposite_common": 3.999003355995894,
+      "78_opposite_common_size": 7.012652485631595,
+      "78_opposite_rest": 5.724729260147854,
+      "78_opposite_rest_size": 7.012652485631595,
+      "78_half_common": 6.197040644187083,
+      "78_half_common_size": 7.012652485631595,
+      "78_half_rest": 3.24240567752187,
+      "78_half_rest_size": 7.012652485631595,
+      "78_twice_common": 6.648119234383679,
+      "78_twice_common_size": 7.012652485631595,
+      "78_twice_rest": 2.2147196319146616,
+      "78_twice_rest_size": 7.012652485631595,
+      "78_random0_common": 5.375988706673276,
+      "78_random0_common_size": 7.012652485631595,
+      "78_random0_rest": 4.49715649723348,
+      "78_random0_rest_size": 7.012652485631595,
+      "78_random1_common": 5.353451857239694,
+      "78_random1_common_size": 7.012652485631595,
+      "78_random1_rest": 4.5135444420144655,
+      "78_random1_rest_size": 7.012652485631595,
+      "78_random2_common": 5.25358077529296,
+      "78_random2_common_size": 7.012652485631595,
+      "78_random2_rest": 4.633530426389897,
+      "78_random2_rest_size": 7.012652485631595,
+      "78_random3_common": 5.13117229385436,
+      "78_random3_common_size": 7.012652485631595,
+      "78_random3_rest": 4.768338676811252,
+      "78_random3_rest_size": 7.012652485631595,
+      "78_random4_common": 5.136209088331542,
+      "78_random4_common_size": 7.012652485631595,
+      "78_random4_rest": 4.762120985174333,
+      "78_random4_rest_size": 7.012652485631595,
+      "78_block": 7.012652485631595,
+      "78_one_common_block": 6.628474010584052,
+      "78_one_rest_block": 2.271919610854974,
+      "78_only": 7.012652485631595,
+      "78_one_common_only": 6.628474010584052,
+      "78_one_rest_only": 2.271919610854974,
+      "78_subtract": 7.012652485631595,
+      "78_one_common_subtract": 6.628474010584052,
+      "78_one_rest_subtract": 2.271919610854974,
+      "78_direct": 7.012652485631595,
+      "78_one_common_direct": 6.628474010584052,
+      "78_one_rest_direct": 2.271919610854974
+    },
+    "results": {
+      "base": {
+        "all": 0,
+        "clean": 0,
+        "base": 2146,
+        "gain": 0,
+        "lost": 2003
+      },
+      "7": {
+        "all": 1635,
+        "clean": 1497,
+        "base": 82,
+        "gain": 39,
+        "lost": 545
+      },
+      "8": {
+        "all": 2,
+        "clean": 2,
+        "base": 1953,
+        "gain": 0,
+        "lost": 2001
+      },
+      "78": {
+        "all": 2213,
+        "clean": 2003,
+        "base": 1,
+        "gain": 0,
+        "lost": 0
+      },
+      "gain": {
+        "all": 2221,
+        "clean": 1997,
+        "base": 0,
+        "gain": 68,
+        "lost": 74
+      },
+      "sum7": {
+        "all": 2207,
+        "clean": 1984,
+        "base": 1,
+        "gain": 47,
+        "lost": 66
+      },
+      "sum8": {
+        "all": 758,
+        "clean": 689,
+        "base": 34,
+        "gain": 20,
+        "lost": 1334
+      },
+      "7_one_common": {
+        "all": 1709,
+        "clean": 1554,
+        "base": 74,
+        "gain": 13,
+        "lost": 462
+      },
+      "7_one_common_size": {
+        "all": 2133,
+        "clean": 1935,
+        "base": 0,
+        "gain": 14,
+        "lost": 82
+      },
+      "7_one_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2030,
+        "gain": 0,
+        "lost": 2003
+      },
+      "7_one_rest_size": {
+        "all": 3,
+        "clean": 3,
+        "base": 1877,
+        "gain": 0,
+        "lost": 2000
+      },
+      "8_one_common": {
+        "all": 0,
+        "clean": 0,
+        "base": 2074,
+        "gain": 0,
+        "lost": 2003
+      },
+      "8_one_common_size": {
+        "all": 414,
+        "clean": 378,
+        "base": 626,
+        "gain": 11,
+        "lost": 1636
+      },
+      "8_one_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2102,
+        "gain": 0,
+        "lost": 2003
+      },
+      "8_one_rest_size": {
+        "all": 0,
+        "clean": 0,
+        "base": 2095,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_one_common": {
+        "all": 2109,
+        "clean": 1907,
+        "base": 1,
+        "gain": 10,
+        "lost": 106
+      },
+      "78_one_common_size": {
+        "all": 2147,
+        "clean": 1943,
+        "base": 1,
+        "gain": 14,
+        "lost": 74
+      },
+      "78_one_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2086,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_one_rest_size": {
+        "all": 2,
+        "clean": 2,
+        "base": 1794,
+        "gain": 0,
+        "lost": 2001
+      },
+      "78_opposite_common": {
+        "all": 14,
+        "clean": 11,
+        "base": 1732,
+        "gain": 0,
+        "lost": 1992
+      },
+      "78_opposite_common_size": {
+        "all": 117,
+        "clean": 107,
+        "base": 1091,
+        "gain": 0,
+        "lost": 1896
+      },
+      "78_opposite_rest": {
+        "all": 1383,
+        "clean": 1266,
+        "base": 68,
+        "gain": 17,
+        "lost": 754
+      },
+      "78_opposite_rest_size": {
+        "all": 1949,
+        "clean": 1781,
+        "base": 2,
+        "gain": 22,
+        "lost": 244
+      },
+      "78_half_common": {
+        "all": 1852,
+        "clean": 1687,
+        "base": 14,
+        "gain": 12,
+        "lost": 328
+      },
+      "78_half_common_size": {
+        "all": 2019,
+        "clean": 1829,
+        "base": 2,
+        "gain": 15,
+        "lost": 189
+      },
+      "78_half_rest": {
+        "all": 1,
+        "clean": 1,
+        "base": 1994,
+        "gain": 0,
+        "lost": 2002
+      },
+      "78_half_rest_size": {
+        "all": 17,
+        "clean": 16,
+        "base": 1526,
+        "gain": 0,
+        "lost": 1987
+      },
+      "78_twice_common": {
+        "all": 2162,
+        "clean": 1957,
+        "base": 2,
+        "gain": 12,
+        "lost": 58
+      },
+      "78_twice_common_size": {
+        "all": 2195,
+        "clean": 1983,
+        "base": 1,
+        "gain": 16,
+        "lost": 36
+      },
+      "78_twice_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2113,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_twice_rest_size": {
+        "all": 2,
+        "clean": 2,
+        "base": 1850,
+        "gain": 0,
+        "lost": 2001
+      },
+      "78_random0_common": {
+        "all": 934,
+        "clean": 862,
+        "base": 335,
+        "gain": 14,
+        "lost": 1155
+      },
+      "78_random0_common_size": {
+        "all": 1823,
+        "clean": 1663,
+        "base": 24,
+        "gain": 18,
+        "lost": 358
+      },
+      "78_random0_rest": {
+        "all": 49,
+        "clean": 45,
+        "base": 1591,
+        "gain": 1,
+        "lost": 1959
+      },
+      "78_random0_rest_size": {
+        "all": 1029,
+        "clean": 928,
+        "base": 268,
+        "gain": 33,
+        "lost": 1108
+      },
+      "78_random1_common": {
+        "all": 889,
+        "clean": 815,
+        "base": 470,
+        "gain": 30,
+        "lost": 1218
+      },
+      "78_random1_common_size": {
+        "all": 1800,
+        "clean": 1630,
+        "base": 50,
+        "gain": 43,
+        "lost": 416
+      },
+      "78_random1_rest": {
+        "all": 106,
+        "clean": 98,
+        "base": 1461,
+        "gain": 1,
+        "lost": 1906
+      },
+      "78_random1_rest_size": {
+        "all": 1144,
+        "clean": 1037,
+        "base": 218,
+        "gain": 16,
+        "lost": 982
+      },
+      "78_random2_common": {
+        "all": 630,
+        "clean": 577,
+        "base": 588,
+        "gain": 14,
+        "lost": 1440
+      },
+      "78_random2_common_size": {
+        "all": 1695,
+        "clean": 1541,
+        "base": 49,
+        "gain": 28,
+        "lost": 490
+      },
+      "78_random2_rest": {
+        "all": 155,
+        "clean": 143,
+        "base": 1307,
+        "gain": 2,
+        "lost": 1862
+      },
+      "78_random2_rest_size": {
+        "all": 1380,
+        "clean": 1254,
+        "base": 154,
+        "gain": 24,
+        "lost": 773
+      },
+      "78_random3_common": {
+        "all": 474,
+        "clean": 437,
+        "base": 747,
+        "gain": 11,
+        "lost": 1577
+      },
+      "78_random3_common_size": {
+        "all": 1651,
+        "clean": 1493,
+        "base": 78,
+        "gain": 31,
+        "lost": 541
+      },
+      "78_random3_rest": {
+        "all": 244,
+        "clean": 218,
+        "base": 1130,
+        "gain": 8,
+        "lost": 1793
+      },
+      "78_random3_rest_size": {
+        "all": 1420,
+        "clean": 1300,
+        "base": 117,
+        "gain": 32,
+        "lost": 735
+      },
+      "78_random4_common": {
+        "all": 668,
+        "clean": 599,
+        "base": 661,
+        "gain": 12,
+        "lost": 1416
+      },
+      "78_random4_common_size": {
+        "all": 1721,
+        "clean": 1566,
+        "base": 80,
+        "gain": 24,
+        "lost": 461
+      },
+      "78_random4_rest": {
+        "all": 185,
+        "clean": 171,
+        "base": 1282,
+        "gain": 9,
+        "lost": 1841
+      },
+      "78_random4_rest_size": {
+        "all": 1228,
+        "clean": 1122,
+        "base": 179,
+        "gain": 25,
+        "lost": 906
+      },
+      "78_block": {
+        "all": 118,
+        "clean": 111,
+        "base": 850,
+        "gain": 0,
+        "lost": 1892
+      },
+      "78_one_common_block": {
+        "all": 97,
+        "clean": 90,
+        "base": 1011,
+        "gain": 0,
+        "lost": 1913
+      },
+      "78_one_rest_block": {
+        "all": 0,
+        "clean": 0,
+        "base": 2111,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_only": {
+        "all": 697,
+        "clean": 622,
+        "base": 179,
+        "gain": 23,
+        "lost": 1404
+      },
+      "78_one_common_only": {
+        "all": 614,
+        "clean": 556,
+        "base": 230,
+        "gain": 24,
+        "lost": 1471
+      },
+      "78_one_rest_only": {
+        "all": 0,
+        "clean": 0,
+        "base": 2104,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_subtract": {
+        "all": 2105,
+        "clean": 1914,
+        "base": 3,
+        "gain": 22,
+        "lost": 111
+      },
+      "78_one_common_subtract": {
+        "all": 1985,
+        "clean": 1801,
+        "base": 9,
+        "gain": 16,
+        "lost": 218
+      },
+      "78_one_rest_subtract": {
+        "all": 0,
+        "clean": 0,
+        "base": 2096,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_direct": {
+        "all": 0,
+        "clean": 0,
+        "base": 2052,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_one_common_direct": {
+        "all": 0,
+        "clean": 0,
+        "base": 2063,
+        "gain": 0,
+        "lost": 2003
+      },
+      "78_one_rest_direct": {
+        "all": 0,
+        "clean": 0,
+        "base": 2133,
+        "gain": 0,
+        "lost": 2003
+      }
+    },
+    "paired": {
+      "78_one_common vs 78_one_rest": [
+        1907,
+        0,
+        "88.9",
+        "85.9",
+        "91.9"
+      ],
+      "78_one_common_size vs 78_one_rest_size": [
+        1941,
+        0,
+        "90.4",
+        "87.7",
+        "93.2"
+      ],
+      "78_one_common_size vs 78_opposite_common_size": [
+        1837,
+        1,
+        "85.6",
+        "82.9",
+        "88.1"
+      ],
+      "78_one_common vs 78": [
+        10,
+        106,
+        "-4.5",
+        "-6.2",
+        "-2.9"
+      ],
+      "78_one_rest vs 78": [
+        0,
+        2003,
+        "-93.3",
+        "-95.5",
+        "-91.0"
+      ],
+      "7_one_common vs 7_one_rest": [
+        1554,
+        0,
+        "72.4",
+        "68.8",
+        "76.0"
+      ],
+      "8_one_common vs 8_one_rest": [
+        0,
+        0,
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "gain vs 78": [
+        68,
+        74,
+        "-0.3",
+        "-1.8",
+        "1.1"
+      ],
+      "sum7 vs 78": [
+        47,
+        66,
+        "-0.9",
+        "-2.4",
+        "0.6"
+      ],
+      "sum8 vs 78": [
+        20,
+        1334,
+        "-61.2",
+        "-65.8",
+        "-56.5"
+      ]
+    },
+    "layers": {
+      "native": {
+        "A16": {
+          "new": -0.2557475104561226,
+          "state": -0.255747510002209,
+          "positive": 0,
+          "first": 6.824453665288468,
+          "second": 4.0423091057828575
+        },
+        "M16": {
+          "new": 0.37479479241024266,
+          "state": 0.308084122182914,
+          "positive": 2416,
+          "first": 6.327547764727556,
+          "second": 4.3316667342726785
+        },
+        "A17": {
+          "new": 0.26448149066062726,
+          "state": 0.3080801908456299,
+          "positive": 1835,
+          "first": 0.31435383970155284,
+          "second": 0.2552783328983714
+        },
+        "M17": {
+          "new": 0.4483671137901346,
+          "state": 0.40602894828998115,
+          "positive": 2437,
+          "first": 7.400738005214131,
+          "second": 4.181160785975095
+        },
+        "A18": {
+          "new": 0.478222357823268,
+          "state": 0.40377262703800904,
+          "positive": 2449,
+          "first": 1.1596950802648878,
+          "second": 0.6127556769608551
+        },
+        "M18": {
+          "new": 0.590405765636868,
+          "state": 0.5633011076400648,
+          "positive": 2508,
+          "first": 12.058483717519506,
+          "second": 6.00596289304477
+        },
+        "A19": {
+          "new": 0.3998739621408969,
+          "state": 0.5641308566994352,
+          "positive": 2420,
+          "first": 1.1727732383065916,
+          "second": 0.603838762466703
+        },
+        "M19": {
+          "new": 0.67285269093901,
+          "state": 0.6229524107422476,
+          "positive": 2510,
+          "first": 16.138366222220355,
+          "second": 7.9647586154500445
+        },
+        "A20": {
+          "new": 0.5330019764901942,
+          "state": 0.6245658095730643,
+          "positive": 2486,
+          "first": 2.403032713608214,
+          "second": 1.251518823600882
+        },
+        "M20": {
+          "new": 0.7431369026930084,
+          "state": 0.6813715305151007,
+          "positive": 2510,
+          "first": 22.967566097848547,
+          "second": 10.886718249129519
+        },
+        "A21": {
+          "new": 0.604932944852615,
+          "state": 0.682063297676918,
+          "positive": 2510,
+          "first": 4.472234930673991,
+          "second": 2.2174338862030516
+        },
+        "M21": {
+          "new": 0.7424515528194353,
+          "state": 0.7151353836314095,
+          "positive": 2510,
+          "first": 31.959841781742817,
+          "second": 13.8603811965987
+        },
+        "A22": {
+          "new": 0.5361702257669978,
+          "state": 0.7153208159247331,
+          "positive": 2321,
+          "first": 1.5259197911739562,
+          "second": 0.6760567730037507
+        },
+        "M22": {
+          "new": 0.654375642127332,
+          "state": 0.6777024671879851,
+          "positive": 2510,
+          "first": 25.59029355169394,
+          "second": 12.5883644940348
+        },
+        "A23": {
+          "new": 0.6820609681678235,
+          "state": 0.6767438570643093,
+          "positive": 2488,
+          "first": 6.674094240442021,
+          "second": 3.164112848864888
+        },
+        "M23": {
+          "new": 0.6164533808237179,
+          "state": 0.6502495676521299,
+          "positive": 2501,
+          "first": 26.25681488806021,
+          "second": 13.55358054420317
+        },
+        "Digits": {
+          "new": 0.7152514705082369,
+          "state": 0.7152514705082369,
+          "positive": 2480,
+          "first": 6.099320101324502,
+          "second": 1.9382058484769167
+        }
+      },
+      "unit": {
+        "A16": {
+          "new": -0.25574751099680776,
+          "state": -0.2557475105901581,
+          "positive": 0,
+          "first": 7.548913485040302,
+          "second": 12.795646160007143
+        },
+        "M16": {
+          "new": 0.39218443519493884,
+          "state": 0.27346428851567683,
+          "positive": 2446,
+          "first": 7.065012604445055,
+          "second": 12.237725585755287
+        },
+        "A17": {
+          "new": 0.22873219692443078,
+          "state": 0.2730351648587311,
+          "positive": 1748,
+          "first": 0.351188358514083,
+          "second": 0.7193242301652246
+        },
+        "M17": {
+          "new": 0.43167830892324277,
+          "state": 0.3705150007909073,
+          "positive": 2445,
+          "first": 8.224994595623235,
+          "second": 12.214796045970534
+        },
+        "A18": {
+          "new": 0.4100145580755905,
+          "state": 0.3689614130518273,
+          "positive": 2434,
+          "first": 1.2879380288360185,
+          "second": 2.0391061942670006
+        },
+        "M18": {
+          "new": 0.5846045945416454,
+          "state": 0.5528719066715213,
+          "positive": 2510,
+          "first": 13.425422790680008,
+          "second": 17.122822630630218
+        },
+        "A19": {
+          "new": 0.4018625588180977,
+          "state": 0.5540347006583042,
+          "positive": 2452,
+          "first": 1.292065374846213,
+          "second": 1.7323542233591744
+        },
+        "M19": {
+          "new": 0.6804238144495965,
+          "state": 0.6217639934597771,
+          "positive": 2510,
+          "first": 17.890308561163927,
+          "second": 22.29455590921577
+        },
+        "A20": {
+          "new": 0.5212359804345107,
+          "state": 0.6206947334735118,
+          "positive": 2491,
+          "first": 2.661555136853299,
+          "second": 3.5954994179322486
+        },
+        "M20": {
+          "new": 0.7651526260331885,
+          "state": 0.6974675131574902,
+          "positive": 2510,
+          "first": 25.617960872414255,
+          "second": 30.929292416252917
+        },
+        "A21": {
+          "new": 0.6145808976515439,
+          "state": 0.6979580575586207,
+          "positive": 2510,
+          "first": 4.957580857965857,
+          "second": 6.3707403754698655
+        },
+        "M21": {
+          "new": 0.8202936252786487,
+          "state": 0.7640963859095766,
+          "positive": 2509,
+          "first": 35.482327044245466,
+          "second": 40.88686515261489
+        },
+        "A22": {
+          "new": 0.6210954439940926,
+          "state": 0.7642629888269024,
+          "positive": 2420,
+          "first": 1.6670679600375193,
+          "second": 1.8470870321734247
+        },
+        "M22": {
+          "new": 0.728755626392926,
+          "state": 0.7417776296606428,
+          "positive": 2510,
+          "first": 27.860029528098938,
+          "second": 32.7116996418826
+        },
+        "A23": {
+          "new": 0.7291952327126382,
+          "state": 0.737081126476351,
+          "positive": 2498,
+          "first": 7.24569098287809,
+          "second": 8.510356223066875
+        },
+        "M23": {
+          "new": 0.6680280412664965,
+          "state": 0.7165076839862233,
+          "positive": 2506,
+          "first": 28.87194438911528,
+          "second": 35.30930248038038
+        },
+        "Digits": {
+          "new": 0.8633762056107033,
+          "state": 0.8633762056107033,
+          "positive": 2475,
+          "first": 6.8230357304195035,
+          "second": 7.675084366028836
+        }
+      },
+      "small": {
+        "A16": {
+          "new": -0.2557475103225381,
+          "state": -0.25574750872434726,
+          "positive": 0,
+          "first": 0.7548913581906954,
+          "second": 1.2795646388679056
+        },
+        "M16": {
+          "new": 0.003143059589176819,
+          "state": 0.010570720307666167,
+          "positive": 1214,
+          "first": 0.5888412751915422,
+          "second": 1.1741942489118933
+        },
+        "A17": {
+          "new": 0.04667506776007516,
+          "state": 0.011934066521824573,
+          "positive": 1390,
+          "first": 0.03143939994693451,
+          "second": 0.07479521069364713
+        },
+        "M17": {
+          "new": 0.1535492421805933,
+          "state": 0.11410230185037702,
+          "positive": 1905,
+          "first": 0.7061984529112504,
+          "second": 1.0909751576653524
+        },
+        "A18": {
+          "new": 0.24354120758785247,
+          "state": 0.11031304045982097,
+          "positive": 1961,
+          "first": 0.11458324197757895,
+          "second": 0.15878770816764762
+        },
+        "M18": {
+          "new": 0.33004929501363905,
+          "state": 0.27825602626395546,
+          "positive": 2288,
+          "first": 1.046725492792653,
+          "second": 1.4635520570567109
+        },
+        "A19": {
+          "new": 0.13520879073493106,
+          "state": 0.28007235856727686,
+          "positive": 1767,
+          "first": 0.11456071339920204,
+          "second": 0.15261720406668916
+        },
+        "M19": {
+          "new": 0.4385216197028795,
+          "state": 0.3631452948544997,
+          "positive": 2390,
+          "first": 1.3184743322743053,
+          "second": 1.8417722639192886
+        },
+        "A20": {
+          "new": 0.2536479819680078,
+          "state": 0.3670548985148446,
+          "positive": 2039,
+          "first": 0.21517047255266625,
+          "second": 0.3032315234777484
+        },
+        "M20": {
+          "new": 0.5266808316436106,
+          "state": 0.42646759843553445,
+          "positive": 2419,
+          "first": 1.6994023301657732,
+          "second": 2.382915093009598
+        },
+        "A21": {
+          "new": 0.3620427038140616,
+          "state": 0.4279050646189647,
+          "positive": 2296,
+          "first": 0.3539457877931478,
+          "second": 0.5148183358484926
+        },
+        "M21": {
+          "new": 0.5520517140733541,
+          "state": 0.48680875436935345,
+          "positive": 2454,
+          "first": 2.1045981621118264,
+          "second": 2.8483948520929587
+        },
+        "A22": {
+          "new": 0.306383784903646,
+          "state": 0.4867240877462472,
+          "positive": 1962,
+          "first": 0.11364474840177878,
+          "second": 0.15205307469466955
+        },
+        "M22": {
+          "new": 0.5040978385516239,
+          "state": 0.4735877170258722,
+          "positive": 2441,
+          "first": 1.967816327894242,
+          "second": 2.714502379075383
+        },
+        "A23": {
+          "new": 0.532619789490447,
+          "state": 0.4785973211146352,
+          "positive": 2283,
+          "first": 0.5296116350405747,
+          "second": 0.7052180518331259
+        },
+        "M23": {
+          "new": 0.4089615616123293,
+          "state": 0.4542272967549051,
+          "positive": 2281,
+          "first": 2.192487218003759,
+          "second": 3.0780031747679635
+        },
+        "Digits": {
+          "new": 0.5293611781617057,
+          "state": 0.5293611781617057,
+          "positive": 2269,
+          "first": 0.27821501379148666,
+          "second": 0.3562260982010102
+        }
+      }
+    }
+  },
+  "new": {
+    "eligible": 2248,
+    "left": 57,
+    "ordinary": {
+      "base": 517,
+      "7": 334,
+      "8": 515,
+      "78": 122,
+      "7_one_common": 344,
+      "7_one_rest": 498,
+      "8_one_common": 509,
+      "8_one_rest": 521,
+      "78_one_common": 146,
+      "78_one_rest": 510
+    },
+    "lengths": {
+      "base": 0.0,
+      "7": 7.039350128898241,
+      "8": 4.614569766055315,
+      "78": 7.419358786155047,
+      "gain": 10.910992699792274,
+      "sum7": 9.76362379775031,
+      "sum8": 16.546460739069865,
+      "7_one_common": 5.0619004264920155,
+      "7_one_common_size": 7.039350128898241,
+      "7_one_rest": 4.886045363479223,
+      "7_one_rest_size": 7.039350128898241,
+      "8_one_common": 1.9602607089376691,
+      "8_one_common_size": 4.614569766055315,
+      "8_one_rest": 4.176792856086403,
+      "8_one_rest_size": 4.614569766055315,
+      "78_one_common": 7.022161135429685,
+      "78_one_common_size": 7.419358786155045,
+      "78_one_rest": 2.378194129242561,
+      "78_one_rest_size": 7.419358786155047,
+      "78_opposite_common": 3.8935730831317445,
+      "78_opposite_common_size": 7.419358786155047,
+      "78_opposite_rest": 6.249701541112228,
+      "78_opposite_rest_size": 7.419358786155047,
+      "78_half_common": 6.670372714240129,
+      "78_half_common_size": 7.419358786155047,
+      "78_half_rest": 3.1793413163517976,
+      "78_half_rest_size": 7.419358786155047,
+      "78_twice_common": 6.965311005696706,
+      "78_twice_common_size": 7.419358786155047,
+      "78_twice_rest": 2.5200776702829186,
+      "78_twice_rest_size": 7.419358786155047,
+      "78_random0_common": 5.578262007395668,
+      "78_random0_common_size": 7.419358786155047,
+      "78_random0_rest": 4.880925514156366,
+      "78_random0_rest_size": 7.419358786155047,
+      "78_random1_common": 5.61092582022781,
+      "78_random1_common_size": 7.419358786155047,
+      "78_random1_rest": 4.832794664629835,
+      "78_random1_rest_size": 7.419358786155047,
+      "78_random2_common": 5.507654892689197,
+      "78_random2_common_size": 7.419358786155045,
+      "78_random2_rest": 4.957895115749416,
+      "78_random2_rest_size": 7.419358786155047,
+      "78_random3_common": 5.316565380710274,
+      "78_random3_common_size": 7.419358786155047,
+      "78_random3_rest": 5.155791175507305,
+      "78_random3_rest_size": 7.419358786155047,
+      "78_random4_common": 5.373504532447938,
+      "78_random4_common_size": 7.419358786155045,
+      "78_random4_rest": 5.098014894617628,
+      "78_random4_rest_size": 7.419358786155047,
+      "78_block": 7.419358786155047,
+      "78_one_common_block": 7.022161135429685,
+      "78_one_rest_block": 2.378194129242561,
+      "78_only": 7.419358786155047,
+      "78_one_common_only": 7.022161135429685,
+      "78_one_rest_only": 2.378194129242561,
+      "78_subtract": 7.419358786155047,
+      "78_one_common_subtract": 7.022161135429685,
+      "78_one_rest_subtract": 2.378194129242561,
+      "78_direct": 7.419358786155047,
+      "78_one_common_direct": 7.022161135429685,
+      "78_one_rest_direct": 2.378194129242561
+    },
+    "results": {
+      "base": {
+        "all": 0,
+        "clean": 0,
+        "base": 2248,
+        "gain": 0,
+        "lost": 2055
+      },
+      "7": {
+        "all": 1584,
+        "clean": 1484,
+        "base": 109,
+        "gain": 43,
+        "lost": 614
+      },
+      "8": {
+        "all": 8,
+        "clean": 7,
+        "base": 1990,
+        "gain": 0,
+        "lost": 2048
+      },
+      "78": {
+        "all": 2196,
+        "clean": 2055,
+        "base": 0,
+        "gain": 0,
+        "lost": 0
+      },
+      "gain": {
+        "all": 2210,
+        "clean": 2054,
+        "base": 0,
+        "gain": 86,
+        "lost": 87
+      },
+      "sum7": {
+        "all": 2211,
+        "clean": 2054,
+        "base": 1,
+        "gain": 73,
+        "lost": 74
+      },
+      "sum8": {
+        "all": 698,
+        "clean": 660,
+        "base": 38,
+        "gain": 22,
+        "lost": 1417
+      },
+      "7_one_common": {
+        "all": 1651,
+        "clean": 1537,
+        "base": 86,
+        "gain": 17,
+        "lost": 535
+      },
+      "7_one_common_size": {
+        "all": 2101,
+        "clean": 1967,
+        "base": 2,
+        "gain": 12,
+        "lost": 100
+      },
+      "7_one_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2113,
+        "gain": 0,
+        "lost": 2055
+      },
+      "7_one_rest_size": {
+        "all": 5,
+        "clean": 4,
+        "base": 1944,
+        "gain": 0,
+        "lost": 2051
+      },
+      "8_one_common": {
+        "all": 0,
+        "clean": 0,
+        "base": 2142,
+        "gain": 0,
+        "lost": 2055
+      },
+      "8_one_common_size": {
+        "all": 520,
+        "clean": 491,
+        "base": 531,
+        "gain": 10,
+        "lost": 1574
+      },
+      "8_one_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2222,
+        "gain": 0,
+        "lost": 2055
+      },
+      "8_one_rest_size": {
+        "all": 0,
+        "clean": 0,
+        "base": 2219,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_one_common": {
+        "all": 2086,
+        "clean": 1952,
+        "base": 1,
+        "gain": 11,
+        "lost": 114
+      },
+      "78_one_common_size": {
+        "all": 2124,
+        "clean": 1987,
+        "base": 0,
+        "gain": 13,
+        "lost": 81
+      },
+      "78_one_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2176,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_one_rest_size": {
+        "all": 7,
+        "clean": 6,
+        "base": 1867,
+        "gain": 0,
+        "lost": 2049
+      },
+      "78_opposite_common": {
+        "all": 9,
+        "clean": 8,
+        "base": 1858,
+        "gain": 1,
+        "lost": 2048
+      },
+      "78_opposite_common_size": {
+        "all": 147,
+        "clean": 138,
+        "base": 1110,
+        "gain": 5,
+        "lost": 1922
+      },
+      "78_opposite_rest": {
+        "all": 1408,
+        "clean": 1323,
+        "base": 64,
+        "gain": 10,
+        "lost": 742
+      },
+      "78_opposite_rest_size": {
+        "all": 1942,
+        "clean": 1824,
+        "base": 4,
+        "gain": 13,
+        "lost": 244
+      },
+      "78_half_common": {
+        "all": 1873,
+        "clean": 1748,
+        "base": 11,
+        "gain": 7,
+        "lost": 314
+      },
+      "78_half_common_size": {
+        "all": 1998,
+        "clean": 1868,
+        "base": 2,
+        "gain": 8,
+        "lost": 195
+      },
+      "78_half_rest": {
+        "all": 2,
+        "clean": 1,
+        "base": 2092,
+        "gain": 0,
+        "lost": 2054
+      },
+      "78_half_rest_size": {
+        "all": 20,
+        "clean": 19,
+        "base": 1563,
+        "gain": 0,
+        "lost": 2036
+      },
+      "78_twice_common": {
+        "all": 2148,
+        "clean": 2007,
+        "base": 5,
+        "gain": 20,
+        "lost": 68
+      },
+      "78_twice_common_size": {
+        "all": 2179,
+        "clean": 2036,
+        "base": 0,
+        "gain": 25,
+        "lost": 44
+      },
+      "78_twice_rest": {
+        "all": 0,
+        "clean": 0,
+        "base": 2199,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_twice_rest_size": {
+        "all": 13,
+        "clean": 11,
+        "base": 1852,
+        "gain": 0,
+        "lost": 2044
+      },
+      "78_random0_common": {
+        "all": 911,
+        "clean": 856,
+        "base": 410,
+        "gain": 15,
+        "lost": 1214
+      },
+      "78_random0_common_size": {
+        "all": 1825,
+        "clean": 1705,
+        "base": 20,
+        "gain": 26,
+        "lost": 376
+      },
+      "78_random0_rest": {
+        "all": 99,
+        "clean": 90,
+        "base": 1586,
+        "gain": 5,
+        "lost": 1970
+      },
+      "78_random0_rest_size": {
+        "all": 1108,
+        "clean": 1022,
+        "base": 264,
+        "gain": 32,
+        "lost": 1065
+      },
+      "78_random1_common": {
+        "all": 919,
+        "clean": 871,
+        "base": 494,
+        "gain": 24,
+        "lost": 1208
+      },
+      "78_random1_common_size": {
+        "all": 1802,
+        "clean": 1679,
+        "base": 49,
+        "gain": 43,
+        "lost": 419
+      },
+      "78_random1_rest": {
+        "all": 145,
+        "clean": 136,
+        "base": 1487,
+        "gain": 2,
+        "lost": 1921
+      },
+      "78_random1_rest_size": {
+        "all": 1234,
+        "clean": 1131,
+        "base": 212,
+        "gain": 16,
+        "lost": 940
+      },
+      "78_random2_common": {
+        "all": 655,
+        "clean": 619,
+        "base": 636,
+        "gain": 17,
+        "lost": 1453
+      },
+      "78_random2_common_size": {
+        "all": 1722,
+        "clean": 1602,
+        "base": 47,
+        "gain": 40,
+        "lost": 493
+      },
+      "78_random2_rest": {
+        "all": 188,
+        "clean": 173,
+        "base": 1298,
+        "gain": 3,
+        "lost": 1885
+      },
+      "78_random2_rest_size": {
+        "all": 1381,
+        "clean": 1280,
+        "base": 156,
+        "gain": 20,
+        "lost": 795
+      },
+      "78_random3_common": {
+        "all": 496,
+        "clean": 473,
+        "base": 828,
+        "gain": 8,
+        "lost": 1590
+      },
+      "78_random3_common_size": {
+        "all": 1710,
+        "clean": 1583,
+        "base": 72,
+        "gain": 32,
+        "lost": 504
+      },
+      "78_random3_rest": {
+        "all": 314,
+        "clean": 288,
+        "base": 1109,
+        "gain": 7,
+        "lost": 1774
+      },
+      "78_random3_rest_size": {
+        "all": 1408,
+        "clean": 1311,
+        "base": 130,
+        "gain": 22,
+        "lost": 766
+      },
+      "78_random4_common": {
+        "all": 698,
+        "clean": 647,
+        "base": 716,
+        "gain": 13,
+        "lost": 1421
+      },
+      "78_random4_common_size": {
+        "all": 1735,
+        "clean": 1625,
+        "base": 64,
+        "gain": 27,
+        "lost": 457
+      },
+      "78_random4_rest": {
+        "all": 242,
+        "clean": 232,
+        "base": 1256,
+        "gain": 12,
+        "lost": 1835
+      },
+      "78_random4_rest_size": {
+        "all": 1310,
+        "clean": 1215,
+        "base": 188,
+        "gain": 28,
+        "lost": 868
+      },
+      "78_block": {
+        "all": 125,
+        "clean": 121,
+        "base": 934,
+        "gain": 2,
+        "lost": 1936
+      },
+      "78_one_common_block": {
+        "all": 110,
+        "clean": 106,
+        "base": 1109,
+        "gain": 1,
+        "lost": 1950
+      },
+      "78_one_rest_block": {
+        "all": 0,
+        "clean": 0,
+        "base": 2216,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_only": {
+        "all": 723,
+        "clean": 672,
+        "base": 190,
+        "gain": 30,
+        "lost": 1413
+      },
+      "78_one_common_only": {
+        "all": 647,
+        "clean": 611,
+        "base": 242,
+        "gain": 23,
+        "lost": 1467
+      },
+      "78_one_rest_only": {
+        "all": 0,
+        "clean": 0,
+        "base": 2208,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_subtract": {
+        "all": 2056,
+        "clean": 1924,
+        "base": 4,
+        "gain": 23,
+        "lost": 154
+      },
+      "78_one_common_subtract": {
+        "all": 1965,
+        "clean": 1838,
+        "base": 11,
+        "gain": 21,
+        "lost": 238
+      },
+      "78_one_rest_subtract": {
+        "all": 0,
+        "clean": 0,
+        "base": 2182,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_direct": {
+        "all": 0,
+        "clean": 0,
+        "base": 2135,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_one_common_direct": {
+        "all": 0,
+        "clean": 0,
+        "base": 2155,
+        "gain": 0,
+        "lost": 2055
+      },
+      "78_one_rest_direct": {
+        "all": 0,
+        "clean": 0,
+        "base": 2231,
+        "gain": 0,
+        "lost": 2055
+      }
+    },
+    "paired": {
+      "78_one_common vs 78_one_rest": [
+        1952,
+        0,
+        "86.8",
+        "83.5",
+        "90.2"
+      ],
+      "78_one_common_size vs 78_one_rest_size": [
+        1981,
+        0,
+        "88.1",
+        "84.9",
+        "91.3"
+      ],
+      "78_one_common_size vs 78_opposite_common_size": [
+        1854,
+        5,
+        "82.3",
+        "78.9",
+        "85.5"
+      ],
+      "78_one_common vs 78": [
+        11,
+        114,
+        "-4.6",
+        "-5.9",
+        "-3.4"
+      ],
+      "78_one_rest vs 78": [
+        0,
+        2055,
+        "-91.4",
+        "-94.2",
+        "-88.5"
+      ],
+      "7_one_common vs 7_one_rest": [
+        1537,
+        0,
+        "68.4",
+        "64.0",
+        "72.9"
+      ],
+      "8_one_common vs 8_one_rest": [
+        0,
+        0,
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "gain vs 78": [
+        86,
+        87,
+        "0.0",
+        "-2.0",
+        "2.0"
+      ],
+      "sum7 vs 78": [
+        73,
+        74,
+        "0.0",
+        "-1.9",
+        "1.9"
+      ],
+      "sum8 vs 78": [
+        22,
+        1417,
+        "-62.1",
+        "-66.2",
+        "-57.7"
+      ]
+    },
+    "layers": {
+      "native": {
+        "A16": {
+          "new": -0.2556208952435311,
+          "state": -0.2556208952751358,
+          "positive": 0,
+          "first": 7.039350132316567,
+          "second": 4.614569765454085
+        },
+        "M16": {
+          "new": 0.3442200537168381,
+          "state": 0.2785338674834385,
+          "positive": 2381,
+          "first": 6.315532124444371,
+          "second": 4.815588866896274
+        },
+        "A17": {
+          "new": 0.24033827383659973,
+          "state": 0.2783201588330715,
+          "positive": 1788,
+          "first": 0.3135968069077235,
+          "second": 0.28429398162463754
+        },
+        "M17": {
+          "new": 0.419920134137437,
+          "state": 0.37563780981419215,
+          "positive": 2433,
+          "first": 7.306683493162243,
+          "second": 4.656103269259979
+        },
+        "A18": {
+          "new": 0.43474479874279154,
+          "state": 0.3737727072629216,
+          "positive": 2408,
+          "first": 1.2399189673598772,
+          "second": 0.7331309470406353
+        },
+        "M18": {
+          "new": 0.5732703863232752,
+          "state": 0.5397696442559627,
+          "positive": 2509,
+          "first": 11.80875192079391,
+          "second": 6.614602482967336
+        },
+        "A19": {
+          "new": 0.37557057060450805,
+          "state": 0.5407315792395975,
+          "positive": 2412,
+          "first": 1.154303872139273,
+          "second": 0.6573419721338769
+        },
+        "M19": {
+          "new": 0.6634393286623342,
+          "state": 0.6058948660722684,
+          "positive": 2510,
+          "first": 15.716947757598904,
+          "second": 8.82788974844425
+        },
+        "A20": {
+          "new": 0.527271470923331,
+          "state": 0.6076967511791042,
+          "positive": 2485,
+          "first": 2.2526149616000337,
+          "second": 1.347762145220072
+        },
+        "M20": {
+          "new": 0.7368440326655097,
+          "state": 0.6712345476904609,
+          "positive": 2510,
+          "first": 22.316925093901446,
+          "second": 12.166233867989009
+        },
+        "A21": {
+          "new": 0.5941748874129468,
+          "state": 0.6720381305959069,
+          "positive": 2509,
+          "first": 4.333062590084667,
+          "second": 2.458654063182869
+        },
+        "M21": {
+          "new": 0.7505363479771263,
+          "state": 0.7153138848254098,
+          "positive": 2510,
+          "first": 31.360827017265922,
+          "second": 15.709659500890446
+        },
+        "A22": {
+          "new": 0.5802451844600749,
+          "state": 0.7153165309657153,
+          "positive": 2397,
+          "first": 1.343822100885494,
+          "second": 0.7165855399636425
+        },
+        "M22": {
+          "new": 0.6643161867954455,
+          "state": 0.6813439893139684,
+          "positive": 2509,
+          "first": 25.615372784038332,
+          "second": 14.343563453803242
+        },
+        "A23": {
+          "new": 0.6855112738299703,
+          "state": 0.6800062972710974,
+          "positive": 2493,
+          "first": 6.4933961980010775,
+          "second": 3.5438592615972104
+        },
+        "M23": {
+          "new": 0.6178729063041253,
+          "state": 0.6548633179726956,
+          "positive": 2499,
+          "first": 26.091870042659068,
+          "second": 15.290629379443981
+        },
+        "Digits": {
+          "new": 0.7422556216584799,
+          "state": 0.7422556216584799,
+          "positive": 2479,
+          "first": 6.389575196063945,
+          "second": 2.481715338271499
+        }
+      },
+      "unit": {
+        "A16": {
+          "new": -0.2556208945234254,
+          "state": -0.25562089487079714,
+          "positive": 0,
+          "first": 7.859788930800076,
+          "second": 13.331336980494209
+        },
+        "M16": {
+          "new": 0.36483255430455996,
+          "state": 0.24406685536259698,
+          "positive": 2439,
+          "first": 7.118992801713199,
+          "second": 12.331499462139751
+        },
+        "A17": {
+          "new": 0.1996280539128506,
+          "state": 0.24346471436558423,
+          "positive": 1697,
+          "first": 0.3525330820851111,
+          "second": 0.7225385204876339
+        },
+        "M17": {
+          "new": 0.4089122302951708,
+          "state": 0.3416164879623362,
+          "positive": 2453,
+          "first": 8.177684066436791,
+          "second": 12.313176413081438
+        },
+        "A18": {
+          "new": 0.3799114629572155,
+          "state": 0.34060771347942487,
+          "positive": 2404,
+          "first": 1.3925927445940027,
+          "second": 2.194503299704117
+        },
+        "M18": {
+          "new": 0.5604965521199416,
+          "state": 0.530518026503581,
+          "positive": 2510,
+          "first": 13.291103156021576,
+          "second": 17.14901139161044
+        },
+        "A19": {
+          "new": 0.3807573740052358,
+          "state": 0.5319791550253197,
+          "positive": 2457,
+          "first": 1.2852947896928233,
+          "second": 1.7396878520828318
+        },
+        "M19": {
+          "new": 0.6608785757971534,
+          "state": 0.6004230715793393,
+          "positive": 2510,
+          "first": 17.641294859417926,
+          "second": 22.176951859907092
+        },
+        "A20": {
+          "new": 0.5070919849832674,
+          "state": 0.5997813665202406,
+          "positive": 2487,
+          "first": 2.528984673126376,
+          "second": 3.5058274714682574
+        },
+        "M20": {
+          "new": 0.7493131973965995,
+          "state": 0.6798553462349312,
+          "positive": 2510,
+          "first": 25.216991139929974,
+          "second": 30.789166629482644
+        },
+        "A21": {
+          "new": 0.5924555289882235,
+          "state": 0.6806500944173893,
+          "positive": 2510,
+          "first": 4.858239236274955,
+          "second": 6.353044773268512
+        },
+        "M21": {
+          "new": 0.8070525317468487,
+          "state": 0.749813806533319,
+          "positive": 2510,
+          "first": 35.28971374814715,
+          "second": 40.915166757579435
+        },
+        "A22": {
+          "new": 0.6020993251376079,
+          "state": 0.7498232024872201,
+          "positive": 2428,
+          "first": 1.476339115178884,
+          "second": 1.721901017022923
+        },
+        "M22": {
+          "new": 0.7126035586578447,
+          "state": 0.7261938244461165,
+          "positive": 2510,
+          "first": 28.20706694325477,
+          "second": 33.33932894197199
+        },
+        "A23": {
+          "new": 0.7129011767065462,
+          "state": 0.7221502429639325,
+          "positive": 2496,
+          "first": 7.141084084252999,
+          "second": 8.472385490599793
+        },
+        "M23": {
+          "new": 0.6555156731189966,
+          "state": 0.7018643789641225,
+          "positive": 2506,
+          "first": 29.043080062287085,
+          "second": 35.55096804196621
+        },
+        "Digits": {
+          "new": 0.8544377616453488,
+          "state": 0.8544377616453488,
+          "positive": 2472,
+          "first": 7.276096629418534,
+          "second": 8.280090582931427
+        }
+      },
+      "small": {
+        "A16": {
+          "new": -0.25562089474229455,
+          "state": -0.25562089399033666,
+          "positive": 0,
+          "first": 0.7859789020108235,
+          "second": 1.3331337188890264
+        },
+        "M16": {
+          "new": -0.04968856684600168,
+          "state": -0.037672757595926774,
+          "positive": 1015,
+          "first": 0.5987314011355792,
+          "second": 1.1783951100391592
+        },
+        "A17": {
+          "new": -0.011115710166319105,
+          "state": -0.03649446937409583,
+          "positive": 1270,
+          "first": 0.03129591275056613,
+          "second": 0.07465059185097218
+        },
+        "M17": {
+          "new": 0.08768907381185767,
+          "state": 0.0564795644036768,
+          "positive": 1646,
+          "first": 0.7025207438683261,
+          "second": 1.090988388910761
+        },
+        "A18": {
+          "new": 0.17090704685574326,
+          "state": 0.05333248292526455,
+          "positive": 1786,
+          "first": 0.12160503769806469,
+          "second": 0.1713879673391678
+        },
+        "M18": {
+          "new": 0.26958047753897424,
+          "state": 0.21735584588147894,
+          "positive": 2247,
+          "first": 1.038603887816951,
+          "second": 1.437175417179155
+        },
+        "A19": {
+          "new": 0.07678685992840432,
+          "state": 0.2189759781319274,
+          "positive": 1560,
+          "first": 0.11393025511503015,
+          "second": 0.15023939565291275
+        },
+        "M19": {
+          "new": 0.3859864459793717,
+          "state": 0.30521148353159083,
+          "positive": 2370,
+          "first": 1.3023283686778584,
+          "second": 1.805125055343244
+        },
+        "A20": {
+          "new": 0.22286333526864766,
+          "state": 0.30933312460878987,
+          "positive": 1989,
+          "first": 0.20389816935956181,
+          "second": 0.29030483929865825
+        },
+        "M20": {
+          "new": 0.4776375952443238,
+          "state": 0.3726834910943208,
+          "positive": 2389,
+          "first": 1.684644161655283,
+          "second": 2.3326599192698008
+        },
+        "A21": {
+          "new": 0.3079918529938159,
+          "state": 0.3746085836563796,
+          "positive": 2235,
+          "first": 0.34932346327438013,
+          "second": 0.5061655036079429
+        },
+        "M21": {
+          "new": 0.5028931702513129,
+          "state": 0.43510789767147595,
+          "positive": 2436,
+          "first": 2.099412334576369,
+          "second": 2.803003058248455
+        },
+        "A22": {
+          "new": 0.2785939588535567,
+          "state": 0.4348354473872827,
+          "positive": 1904,
+          "first": 0.10754069602226277,
+          "second": 0.14673149912689318
+        },
+        "M22": {
+          "new": 0.4493863696946944,
+          "state": 0.421178391932085,
+          "positive": 2427,
+          "first": 1.9786487285036298,
+          "second": 2.707950448384793
+        },
+        "A23": {
+          "new": 0.48215021968044586,
+          "state": 0.4256322235221004,
+          "positive": 2168,
+          "first": 0.5181104831157212,
+          "second": 0.6863820138191653
+        },
+        "M23": {
+          "new": 0.348666855781224,
+          "state": 0.4038855347755765,
+          "positive": 2204,
+          "first": 2.1814836756575637,
+          "second": 3.065914348935021
+        },
+        "Digits": {
+          "new": 0.49341242719747425,
+          "state": 0.49341242719747425,
+          "positive": 2225,
+          "first": 0.290296064162063,
+          "second": 0.37210916029134516
+        }
+      }
+    }
+  }
+}
